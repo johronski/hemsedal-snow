@@ -434,7 +434,15 @@ const top=()=>{
   $('season').innerHTML=(ls.length?`<h3>${lsName}</h3>`+ls.map(r=>row(r,0)).join(''):'')+(hs.length?`<h3>I år</h3>`+hs.map(r=>row(r,1)).join(''):'')+
     `<div class="scale" aria-hidden="true"><span></span><span><span>0</span><span>50</span><span>100 cm</span></span><span></span></div>`;
 };
-const all=()=>{if(!D)return;top();render()};
+// Prognos och molnighet hämtas direkt från Open-Meteo (tillåter CORS), så att de är färska även när GitHubs schema står still.
+const METEO='https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.50&elevation=1450&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5';
+let LIVE=null,liveAt=0;
+const loadMeteo=()=>{liveAt=Date.now();fetch(METEO).then(r=>r.ok?r.json():null).then(j=>{const d=j&&j.daily,h=j&&j.hourly;if(!d||!d.time)return;
+  const R=(a,i)=>Math.round(num(a&&a[i]));
+  LIVE={forecast:d.time.map((t,i)=>({date:t,snow:Math.round(num(d.snowfall_sum[i])*10)/10,tmax:R(d.temperature_2m_max,i),tmin:R(d.temperature_2m_min,i),wind:R(d.wind_speed_10m_max,i),gust:R(d.wind_gusts_10m_max,i)})),
+    hourly:h&&h.time?{time:h.time,cloud:h.cloud_cover.map(v=>v==null?null:Math.round(v))}:null,at:new Date().toISOString()};all()}).catch(()=>{})};
+const applyLive=()=>{if(!LIVE||!D)return;D.forecast=LIVE.forecast;if(LIVE.hourly)D.hourly=LIVE.hourly;D.forecastFetched=LIVE.at;D.forecastSource='Open-Meteo'};
+const all=()=>{if(!D)return;applyLive();top();render()};
 
 $('ticks').innerHTML=Array.from({length:16},(_,i)=>{const y=230-i*14.6;return `<rect x="27" y="${y.toFixed(1)}" width="${i%5?7:16}" height="1.6" fill="var(--ink)"/>`+(i%5?'':`<text x="23" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--hero-mut)">${i*10}</text>`)}).join('');
 
@@ -443,7 +451,7 @@ try{const j=JSON.parse($('fallback').textContent);if(j&&j.skistar){D=j;all()}}ca
 const checkGh=()=>{if(!D)return;const age=Date.now()-new Date(D.fetched||0);if(age<70*6e4||Date.now()-ghAt<GH_MIN*6e4)return;
   ghAt=Date.now();fetch(RUNS).then(r=>r.ok?r.json():null).then(j=>{const r=j&&j.workflow_runs&&j.workflow_runs[0];if(r&&r.updated_at){ghRun=r.updated_at;all()}
     try{localStorage.setItem('hs-gh',JSON.stringify({t:ghAt,v:ghRun}))}catch(e){}}).catch(()=>{})};
-const load=()=>{lastLoad=Date.now();
+const load=()=>{lastLoad=Date.now();if(Date.now()-liveAt>30*6e4)loadMeteo();
   fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(j&&j.skistar&&j.slopes&&j.lifts&&j.season){D=j;all()}}).catch(()=>{}).finally(checkGh)};
 fetch('terrain.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.slopes){T=j;all()}}).catch(()=>{});
 load();

@@ -58,6 +58,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Stängd backe**: rutor och listor märks ”senaste rapport” och visas i neutral färg. ”Bara öppna” är förvalt bara när backen är öppen, och besökarens eget val sparas.
 - **Listor**: öppna sorteras först. På mobil fälls bara stängda ihop (”Visa N stängda”), öppna visas alltid. Filter med 0 träffar döljs.
 - Sidan hämtar ny data var 10:e minut och när fliken blir synlig igen.
+- **Prognos och molnighet hämtas direkt från Open-Meteo** i webbläsaren (CORS tillåts), högst var 30:e minut. Svaret ersätter `forecast` och `hourly` från `data.json`, och om anropet misslyckas används `data.json`. Prognos och sol är alltså färska även när GitHubs schema står still. SkiStar går inte att läsa så: sidan saknar CORS och det finns inget öppet API.
 - **Nedräkning** i ett eget mörkt band allra överst, i nyårsstil. Bandet är grangrönt `#1E4D3A` när det är öppet och skiffer `#2B3640` när det är stängt. Siffrorna är vita (upp till 132 px) i rutor med kolon emellan. Den visar stora siffror för dygn (bara vid mer än 24 h), tim, min och sek. Den tickar varje sekund. Rubriken är ”Liftarna stänger om” (grön) eller ”Liftarna öppnar om”, och raden under visar klockslaget, till exempel ”Öppnar i morgon kl. 09:00”. Pillret ”Öppet nu”/”Stängt nu” visas bara när det inte finns något att räkna ner till. Skärmläsare får en dold text, och den dolda `aria-live`-zonen meddelar bara när läget byts.
 - **Sol per nedfart** räknas i sidan:
   - Fönstret är tiden till stängning när backen är öppen. Annars är det nästa dags ordinarie öppettid. Kvällsåkning räknas inte.
@@ -101,7 +102,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 ## Erfarenheter
 
-- **Den schemalagda körningen startade inte** de första timmarna efter att workflowen lades till (4 dec 2026), bara manuella körningar gick. Kl. 12:50 UTC hade minut 17 missats tre gånger, så schemat byttes till minut 23 för att registreras på nytt. Det är vanligt att GitHub fördröjer nya scheman. Om det består: byt cron-minut och pusha workflow-filen igen, så registreras schemat på nytt. Annars krävs en extern trigger.
+- **GitHubs schema startade aldrig** (4 dec 2026), bara manuella körningar gick. Det hjälpte inte att byta minut (17 → 23), och inte heller att användaren själv ändrade filen på github.com (→ 29). Därför används en extern väckarklocka (cron-job.org) som startar `workflow_dispatch` varje timme. Den använder en fintrimmad åtkomstnyckel med bara Actions: Read and write för det här repot. Nyckeln går ut: förnya den och byt den i cron-job.org. Schemat i filen får ligga kvar som reserv. Det är vanligt att GitHub fördröjer nya scheman. Om det består: byt cron-minut och pusha workflow-filen igen, så registreras schemat på nytt. Annars krävs en extern trigger.
 - `[hidden]` slås ut av egna `display`-regler. Därför finns `[hidden]{display:none!important}`.
 - Klassnamn kan krocka mellan sektioner, som när `.now` användes både i rubriken och i säsongsraderna. Välj unika namn.
 - SkiStar verkar mäta snön en gång på morgonen. Varningen bygger därför på när vi senast kontrollerade, inte på mättiden.
