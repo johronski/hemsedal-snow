@@ -58,13 +58,12 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Stängd backe**: rutor och listor märks ”senaste rapport” och visas i neutral färg. ”Bara öppna” är förvalt bara när backen är öppen, och besökarens eget val sparas.
 - **Listor**: öppna sorteras först. På mobil fälls bara stängda ihop (”Visa N stängda”), öppna visas alltid. Filter med 0 träffar döljs.
 - Sidan hämtar ny data var 10:e minut och när fliken blir synlig igen.
-- **Nedräkning**: pillret visar ”Öppet, stänger om 2 h 13 min” eller ”Stängt, öppnar om 18 h 30 min (i morgon 09:00)” och uppdateras varje minut. En dold `aria-live`-zon meddelar bara när läget byts mellan öppet och stängt.
+- **Nedräkning** överst i rubrikytan, i nyårsstil: stora siffror för dygn (bara vid mer än 24 h), tim, min och sek. Den tickar varje sekund. Rubriken är ”Liftarna stänger om” (grön) eller ”Liftarna öppnar om”, och raden under visar klockslaget, till exempel ”Öppnar i morgon kl. 09:00”. Pillret ”Öppet nu”/”Stängt nu” visas bara när det inte finns något att räkna ner till. Skärmläsare får en dold text, och den dolda `aria-live`-zonen meddelar bara när läget byts.
 - **Sol per nedfart** räknas i sidan:
   - Fönstret är tiden till stängning när backen är öppen. Annars är det nästa dags ordinarie öppettid. Kvällsåkning räknas inte.
   - För varje kvart räknas solens höjd och riktning ut, med en förenklad NOAA-algoritm och refraktion.
   - En punkt räknas som solbelyst om solen står över horisontprofilen i den riktningen och sluttningen lutar mot solen.
-  - Andelen solbelysta punkter vägs med klart väder (1 − molnighet). Snittet över fönstret blir procenttalet.
-  - Nivåer: minst 60 % = Mycket sol, minst 30 % = Delvis sol, minst 5 % = Lite sol, annars Skugga.
+  - Andelen solbelysta punkter vägs med klart väder (1 − molnighet). Snittet över fönstret räknas om till tid och visas i klartext: ”Sol ca 1 h 15 min” (avrundat till kvart) eller ”Ingen sol”. Visa inte procent: ”Skugga 0 %” och ”Sol till stängning” var svåra att förstå.
   - En sammanfattning överst förklarar varför en dag är solfri: solen är under horisonten, skyms av fjällen eller döljs av moln. Knappen ”Soligast först” sorterar listan.
 
 ## Designbeslut
@@ -109,6 +108,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - En lyckad körning betydde tidigare inte att SkiStar lästes. Därav exit-koden och den misslyckade körningen.
 - Overpass svarar ofta 502/504/429. Skriptet provar flera speglar.
 - Open-Meteos höjd-API räknar varje koordinat som ett anrop och stoppar efter cirka 1 000 punkter (429). Höjdmodellen läses därför direkt som GeoTIFF från AWS.
+- Formuleringar om sol ska säga hur länge det är sol (”Sol i backarna resten av dagen (till kl. 15:30)”). Skriv inte ”Sol till …”, som kan läsas som tid tills solen kommer.
 - Ockra (`#B7862B`) duger för ikoner men inte för text. Soltexten använder `#7A5A12`.
 
 ## Kvar att göra / idéer
