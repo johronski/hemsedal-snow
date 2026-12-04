@@ -438,37 +438,37 @@
  },
  "forecast": [
   {
-   "date": "2026-12-03",
-   "snow": 0,
-   "tmax": 5,
-   "tmin": 1
-  },
-  {
    "date": "2026-12-04",
    "snow": 0,
-   "tmax": 5,
-   "tmin": 0
+   "tmax": -2,
+   "tmin": -4
   },
   {
    "date": "2026-12-05",
-   "snow": 0,
-   "tmax": 5,
-   "tmin": 0
+   "snow": 0.1,
+   "tmax": 0,
+   "tmin": -6
   },
   {
    "date": "2026-12-06",
    "snow": 0,
-   "tmax": 3,
-   "tmin": -3
+   "tmax": -2,
+   "tmin": -5
   },
   {
    "date": "2026-12-07",
-   "snow": 0.3,
-   "tmax": 3,
-   "tmin": -1
+   "snow": 0,
+   "tmax": -2,
+   "tmin": -6
+  },
+  {
+   "date": "2026-12-08",
+   "snow": 0,
+   "tmax": -4,
+   "tmin": -13
   }
  ],
- "forecastSource": "Skiinfo",
+ "forecastSource": "Open-Meteo",
  "lastSeason": [
   {
    "date": "2026-01-11",
@@ -494,6 +494,9 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-03T22:30+01:00",
- "sourcesOk": []
+ "fetched": "2026-12-04T10:41+01:00",
+ "sourcesOk": [
+  "open-meteo"
+ ],
+ "forecastFetched": "2026-12-04T10:41+01:00"
 }
