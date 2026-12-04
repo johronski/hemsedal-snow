@@ -17,7 +17,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar läggs i `ALIAS`. |
 | `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt och committar `terrain.json`. |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
-| `.github/workflows/update-data.yml` | Kör skripten varje timme (`17 * * * *`) och manuellt. Committar `data.json` och `index.html` om något ändrats. |
+| `.github/workflows/update-data.yml` | Kör skripten varje timme (`23 * * * *`) och manuellt. Committar `data.json` och `index.html` om något ändrats. |
 
 ## Datakällor
 
@@ -101,7 +101,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 ## Erfarenheter
 
-- **Den schemalagda körningen startade inte** de första timmarna efter att workflowen lades till (4 dec 2026), bara manuella körningar gick. Det är vanligt att GitHub fördröjer nya scheman. Om det består: byt cron-minut och pusha workflow-filen igen, så registreras schemat på nytt. Annars krävs en extern trigger.
+- **Den schemalagda körningen startade inte** de första timmarna efter att workflowen lades till (4 dec 2026), bara manuella körningar gick. Kl. 12:50 UTC hade minut 17 missats tre gånger, så schemat byttes till minut 23 för att registreras på nytt. Det är vanligt att GitHub fördröjer nya scheman. Om det består: byt cron-minut och pusha workflow-filen igen, så registreras schemat på nytt. Annars krävs en extern trigger.
 - `[hidden]` slås ut av egna `display`-regler. Därför finns `[hidden]{display:none!important}`.
 - Klassnamn kan krocka mellan sektioner, som när `.now` användes både i rubriken och i säsongsraderna. Välj unika namn.
 - SkiStar verkar mäta snön en gång på morgonen. Varningen bygger därför på när vi senast kontrollerade, inte på mättiden.
