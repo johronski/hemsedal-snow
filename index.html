@@ -3,107 +3,147 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#E4EEF3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17222B" media="(prefers-color-scheme: dark)">
 <title>Hemsedal: öppet och snödjup</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: klar fjällrapport, saklig och luftig
-   IDEA: skylten vid liftkön – vad är öppet nu – plus en snömätstav
-   COLOUR and TYPE: fjordblått, snövitt, pistfärgerna grön/blå/röd/svart; Barlow Condensed + Barlow
-   LAYOUT: rubrik + öppet nu, listor med filter, prognos och säsong, pistkarta (länk), källor */
-:root{color-scheme:light dark;--bg:light-dark(#f4f7fa,#0b1724);--card:light-dark(#fff,#12243a);--ink:light-dark(#0c2238,#e8f0f7);--mut:light-dark(#4d6278,#9fb3c6);--line:light-dark(#d5dfe8,#24405c);--sky:light-dark(#0c2a4a,#06111c);--acc:#ff5a36;--ok:light-dark(#157a41,#4cc983);--g:#1f9d55;--b:#1f6fd1;--r:#d92d2d;--k:light-dark(#111,#cfd8e2);--o:#e3a400;--lift:light-dark(#7b4fd0,#b393f5);--warn-bg:light-dark(#fff4d6,#3a2c06);--warn-ink:light-dark(#5c4300,#ffe08a)}
+/* Ljus skandinavisk palett: snövitt, fjällhimmel, skiffer, fjordblått, falurött, granGrönt.
+   Pistfärgerna är dämpade men följer norsk standard (grön/blå/röd/svart). */
+:root{color-scheme:light dark;
+ --bg:light-dark(#F7F6F2,#11181D);--card:light-dark(#FFFFFF,#1A232A);--ink:light-dark(#1F2D38,#E8ECEE);--mut:light-dark(#5A6873,#A3B0B8);--line:light-dark(#E3E1DA,#2C3841);
+ --hero:light-dark(#E4EEF3,#17222B);--hero-mut:light-dark(#4A5A66,#A3B0B8);
+ --acc:light-dark(#A23B2E,#E07A6A);--btn:light-dark(#3B6E8F,#2F5F7D);
+ --ok:light-dark(#2F6B4F,#7CC4A0);--ok-bg:light-dark(#E3EFE7,#1E3329);
+ --off-bg:light-dark(#ECEAE4,#25303A);
+ --warn-bg:light-dark(#F3E7C9,#3A3016);--warn-ink:light-dark(#5B4613,#F1DC9E);
+ --badge-bg:light-dark(#F6E3DE,#3A2522);--badge-ink:light-dark(#8A2F24,#F2B8AE);
+ --g:light-dark(#2E8B57,#3FAE72);--b:light-dark(#2F6DB5,#5B93D6);--r:light-dark(#C8372D,#E0604F);--k:light-dark(#1F2D38,#E8ECEE);--o:light-dark(#B7862B,#D4A24A);
+ --last:light-dark(#8FB3C9,#4F7590);--lift:light-dark(#5A6873,#A3B0B8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0 0 .4em}
-h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-.mut{color:var(--mut)}.small{font-size:13px}a{color:inherit}
 [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(30px,5.5vw,48px);font-weight:750}h2{font-size:clamp(22px,3.4vw,30px);font-weight:700}h3{font-size:19px;font-weight:700;margin:4px 0 10px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
+.mut{color:var(--mut)}.small{font-size:13px}a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Rubrikyta */
+.hero{background:var(--hero);border-bottom:1px solid var(--line)}
+.hero .mut{color:var(--hero-mut)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.badge{display:inline-block;background:var(--badge-bg);color:var(--badge-ink);font-weight:600;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:12px}
+.nowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 12px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px 5px 11px;font-weight:650;background:var(--off-bg);color:var(--ink)}
+.pill::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--mut)}
+.pill.on{background:var(--ok-bg);color:var(--ok)}.pill.on::before{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 30%,transparent)}
+.hours{font-size:15px;color:var(--hero-mut)}
+.warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.warn b{flex:none}.warn a{font-weight:600}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts div{background:var(--card);padding:10px 14px}
+.facts b{display:block;font-size:24px;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.facts span{font-size:13px;color:var(--mut);display:block;line-height:1.3}
+.facts .hl b{color:var(--ok)}
+.closed .facts .hl b{color:var(--ink)}
+.intro{margin:12px 0 0;font-size:15px}
+.stake{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end}
+.big{font-weight:750;font-size:clamp(64px,9vw,104px);line-height:.9;white-space:nowrap;letter-spacing:-.03em}
+.big small{font-size:.35em;margin-left:6px;letter-spacing:0}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.stake{display:none}}
+@media(max-width:480px){.facts div{padding:8px 10px}.facts b{font-size:20px}.facts span{font-size:12px}}
+
+/* Listor */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip.only[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:light-dark(#fff,#11181D)}
+.chip .dot{box-shadow:0 0 0 1.5px var(--card)}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
+.ring{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--lift);flex:none}
+#q{min-height:44px;font:16px system-ui,sans-serif;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.list li.open{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.list li>i{flex:none;width:14px;height:14px;border-radius:3px}
+.list li>i.ring{border-radius:50%;width:14px;height:14px}
+.list li>span{flex:1 1 auto}
+.list li>.st{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
+.list li>.st.on{color:var(--ok);font-weight:650}
+.list li.empty{display:block;color:var(--mut)}
+.linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--btn);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;width:100%}
+.closednote{background:var(--off-bg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:13px;color:var(--mut)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.note{margin:6px 0 0}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+
+/* Prognos och säsong */
+.sec2{background:var(--card);border-block:1px solid var(--line)}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:760px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.fc{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.fc th{font-size:13px;font-weight:600;color:var(--mut);text-align:right;padding:0 8px 6px}
+.fc td{padding:9px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+.fc th:first-child,.fc td:first-child{text-align:left;padding-left:0}
+.fc td.snow{font-weight:700}
+.fc td.snow.has{color:var(--b)}
+.fc th:last-child,.fc td:last-child{padding-right:0}
+.season{display:grid;gap:8px;max-width:640px}
+.season h3{font-size:15px;margin:8px 0 0;color:var(--mut);font-weight:600}
+.row{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.8em;gap:10px;align-items:center;font-size:15px}
+.bar{height:14px;background:var(--off-bg);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--last)}
+.row.now .bar i{background:var(--acc)}.row b{text-align:right;white-space:nowrap}
+.scale{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.8em;gap:10px;font-size:12px;color:var(--mut)}
+.scale span:nth-child(2){display:flex;justify-content:space-between}
+
+/* Karta och sidfot */
+.mapcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.mapcard p{margin:0;max-width:60ch}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}
+footer ul{list-style:none;padding:0;margin:.4em 0}
+footer li a{display:inline-block;padding:10px 0;min-height:44px}
 </style>
 </head>
 <body>
 
-<style>
-.hero{background:var(--sky);color:#fff}
-.hero .mut{color:#b9cde0}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
-.badge{display:inline-block;background:var(--acc);color:#fff;font-weight:600;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:12px}
-.nowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 12px}
-.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:4px 14px 4px 10px;font-weight:600;background:#2a4a6c}
-.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:#9fb3c6}
-.pill.on{background:#14532d}.pill.on::before{background:#4cc983;box-shadow:0 0 0 3px #4cc98355}
-.hours{color:#d4e2ef;font-size:15px}
-.warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
-.warn b{flex:none}.warn a{font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#2a4a6c;border-radius:10px;overflow:hidden}
-.facts div{background:#10335a;padding:10px 14px}
-.facts b{display:block;font:700 26px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.facts span{font-size:13px;color:#b9cde0}
-.facts .hl b{color:#7fe0a6}
-.intro{margin:12px 0 0;font-size:15px}
-.stake{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end}
-.big{font:700 clamp(64px,10vw,110px)/.9 "Barlow Condensed",sans-serif;white-space:nowrap}
-.big small{font-size:.35em;margin-left:6px}
-@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.stake{display:none}}
-@media(max-width:480px){.facts div{padding:8px 10px}.facts b{font-size:21px}.facts span{font-size:12px;line-height:1.25;display:block}}
-</style>
-<header class="band hero"><div class="wrap hgrid">
+<header class="band hero" id="hero"><div class="wrap hgrid">
   <div>
     <span class="badge" id="badge">Säsong 4 dec 2026 – 2 maj 2027</span>
     <h1 id="h1">Hemsedal: 12&nbsp;cm snö</h1>
     <div class="nowline" aria-live="polite"><span class="pill" id="pill">Laddar…</span><span class="hours" id="hours"></span></div>
     <div class="warn" id="warn" role="status" hidden></div>
     <div class="facts">
-      <div class="hl"><b id="f-lifts">–</b><span>Öppna liftar</span></div>
-      <div class="hl"><b id="f-slopes">–</b><span>Öppna nedfarter</span></div>
+      <div class="hl"><b id="f-lifts">–</b><span id="l-lifts">Öppna liftar</span></div>
+      <div class="hl"><b id="f-slopes">–</b><span id="l-slopes">Öppna nedfarter</span></div>
       <div><b id="f-new">–</b><span>Nysnö 24/72&nbsp;h</span></div>
       <div><b id="f-temp">–</b><span>Toppen i dag</span></div>
-      <div><b id="f-wind">–</b><span>Vind (byar)</span></div>
+      <div><b id="f-wind">–</b><span id="l-wind">Vind</span></div>
       <div><b id="f-fc">–</b><span>Ny snö 5 dagar</span></div>
     </div>
     <p class="mut intro" id="intro"></p>
   </div>
   <div class="stake">
     <svg width="70" height="260" viewBox="0 0 70 260" role="img" id="stake" aria-label="Snömätstav">
-      <rect x="27" y="6" width="16" height="250" rx="3" fill="#fff"/>
+      <rect x="27" y="6" width="16" height="250" rx="3" fill="#fff" stroke="var(--line)"/>
       <g id="ticks"></g>
-      <path id="snowfill" d="M0 260 V232 Q20 222 35 226 T70 230 V260Z" fill="#e8f1fa"/>
+      <path id="snowfill" d="M0 260 V232 Q20 222 35 226 T70 230 V260Z" fill="#fff" stroke="var(--line)"/>
       <rect id="snowline" x="27" y="228" width="16" height="2" fill="var(--acc)"/>
     </svg>
-    <div><div class="big"><span id="bignum">12</span><small>cm</small></div><p class="mut small" style="margin:.4em 0 0" id="stakenote">Snödjup i nedfarterna. Staven visar 0–150&nbsp;cm.</p></div>
+    <div><div class="big"><span id="bignum">12</span><small>cm</small></div><p class="mut small" style="margin:.4em 0 0">Snödjup i nedfarterna. Staven visar 0–150&nbsp;cm.</p></div>
   </div>
 </div></header>
 
-<style>
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 0 10px;scrollbar-width:thin}
-.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip.only[aria-pressed=true]{background:#157a41;border-color:#157a41;color:#fff}
-.chip .dot{box-shadow:0 0 0 1.5px var(--card)}
-.dot{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
-#q{min-height:44px;font:16px Barlow,sans-serif;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
-.list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
-.list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
-.list li.open{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
-.list li>i{flex:none;width:14px;height:14px;border-radius:3px}
-.list li>i.lift{border-radius:50%;background:var(--lift)}
-.list li>span{flex:1 1 auto}
-.list li>.st{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
-.list li>.st.on{color:var(--ok);font-weight:600}
-.more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;width:100%}
-.note{margin:6px 0 0}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:10px 0 0;font-size:13px;color:var(--mut)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
-</style>
 <section class="band" id="lists"><div class="wrap">
   <h2>Liftar och nedfarter</h2>
+  <p class="closednote" id="closednote" hidden></p>
   <div class="tools">
     <button class="chip only" id="only" aria-pressed="true">✓ Bara öppna</button>
     <input id="q" type="search" placeholder="Sök lift eller nedfart" aria-label="Sök lift eller nedfart">
@@ -111,54 +151,36 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="chips" id="chips" role="group" aria-label="Svårighetsgrad"></div>
   <div class="cols">
     <div>
-      <h3 class="h3">Liftar <span id="li-open" class="mut"></span></h3>
+      <h3>Liftar <span id="li-open" class="mut"></span></h3>
       <ul class="list" id="lifts" style="grid-template-columns:minmax(0,1fr)"></ul>
       <button class="more" id="li-more" hidden></button>
     </div>
     <div>
-      <h3 class="h3">Nedfarter <span id="sl-open" class="mut"></span></h3>
+      <h3>Nedfarter <span id="sl-open" class="mut"></span></h3>
       <ul class="list" id="slopes"></ul>
       <button class="more" id="sl-more" hidden></button>
     </div>
   </div>
-  <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--g)"></i>Mycket lätt</span><span><i class="dot" style="background:var(--b)"></i>Lätt</span><span><i class="dot" style="background:var(--r)"></i>Medel</span><span><i class="dot" style="background:var(--k)"></i>Svår</span><span><i class="dot" style="background:var(--o)"></i>Park/övrigt</span><span><i class="dot" style="background:var(--lift);border-radius:50%"></i>Lift</span></div>
+  <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--g)"></i>Mycket lätt</span><span><i class="dot" style="background:var(--b)"></i>Lätt</span><span><i class="dot" style="background:var(--r)"></i>Medel</span><span><i class="dot" style="background:var(--k)"></i>Svår</span><span><i class="dot" style="background:var(--o)"></i>Park/övrigt</span><span><i class="ring"></i>Lift</span></div>
   <p class="mut small note" id="statusnote">Status enligt SkiStar.</p>
 </div></section>
-<style>.h3{font:700 22px/1.1 "Barlow Condensed",sans-serif;margin:4px 0 10px}</style>
 
-<style>
-.fc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.fc div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:14px;line-height:1.35}
-.fc b{display:block;font:700 22px "Barlow Condensed",sans-serif;white-space:nowrap}
-.season{display:grid;gap:8px;max-width:640px}
-.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px}
-.bar{height:16px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--b)}
-.row.now .bar i{background:var(--acc)}.row b{text-align:right;white-space:nowrap}
-.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
-@media(max-width:760px){.cols2{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:480px){.fc{gap:4px}.fc div{padding:8px 2px;font-size:12px}.fc b{font-size:18px}}
-</style>
-<section class="band" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap cols2">
+<section class="band sec2"><div class="wrap cols2">
   <div>
     <h2>Prognos vid toppen</h2>
-    <div class="fc" id="fc"></div>
-    <p class="mut small" id="fcnote">Snöfall, max/min-temperatur och vind vid toppen (1450&nbsp;m).</p>
+    <table class="fc">
+      <thead><tr><th scope="col">Dag</th><th scope="col">Snö</th><th scope="col">Max / min</th><th scope="col" id="fc-wh">Vind</th></tr></thead>
+      <tbody id="fc"></tbody>
+    </table>
+    <p class="mut small" id="fcnote">Vid toppen (1450&nbsp;m).</p>
   </div>
   <div>
     <h2>Snödjup över säsongen</h2>
     <div class="season" id="season"></div>
-    <p class="mut small">Blått: förra vintern (Freeride.se). Orange: årets mätningar från SkiStar, en per dag. Källorna mäter lite olika.</p>
+    <p class="mut small">Snödjup i nedfarterna. Förra vintern enligt Freeride.se, i år SkiStars mätningar (en per dag). Källorna mäter lite olika.</p>
   </div>
 </div></section>
 
-<style>
-.mapcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.mapcard p{margin:0;max-width:60ch}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--b);color:#fff;font-weight:600;text-decoration:none}
-.btn:hover{filter:brightness(1.1)}
-footer ul{list-style:none;padding:0;margin:.4em 0}
-footer li a{display:inline-block;padding:10px 0;min-height:44px}
-</style>
 <section class="band" style="padding-bottom:0"><div class="wrap">
   <div class="mapcard">
     <div><h2 style="margin-bottom:.2em">Pistkarta</h2><p class="mut">SkiStars officiella karta visar var alla liftar och nedfarter ligger.</p></div>
@@ -168,10 +190,10 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 
 <footer class="band"><div class="wrap">
   <h2>Källor</h2>
-  <p class="mut" id="fresh">Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen.</p>
+  <p class="mut">Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras.</p>
   <ul>
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/">SkiStar: liftar, nedfarter och väder</a> <span class="mut">(officiell status och snödjup)</span></li>
-    <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/opening-hours/">SkiStar: öppettider</a> <span class="mut">(kan avvika på helgdagar)</span></li>
+    <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/opening-hours/">SkiStar: öppettider</a></li>
     <li><a href="https://open-meteo.com/">Open-Meteo</a> <span class="mut">(prognos, CC BY 4.0)</span></li>
     <li><a href="https://www.freeride.se/snodjup/hemsedal/">Freeride.se: snödjupshistorik</a></li>
   </ul>
@@ -180,12 +202,25 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 <script type="application/json" id="fallback">{"names":["Trolløypa","Valleløypa 1","Panoramaløypa","Turistløypa","Veslestølløypa","Fjellsvingen","Fjelløypa","Solløypa","Fjellvegen","Transporten","Valleløypa 2","Hagaløypa","Holdeløypa","Omveien","Bekkeløypa","Tjernløypa","Hjemveien","Rådyrstien","Totteskogen Inn","Valles Snarvei","Fyriløypa","Hemsedalløypa","Midtløypa","Veslebreidalen","Lialøypa","Dortheløypa","Hallinghovdløypa","Superbreidalen","Alpinstien","Sentrumsløypa","Sentrumsvingen","Kamelpukkelen","Roniløypa","Røggeløypa","Skarløypa","Tindenløypa","SkiStar Snow Park Red","Bergaløypa","Hamarløypa","Utsikten","Hjallerløypa","Tottenløypa","Såhaugløypa","Kuleløypa","SkiStar Fun Ride","SkiStar Snow Park Blue","Ski Cross Arena","Hollvin Express","Lodge Express","Roniheisen","Tindenheisen","Skarsnuten","Hamarheisen","Totten 2","Valle 1","Valle 2","Fjellreven","Fjellugla","Olaheisen","Fjellheisen 1","Fjellheisen 2","Ulven","Elgen","Totteskogheisen","Jerven","Gaupa","Lille-Olav","Fjellnest 1","Fjellnest 2"],"slopes":[{"n":"Trolløypa","d":"g"},{"n":"Valleløypa 1","d":"g"},{"n":"Panoramaløypa","d":"g"},{"n":"Turistløypa","d":"g"},{"n":"Veslestølløypa","d":"g"},{"n":"Fjellsvingen","d":"g"},{"n":"Fjelløypa","d":"g"},{"n":"Solløypa","d":"g"},{"n":"Fjellvegen","d":"g"},{"n":"Transporten","d":"g"},{"n":"Valleløypa 2","d":"g"},{"n":"Hagaløypa","d":"g"},{"n":"Holdeløypa","d":"g"},{"n":"Omveien","d":"g"},{"n":"Bekkeløypa","d":"g"},{"n":"Tjernløypa","d":"g"},{"n":"Hjemveien","d":"g"},{"n":"Rådyrstien","d":"g"},{"n":"Totteskogen Inn","d":"g"},{"n":"Valles Snarvei","d":"g"},{"n":"Fyriløypa","d":"g"},{"n":"Hemsedalløypa","d":"b"},{"n":"Midtløypa","d":"b"},{"n":"Veslebreidalen","d":"b"},{"n":"Lialøypa","d":"b"},{"n":"Dortheløypa","d":"b"},{"n":"Hallinghovdløypa","d":"b"},{"n":"Superbreidalen","d":"b"},{"n":"Alpinstien","d":"b"},{"n":"Sentrumsløypa","d":"b"},{"n":"Sentrumsvingen","d":"b"},{"n":"Kamelpukkelen","d":"r"},{"n":"Roniløypa","d":"r"},{"n":"Røggeløypa","d":"r"},{"n":"Skarløypa","d":"r"},{"n":"Tindenløypa","d":"r"},{"n":"SkiStar Snow Park Red","d":"r"},{"n":"Bergaløypa","d":"r"},{"n":"Hamarløypa","d":"r"},{"n":"Utsikten","d":"r"},{"n":"Hjallerløypa","d":"k"},{"n":"Tottenløypa","d":"k"},{"n":"Såhaugløypa","d":"k"},{"n":"Kuleløypa","d":"k"},{"n":"SkiStar Fun Ride","d":"o"},{"n":"SkiStar Snow Park Blue","d":"o"},{"n":"Ski Cross Arena","d":"o"}],"lifts":[{"n":"Hollvin Express","t":"Stollift"},{"n":"Lodge Express","t":"Stollift"},{"n":"Roniheisen","t":"Stollift"},{"n":"Tindenheisen","t":"Stollift"},{"n":"Skarsnuten","t":"Stollift"},{"n":"Hamarheisen","t":"Ankarlift"},{"n":"Totten 2","t":"Ankarlift"},{"n":"Valle 1","t":"Knapplift"},{"n":"Valle 2","t":"Knapplift"},{"n":"Fjellreven","t":"Knapplift"},{"n":"Fjellugla","t":"Knapplift"},{"n":"Olaheisen","t":"Knapplift"},{"n":"Fjellheisen 1","t":"Knapplift"},{"n":"Fjellheisen 2","t":"Knapplift"},{"n":"Ulven","t":"Knapplift"},{"n":"Elgen","t":"Knapplift"},{"n":"Totteskogheisen","t":"Knapplift"},{"n":"Jerven","t":"Rullband"},{"n":"Gaupa","t":"Rullband"},{"n":"Lille-Olav","t":"Rullband"},{"n":"Fjellnest 1","t":"Rullband"},{"n":"Fjellnest 2","t":"Rullband"}],"season":{"open":"2026-12-04","close":"2027-05-02"},"skistar":{"updated":"2026-12-04 09:52","terrain":12,"slope":12,"new24":0,"new72":0,"liftsOpen":5,"liftsTotal":22,"slopesOpen":11,"slopesTotal":47,"status":{"Trolløypa":"Open","Valleløypa 1":"Open","Panoramaløypa":"Closed","Turistløypa":"Partially open","Veslestølløypa":"Open","Fjellsvingen":"Open","Fjelløypa":"Closed","Solløypa":"Closed","Fjellvegen":"Closed","Transporten":"Closed","Valleløypa 2":"Open","Hagaløypa":"Closed","Holdeløypa":"Closed","Omveien":"Closed","Bekkeløypa":"Open","Tjernløypa":"Closed","Hjemveien":"Closed","Rådyrstien":"Closed","Totteskogen Inn":"Closed","Valles Snarvei":"Open","Fyriløypa":"Closed","Hemsedalløypa":"Open","Midtløypa":"Closed","Veslebreidalen":"Closed","Lialøypa":"Closed","Dortheløypa":"Closed","Hallinghovdløypa":"Open","Superbreidalen":"Closed","Alpinstien":"Closed","Sentrumsløypa":"Closed","Sentrumsvingen":"Closed","Kamelpukkelen":"Closed","Roniløypa":"Closed","Røggeløypa":"Closed","Skarløypa":"Closed","Tindenløypa":"Closed","SkiStar Snow Park Red":"Closed","Bergaløypa":"Closed","Hamarløypa":"Closed","Utsikten":"Closed","Hjallerløypa":"Closed","Tottenløypa":"Closed","Såhaugløypa":"Closed","Kuleløypa":"Closed","SkiStar Fun Ride":"Closed","SkiStar Snow Park Blue":"Partially open","Ski Cross Arena":"Closed","Hollvin Express":"Closed","Lodge Express":"Open","Roniheisen":"Closed","Tindenheisen":"Closed","Skarsnuten":"Closed","Hamarheisen":"Closed","Totten 2":"Closed","Valle 1":"Open","Valle 2":"Open","Fjellreven":"Closed","Fjellugla":"Closed","Olaheisen":"Closed","Fjellheisen 1":"Closed","Fjellheisen 2":"Open","Ulven":"Closed","Elgen":"Closed","Totteskogheisen":"Closed","Jerven":"Closed","Gaupa":"Closed","Lille-Olav":"Open","Fjellnest 1":"Closed","Fjellnest 2":"Closed"}},"forecast":[{"date":"2026-12-04","snow":0,"tmax":-1,"tmin":-4,"wind":11,"gust":16},{"date":"2026-12-05","snow":0.1,"tmax":0,"tmin":-5,"wind":10,"gust":16},{"date":"2026-12-06","snow":0,"tmax":-3,"tmin":-5,"wind":11,"gust":18},{"date":"2026-12-07","snow":0,"tmax":-2,"tmin":-6,"wind":8,"gust":22},{"date":"2026-12-08","snow":0,"tmax":-4,"tmin":-13,"wind":6,"gust":19}],"forecastSource":"Open-Meteo","lastSeason":[{"date":"2026-01-11","slope":86},{"date":"2026-01-30","slope":68},{"date":"2026-02-18","slope":92},{"date":"2026-04-13","slope":80}],"history":[{"date":"2026-11-30","slope":12,"terrain":12},{"date":"2026-12-04","slope":12,"terrain":12}],"fetched":"2026-12-04T12:25+01:00","sourcesOk":["skistar","open-meteo"],"forecastFetched":"2026-12-04T12:25+01:00"}</script>
 <script>
 {
-// Öppettider säsongen 2026/27 (SkiStar). Uppdatera inför nästa säsong.
-const HOURS={day:[{to:'2027-02-05',open:'09:00',close:'15:30'},{to:'2099-12-31',open:'09:00',close:'16:30'}],
-  evening:{from:'2026-12-25',to:'2027-03-19',weekday:5,open:'18:00',close:'20:00'}};
-const STALE_H=3, REFRESH_MIN=10;
+// Öppettider 2026/27 enligt SkiStar. Uppdatera inför nästa säsong.
+// days: 0=sön … 6=lör. kind: day (ändrar ordinarie tid), early (tidig åkning), ev (kvällsåkning)
+const HOURS={
+  base:[{to:'2027-02-05',a:'09:00',b:'15:30'},{to:'2099-12-31',a:'09:00',b:'16:30'}],
+  rules:[
+    {kind:'day',dates:['2026-12-24'],a:'09:00',b:'14:00'},
+    {kind:'day',days:[1],from:'2026-12-21',to:'2026-12-28',b:'19:00'},
+    {kind:'day',days:[2,3],from:'2026-12-22',to:'2027-03-17',b:'19:00'},
+    {kind:'day',days:[4],from:'2027-02-18',to:'2027-02-25',b:'19:00'},
+    {kind:'early',days:[6],from:'2026-12-26',to:'2027-03-20',a:'07:30',b:'09:00'},
+    {kind:'ev',days:[5],from:'2026-12-25',to:'2027-03-19',a:'18:00',b:'20:00'},
+    {kind:'ev',dates:['2026-12-11'],a:'18:00',b:'20:00'}],
+  // helgdagar utan egna tider hos SkiStar: visa att tiderna kan avvika
+  red:['2026-12-25','2026-12-26','2026-12-31','2027-01-01','2027-03-25','2027-03-26','2027-03-28','2027-03-29']
+};
+const STALE_H=3, REFRESH_MIN=10, GH_MIN=15;
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 const SKISTAR='https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/';
+const HOURS_URL=SKISTAR+'opening-hours/';
 
 const C={g:'var(--g)',b:'var(--b)',r:'var(--r)',k:'var(--k)',o:'var(--o)'};
 const L={g:'Mycket lätt',b:'Lätt',r:'Medel',k:'Svår',o:'Park/övrigt'};
@@ -193,59 +228,73 @@ const TXT={Open:'Öppen',Closed:'Stängd','On hold':'Pausad','Opening soon':'Öp
 const RANK={Open:0,'Partially open':1,'On hold':2,'Opening soon':3};
 const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'],WD=['sön','mån','tis','ons','tor','fre','lör'];
 const NB=' ';
-let D=null, ghRun=null, lastLoad=0;
+let D=null, ghRun=null, ghAt=0, lastLoad=0, CLOSED=false;
+try{const g=JSON.parse(localStorage.getItem('hs-gh')||'null');if(g){ghRun=g.v;ghAt=g.t}}catch(e){}
 const $=id=>document.getElementById(id);
+const setT=(el,s)=>{if(el.textContent!==s)el.textContent=s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>Number.isFinite(+v)?+v:0;
 const dec=v=>String(Math.round(num(v)*10)/10).replace('.',',');
+const deg=v=>{const n=Math.round(num(v));return (n<0?'−':'')+Math.abs(n)+'°'};
 const st=n=>D.skistar.status&&D.skistar.status[n];
 const isOpen=n=>{const v=st(n);return v==='Open'||v==='Partially open'};
 const stat=n=>{const v=st(n);return v?(TXT[v]||v):'Okänd'};
 
-// Tid: allt räknas i "Oslo-väggtid" (ms där klockslaget i Oslo lagras som om det vore UTC)
+// Tid i "Oslo-väggtid": klockslaget i Oslo lagrat som om det vore UTC
 const FMT=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
 const wall=d=>{const p={};FMT.formatToParts(d).forEach(x=>p[x.type]=x.value);return Date.UTC(+p.year,p.month-1,+p.day,+p.hour%24,+p.minute)};
 const wallLocal=s=>{const m=String(s||'').match(/(\d{4})-(\d\d)-(\d\d)(?:[ T](\d\d):(\d\d))?/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+(m[4]||0),+(m[5]||0)):NaN};
 const wallInstant=s=>{if(!s)return NaN;const d=new Date(s);return isNaN(d)?NaN:wall(d)};
 const DAY=864e5,H=36e5,iso=w=>new Date(w).toISOString().slice(0,10),hm=w=>new Date(w).toISOString().slice(11,16);
-const dayOf=w=>w-w%DAY;
-const fd=w=>{const x=new Date(w);return x.getUTCDate()+' '+MON[x.getUTCMonth()]+' '+x.getUTCFullYear()};
-const rel=(w,now)=>{if(!Number.isFinite(w))return 'okänd tid';const d=(dayOf(now)-dayOf(w))/DAY;const x=new Date(w);
-  return (d===0?'i dag':d===1?'i går':d<7&&d>0?WD[x.getUTCDay()]+' '+x.getUTCDate()+' '+MON[x.getUTCMonth()]:fd(w))+' kl. '+hm(w)};
+const dayOf=w=>w-((w%DAY)+DAY)%DAY;
+const dm=w=>{const x=new Date(w);return x.getUTCDate()+' '+MON[x.getUTCMonth()]};
+const fd=w=>dm(w)+' '+new Date(w).getUTCFullYear();
+const rel=(w,now)=>{if(!Number.isFinite(w)||!w)return 'okänd tid';const d=(dayOf(now)-dayOf(w))/DAY;const x=new Date(w);
+  return (d===0?'i dag':d===1?'i går':d>1&&d<7?WD[x.getUTCDay()]+' '+dm(w):d<0||x.getUTCFullYear()===new Date(now).getUTCFullYear()?dm(w):fd(w))+' kl. '+hm(w)};
 const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
-const sessions=day=>{const d=iso(day);if(!D||d<D.season.open||d>D.season.close)return[];
-  const h=HOURS.day.find(x=>d<=x.to),out=[{a:day+toMin(h.open)*6e4,b:day+toMin(h.close)*6e4,ev:0}];const e=HOURS.evening;
-  if(new Date(day).getUTCDay()===e.weekday&&d>=e.from&&d<=e.to)out.push({a:day+toMin(e.open)*6e4,b:day+toMin(e.close)*6e4,ev:1});return out};
-const state=now=>{const t=dayOf(now),today=sessions(t);let cur=today.find(s=>now>=s.a&&now<s.b),next=null,last=null;
+const inRule=(r,d,wd)=>r.dates?r.dates.includes(d):(d>=r.from&&d<=r.to&&r.days.includes(wd));
+const sessions=day=>{const d=iso(day),wd=new Date(day).getUTCDay();if(!D||d<D.season.open||d>D.season.close)return[];
+  const base=HOURS.base.find(x=>d<=x.to);let a=base.a,b=base.b;const out=[];
+  HOURS.rules.filter(r=>inRule(r,d,wd)).forEach(r=>{if(r.kind==='day'){a=r.a||a;b=r.b||b}else out.push({k:r.kind,a:r.a,b:r.b})});
+  out.push({k:'day',a,b});
+  return out.map(s=>({k:s.k,a:day+toMin(s.a)*6e4,b:day+toMin(s.b)*6e4})).sort((x,y)=>x.a-y.a)};
+const state=now=>{const t=dayOf(now),today=sessions(t);const cur=today.find(s=>now>=s.a&&now<s.b);let next=null,last=null,end=null;
+  if(cur){end=cur.b;let n;while((n=today.find(s=>s.a===end)))end=n.b}
   for(let i=0;i<=200&&!next;i++)next=sessions(t+i*DAY).find(s=>s.a>now)||null;
   for(let i=0;i<=14&&!last;i++){const p=sessions(t-i*DAY).filter(s=>s.b<=now);if(p.length)last=p[p.length-1]}
-  return{today,cur,next,last}};
+  return{today,cur,end,next,last,red:HOURS.red.includes(iso(t))}};
+const KN={early:'tidig åkning ',ev:'kvällsåkning ',day:''};
 
-let f='all',q='',only=true,showAll={li:false,sl:false};
-try{f=localStorage.getItem('hs-f')||'all';only=localStorage.getItem('hs-only')!=='0'}catch(e){}
+let f='all',q='',onlyPref=null,showAll={li:false,sl:false};
+try{f=localStorage.getItem('hs-f')||'all';const o=localStorage.getItem('hs-only');onlyPref=o===null?null:o!=='0'}catch(e){}
 if(f!=='all'&&!L[f])f='all';
+const only=()=>onlyPref===null?!CLOSED:onlyPref;
 const small=()=>matchMedia('(max-width:600px)').matches;
-const LIM=8;
 const sortOpen=a=>[...a].sort((x,y)=>(RANK[st(x.n)]??9)-(RANK[st(y.n)]??9));
 
 const render=()=>{
-  const slopes=D.slopes,lifts=D.lifts,m=s=>s.n.toLowerCase().includes(q);
-  $('only').setAttribute('aria-pressed',only);$('only').textContent=(only?'✓ ':'')+'Bara öppna';
-  const pool=only?slopes.filter(s=>isOpen(s.n)):slopes;
-  $('chips').innerHTML=[['all','Alla'],...Object.entries(L)].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${k===f}">${k==='all'?'':`<i class="dot" style="background:${C[k]}" aria-hidden="true"></i>`}${v} (${k==='all'?pool.length:pool.filter(s=>s.d===k).length})</button>`).join('');
-  const lim=(arr,key,ul,btn,label,empty,item)=>{
-    const cut=!q&&!showAll[key]&&small()&&arr.length>LIM+4,vis=cut?arr.slice(0,LIM):arr;
-    $(ul).innerHTML=vis.map(item).join('')||`<li class="mut">${empty}</li>`;
-    $(btn).hidden=!cut;if(cut)$(btn).textContent=`Visa alla ${arr.length} ${label}`};
-  const vs=sortOpen(pool.filter(s=>(f==='all'||s.d===f)&&m(s)));
-  lim(vs,'sl','slopes','sl-more','nedfarter',only?'Ingen öppen nedfart matchar.':'Ingen nedfart matchar.',
-    s=>`<li class="${isOpen(s.n)?'open':''}"><i style="background:${C[s.d]||C.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${L[s.d]||'övrigt'}</span></span><span class="st${isOpen(s.n)?' on':''}">${esc(stat(s.n))}</span></li>`);
-  const vl=sortOpen(lifts.filter(l=>(!only||isOpen(l.n))&&m(l)));
-  lim(vl,'li','lifts','li-more','liftar',only?'Ingen öppen lift matchar.':'Ingen lift matchar.',
-    l=>`<li class="${isOpen(l.n)?'open':''}"><i class="lift" aria-hidden="true"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span></span><span class="st${isOpen(l.n)?' on':''}">${esc(stat(l.n))}</span></li>`);
+  const slopes=D.slopes,lifts=D.lifts,m=s=>s.n.toLowerCase().includes(q),o=only();
+  $('only').setAttribute('aria-pressed',o);setT($('only'),(o?'✓ ':'')+'Bara öppna');
+  const pool=o?slopes.filter(s=>isOpen(s.n)):slopes;
+  $('chips').innerHTML=[['all','Alla'],...Object.entries(L)].map(([k,v])=>[k,v,k==='all'?pool.length:pool.filter(s=>s.d===k).length])
+    .filter(([k,,n])=>k==='all'||n>0||k===f)
+    .map(([k,v,n])=>`<button class="chip" data-f="${k}" aria-pressed="${k===f}">${k==='all'?'':`<i class="dot" style="background:${C[k]}" aria-hidden="true"></i>`}${v} (${n})</button>`).join('');
+  const lim=(arr,key,ul,btn,label,item)=>{
+    const op=arr.filter(s=>isOpen(s.n)),rest=arr.filter(s=>!isOpen(s.n));
+    const cut=!q&&!showAll[key]&&small()&&rest.length>4,vis=cut?op:arr;
+    $(ul).innerHTML=vis.map(item).join('')||`<li class="empty">${o&&!q?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`;
+    $(btn).hidden=!cut;if(cut)$(btn).textContent=`Visa ${rest.length} stängda ${label}`};
+  const cls=n=>isOpen(n)&&!CLOSED?'open':'';
+  const sc=n=>`<span class="st${isOpen(n)&&!CLOSED?' on':''}">${esc(stat(n))}</span>`;
+  lim(sortOpen(pool.filter(s=>(f==='all'||s.d===f)&&m(s))),'sl','slopes','sl-more','nedfarter',
+    s=>`<li class="${cls(s.n)}"><i style="background:${C[s.d]||C.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${L[s.d]||'övrigt'}</span></span>${sc(s.n)}</li>`);
+  lim(sortOpen(lifts.filter(l=>(!o||isOpen(l.n))&&m(l))),'li','lifts','li-more','liftar',
+    l=>`<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span></span>${sc(l.n)}</li>`);
 };
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;try{localStorage.setItem('hs-f',f)}catch(e){}render()});
-$('only').addEventListener('click',()=>{only=!only;try{localStorage.setItem('hs-only',only?'1':'0')}catch(e){}render()});
+const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch(e){}render()};
+$('only').addEventListener('click',()=>setOnly(!only()));
+$('lists').addEventListener('click',e=>{if(e.target.closest('[data-act=all]'))setOnly(false)});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
 $('sl-more').addEventListener('click',()=>{showAll.sl=true;render()});
 $('li-more').addEventListener('click',()=>{showAll.li=true;render()});
@@ -253,51 +302,63 @@ $('li-more').addEventListener('click',()=>{showAll.li=true;render()});
 const top=()=>{
   const now=wall(new Date()),k=D.skistar,sl=num(k.slope);
   const lo=num(k.liftsOpen),lt=num(k.liftsTotal)||D.lifts.length,so=num(k.slopesOpen),stt=num(k.slopesTotal)||D.slopes.length;
-  const op=wallLocal(D.season.open),cl=wallLocal(D.season.close),td=dayOf(now);
-  $('badge').textContent=td<op?`Säsongen öppnar ${fd(op)}`:td>cl?'Säsongen är slut':`Säsong till ${fd(cl)}`;
-  $('h1').textContent=`Hemsedal: ${sl}${NB}cm snö`;
+  const op=wallLocal(D.season.open),cl=wallLocal(D.season.close),td=dayOf(now),upd=wallLocal(k.updated);
+  setT($('badge'),td<op?`Säsongen öppnar ${fd(op)}`:td>cl?'Säsongen är slut':`Säsong till ${fd(cl)}`);
+  setT($('h1'),`Hemsedal: ${sl}${NB}cm snö`);
   // Öppet nu
-  const S=state(now),pill=$('pill');
-  const wday=w=>{const d=(dayOf(w)-td)/DAY;return d===0?'':d===1?'i morgon ':WD[new Date(w).getUTCDay()]+' '+new Date(w).getUTCDate()+' '+MON[new Date(w).getUTCMonth()]+' '};
-  if(S.cur){pill.className='pill on';pill.textContent=`Öppet nu, stänger ${hm(S.cur.b)}`}
-  else{pill.className='pill';pill.textContent=S.next?(td<op&&dayOf(S.next.a)===op?`Stängt, säsongen öppnar ${wday(S.next.a)}${hm(S.next.a)}`:`Stängt, öppnar ${wday(S.next.a)}${hm(S.next.a)}`+(S.next.ev?' (kvällsåkning)':'')):'Stängt'}
-  $('hours').textContent=S.today.length?'I dag '+S.today.map(s=>(s.ev?'kvällsåkning ':'')+hm(s.a)+'–'+hm(s.b)).join(' och '):'Inga öppettider i dag';
-  // Färskhet: senaste lyckade kontroll av SkiStar (vår hämtning eller lyckad körning)
-  const checked=Math.max(wallInstant(D.fetched)||0,wallInstant(ghRun)||0),upd=wallLocal(k.updated);
+  const S=state(now),pill=$('pill');CLOSED=!S.cur;
+  $('hero').classList.toggle('closed',CLOSED);
+  const when=w=>{const d=(dayOf(w)-td)/DAY;return (d===0?'':d===1?'i morgon ':WD[new Date(w).getUTCDay()]+' '+dm(w)+' ')+hm(w)};
+  if(S.cur){pill.className='pill on';setT(pill,S.cur.k==='early'?`Tidig åkning nu, sedan öppet till ${hm(S.end)}`:`Öppet nu, stänger ${hm(S.end)}`+(S.cur.k==='ev'?' (kvällsåkning)':''))}
+  else{pill.className='pill';setT(pill,S.next?`Stängt, öppnar ${when(S.next.a)}`+(S.next.k==='ev'?' (kvällsåkning)':S.next.k==='early'?' (tidig åkning)':''):'Stängt')}
+  const ht=S.today.length?'I dag '+S.today.map(s=>KN[s.k]+hm(s.a)+'–'+hm(s.b)).join(', '):(td>=op&&td<=cl?'Inga öppettider i dag':'');
+  $('hours').innerHTML=esc(ht)+(S.red?` · helgdag, tiderna kan avvika (<a href="${HOURS_URL}">SkiStar</a>)`:'');
+  // Färskhet
+  const checked=Math.max(wallInstant(D.fetched)||0,wallInstant(ghRun)||0);
   let stale=null;
   if(S.cur&&now-checked>STALE_H*H)stale=`Senaste kontroll mot SkiStar var ${rel(checked,now)}.`;
   else if(!S.cur&&S.last&&now-S.last.b<20*H&&checked<S.last.b-90*6e4)stale=`Senaste kontroll mot SkiStar var ${rel(checked,now)}, före stängningen ${rel(S.last.b,now)}.`;
-  else if(S.cur&&now-S.cur.a>2*H&&!S.cur.ev&&dayOf(upd)<td)stale=`SkiStar har inte uppdaterat sin rapport i dag (senast ${rel(upd,now)}).`;
+  else if(S.cur&&S.cur.k==='day'&&now-S.cur.a>2*H&&dayOf(upd)<td)stale=`SkiStar har inte uppdaterat sin rapport i dag (senast ${rel(upd,now)}).`;
   const w=$('warn');w.hidden=!stale;if(stale)w.innerHTML=`<b aria-hidden="true">⚠</b><span>Kan vara inaktuellt. ${esc(stale)} <a href="${SKISTAR}">Se SkiStar</a></span>`;
   // Rutor
-  const fc=D.forecast||[],t0=fc.find(r=>r.date===iso(td))||fc[0],fsum=fc.reduce((a,r)=>a+num(r.snow),0);
-  $('f-lifts').textContent=`${lo} / ${lt}`;$('f-slopes').textContent=`${so} / ${stt}`;
-  $('f-new').textContent=`${num(k.new24)} / ${num(k.new72)}${NB}cm`;
-  $('f-temp').textContent=t0?`${num(t0.tmax)}° / ${num(t0.tmin)}°`:'–';
-  $('f-wind').textContent=t0&&t0.wind!=null?`${num(t0.wind)} (${num(t0.gust)})${NB}m/s`:'–';
-  $('f-fc').textContent=fc.length?`${dec(fsum)}${NB}cm`:'–';
+  const fc=D.forecast||[],t0=fc.find(r=>r.date===iso(td))||fc[0],fsum=fc.reduce((a,r)=>a+num(r.snow),0),hasW=t0&&t0.wind!=null;
+  setT($('f-lifts'),`${lo} / ${lt}`);setT($('f-slopes'),`${so} / ${stt}`);
+  setT($('l-lifts'),CLOSED?'Liftar, senaste rapport':'Öppna liftar');setT($('l-slopes'),CLOSED?'Nedfarter, senaste rapport':'Öppna nedfarter');
+  setT($('f-new'),`${num(k.new24)} / ${num(k.new72)}${NB}cm`);
+  setT($('f-temp'),t0?`${deg(t0.tmax)} / ${deg(t0.tmin)}`:'–');
+  setT($('f-wind'),hasW?`${num(t0.wind)}${NB}m/s`:'–');setT($('l-wind'),hasW?`Vind (byar ${num(t0.gust)})`:'Vind');
+  setT($('f-fc'),fc.length?`${dec(fsum)}${NB}cm`:'–');
   const ter=num(k.terrain);
-  $('intro').textContent=`Snödjup i nedfarterna ${sl}${NB}cm`+(ter&&ter!==sl?`, i terrängen ${ter}${NB}cm`:'')+`. Mätt av SkiStar ${rel(upd,now)}.`;
-  $('sl-open').textContent=`(${so} av ${stt} öppna)`;$('li-open').textContent=`(${lo} av ${lt} öppna)`;
-  $('bignum').textContent=sl;
+  setT($('intro'),`Mätt av SkiStar ${rel(upd,now)}.`+(ter&&ter!==sl?` I terrängen ${ter}${NB}cm.`:''));
+  setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
+  const cn=$('closednote');cn.hidden=!CLOSED;if(CLOSED)setT(cn,`Backen är stängd nu. Listorna visar SkiStars senaste rapport (${rel(upd,now)}).`);
+  setT($('bignum'),String(sl));
   const y=Math.max(10,230-Math.min(sl,150)*1.46);
   $('snowfill').setAttribute('d',`M0 260 V${y+6} Q20 ${y-4} 35 ${y} T70 ${y+4} V260Z`);$('snowline').setAttribute('y',y);
   $('stake').setAttribute('aria-label',`Snömätstav som visar ${sl} cm av 150 cm`);
-  $('statusnote').textContent=`Status enligt SkiStar ${rel(upd,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:'');
-  $('fc').innerHTML=fc.map(r=>{const x=new Date(wallLocal(r.date));return `<div><span class="mut">${WD[x.getUTCDay()]} ${x.getUTCDate()}/${x.getUTCMonth()+1}</span><b>${dec(r.snow)}${NB}cm</b><span>${num(r.tmax)}°/${num(r.tmin)}°</span>`+(r.wind!=null?`<br><span class="mut">${num(r.wind)}${NB}m/s</span>`:'')+'</div>'}).join('');
-  $('fcnote').textContent=`Snöfall, max/min-temperatur`+(t0&&t0.wind!=null?' och maxvind (medel)':'')+` vid toppen (1450${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`+(D.forecastFetched?`, hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.');
-  const se=[...(D.lastSeason||[]).map(r=>({...r,n:0})),...(D.history||[]).slice(-8).map(r=>({...r,n:1}))];
-  $('season').innerHTML=se.map(r=>`<div class="row${r.n?' now':''}"><span>${fd(wallLocal(r.date))}</span><div class="bar"><i style="width:${Math.min(100,num(r.slope))}%"></i></div><b>${num(r.slope)}${NB}cm</b></div>`).join('');
+  setT($('statusnote'),`Status enligt SkiStar ${rel(upd,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:''));
+  // Prognos
+  $('fc-wh').hidden=!hasW;
+  $('fc').innerHTML=fc.map(r=>{const x=new Date(wallLocal(r.date)),s=num(r.snow);return `<tr><td>${iso(td)===r.date?'I dag':WD[x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)}</td><td class="snow${s>=1?' has':''}">${dec(s)}${NB}cm</td><td>${deg(r.tmax)} / ${deg(r.tmin)}</td>`+(hasW?`<td>${num(r.wind)}${NB}m/s</td>`:'')+'</tr>'}).join('');
+  setT($('fcnote'),`Vid toppen (1450${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`+(hasW?'. Vind är dagens högsta medelvind':'')+(D.forecastFetched?`. Hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.'));
+  // Säsong
+  const row=(r,n)=>`<div class="row${n?' now':''}"><span>${dm(wallLocal(r.date))}</span><div class="bar"><i style="width:${Math.min(100,num(r.slope))}%"></i></div><b>${num(r.slope)}${NB}cm</b></div>`;
+  const ls=D.lastSeason||[],hs=(D.history||[]).slice(-8),yr=w=>new Date(w).getUTCFullYear();
+  const lsName=ls.length?`Förra säsongen (${yr(wallLocal(ls[0].date))-1}/${String(yr(wallLocal(ls[0].date))).slice(2)})`:'';
+  $('season').innerHTML=(ls.length?`<h3>${lsName}</h3>`+ls.map(r=>row(r,0)).join(''):'')+(hs.length?`<h3>I år</h3>`+hs.map(r=>row(r,1)).join(''):'')+
+    `<div class="scale" aria-hidden="true"><span></span><span><span>0</span><span>50</span><span>100 cm</span></span><span></span></div>`;
 };
 const all=()=>{if(!D)return;top();render()};
 
-$('ticks').innerHTML=Array.from({length:16},(_,i)=>{const y=230-i*14.6;return `<rect x="27" y="${y.toFixed(1)}" width="${i%5?7:16}" height="1.6" fill="#0c2a4a"/>`+(i%5?'':`<text x="23" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#b9cde0">${i*10}</text>`)}).join('');
+$('ticks').innerHTML=Array.from({length:16},(_,i)=>{const y=230-i*14.6;return `<rect x="27" y="${y.toFixed(1)}" width="${i%5?7:16}" height="1.6" fill="var(--ink)"/>`+(i%5?'':`<text x="23" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="var(--hero-mut)">${i*10}</text>`)}).join('');
 
 try{const j=JSON.parse($('fallback').textContent);if(j&&j.skistar){D=j;all()}}catch(e){}
+// GitHub-API:t används bara när data.json är äldre än 70 min (oförändrad data), och högst var 15:e minut per enhet
+const checkGh=()=>{if(!D)return;const age=Date.now()-new Date(D.fetched||0);if(age<70*6e4||Date.now()-ghAt<GH_MIN*6e4)return;
+  ghAt=Date.now();fetch(RUNS).then(r=>r.ok?r.json():null).then(j=>{const r=j&&j.workflow_runs&&j.workflow_runs[0];if(r&&r.updated_at){ghRun=r.updated_at;all()}
+    try{localStorage.setItem('hs-gh',JSON.stringify({t:ghAt,v:ghRun}))}catch(e){}}).catch(()=>{})};
 const load=()=>{lastLoad=Date.now();
-  fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(j&&j.skistar&&j.slopes&&j.lifts&&j.season){D=j;all()}}).catch(()=>{});
-  fetch(RUNS).then(r=>r.ok?r.json():null).then(j=>{const r=j&&j.workflow_runs&&j.workflow_runs[0];if(r&&r.updated_at){ghRun=r.updated_at;all()}}).catch(()=>{});
-};
+  fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(j&&j.skistar&&j.slopes&&j.lifts&&j.season){D=j;all()}}).catch(()=>{}).finally(checkGh)};
 load();
 setInterval(load,REFRESH_MIN*6e4);
 setInterval(all,6e4);
