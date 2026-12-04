@@ -60,7 +60,8 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Sidan hämtar ny data var 10:e minut och när fliken blir synlig igen.
 - **Prognos och molnighet hämtas direkt från Open-Meteo** i webbläsaren (CORS tillåts), högst var 30:e minut. Svaret ersätter `forecast` och `hourly` från `data.json`, och om anropet misslyckas används `data.json`. Prognos och sol är alltså färska även när GitHubs schema står still. SkiStar går inte att läsa så: sidan saknar CORS och det finns inget öppet API.
 - **Prognosen** har en väderkolumn: snittmolnighet under dagens ordinarie öppettid (annars 09–15:30) ger ☀️ sol (under 30 %), ⛅ växlande eller ☁️ mulet (över 70 %). Symbolerna har U+FE0F, annars blir ☀ och ☁ svartvita bredvid färgade ⛅. Snö visas i hela cm och under 0,5 cm som ”–”.
-- **Nedräkning** i ett eget mörkt band allra överst, i nyårsstil. Bandet är grangrönt `#1E4D3A` när det är öppet och skiffer `#2B3640` när det är stängt. Siffrorna är vita (upp till 132 px) i rutor med kolon emellan. Den visar stora siffror för dygn (bara vid mer än 24 h), tim, min och sek. Den tickar varje sekund. Rubriken är ”Liftarna stänger om” (grön) eller ”Liftarna öppnar om”, och raden under visar klockslaget, till exempel ”Öppnar i morgon kl. 09:00”. Pillret ”Öppet nu”/”Stängt nu” visas bara när det inte finns något att räkna ner till. Skärmläsare får en dold text, och den dolda `aria-live`-zonen meddelar bara när läget byts.
+- **Vind i ord**: om dagens byar enligt prognosen är minst 20 m/s visas en ruta under faktarutorna: ”Blåsigt på toppen i dag … De övre liftarna kan stänga.” Vid minst 25 m/s står det ”Hård vind på toppen … Toppliftarna kan vara stängda.” I prognosen märks dagar med byar på minst 20 m/s med 💨. Gränserna är egna tumregler. 15 m/s var för lågt: då märktes alla dagar i början av december.
+- **Nedräkning** i ett eget mörkt band allra överst, i nyårsstil. Bandet är grangrönt `#1E4D3A` när det är öppet och skiffer `#2B3640` när det är stängt. Siffrorna är vita (upp till 132 px) i rutor med kolon emellan. Den visar stora siffror för dygn (bara vid mer än 24 h), tim, min och sek. Den tickar varje sekund. Rubriken är ”Liftarna stänger om” (grön) eller ”Liftarna öppnar om”, och raden under visar klockslaget, till exempel ”Öppnar i morgon kl. 09:00”. Pillret ”Öppet nu”/”Stängt nu” visas bara när det inte finns något att räkna ner till. När det är mer än 2 h kvar blir bandet kompakt (klassen `far`, siffror upp till 56 px), så att första skärmen på mobilen räcker till läget i backen. Skärmläsare får en dold text, och den dolda `aria-live`-zonen meddelar bara när läget byts.
 - **Sol per nedfart** räknas i sidan:
   - Fönstret är tiden till stängning när backen är öppen. Annars är det nästa dags ordinarie öppettid. Kvällsåkning räknas inte.
   - För varje kvart räknas solens höjd och riktning ut, med en förenklad NOAA-algoritm och refraktion.
@@ -75,7 +76,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - fjordblå knapp `#3B6E8F`, falurött `#A23B2E` som accent, grangrönt `#2F6B4F` för Öppen.
 - **Pistfärgerna** följer norsk standard men är dämpade: grön `#2E8B57`, blå `#2F6DB5`, röd `#C8372D`, svart `#1F2D38`. Park är ockra `#B7862B`.
 - **Liftar** visas som grå ring, alltså skiljer formen och inte färgen.
-- **Ingen egen pistkarta.** Officiella bilder får inte bäddas in, och en egen skiss vilseledde. Sidan länkar till SkiStars karta.
+- **Ingen egen pistkarta.** Officiella bilder får inte bäddas in, och en egen skiss vilseledde. Sidan länkar till SkiStars karta och SkiStars webbkameror (`…/weather-and-slopes/webcams-hemsedal/`).
 - Snödjupet visas bara en gång på mobilens första skärm, i rubriken.
 - **Snödjup i ord** (bara dator, i rubrikytan, ersatte snömätstaven 4 dec 2026): en dom (”Tunt snötäcke”), en nivåstapel 0–150 cm med zonerna Tunt <30, Okej 30–60, Bra 60–100 och Rikligt ≥100 cm, och en trendrad (”Oförändrat sedan 30 nov.” eller ”Upp 14 cm sedan 21 jan.”, mot mätningen för en vecka sedan). Gränserna är egna tumregler, inte SkiStars. Staven togs bort: den upprepade bara talet, 12 cm blev en stump på 0–150-skalan och vit snö på ljusblått syntes dåligt.
 - **Snödjup över säsongen** är en linje på en tidsaxel från säsongsstart till stängning. I år (SkiStar, heldragen) och förra säsongen (Freeride.se, streckad, flyttad ett år framåt) ligger på samma säsongsdatum, med en markering för i dag. Raden ovanför ger domen och trenden även på mobil. Fotnoten säger när det saknas fjolårsdata för dagens datum. Gör inget jämförelsetal (”X cm mer än i fjol”) förrän det finns fjolårsdata från SkiStar själv, alltså från `history` nästa säsong.
@@ -119,6 +120,8 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - `--last` mörkades (`#6E8FA5` / `#7FA3BC`) så att den streckade linjen klarar 3:1 mot bakgrunden.
 
 ## Kvar att göra / idéer
+
+- Gruppera öppna nedfarter efter område eller lift. Det kräver en egen tabell från nedfart till område, eftersom SkiStars statussida inte grupperar dem.
 
 - Förnya GitHub-nyckeln för cron-job.org innan den går ut (1 år).
 - Uppdatera `HOURS` och `season` inför 2027/28.

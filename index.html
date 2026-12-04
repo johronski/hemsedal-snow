@@ -50,6 +50,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .cd-digits.days .seg{flex-basis:clamp(64px,19vw,170px)}.cd-digits.days b{font-size:clamp(40px,11.5vw,120px)}.cd-digits.days .col{font-size:clamp(30px,8vw,90px)}
 .cd-sub{margin:clamp(10px,1.6vw,16px) 0 0;font-size:clamp(16px,2vw,19px);color:#E6ECEF;font-weight:500}
 @media(max-width:380px){.cd-digits .col{display:none}}
+/* Mer än 2 h kvar: mindre siffror, så att första skärmen räcker till läget i backen */
+.cdband.far{padding-block:clamp(12px,2vw,20px)}.cdband.far .cd-label{margin-bottom:8px;font-size:clamp(16px,2vw,20px)}
+.cdband.far .cd-digits .seg{flex-basis:clamp(56px,15vw,104px);padding:6px 2px 4px;border-radius:10px}
+.cdband.far .cd-digits b,.cdband.far .cd-digits.days b{font-size:clamp(30px,8vw,56px)}
+.cdband.far .cd-digits .col,.cdband.far .cd-digits.days .col{font-size:clamp(24px,6vw,44px);padding-top:4px}
+.cdband.far .cd-digits .u{font-size:11px;margin-top:2px}.cdband.far .cd-sub{margin-top:8px;font-size:15px}
 .nowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 12px}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px 5px 11px;font-weight:650;background:var(--off-bg);color:var(--ink)}
 .pill::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--mut)}
@@ -64,6 +70,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .facts .hl b{color:var(--ok)}
 .closed .facts .hl b{color:var(--ink)}
 .intro{margin:12px 0 0;font-size:15px}
+.windhint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .depth .dv{font-size:clamp(28px,3.4vw,40px);font-weight:750;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
 /* Nivåstapel 0–150 cm: zonbredderna 30/30/40/50 motsvarar gränserna 30, 60 och 100 cm */
 .lvl{position:relative;margin:34px 0 0}
@@ -128,6 +135,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* Karta och sidfot */
 .mapcard{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .mapcard p{margin:0;max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{filter:brightness(1.08)}
 footer ul{list-style:none;padding:0;margin:.4em 0}
@@ -158,6 +166,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
       <div><b id="f-wind">–</b><span id="l-wind">Vind</span></div>
       <div><b id="f-fc">–</b><span>Ny snö 5 dagar</span></div>
     </div>
+    <p class="windhint" id="windhint" hidden></p>
     <p class="mut intro" id="intro"></p>
   </div>
   <div class="depth" id="depth">
@@ -219,8 +228,9 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 
 <section class="band" style="padding-bottom:0"><div class="wrap">
   <div class="mapcard">
-    <div><h2 style="margin-bottom:.2em">Pistkarta</h2><p class="mut">SkiStars officiella karta visar var alla liftar och nedfarter ligger.</p></div>
-    <a class="btn" href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/piste-maps/" target="_blank" rel="noopener">Öppna pistkartan hos SkiStar ↗</a>
+    <div><h2 style="margin-bottom:.2em">Pistkarta och webbkameror</h2><p class="mut">Hos SkiStar: kartan visar var liftar och nedfarter ligger, och kamerorna visar hur det ser ut just nu.</p></div>
+    <div class="btns"><a class="btn" href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/piste-maps/" target="_blank" rel="noopener">Pistkarta ↗</a>
+    <a class="btn" href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/webcams-hemsedal/" target="_blank" rel="noopener">Webbkameror ↗</a></div>
   </div>
 </div></section>
 
@@ -315,7 +325,7 @@ const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{if(!CD)return;const left=CD.t-nowWall();if(left<=0){CD=null;all();return}
   const s=Math.floor(left/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
   const seg=(d?[[d,d===1?'dygn':'dygn']]:[]).concat([[pad(h),'tim'],[pad(m),'min'],[pad(sec),'sek']]);
-  const el=$('cd-digits');el.classList.toggle('days',!!d);
+  const el=$('cd-digits');el.classList.toggle('days',!!d);$('cd').classList.toggle('far',left>2*H);
   if(el.querySelectorAll('.seg').length!==seg.length)el.innerHTML=seg.map(([v,u])=>`<div class="seg"><b>${v}</b><span class="u">${u}</span></div>`).join('<span class="col">:</span>');
   else el.querySelectorAll('.seg b').forEach((b,i)=>setT(b,String(seg[i][0])));
   setT($('cd-sr'),`${CD.label} ${d?d+' dygn ':''}${h} timmar och ${m} minuter.`)};
@@ -456,6 +466,9 @@ const top=()=>{
   setT($('f-new'),`${num(k.new24)} / ${num(k.new72)}${NB}cm`);
   setT($('f-temp'),t0?`${deg(t0.tmax)} / ${deg(t0.tmin)}`:'–');
   setT($('f-wind'),hasW?`${num(t0.wind)}${NB}m/s`:'–');setT($('l-wind'),hasW?`Vind (byar ${num(t0.gust)})`:'Vind');
+  // Vind i ord. Gränserna (byar 20 och 25 m/s) är egna tumregler, inte SkiStars.
+  const gu=hasW?num(t0.gust):0,wh=$('windhint'),inSeason=td>=op&&td<=cl;wh.hidden=!(inSeason&&gu>=20);
+  if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=25?'Hård vind på toppen':'Blåsigt på toppen'} i dag</b> (byar upp till ${gu}${NB}m/s). `+(gu>=25?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
   setT($('f-fc'),fc.length?`${Math.round(fsum)}${NB}cm`:'–');
   const ter=num(k.terrain);
   setT($('intro'),`Mätt av SkiStar ${rel(upd,now)}.`+(ter&&ter!==sl?` I terrängen ${ter}${NB}cm.`:''));
@@ -482,8 +495,8 @@ const top=()=>{
   setT($('statusnote'),`Status enligt SkiStar ${rel(upd,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:''));
   // Prognos
   $('fc-wh').hidden=!hasW;
-  $('fc').innerHTML=fc.map(r=>{const x=new Date(wallLocal(r.date)),s=num(r.snow),sk=skyOf(r.date);return `<tr><td>${iso(td)===r.date?'I dag':WD[x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)}</td><td class="sky">${sk?`<span aria-hidden="true" title="${sk[1]}">${sk[0]}</span><span class="sr">${sk[1]}</span>`:'–'}</td><td class="snow${s>=0.5?' has':''}">${snowTxt(s)}</td><td>${deg(r.tmax)} / ${deg(r.tmin)}</td>`+(hasW?`<td>${num(r.wind)}${NB}m/s</td>`:'')+'</tr>'}).join('');
-  setT($('fcnote'),`Vid toppen (1450${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`+(hasW?'. Vind är dagens högsta medelvind':'')+(D.hourly&&D.hourly.time?'. Väder är molnigheten under öppettiden: ☀️ sol (under 30 %), ⛅ växlande, ☁️ mulet (över 70 %)':'')+(D.forecastFetched?`. Hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.'));
+  $('fc').innerHTML=fc.map(r=>{const x=new Date(wallLocal(r.date)),s=num(r.snow),sk=skyOf(r.date);return `<tr><td>${iso(td)===r.date?'I dag':WD[x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)}</td><td class="sky">${sk?`<span aria-hidden="true" title="${sk[1]}">${sk[0]}</span><span class="sr">${sk[1]}</span>`:'–'}</td><td class="snow${s>=0.5?' has':''}">${snowTxt(s)}</td><td>${deg(r.tmax)} / ${deg(r.tmin)}</td>`+(hasW?`<td${num(r.gust)>=20?' class="windy"':''}>${num(r.gust)>=20?`<span aria-hidden="true">💨 </span><span class="sr">Blåsigt, byar ${num(r.gust)}${NB}m/s. </span>`:''}${num(r.wind)}${NB}m/s</td>`:'')+'</tr>'}).join('');
+  setT($('fcnote'),`Vid toppen (1450${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`+(hasW?'. Vind är dagens högsta medelvind, 💨 betyder byar på minst 20 m/s':'')+(D.hourly&&D.hourly.time?'. Väder är molnigheten under öppettiden: ☀️ sol (under 30 %), ⛅ växlande, ☁️ mulet (över 70 %)':'')+(D.forecastFetched?`. Hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.'));
   // Säsong
   $('sverdict').innerHTML=`<b>${ZONES[zi]}, ${sl}${NB}cm.</b> ${esc(tr)}`;
   seasonChart(hs,sl,td);
