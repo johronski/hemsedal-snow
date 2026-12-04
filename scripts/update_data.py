@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Hämtar snödjup/status från SkiStar och prognos från Open-Meteo till data.json.
+
+Bara standardbiblioteket. Om en källa fallerar behålls föregående värden,
+så sidan aldrig blir tom. Avslutar med kod 0 även vid källfel (loggas).
+"""
+import datetime as dt
+import html
+import json
+import os
+import re
+import sys
+import urllib.request
+from html.parser import HTMLParser
+from zoneinfo import ZoneInfo
+
+SKISTAR_URL = "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/"
+METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.50&elevation=1450"
+             "&daily=snowfall_sum,temperature_2m_max,temperature_2m_min&timezone=Europe%2FOslo&forecast_days=5")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data.json")
+TZ = ZoneInfo("Europe/Oslo")
+STATUSES = {"open", "closed", "on hold", "opening soon", "preparing", "partially open"}
+
+
+def get(url, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent": "hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)",
+                                               "Accept-Language": "en"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+class Text(HTMLParser):
+    """Gör om HTML till textrader, hoppar över script/style."""
+    def __init__(self):
+        super().__init__()
+        self.lines, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript", "svg"):
+            self.skip += 1
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript", "svg") and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            t = " ".join(data.split())
+            if t:
+                self.lines.append(t)
+
+
+def parse_skistar(page, known_names):
+    p = Text()
+    p.feed(page)
+    lines = [html.unescape(x) for x in p.lines]
+    text = "\n".join(lines)
+
+    def num(pattern):
+        m = re.search(pattern, text, re.I | re.S)
+        return int(m.group(1)) if m else None
+
+    out = {
+        "terrain": num(r"Terrain\s*\n?\s*(\d+)\s*cm"),
+        "slope": num(r"Slopes?\s*\n?\s*(\d+)\s*cm"),
+        "new24": num(r"24[ -]hour snowfall\s*\n?\s*(\d+)\s*cm"),
+        "new72": num(r"72[ -]hour snowfall\s*\n?\s*(\d+)\s*cm"),
+    }
+    m = re.search(r"Updated:?\s*(\d{4}-\d{2}-\d{2}\s+\d{1,2}:\d{2})", text)
+    out["updated"] = m.group(1) if m else None
+    m = re.search(r"(\d+)\s*/\s*(\d+)\s*\n?\s*Open lifts", text, re.I)
+    out["liftsOpen"], out["liftsTotal"] = (int(m.group(1)), int(m.group(2))) if m else (None, None)
+    m = re.search(r"(\d+)\s*/\s*(\d+)\s*\n?\s*Open slopes", text, re.I)
+    out["slopesOpen"], out["slopesTotal"] = (int(m.group(1)), int(m.group(2))) if m else (None, None)
+
+    # Status per lift/nedfart: en känd rad följd (inom 3 rader) av en statusrad.
+    status = {}
+    for i, line in enumerate(lines):
+        if line in known_names and line not in status:
+            for nxt in lines[i + 1:i + 4]:
+                if nxt.lower() in STATUSES:
+                    status[line] = nxt.capitalize() if nxt.lower() != "on hold" else "On hold"
+                    break
+    out["status"] = status
+    return out
+
+
+def parse_meteo(raw):
+    d = json.loads(raw)["daily"]
+    rows = []
+    for i, day in enumerate(d["time"]):
+        rows.append({"date": day,
+                     "snow": round(d["snowfall_sum"][i] or 0, 1),
+                     "tmax": round(d["temperature_2m_max"][i]),
+                     "tmin": round(d["temperature_2m_min"][i])})
+    return rows
+
+
+def main():
+    try:
+        with open(DATA, encoding="utf-8") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        data = {}
+    before = json.loads(json.dumps(data))
+    known = set(data.get("names", []))
+    ok = []
+
+    try:
+        sk = parse_skistar(get(SKISTAR_URL), known)
+        required = ("slope", "updated", "liftsOpen", "slopesOpen")
+        if any(sk[k] is None for k in required):
+            raise ValueError("SkiStar-sidan saknar väntade fält: " + ", ".join(k for k in required if sk[k] is None))
+        old = data.get("skistar", {})
+        for k, v in sk.items():
+            if k == "status":
+                old.setdefault("status", {}).update(v)
+            elif v is not None:
+                old[k] = v
+        data["skistar"] = old
+        ok.append("skistar")
+        # logga ett värde per dag i historiken
+        day = sk["updated"][:10]
+        hist = [h for h in data.get("history", []) if h.get("date") != day]
+        hist.append({"date": day, "slope": sk["slope"], "terrain": sk["terrain"]})
+        data["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+    except Exception as e:  # noqa: BLE001 - logga och behåll gamla värden
+        print("SkiStar misslyckades:", e, file=sys.stderr)
+
+    try:
+        data["forecast"] = parse_meteo(get(METEO_URL))
+        data["forecastSource"] = "Open-Meteo"
+        data["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
+        ok.append("open-meteo")
+    except Exception as e:  # noqa: BLE001
+        print("Open-Meteo misslyckades:", e, file=sys.stderr)
+
+    stamp = ("fetched", "forecastFetched", "sourcesOk")
+    same = {k: v for k, v in data.items() if k not in stamp} == {k: v for k, v in before.items() if k not in stamp}
+    if same:
+        print("Inga nya värden, filen lämnas orörd.")
+        return
+    data["fetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
+    data["sourcesOk"] = ok
+    with open(DATA, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)")
+
+
+if __name__ == "__main__":
+    main()

@@ -43,26 +43,26 @@ h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}
 </style>
 <header class="band hero"><div class="wrap hgrid">
   <div>
-    <span class="badge">Säsongen öppnar fre 4 dec 2026</span>
-    <h1>Hemsedal: 12 cm snö, säsongsstart i morgon</h1>
-    <p class="mut">Senaste officiella snömätning från SkiStar, 30 nov 2026 kl. 15:24. Inga liftar var öppna då. Prognosen visar plusgrader och ingen ny snö de närmaste dagarna.</p>
+    <span class="badge" id="badge">Säsong 4 dec 2026 – 2 maj 2027</span>
+    <h1 id="h1">Hemsedal: 12 cm snö</h1>
+    <p class="mut" id="intro">Senaste snömätning från SkiStar 30 nov 2026 kl. 15:24.</p>
     <div class="facts">
-      <div><b>12 cm</b><span>Pister (konstsnö)</span></div>
-      <div><b>12 cm</b><span>Terräng</span></div>
-      <div><b>0 cm</b><span>Nysnö 24 h / 72 h</span></div>
-      <div><b>0 / 22</b><span>Öppna liftar</span></div>
-      <div><b>0 / 47</b><span>Öppna nedfarter</span></div>
+      <div><b id="f-slope">12 cm</b><span>Pister</span></div>
+      <div><b id="f-terrain">12 cm</b><span>Terräng</span></div>
+      <div><b id="f-new">0 / 0 cm</b><span>Nysnö 24 h / 72 h</span></div>
+      <div><b id="f-lifts">0 / 22</b><span>Öppna liftar</span></div>
+      <div><b id="f-slopes">0 / 47</b><span>Öppna nedfarter</span></div>
       <div><b>620–1450</b><span>Höjd (m ö.h.)</span></div>
     </div>
   </div>
   <div class="stake">
-    <svg width="70" height="260" viewBox="0 0 70 260" role="img" aria-label="Snömätstav som visar 12 cm av 150 cm">
+    <svg width="70" height="260" viewBox="0 0 70 260" role="img" id="stake" aria-label="Snömätstav">
       <rect x="27" y="6" width="16" height="250" rx="3" fill="#fff"/>
       <g id="ticks"></g>
-      <path d="M0 260 V232 Q20 222 35 226 T70 230 V260Z" fill="#e8f1fa"/>
-      <rect x="27" y="228" width="16" height="2" fill="var(--acc)"/>
+      <path id="snowfill" d="M0 260 V232 Q20 222 35 226 T70 230 V260Z" fill="#e8f1fa"/>
+      <rect id="snowline" x="27" y="228" width="16" height="2" fill="var(--acc)"/>
     </svg>
-    <div><div class="big">12<small>cm</small></div><p class="mut small" style="margin:.4em 0 0">Staven visar 0–150 cm. Förra säsongen låg pisterna på 68–92 cm från januari till april (Freeride.se).</p></div>
+    <div><div class="big"><span id="bignum">12</span><small>cm</small></div><p class="mut small" style="margin:.4em 0 0">Snödjup i pisterna. Staven visar 0–150 cm. Förra säsongen låg pisterna på 68–92 cm från januari till april (Freeride.se).</p></div>
   </div>
 </div></header>
 
@@ -91,23 +91,23 @@ h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
 .list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .list li i{flex:none;width:14px;height:14px;border-radius:3px}
-.list li>span{flex:1 1 auto}.list li>.st{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
+.list li>span{flex:1 1 auto}.list li>.st.on{color:var(--g);font-weight:600}.list li>.st{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap cols">
   <div>
-    <h2>Nedfarter (47)</h2>
+    <h2>Nedfarter <span id="sl-open" class="mut"></span></h2>
     <div class="tools" id="chips"></div>
     <div class="tools"><input id="q" type="search" placeholder="Sök nedfart eller lift" aria-label="Sök nedfart eller lift"></div>
     <ul class="list" id="slopes"></ul>
     <p class="mut small" id="empty" hidden>Ingen nedfart matchar.</p>
   </div>
   <div>
-    <h2>Liftar (22)</h2>
+    <h2>Liftar <span id="li-open" class="mut"></span></h2>
     <ul class="list" id="lifts" style="grid-template-columns:minmax(0,1fr)"></ul>
   </div>
 </div>
-<p class="wrap mut small">Status enligt SkiStar 30 nov 2026. Ändras dagligen när säsongen är igång.</p>
+<p class="wrap mut small" id="statusnote">Status enligt SkiStar.</p>
 </section>
 
 <style>
@@ -124,12 +124,12 @@ h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(26px,4vw,34px)}
   <div>
     <h2>Prognos vid toppen</h2>
     <div class="fc" id="fc"></div>
-    <p class="mut small">Snöfall och max/min-temperatur enligt Skiinfo, hämtat 3 dec 2026 kväll.</p>
+    <p class="mut small" id="fcnote">Snöfall och max/min-temperatur vid toppen (1450 m).</p>
   </div>
   <div>
-    <h2>Jämfört med förra vintern</h2>
+    <h2>Snödjup över säsongen</h2>
     <div class="season" id="season"></div>
-    <p class="mut small">Snödjup i nedfarterna vid toppen 2026 (Freeride.se) mot årets mätning (SkiStar). Olika källor mäter något olika.</p>
+    <p class="mut small">Blått: förra vintern (Freeride.se). Orange: årets mätningar från SkiStar, en per dag. Källorna mäter lite olika.</p>
   </div>
 </div></section>
 
@@ -138,54 +138,78 @@ footer ul{padding-left:1.2em;margin:.4em 0}footer li{margin:.2em 0}
 </style>
 <footer class="band"><div class="wrap">
   <h2>Färska siffror och källor</h2>
-  <p class="mut">Sidan kan inte hämta data själv, så siffrorna är en ögonblicksbild. Kolla aktuellt läge här:</p>
+  <p class="mut" id="fresh">Sidan hämtar ny data från SkiStar och Open-Meteo varje timme. Officiellt läge:</p>
   <ul>
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/">SkiStar: liftar, backar och väder</a> (officiell status och snödjup)</li>
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/piste-maps/">SkiStar: pistkarta</a></li>
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/opening-hours/">SkiStar: öppettider</a>, 09:00–15:30 till 5 feb</li>
-    <li><a href="https://www.skiinfo.se/ost-norge/hemsedal/snorapport">Skiinfo: snörapport och prognos</a></li>
+    <li><a href="https://open-meteo.com/">Open-Meteo</a> (prognos, CC BY 4.0)</li>
     <li><a href="https://www.freeride.se/snodjup/hemsedal/">Freeride.se: snödjupshistorik</a></li>
   </ul>
 </div></footer>
 
+<script type="application/json" id="fallback">{"names":["Trolløypa","Valleløypa 1","Panoramaløypa","Turistløypa","Veslestølløypa","Fjellsvingen","Fjelløypa","Solløypa","Fjellvegen","Transporten","Valleløypa 2","Hagaløypa","Holdeløypa","Omveien","Bekkeløypa","Tjernløypa","Hjemveien","Rådyrstien","Totteskogen Inn","Valles Snarvei","Fyriløypa","Hemsedalløypa","Midtløypa","Veslebreidalen","Lialøypa","Dortheløypa","Hallinghovdløypa","Superbreidalen","Alpinstien","Sentrumsløypa","Sentrumsvingen","Kamelpukkelen","Roniløypa","Røggeløypa","Skarløypa","Tindenløypa","SkiStar Snow Park Red","Bergaløypa","Hamarløypa","Utsikten","Hjallerløypa","Tottenløypa","Såhaugløypa","Kuleløypa","SkiStar Fun Ride","SkiStar Snow Park Blue","Ski Cross Arena","Hollvin Express","Lodge Express","Roniheisen","Tindenheisen","Skarsnuten","Hamarheisen","Totten 2","Valle 1","Valle 2","Fjellreven","Fjellugla","Olaheisen","Fjellheisen 1","Fjellheisen 2","Ulven","Elgen","Totteskogheisen","Jerven","Gaupa","Lille-Olav","Fjellnest 1","Fjellnest 2"],"slopes":[{"n":"Trolløypa","d":"g"},{"n":"Valleløypa 1","d":"g"},{"n":"Panoramaløypa","d":"g"},{"n":"Turistløypa","d":"g"},{"n":"Veslestølløypa","d":"g"},{"n":"Fjellsvingen","d":"g"},{"n":"Fjelløypa","d":"g"},{"n":"Solløypa","d":"g"},{"n":"Fjellvegen","d":"g"},{"n":"Transporten","d":"g"},{"n":"Valleløypa 2","d":"g"},{"n":"Hagaløypa","d":"g"},{"n":"Holdeløypa","d":"g"},{"n":"Omveien","d":"g"},{"n":"Bekkeløypa","d":"g"},{"n":"Tjernløypa","d":"g"},{"n":"Hjemveien","d":"g"},{"n":"Rådyrstien","d":"g"},{"n":"Totteskogen Inn","d":"g"},{"n":"Valles Snarvei","d":"g"},{"n":"Fyriløypa","d":"g"},{"n":"Hemsedalløypa","d":"b"},{"n":"Midtløypa","d":"b"},{"n":"Veslebreidalen","d":"b"},{"n":"Lialøypa","d":"b"},{"n":"Dortheløypa","d":"b"},{"n":"Hallinghovdløypa","d":"b"},{"n":"Superbreidalen","d":"b"},{"n":"Alpinstien","d":"b"},{"n":"Sentrumsløypa","d":"b"},{"n":"Sentrumsvingen","d":"b"},{"n":"Kamelpukkelen","d":"r"},{"n":"Roniløypa","d":"r"},{"n":"Røggeløypa","d":"r"},{"n":"Skarløypa","d":"r"},{"n":"Tindenløypa","d":"r"},{"n":"SkiStar Snow Park Red","d":"r"},{"n":"Bergaløypa","d":"r"},{"n":"Hamarløypa","d":"r"},{"n":"Utsikten","d":"r"},{"n":"Hjallerløypa","d":"k"},{"n":"Tottenløypa","d":"k"},{"n":"Såhaugløypa","d":"k"},{"n":"Kuleløypa","d":"k"},{"n":"SkiStar Fun Ride","d":"o"},{"n":"SkiStar Snow Park Blue","d":"o"},{"n":"Ski Cross Arena","d":"o"}],"lifts":[{"n":"Hollvin Express","t":"Stollift"},{"n":"Lodge Express","t":"Stollift"},{"n":"Roniheisen","t":"Stollift"},{"n":"Tindenheisen","t":"Stollift"},{"n":"Skarsnuten","t":"Stollift"},{"n":"Hamarheisen","t":"Ankarlift"},{"n":"Totten 2","t":"Ankarlift"},{"n":"Valle 1","t":"Knapplift"},{"n":"Valle 2","t":"Knapplift"},{"n":"Fjellreven","t":"Knapplift"},{"n":"Fjellugla","t":"Knapplift"},{"n":"Olaheisen","t":"Knapplift"},{"n":"Fjellheisen 1","t":"Knapplift"},{"n":"Fjellheisen 2","t":"Knapplift"},{"n":"Ulven","t":"Knapplift"},{"n":"Elgen","t":"Knapplift"},{"n":"Totteskogheisen","t":"Knapplift"},{"n":"Jerven","t":"Rullband"},{"n":"Gaupa","t":"Rullband"},{"n":"Lille-Olav","t":"Rullband"},{"n":"Fjellnest 1","t":"Rullband"},{"n":"Fjellnest 2","t":"Rullband"}],"season":{"open":"2026-12-04","close":"2027-05-02"},"skistar":{"updated":"2026-11-30 15:24","terrain":12,"slope":12,"new24":0,"new72":0,"liftsOpen":0,"liftsTotal":22,"slopesOpen":0,"slopesTotal":47,"status":{"Trolløypa":"Closed","Valleløypa 1":"Closed","Panoramaløypa":"Closed","Turistløypa":"Closed","Veslestølløypa":"Closed","Fjellsvingen":"Closed","Fjelløypa":"Closed","Solløypa":"Closed","Fjellvegen":"Closed","Transporten":"Closed","Valleløypa 2":"Closed","Hagaløypa":"Closed","Holdeløypa":"Closed","Omveien":"Closed","Bekkeløypa":"Closed","Tjernløypa":"Closed","Hjemveien":"Closed","Rådyrstien":"Closed","Totteskogen Inn":"Closed","Valles Snarvei":"Closed","Fyriløypa":"Closed","Hemsedalløypa":"Closed","Midtløypa":"Closed","Veslebreidalen":"Closed","Lialøypa":"Closed","Dortheløypa":"Closed","Hallinghovdløypa":"Closed","Superbreidalen":"Closed","Alpinstien":"Closed","Sentrumsløypa":"Closed","Sentrumsvingen":"Closed","Kamelpukkelen":"Closed","Roniløypa":"Closed","Røggeløypa":"Closed","Skarløypa":"Closed","Tindenløypa":"Closed","SkiStar Snow Park Red":"Closed","Bergaløypa":"Closed","Hamarløypa":"Closed","Utsikten":"Closed","Hjallerløypa":"Closed","Tottenløypa":"Closed","Såhaugløypa":"Closed","Kuleløypa":"Closed","SkiStar Fun Ride":"Closed","SkiStar Snow Park Blue":"Closed","Ski Cross Arena":"Closed","Hollvin Express":"Closed","Lodge Express":"Closed","Roniheisen":"Closed","Tindenheisen":"Closed","Skarsnuten":"Closed","Hamarheisen":"Closed","Totten 2":"Closed","Valle 1":"Closed","Valle 2":"Closed","Fjellreven":"Closed","Fjellugla":"Closed","Olaheisen":"Closed","Fjellheisen 1":"Closed","Fjellheisen 2":"Closed","Ulven":"Closed","Elgen":"Closed","Totteskogheisen":"Closed","Jerven":"Closed","Gaupa":"Closed","Lille-Olav":"Closed","Fjellnest 1":"Closed","Fjellnest 2":"Closed"}},"forecast":[{"date":"2026-12-03","snow":0,"tmax":5,"tmin":1},{"date":"2026-12-04","snow":0,"tmax":5,"tmin":0},{"date":"2026-12-05","snow":0,"tmax":5,"tmin":0},{"date":"2026-12-06","snow":0,"tmax":3,"tmin":-3},{"date":"2026-12-07","snow":0.3,"tmax":3,"tmin":-1}],"forecastSource":"Skiinfo","lastSeason":[{"date":"2026-01-11","slope":86},{"date":"2026-01-30","slope":68},{"date":"2026-02-18","slope":92},{"date":"2026-04-13","slope":80}],"history":[{"date":"2026-11-30","slope":12,"terrain":12}],"fetched":"2026-12-03T22:30+01:00","sourcesOk":[]}</script>
 <script>
 {
 const C={g:'var(--g)',b:'var(--b)',r:'var(--r)',k:'var(--k)',o:'#e3a400'};
 const L={g:'Mycket lätt',b:'Lätt',r:'Medel',k:'Svår',o:'Park/övrigt'};
-const S={g:'Trolløypa,Valleløypa 1,Panoramaløypa,Turistløypa,Veslestølløypa,Fjellsvingen,Fjelløypa,Solløypa,Fjellvegen,Transporten,Valleløypa 2,Hagaløypa,Holdeløypa,Omveien,Bekkeløypa,Tjernløypa,Hjemveien,Rådyrstien,Totteskogen Inn,Valles Snarvei,Fyriløypa',
-b:'Hemsedalløypa,Midtløypa,Veslebreidalen,Lialøypa,Dortheløypa,Hallinghovdløypa,Superbreidalen,Alpinstien,Sentrumsløypa,Sentrumsvingen',
-r:'Kamelpukkelen,Roniløypa,Røggeløypa,Skarløypa,Tindenløypa,SkiStar Snow Park Red,Bergaløypa,Hamarløypa,Utsikten',
-k:'Hjallerløypa,Tottenløypa,Såhaugløypa,Kuleløypa',o:'SkiStar Fun Ride,SkiStar Snow Park Blue,Ski Cross Arena'};
-const slopes=Object.entries(S).flatMap(([d,s])=>s.split(',').map(n=>({n,d})));
-const lifts=[['Stollift','Hollvin Express,Lodge Express,Roniheisen,Tindenheisen,Skarsnuten'],['Ankarlift','Hamarheisen,Totten 2'],['Knapplift','Valle 1,Valle 2,Fjellreven,Fjellugla,Olaheisen,Fjellheisen 1,Fjellheisen 2,Ulven,Elgen,Totteskogheisen'],['Rullband','Jerven,Gaupa,Lille-Olav,Fjellnest 1,Fjellnest 2']].flatMap(([t,s])=>s.split(',').map(n=>({n,t})));
+let D=null;
+const TXT={Open:'Öppen',Closed:'Stängd','On hold':'Pausad','Opening soon':'Öppnar snart',Preparing:'Förbereds','Partially open':'Delvis öppen'};
+const stat=n=>{const v=D.skistar.status&&D.skistar.status[n];return v?(TXT[v]||v):'Okänd'};
+const isOpen=n=>{const v=D.skistar.status&&D.skistar.status[n];return v==='Open'||v==='Partially open'};
+const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'],WD=['Sön','Mån','Tis','Ons','Tor','Fre','Lör'];
+const pd=d=>{const[y,m,dd]=String(d).slice(0,10).split('-').map(Number);return new Date(y,m-1,dd)};
+const fd=d=>{const x=pd(d);return x.getDate()+' '+MON[x.getMonth()]+' '+x.getFullYear()};
+const num=v=>Number.isFinite(+v)?+v:0;
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let f='all',q='';
 try{f=localStorage.getItem('hs-f')||'all'}catch(e){}
 if(f!=='all'&&!L[f])f='all';
-const chips=document.getElementById('chips');
-chips.innerHTML=[['all','Alla'],...Object.entries(L)].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${k===f}">${k==='all'?'':`<i class="dot" style="background:${C[k]}"></i>`}${v} (${k==='all'?slopes.length:slopes.filter(s=>s.d===k).length})</button>`).join('');
+const chips=$('chips');
 const render=()=>{
+  const slopes=D.slopes,lifts=D.lifts;
+  chips.innerHTML=[['all','Alla'],...Object.entries(L)].map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${k===f}">${k==='all'?'':`<i class="dot" style="background:${C[k]}"></i>`}${v} (${k==='all'?slopes.length:slopes.filter(s=>s.d===k).length})</button>`).join('');
   const m=s=>s.n.toLowerCase().includes(q);
   const vs=slopes.filter(s=>(f==='all'||s.d===f)&&m(s));
-  document.getElementById('slopes').innerHTML=vs.map(s=>`<li><i style="background:${C[s.d]}" title="${L[s.d]}"></i><span>${esc(s.n)}</span><span class="st">Stängd</span></li>`).join('');
-  document.getElementById('empty').hidden=vs.length>0;
-  document.getElementById('lifts').innerHTML=lifts.filter(m).map(l=>`<li><i style="background:${C.o}"></i><span>${esc(l.n)} <span class="mut small">· ${l.t}</span></span><span class="st">Stängd</span></li>`).join('')||'<li class="mut">Ingen lift matchar.</li>';
+  $('slopes').innerHTML=vs.map(s=>`<li><i style="background:${C[s.d]||C.o}" title="${L[s.d]||''}"></i><span>${esc(s.n)}</span><span class="st${isOpen(s.n)?' on':''}">${esc(stat(s.n))}</span></li>`).join('');
+  $('empty').hidden=vs.length>0;
+  $('lifts').innerHTML=lifts.filter(m).map(l=>`<li><i style="background:${C.o}"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span></span><span class="st${isOpen(l.n)?' on':''}">${esc(stat(l.n))}</span></li>`).join('')||'<li class="mut">Ingen lift matchar.</li>';
 };
-chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;try{localStorage.setItem('hs-f',f)}catch(e){}
-  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.f===f));render()});
-document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
-render();
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;f=b.dataset.f;try{localStorage.setItem('hs-f',f)}catch(e){}render()});
+$('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+
+const when=t=>t?`${fd(t)} kl. ${String(t).slice(11,16)}`:'okänd tid';
+const top=()=>{
+  const k=D.skistar,sl=num(k.slope),up=String(k.updated||'');
+  const lo=num(k.liftsOpen),lt=num(k.liftsTotal)||D.lifts.length,so=num(k.slopesOpen),st=num(k.slopesTotal)||D.slopes.length;
+  const today=new Date();today.setHours(0,0,0,0);
+  const op=pd(D.season.open),cl=pd(D.season.close);
+  $('badge').textContent=today<op?`Säsongen öppnar ${fd(D.season.open)}`:today>cl?'Säsongen är slut':`Säsong till ${fd(D.season.close)}`;
+  $('h1').textContent=`Hemsedal: ${sl} cm snö, `+(lo?`${lo} av ${lt} liftar öppna`:'alla liftar stängda');
+  const fc=D.forecast||[],fsum=fc.reduce((a,r)=>a+num(r.snow),0);
+  const age=up?(Date.now()-new Date(up.replace(' ','T')+':00'))/864e5:0;
+  $('intro').textContent=`Senaste mätning från SkiStar ${when(up)}`+(age>2?` (${Math.floor(age)} dagar sedan)`:'')+'. '+
+    (fc.length?(fsum>=1?`Prognosen ger cirka ${Math.round(fsum)} cm ny snö de närmaste ${fc.length} dagarna.`:`Prognosen visar ingen nämnvärd ny snö de närmaste ${fc.length} dagarna.`):'');
+  $('f-slope').textContent=sl+' cm';$('f-terrain').textContent=num(k.terrain)+' cm';
+  $('f-new').textContent=`${num(k.new24)} / ${num(k.new72)} cm`;
+  $('f-lifts').textContent=`${lo} / ${lt}`;$('f-slopes').textContent=`${so} / ${st}`;
+  $('sl-open').textContent=`(${so} av ${st} öppna)`;$('li-open').textContent=`(${lo} av ${lt} öppna)`;
+  $('bignum').textContent=sl;
+  const y=Math.max(10,230-Math.min(sl,150)*1.46);
+  $('snowfill').setAttribute('d',`M0 260 V${y+6} Q20 ${y-4} 35 ${y} T70 ${y+4} V260Z`);
+  $('snowline').setAttribute('y',y);
+  $('stake').setAttribute('aria-label',`Snömätstav som visar ${sl} cm av 150 cm`);
+  $('statusnote').textContent=`Status enligt SkiStar ${when(up)}.`+(D.fetched?` Sidan uppdaterades ${when(D.fetched)}.`:'');
+  $('fc').innerHTML=fc.map(r=>{const x=pd(r.date);return `<div><span class="small mut">${WD[x.getDay()]} ${x.getDate()}/${x.getMonth()+1}</span><b>${String(num(r.snow)).replace('.',',')} cm</b><span class="small">${num(r.tmax)}° / ${num(r.tmin)}°</span></div>`}).join('');
+  $('fcnote').textContent=`Snöfall och max/min-temperatur vid toppen (1450 m) enligt ${D.forecastSource||'Open-Meteo'}`+(D.forecastFetched?`, hämtat ${when(D.forecastFetched)}.`:'.');
+  const se=[...(D.lastSeason||[]).map(r=>({...r,n:0})),...(D.history||[]).slice(-8).map(r=>({...r,n:1}))];
+  $('season').innerHTML=se.map(r=>`<div class="row${r.n?' now':''}"><span>${fd(r.date)}</span><div class="bar"><i style="width:${Math.min(100,num(r.slope))}%"></i></div><b>${num(r.slope)} cm</b></div>`).join('');
+};
+const all=()=>{top();render()};
 
 // snömätstav
 document.getElementById('ticks').innerHTML=Array.from({length:16},(_,i)=>{const y=230-i*14.6;return `<rect x="27" y="${y.toFixed(1)}" width="${i%5?7:16}" height="1.6" fill="#0c2a4a"/>`+(i%5?'':`<text x="23" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#b9cde0">${i*10}</text>`)}).join('');
-
-// prognos
-const fc=[['Tor 3/12',0,5,1],['Fre 4/12',0,5,0],['Lör 5/12',0,5,0],['Sön 6/12',0,3,-3],['Mån 7/12',0.3,3,-1]];
-document.getElementById('fc').innerHTML=fc.map(([d,s,mx,mn])=>`<div><span class="small mut">${d}</span><b>${String(s).replace('.',',')} cm</b><span class="small">${mx}° / ${mn}°</span></div>`).join('');
-
-// säsong
-const se=[['11 jan 2026',86],['30 jan 2026',68],['18 feb 2026',92],['13 apr 2026',80],['30 nov 2026',12,1]];
-document.getElementById('season').innerHTML=se.map(([d,v,n])=>`<div class="row${n?' now':''}"><span>${d}</span><div class="bar"><i style="width:${v/100*100}%"></i></div><b>${v} cm</b></div>`).join('');
 
 // karta
 const svg=document.getElementById('map');
@@ -207,6 +231,8 @@ const draw=()=>{
   <text x="${W/2}" y="${H-10}" text-anchor="middle" font-size="13" fill="#4d6278">Dalbotten ca 620 m · Alpin Village</text>`;
 };
 const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+try{D=JSON.parse($('fallback').textContent);all()}catch(e){}
+fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(j&&j.skistar&&j.slopes&&j.lifts&&j.season){D=j;all()}}).catch(()=>{});
 }
 </script>
 </body>
