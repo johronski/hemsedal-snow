@@ -83,6 +83,10 @@ def parse_skistar(page, known_names):
                     status[line] = nxt.capitalize() if nxt.lower() != "on hold" else "On hold"
                     break
     out["status"] = status
+    if out["updated"] is None:  # felsökning: visa rader som liknar en tidsstämpel
+        for i, line in enumerate(lines):
+            if re.search(r"updat|uppdat|\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}", line, re.I):
+                print("DEBUG", i, repr(line[:120]), file=sys.stderr)
     return out
 
 
