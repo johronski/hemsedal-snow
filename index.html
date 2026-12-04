@@ -207,7 +207,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
   </div>
   <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--g)"></i>Mycket lätt</span><span><i class="dot" style="background:var(--b)"></i>Lätt</span><span><i class="dot" style="background:var(--r)"></i>Medel</span><span><i class="dot" style="background:var(--k)"></i>Svår</span><span><i class="dot" style="background:var(--o)"></i>Park/övrigt</span><span><i class="ring"></i>Lift</span></div>
   <p class="mut small note" id="statusnote">Status enligt SkiStar.</p>
-  <p class="mut small note" id="sunnote" hidden>Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
+  <p class="mut small note" id="sunnote" hidden>Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För stolliftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
 </div></section>
 
 <section class="band sec2"><div class="wrap cols2">
@@ -491,7 +491,18 @@ const sunWindow=(a,b)=>{
     }
     out[n]={v:Math.round(100*sum/steps.length),geo:Math.round(100*geo/steps.length),win};
   }
-  return{slopes:out,anyUp,meanCloud}};
+  // Stolliftar: bara skugga från fjällen och moln räknas (platt punkt, s=0). face = perioder då
+  // solen dessutom står inom ±60° från färdriktningen uppåt, alltså i ansiktet.
+  const lifts={},add=(w,x)=>{const l=w[w.length-1];if(l&&l[1]===x.t0)l[1]=x.t1;else w.push([x.t0,x.t1])};
+  for(const[n,L]of Object.entries(T.lifts||{})){
+    const win=[],face=[];
+    for(const x of steps){
+      const g=x.s.el>0?L.pts.reduce((a,p)=>a+lit({...p,s:0,a:0},x.s,T.azStep,T.hUnit),0)/L.pts.length:0;
+      if(g>=0.5&&(x.clear??1)>0.3){add(win,x);if(Math.abs((x.s.az-L.up+540)%360-180)<=60)add(face,x)}
+    }
+    lifts[n]={win,face};
+  }
+  return{slopes:out,lifts,anyUp,meanCloud}};
 
 // Solig tid i klartext: andelen av fönstret omräknad till tid, avrundad till kvart.
 // null betyder ingen sol att tala om (under 5 % eller under 5 minuter).
@@ -509,6 +520,12 @@ const sunSpan=z=>{
   const k=t=>hm(t).replace(/:00$/,'').replace(/^0/,'');
   const rd=(t,u)=>Math.round(t/u)*u;
   return 'kl. '+w.map(([a,b])=>{let x=rd(a,18e5),y=rd(b,18e5);if(y<=x){x=rd(a,9e5);y=rd(b,9e5)}return k(x)+'–'+k(y)}).join(' och ')};
+// Solrad för en stollift: 'Sol i ansiktet kl. 11–13', 'Sol kl. 10–14, i ansiktet kl. 11–13' eller 'Ingen sol'
+const liftSun=z=>{
+  const all=sunSpan(z),f=sunSpan({win:z.face});
+  if(!all)return ['none','Ingen sol'];
+  if(!f)return ['mid','Sol '+all];
+  return ['hi',f===all?'Sol i ansiktet '+f:`Sol ${all}, i ansiktet ${f.slice(4)}`]};
 // Klass (färg) och text för solraden i listan
 const sunLevel=z=>{const t=sunTime(z),k=t&&sunSpan(z);return !t?['none','Ingen sol']:[z.v>=60?'hi':z.v>=30?'mid':'','Sol '+t+(k?', '+k:'')]};
 
@@ -766,7 +783,9 @@ const renderLists=()=>{
     const sun=z?`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''; // nedfarter utan terrängdata får ingen rad
     return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${LEVEL[s.d]||'övrigt'}</span>${sun}</span>${tag(s.n)}</li>`});
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
-    l=>`<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span></span>${tag(l.n)}</li>`);
+    l=>{const z=SUN.lifts&&SUN.lifts[l.n],lv=z&&liftSun(z);
+      const sun=z?`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''; // bara stolliftar
+      return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span>${sun}</span>${tag(l.n)}</li>`});
 };
 
 const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch(e){}renderLists()};

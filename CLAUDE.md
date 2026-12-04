@@ -13,7 +13,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `index.html` | Hela sidan i en fil: HTML, CSS och JS. Läser `data.json` med fetch, annars reservdata i `<script id="fallback">`. Skriptet är indelat i numrerade avsnitt (inställningar, tillstånd, tid, öppettider, nedräkning, sol, snödjup, `renderTop`, `renderLists`, laddning) med en översikt överst. |
 | `data.json` | Data som skriptet skriver. Redigera inte för hand. |
 | `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar och hämtar prognos från Open-Meteo. |
-| `terrain.json` | Statisk terrängdata per nedfart: punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Byggs av `build_terrain.py`. |
+| `terrain.json` | Statisk terrängdata per nedfart: punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns stolliftarna: färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från 8 m (stolens höjd). Byggs av `build_terrain.py`. |
 | `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar läggs i `ALIAS`. |
 | `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt och committar `terrain.json`. |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
@@ -68,6 +68,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - En punkt räknas som solbelyst om solen står över horisontprofilen i den riktningen och sluttningen lutar mot solen.
   - Andelen solbelysta punkter vägs med klart väder (1 − molnighet). Snittet över fönstret räknas om till tid och visas i klartext: ”Sol ca 1 h 15 min” (avrundat till kvart) eller ”Ingen sol”. Visa inte procent: ”Skugga 0 %” och ”Sol till stängning” var svåra att förstå.
   - **Klockslag** (`win`, `sunSpan`): perioder då minst halva nedfarten har sol och molnigheten är under 70 %. Avrundas till halvtimme (kvart om perioden annars blir tom). Två perioder skrivs ”kl. 10–11 och 13–13:30”, fler slås ihop till första–sista. Klockslaget kan saknas fast tiden finns (t.ex. sol på mindre än halva nedfarten).
+  - **Stolliftar** (bara typen Stollift, `LIFT_TYPES`): bara skugga från fjällen och moln räknas. ”I ansiktet” betyder att solen står inom ±60° från färdriktningen uppåt, där man kan sola på väg upp. Raden blir ”☀ Sol i ansiktet kl. 11–13”, ”☀ Sol kl. 9–16:30, i ansiktet 11–16:30” eller ”Ingen sol”. Ankar-, knapplift och rullband får ingen solrad. Stolliftarna ligger lågt (650–1340 m) och är i skugga mitt i vintern. De får sol från februari, Roniheisen först.
   - En sammanfattning överst visar de soligaste nedfarterna med klockslag, eller förklarar varför dagen är solfri: solen är under horisonten, skyms av fjällen eller döljs av moln. Den räknar bara öppna nedfarter (när backen är stängd: öppna enligt senaste rapporten). Knappen ”Visa för alla nedfarter” byter till alla, och valet sparas (`hs-sunall`). Finns ingen öppen nedfart räknas alla och knappen döljs. Knappen ”Soligast först” sorterar listan.
 
 ## Designbeslut
@@ -104,7 +105,8 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - 41 av 47 nedfarter finns i OSM. Valleløypa 1, Valleløypa 2, Panoramaløypa och parkerna saknas. De visas utan solvärde.
 - Sex punkter per nedfart. Lutning och väderstreck räknas över ±90 m, och horisonten går ut till 10 km med jordkrökning.
 - De flesta nedfarterna är nordvända. Mitt i vintern når solen (högst cirka 7° över horisonten) knappt backarna, och då ligger alla i skugga. Solløypa och Hjemveien är undantag.
-- Bygg om bara om nedfarter tillkommer eller byter namn. Kör workflowen ”Bygg terrängdata” och läs loggen, där syns matchade och saknade namn.
+- Alla fem stolliftar matchade i OSM (4 dec 2026). Hollvin Express, Tindenheisen och Lodge Express går upp mot söder, Roniheisen och Skarsnuten mot väst-nordväst.
+- Bygg om bara om nedfarter eller liftar tillkommer eller byter namn. Kör workflowen ”Bygg terrängdata” och läs loggen, där syns matchade och saknade namn.
 
 ## Erfarenheter
 
