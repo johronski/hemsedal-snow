@@ -17,7 +17,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar läggs i `ALIAS`. |
 | `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt och committar `terrain.json`. |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
-| `.github/workflows/update-data.yml` | Kör skripten varje timme (`23 * * * *`) och manuellt. Committar `data.json` och `index.html` om något ändrats. |
+| `.github/workflows/update-data.yml` | Startas varje timme vid minut 7 av cron-job.org (`workflow_dispatch`), och kan också startas manuellt. GitHubs eget schema (`29 * * * *`) startar aldrig men ligger kvar som reserv. Committar `data.json` och `index.html` om något ändrats. |
 
 ## Datakällor
 
@@ -102,7 +102,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 ## Erfarenheter
 
-- **GitHubs schema startade aldrig** (4 dec 2026), bara manuella körningar gick. Det hjälpte inte att byta minut (17 → 23), och inte heller att användaren själv ändrade filen på github.com (→ 29). Därför används en extern väckarklocka (cron-job.org) som startar `workflow_dispatch` varje timme. Den använder en fintrimmad åtkomstnyckel med bara Actions: Read and write för det här repot. Nyckeln går ut: förnya den och byt den i cron-job.org. Schemat i filen får ligga kvar som reserv. Det är vanligt att GitHub fördröjer nya scheman. Om det består: byt cron-minut och pusha workflow-filen igen, så registreras schemat på nytt. Annars krävs en extern trigger.
+- **GitHubs schema startade aldrig** (4 dec 2026), bara manuella körningar gick. Det hjälpte inte att byta minut (17 → 23), och inte heller att användaren själv ändrade filen på github.com (→ 29). Därför används en extern väckarklocka (cron-job.org) som startar `workflow_dispatch` varje timme. Den använder en fintrimmad åtkomstnyckel med bara Actions: Read and write för det här repot. Nyckeln går ut: förnya den och byt den i cron-job.org. Schemat i filen får ligga kvar som reserv. Väckarklockan bekräftades fungera 4 dec 2026 kl. 19:36: svaret var 204, körningen lyckades och både SkiStar och Open-Meteo lästes. Felsök i cron-job.org: 401/403 betyder fel eller utgången nyckel, 422 betyder fel adress eller body.
 - `[hidden]` slås ut av egna `display`-regler. Därför finns `[hidden]{display:none!important}`.
 - Klassnamn kan krocka mellan sektioner, som när `.now` användes både i rubriken och i säsongsraderna. Välj unika namn.
 - SkiStar verkar mäta snön en gång på morgonen. Varningen bygger därför på när vi senast kontrollerade, inte på mättiden.
@@ -114,5 +114,5 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 ## Kvar att göra / idéer
 
-- Bekräfta att det schemalagda jobbet går av sig självt.
+- Förnya GitHub-nyckeln för cron-job.org innan den går ut (1 år).
 - Uppdatera `HOURS` och `season` inför 2027/28.
