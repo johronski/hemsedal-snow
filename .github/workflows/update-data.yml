@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Hämta SkiStar och Open-Meteo
-        run: python scripts/update_data.py
+        run: python scripts/update_data.py || { echo "SKISTAR_FAIL=1" >> "$GITHUB_ENV"; echo "::warning::SkiStar kunde inte läsas"; }
       - name: Lägg in reservdata i sidan
         run: python scripts/embed_fallback.py
       - name: Committa om något ändrats
@@ -36,3 +36,6 @@ jobs:
           git add data.json index.html
           git commit -m "Uppdatera snödata"
           git push
+      - name: Markera körningen som misslyckad om SkiStar inte gick att läsa
+        if: env.SKISTAR_FAIL == '1'
+        run: exit 1

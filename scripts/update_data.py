@@ -16,7 +16,8 @@ from zoneinfo import ZoneInfo
 
 SKISTAR_URL = "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/"
 METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.50&elevation=1450"
-             "&daily=snowfall_sum,temperature_2m_max,temperature_2m_min&timezone=Europe%2FOslo&forecast_days=5")
+             "&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max"
+             "&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
 TZ = ZoneInfo("Europe/Oslo")
@@ -117,7 +118,9 @@ def parse_meteo(raw):
         rows.append({"date": day,
                      "snow": round(d["snowfall_sum"][i] or 0, 1),
                      "tmax": round(d["temperature_2m_max"][i]),
-                     "tmin": round(d["temperature_2m_min"][i])})
+                     "tmin": round(d["temperature_2m_min"][i]),
+                     "wind": round(d.get("wind_speed_10m_max", [None] * (i + 1))[i] or 0),
+                     "gust": round(d.get("wind_gusts_10m_max", [None] * (i + 1))[i] or 0)})
     return rows
 
 
@@ -130,6 +133,7 @@ def main():
     before = json.loads(json.dumps(data))
     known = set(data.get("names", []))
     ok = []
+    skistar_failed = False
 
     try:
         sk = parse_skistar(get(SKISTAR_URL), known)
@@ -151,6 +155,7 @@ def main():
         data["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
     except Exception as e:  # noqa: BLE001 - logga och behåll gamla värden
         print("SkiStar misslyckades:", e, file=sys.stderr)
+        skistar_failed = True
 
     try:
         data["forecast"] = parse_meteo(get(METEO_URL))
@@ -164,14 +169,17 @@ def main():
     same = {k: v for k, v in data.items() if k not in stamp} == {k: v for k, v in before.items() if k not in stamp}
     if same:
         print("Inga nya värden, filen lämnas orörd.")
-        return
+        return 2 if skistar_failed else 0
     data["fetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
     data["sourcesOk"] = ok
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)")
+    return 2 if skistar_failed else 0
 
 
 if __name__ == "__main__":
-    main()
+    # Exit 2 = SkiStar gick inte att läsa. Workflowen committar ändå (t.ex. ny prognos)
+    # men markerar körningen som misslyckad, så att sidan inte räknar den som en färsk kontroll.
+    sys.exit(main())

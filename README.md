@@ -1,6 +1,6 @@
 # Hemsedal – pistkarta och snödjup
 
-En enkel webbsida med snödjup, säsongsstart, schematisk pistkarta och en sökbar lista över alla nedfarter och liftar i Hemsedal.
+en enkel webbsida med vad som är öppet just nu, snödjup, prognos och en sökbar lista över alla nedfarter och liftar i Hemsedal.
 
 **Öppna sidan:** https://johronski.github.io/hemsedal-snow/
 
@@ -13,5 +13,5 @@ En enkel webbsida med snödjup, säsongsstart, schematisk pistkarta och en sökb
 
 ## Bra att veta
 
-- Pistkartan är schematisk med ungefärliga positioner. Använd [SkiStars officiella pistkarta](https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/piste-maps/) i backen.
+- Sidan länkar till [SkiStars officiella pistkarta](https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/piste-maps/) i stället för att visa en egen.
 - Om SkiStar ändrar sin sida kan skriptet sluta hitta värdena. Då syns det i Actions-loggen ("SkiStar misslyckades"), och sidan visar datumet för senaste lyckade mätning.
