@@ -2,7 +2,7 @@ name: Uppdatera snödata
 
 on:
   schedule:
-    - cron: "23 * * * *"   # varje timme (minut 23)
+    - cron: "29 * * * *"   # varje timme (minut 23)
   workflow_dispatch: {}
 
 permissions:
