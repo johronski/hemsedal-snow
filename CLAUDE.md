@@ -13,6 +13,9 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `index.html` | Hela sidan i en fil: HTML, CSS och JS. Läser `data.json` med fetch, annars reservdata i `<script id="fallback">`. |
 | `data.json` | Data som skriptet skriver. Redigera inte för hand. |
 | `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar och hämtar prognos från Open-Meteo. |
+| `terrain.json` | Statisk terrängdata per nedfart: punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Byggs av `build_terrain.py`. |
+| `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar läggs i `ALIAS`. |
+| `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt och committar `terrain.json`. |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
 | `.github/workflows/update-data.yml` | Kör skripten varje timme (`17 * * * *`) och manuellt. Committar `data.json` och `index.html` om något ändrats. |
 
@@ -23,7 +26,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - ”Updated: Today HH:MM”, där Today, Yesterday och ”30 Nov” tolkas;
   - öppna liftar och nedfarter (X / Y);
   - status per namn: Open, Closed, On hold, Partially open.
-- **Open-Meteo**: femdagarsprognos med lat 60.85, lon 8.50 och höjd 1450. Hämtar snöfall, max/min-temperatur, maxvind och byar i m/s.
+- **Open-Meteo**: femdagarsprognos med lat 60.85, lon 8.50 och höjd 1450. Hämtar snöfall, max/min-temperatur, maxvind och byar i m/s per dag, och molnighet per timme (`hourly.time`, `hourly.cloud`).
 - **Freeride.se**: förra säsongens snödjup (`lastSeason`). Värdena är statiska.
 - Fält i `data.json`:
   - `names`, `slopes` (n, d = g/b/r/k/o), `lifts` (n, t), `season` (open/close);
@@ -55,6 +58,14 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Stängd backe**: rutor och listor märks ”senaste rapport” och visas i neutral färg. ”Bara öppna” är förvalt bara när backen är öppen, och besökarens eget val sparas.
 - **Listor**: öppna sorteras först. På mobil fälls bara stängda ihop (”Visa N stängda”), öppna visas alltid. Filter med 0 träffar döljs.
 - Sidan hämtar ny data var 10:e minut och när fliken blir synlig igen.
+- **Nedräkning**: pillret visar ”Öppet, stänger om 2 h 13 min” eller ”Stängt, öppnar om 18 h 30 min (i morgon 09:00)” och uppdateras varje minut. En dold `aria-live`-zon meddelar bara när läget byts mellan öppet och stängt.
+- **Sol per nedfart** räknas i sidan:
+  - Fönstret är tiden till stängning när backen är öppen. Annars är det nästa dags ordinarie öppettid. Kvällsåkning räknas inte.
+  - För varje kvart räknas solens höjd och riktning ut, med en förenklad NOAA-algoritm och refraktion.
+  - En punkt räknas som solbelyst om solen står över horisontprofilen i den riktningen och sluttningen lutar mot solen.
+  - Andelen solbelysta punkter vägs med klart väder (1 − molnighet). Snittet över fönstret blir procenttalet.
+  - Nivåer: minst 60 % = Mycket sol, minst 30 % = Delvis sol, minst 5 % = Lite sol, annars Skugga.
+  - En sammanfattning överst förklarar varför en dag är solfri: solen är under horisonten, skyms av fjällen eller döljs av moln. Knappen ”Soligast först” sorterar listan.
 
 ## Designbeslut
 
@@ -82,6 +93,13 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Efter ändring i `index.html`: kör `python3 scripts/embed_fallback.py` innan commit.
 - Workflowen committar `data.json` varje gång datan ändras. Hämta därför alltid (`git pull`) före ändringar.
 
+## Terrängdata (terrain.json)
+
+- 41 av 47 nedfarter finns i OSM. Valleløypa 1, Valleløypa 2, Panoramaløypa och parkerna saknas. De visas utan solvärde.
+- Sex punkter per nedfart. Lutning och väderstreck räknas över ±90 m, och horisonten går ut till 10 km med jordkrökning.
+- De flesta nedfarterna är nordvända. Mitt i vintern når solen (högst cirka 7° över horisonten) knappt backarna, och då ligger alla i skugga. Solløypa och Hjemveien är undantag.
+- Bygg om bara om nedfarter tillkommer eller byter namn. Kör workflowen ”Bygg terrängdata” och läs loggen, där syns matchade och saknade namn.
+
 ## Erfarenheter
 
 - **Den schemalagda körningen startade inte** de första timmarna efter att workflowen lades till (4 dec 2026), bara manuella körningar gick. Det är vanligt att GitHub fördröjer nya scheman. Om det består: byt cron-minut och pusha workflow-filen igen, så registreras schemat på nytt. Annars krävs en extern trigger.
@@ -89,6 +107,9 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Klassnamn kan krocka mellan sektioner, som när `.now` användes både i rubriken och i säsongsraderna. Välj unika namn.
 - SkiStar verkar mäta snön en gång på morgonen. Varningen bygger därför på när vi senast kontrollerade, inte på mättiden.
 - En lyckad körning betydde tidigare inte att SkiStar lästes. Därav exit-koden och den misslyckade körningen.
+- Overpass svarar ofta 502/504/429. Skriptet provar flera speglar.
+- Open-Meteos höjd-API räknar varje koordinat som ett anrop och stoppar efter cirka 1 000 punkter (429). Höjdmodellen läses därför direkt som GeoTIFF från AWS.
+- Ockra (`#B7862B`) duger för ikoner men inte för text. Soltexten använder `#7A5A12`.
 
 ## Kvar att göra / idéer
 

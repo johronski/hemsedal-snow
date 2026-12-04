@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 SKISTAR_URL = "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/"
 METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.50&elevation=1450"
              "&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max"
-             "&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5")
+             "&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
 TZ = ZoneInfo("Europe/Oslo")
@@ -124,6 +124,13 @@ def parse_meteo(raw):
     return rows
 
 
+def parse_meteo_hourly(raw):
+    """Molnighet per timme (lokal tid), används för solberäkningen per nedfart."""
+    h = json.loads(raw).get("hourly") or {}
+    t, c = h.get("time") or [], h.get("cloud_cover") or []
+    return {"time": t, "cloud": [None if v is None else round(v) for v in c]} if t and c else None
+
+
 def main():
     try:
         with open(DATA, encoding="utf-8") as f:
@@ -158,7 +165,11 @@ def main():
         skistar_failed = True
 
     try:
-        data["forecast"] = parse_meteo(get(METEO_URL))
+        raw = get(METEO_URL)
+        data["forecast"] = parse_meteo(raw)
+        hourly = parse_meteo_hourly(raw)
+        if hourly:
+            data["hourly"] = hourly
         data["forecastSource"] = "Open-Meteo"
         data["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
         ok.append("open-meteo")

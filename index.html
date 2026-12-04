@@ -78,6 +78,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .list li.empty{display:block;color:var(--mut)}
 .linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--btn);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;width:100%}
+.sun{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:1px}
+.sun.hi{color:light-dark(#7A5A12,#E5C46A);font-weight:600}.sun.mid{color:light-dark(#7A5A12,#E5C46A)}
+.sunsum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
+.sunsum b{font-weight:650}
 .closednote{background:var(--off-bg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:13px;color:var(--mut)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -118,7 +122,8 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
   <div>
     <span class="badge" id="badge">Säsong 4 dec 2026 – 2 maj 2027</span>
     <h1 id="h1">Hemsedal: 12&nbsp;cm snö</h1>
-    <div class="nowline" aria-live="polite"><span class="pill" id="pill">Laddar…</span><span class="hours" id="hours"></span></div>
+    <span class="sr" aria-live="polite" id="live"></span>
+    <div class="nowline"><span class="pill" id="pill">Laddar…</span><span class="hours" id="hours"></span></div>
     <div class="warn" id="warn" role="status" hidden></div>
     <div class="facts">
       <div class="hl"><b id="f-lifts">–</b><span id="l-lifts">Öppna liftar</span></div>
@@ -144,8 +149,10 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 <section class="band" id="lists"><div class="wrap">
   <h2>Liftar och nedfarter</h2>
   <p class="closednote" id="closednote" hidden></p>
+  <p class="sunsum" id="sunsum" hidden></p>
   <div class="tools">
     <button class="chip only" id="only" aria-pressed="true">✓ Bara öppna</button>
+    <button class="chip" id="sunsort" aria-pressed="false" hidden>☀ Soligast först</button>
     <input id="q" type="search" placeholder="Sök lift eller nedfart" aria-label="Sök lift eller nedfart">
   </div>
   <div class="chips" id="chips" role="group" aria-label="Svårighetsgrad"></div>
@@ -163,6 +170,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
   </div>
   <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--g)"></i>Mycket lätt</span><span><i class="dot" style="background:var(--b)"></i>Lätt</span><span><i class="dot" style="background:var(--r)"></i>Medel</span><span><i class="dot" style="background:var(--k)"></i>Svår</span><span><i class="dot" style="background:var(--o)"></i>Park/övrigt</span><span><i class="ring"></i>Lift</span></div>
   <p class="mut small note" id="statusnote">Status enligt SkiStar.</p>
+  <p class="mut small note" id="sunnote" hidden>Sol: beräknad andel av tiden fram till stängning som nedfarten ligger i sol. Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
 </div></section>
 
 <section class="band sec2"><div class="wrap cols2">
@@ -196,6 +204,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/opening-hours/">SkiStar: öppettider</a></li>
     <li><a href="https://open-meteo.com/">Open-Meteo</a> <span class="mut">(prognos, CC BY 4.0)</span></li>
     <li><a href="https://www.freeride.se/snodjup/hemsedal/">Freeride.se: snödjupshistorik</a></li>
+    <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <span class="mut">(nedfarternas lägen, © OpenStreetMap-bidragsgivare, ODbL)</span> och Copernicus GLO-90 via Open-Meteo <span class="mut">(höjdmodell för skugga)</span></li>
   </ul>
 </div></footer>
 
@@ -228,7 +237,7 @@ const TXT={Open:'Öppen',Closed:'Stängd','On hold':'Pausad','Opening soon':'Öp
 const RANK={Open:0,'Partially open':1,'On hold':2,'Opening soon':3};
 const MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'],WD=['sön','mån','tis','ons','tor','fre','lör'];
 const NB=' ';
-let D=null, ghRun=null, ghAt=0, lastLoad=0, CLOSED=false;
+let D=null, T=null, SUN={}, ghRun=null, ghAt=0, lastLoad=0, CLOSED=false, lastLive='';
 try{const g=JSON.parse(localStorage.getItem('hs-gh')||'null');if(g){ghRun=g.v;ghAt=g.t}}catch(e){}
 const $=id=>document.getElementById(id);
 const setT=(el,s)=>{if(el.textContent!==s)el.textContent=s};
@@ -264,13 +273,37 @@ const state=now=>{const t=dayOf(now),today=sessions(t);const cur=today.find(s=>n
   for(let i=0;i<=14&&!last;i++){const p=sessions(t-i*DAY).filter(s=>s.b<=now);if(p.length)last=p[p.length-1]}
   return{today,cur,end,next,last,red:HOURS.red.includes(iso(t))}};
 const KN={early:'tidig åkning ',ev:'kvällsåkning ',day:''};
+const dur=ms=>{const m=Math.max(1,Math.round(ms/6e4));if(m<60)return m+NB+'min';const h=Math.floor(m/60),mm=m%60;if(h<24)return h+NB+'h'+(mm?' '+mm+NB+'min':'');const d=Math.round(h/24);return d+(d===1?' dygn':' dygn')};
+
+// Sol: solens läge (förenklad NOAA-algoritm med refraktion), höjd och azimut i grader
+const RAD=Math.PI/180,LAT=60.857,LON=8.475;
+const sunPos=t=>{const d=t/864e5-10957.5,g=(357.529+0.98560028*d)*RAD,q=280.459+0.98564736*d,Ls=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*RAD,e=(23.439-0.00000036*d)*RAD;
+  const ra=Math.atan2(Math.cos(e)*Math.sin(Ls),Math.cos(Ls)),dec=Math.asin(Math.sin(e)*Math.sin(Ls)),gmst=((18.697374558+24.06570982441908*d)%24+24)%24,ha=(gmst*15+LON)*RAD-ra,la=LAT*RAD;
+  const el=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha)),az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(ha));
+  let E=el/RAD;if(E>-1)E+=1.02/Math.tan((E+10.3/(E+5.11))*RAD)/60;return{el:E,az:(az/RAD+360)%360}};
+// Är punkten i sol? Solen över horisonten i den riktningen och sluttningen vänd mot solen.
+const lit=(p,s,step,u)=>{const n=p.h.length,f=s.az/step,i=Math.floor(f)%n,j=(i+1)%n,w=f-Math.floor(f),hz=(p.h[i]*(1-w)+p.h[j]*w)*u;
+  if(s.el<=hz)return 0;const sl=p.s*RAD,el=s.el*RAD;return Math.cos(sl)*Math.sin(el)+Math.sin(sl)*Math.cos(el)*Math.cos((s.az-p.a)*RAD)>0?1:0};
+// Beräkna solandel per nedfart i fönstret [a,b) (väggtid), steg om 15 min
+const sunWindow=(a,b)=>{const out={},off=wall(new Date())-Date.now(),cl={};
+  if(!T||!T.slopes||b<=a)return null;
+  const hr=D.hourly;if(hr)hr.time.forEach((t,i)=>cl[wallLocal(t)]=hr.cloud[i]);
+  const steps=[];for(let t=a+75e4;t<b;t+=9e5){const s=sunPos(t-off),c=cl[t-t%H];steps.push({s,clear:c==null?null:1-c/100})}
+  if(!steps.length)return null;
+  const anyUp=steps.some(x=>x.s.el>0),known=steps.filter(x=>x.clear!=null),meanCloud=known.length?1-known.reduce((a,x)=>a+x.clear,0)/known.length:null;
+  for(const[n,pts]of Object.entries(T.slopes)){let sum=0,geo=0;
+    for(const x of steps){const g=x.s.el>0?pts.reduce((a,p)=>a+lit(p,x.s,T.azStep,T.hUnit),0)/pts.length:0;geo+=g;sum+=g*(x.clear??1)}
+    out[n]={v:Math.round(100*sum/steps.length),geo:Math.round(100*geo/steps.length)}}
+  return{slopes:out,anyUp,meanCloud,hours:(b-a)/H}};
+const sunLevel=v=>v>=60?['hi','Mycket sol']:v>=30?['mid','Delvis sol']:v>=5?['','Lite sol']:['','Skugga'];
+let sunSort=false;
 
 let f='all',q='',onlyPref=null,showAll={li:false,sl:false};
 try{f=localStorage.getItem('hs-f')||'all';const o=localStorage.getItem('hs-only');onlyPref=o===null?null:o!=='0'}catch(e){}
 if(f!=='all'&&!L[f])f='all';
 const only=()=>onlyPref===null?!CLOSED:onlyPref;
 const small=()=>matchMedia('(max-width:600px)').matches;
-const sortOpen=a=>[...a].sort((x,y)=>(RANK[st(x.n)]??9)-(RANK[st(y.n)]??9));
+const sortOpen=a=>[...a].sort((x,y)=>sunSort&&SUN.slopes?((SUN.slopes[y.n]?.v??-1)-(SUN.slopes[x.n]?.v??-1))||((RANK[st(x.n)]??9)-(RANK[st(y.n)]??9)):(RANK[st(x.n)]??9)-(RANK[st(y.n)]??9));
 
 const render=()=>{
   const slopes=D.slopes,lifts=D.lifts,m=s=>s.n.toLowerCase().includes(q),o=only();
@@ -287,7 +320,7 @@ const render=()=>{
   const cls=n=>isOpen(n)&&!CLOSED?'open':'';
   const sc=n=>`<span class="st${isOpen(n)&&!CLOSED?' on':''}">${esc(stat(n))}</span>`;
   lim(sortOpen(pool.filter(s=>(f==='all'||s.d===f)&&m(s))),'sl','slopes','sl-more','nedfarter',
-    s=>`<li class="${cls(s.n)}"><i style="background:${C[s.d]||C.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${L[s.d]||'övrigt'}</span></span>${sc(s.n)}</li>`);
+    s=>{const z=SUN.slopes&&SUN.slopes[s.n],lv=z&&sunLevel(z.v);return `<li class="${cls(s.n)}"><i style="background:${C[s.d]||C.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${L[s.d]||'övrigt'}</span>${z?`<span class="sun ${lv[0]}"><span aria-hidden="true">${z.v>=5?'☀':'◐'} </span>${lv[1]} · ${z.v}${NB}%<span class="sr"> ${esc(SUN.label)}</span></span>`:''}</span>${sc(s.n)}</li>`});
   lim(sortOpen(lifts.filter(l=>(!o||isOpen(l.n))&&m(l))),'li','lifts','li-more','liftar',
     l=>`<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span></span>${sc(l.n)}</li>`);
 };
@@ -296,6 +329,7 @@ const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch
 $('only').addEventListener('click',()=>setOnly(!only()));
 $('lists').addEventListener('click',e=>{if(e.target.closest('[data-act=all]'))setOnly(false)});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+$('sunsort').addEventListener('click',()=>{sunSort=!sunSort;$('sunsort').setAttribute('aria-pressed',sunSort);render()});
 $('sl-more').addEventListener('click',()=>{showAll.sl=true;render()});
 $('li-more').addEventListener('click',()=>{showAll.li=true;render()});
 
@@ -309,8 +343,9 @@ const top=()=>{
   const S=state(now),pill=$('pill');CLOSED=!S.cur;
   $('hero').classList.toggle('closed',CLOSED);
   const when=w=>{const d=(dayOf(w)-td)/DAY;return (d===0?'':d===1?'i morgon ':WD[new Date(w).getUTCDay()]+' '+dm(w)+' ')+hm(w)};
-  if(S.cur){pill.className='pill on';setT(pill,S.cur.k==='early'?`Tidig åkning nu, sedan öppet till ${hm(S.end)}`:`Öppet nu, stänger ${hm(S.end)}`+(S.cur.k==='ev'?' (kvällsåkning)':''))}
-  else{pill.className='pill';setT(pill,S.next?`Stängt, öppnar ${when(S.next.a)}`+(S.next.k==='ev'?' (kvällsåkning)':S.next.k==='early'?' (tidig åkning)':''):'Stängt')}
+  if(S.cur){pill.className='pill on';setT(pill,(S.cur.k==='early'?'Tidig åkning, ':S.cur.k==='ev'?'Kvällsåkning, ':'Öppet, ')+`stänger om ${dur(S.end-now)}`)}
+  else{pill.className='pill';setT(pill,S.next?`Stängt, öppnar om ${dur(S.next.a-now)} (${when(S.next.a)}`+(S.next.k==='ev'?', kvällsåkning':S.next.k==='early'?', tidig åkning':'')+')':'Stängt')}
+  const lv=S.cur?`Backen är öppen till ${hm(S.end)}.`:S.next?`Backen är stängd. Öppnar ${when(S.next.a)}.`:'Backen är stängd.';if(lv!==lastLive){lastLive=lv;$('live').textContent=lv}
   const ht=S.today.length?'I dag '+S.today.map(s=>KN[s.k]+hm(s.a)+'–'+hm(s.b)).join(', '):(td>=op&&td<=cl?'Inga öppettider i dag':'');
   $('hours').innerHTML=esc(ht)+(S.red?` · helgdag, tiderna kan avvika (<a href="${HOURS_URL}">SkiStar</a>)`:'');
   // Färskhet
@@ -332,6 +367,19 @@ const top=()=>{
   setT($('intro'),`Mätt av SkiStar ${rel(upd,now)}.`+(ter&&ter!==sl?` I terrängen ${ter}${NB}cm.`:''));
   setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
   const cn=$('closednote');cn.hidden=!CLOSED;if(CLOSED)setT(cn,`Backen är stängd nu. Listorna visar SkiStars senaste rapport (${rel(upd,now)}).`);
+  // Sol kommande timmar: till stängning om öppet, annars nästa dags ordinarie öppettid
+  let win=null,label='';
+  if(S.cur&&S.cur.k!=='ev'){win=[now,S.end];label='till stängning'}
+  else{let nx=null;for(let i=0;i<=14&&!nx;i++)nx=sessions(td+i*DAY).find(x=>x.k==='day'&&x.a>now)||null;
+    if(nx){win=[nx.a,nx.b];const dd=(dayOf(nx.a)-td)/DAY;label=dd===0?'i dag':dd===1?'i morgon':WD[new Date(nx.a).getUTCDay()]+' '+dm(nx.a)}}
+  SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;
+  const ss=$('sunsum'),has=!!SUN.slopes;ss.hidden=!has;$('sunnote').hidden=!has;$('sunsort').hidden=!has;
+  if(has){const open=Object.entries(SUN.slopes).filter(([n])=>CLOSED||isOpen(n)).sort((a,b)=>b[1].v-a[1].v),best=open.filter(x=>x[1].v>=5).slice(0,3);
+    const head=S.cur&&S.cur.k!=='ev'?`Sol till stängning (${dur(S.end-now)} kvar)`:`Sol ${label}`;
+    const cloud=SUN.meanCloud==null?'':` Molnighet i snitt ${Math.round(SUN.meanCloud*100)}${NB}%.`;
+    let txt;if(best.length)txt=`mest i ${best.map(([n,z])=>`${esc(n)} (${z.v}${NB}%)`).join(', ')}.`;
+    else{const geo=Math.max(0,...open.map(x=>x[1].geo));txt=!SUN.anyUp?'solen går inte upp över horisonten under öppettiden.':geo<5?'solen står för lågt och skyms av fjällen.':'molnen väntas skymma solen.';txt='ingen '+(CLOSED?'':'öppen ')+'nedfart väntas få sol, '+txt}
+    ss.innerHTML=`<span aria-hidden="true">☀ </span><b>${head}:</b> ${txt}${cloud}`}
   setT($('bignum'),String(sl));
   const y=Math.max(10,230-Math.min(sl,150)*1.46);
   $('snowfill').setAttribute('d',`M0 260 V${y+6} Q20 ${y-4} 35 ${y} T70 ${y+4} V260Z`);$('snowline').setAttribute('y',y);
@@ -359,6 +407,7 @@ const checkGh=()=>{if(!D)return;const age=Date.now()-new Date(D.fetched||0);if(a
     try{localStorage.setItem('hs-gh',JSON.stringify({t:ghAt,v:ghRun}))}catch(e){}}).catch(()=>{})};
 const load=()=>{lastLoad=Date.now();
   fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{if(j&&j.skistar&&j.slopes&&j.lifts&&j.season){D=j;all()}}).catch(()=>{}).finally(checkGh)};
+fetch('terrain.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.slopes){T=j;all()}}).catch(()=>{});
 load();
 setInterval(load,REFRESH_MIN*6e4);
 setInterval(all,6e4);
