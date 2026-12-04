@@ -75,7 +75,9 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Pistfärgerna** följer norsk standard men är dämpade: grön `#2E8B57`, blå `#2F6DB5`, röd `#C8372D`, svart `#1F2D38`. Park är ockra `#B7862B`.
 - **Liftar** visas som grå ring, alltså skiljer formen och inte färgen.
 - **Ingen egen pistkarta.** Officiella bilder får inte bäddas in, och en egen skiss vilseledde. Sidan länkar till SkiStars karta.
-- Snödjupet visas bara en gång på mobilens första skärm, i rubriken. Snöstaven syns bara på dator.
+- Snödjupet visas bara en gång på mobilens första skärm, i rubriken.
+- **Snödjup i ord** (bara dator, i rubrikytan, ersatte snömätstaven 4 dec 2026): en dom (”Tunt snötäcke”), en nivåstapel 0–150 cm med zonerna Tunt <30, Okej 30–60, Bra 60–100 och Rikligt ≥100 cm, och en trendrad (”Oförändrat sedan 30 nov.” eller ”Upp 14 cm sedan 21 jan.”, mot mätningen för en vecka sedan). Gränserna är egna tumregler, inte SkiStars. Staven togs bort: den upprepade bara talet, 12 cm blev en stump på 0–150-skalan och vit snö på ljusblått syntes dåligt.
+- **Snödjup över säsongen** är en linje på en tidsaxel från säsongsstart till stängning. I år (SkiStar, heldragen) och förra säsongen (Freeride.se, streckad, flyttad ett år framåt) ligger på samma säsongsdatum, med en markering för i dag. Raden ovanför ger domen och trenden även på mobil. Fotnoten säger när det saknas fjolårsdata för dagens datum. Gör inget jämförelsetal (”X cm mer än i fjol”) förrän det finns fjolårsdata från SkiStar själv, alltså från `history` nästa säsong.
 - Hårt mellanslag (` `) mellan tal och enhet, riktiga minustecken i temperaturer, ordet ”nedfarter” överallt.
 - Systemtypsnitt, inga externa typsnitt. Svårighetsgraden finns som skärmläsartext. Klickytor är minst 44 px.
 
@@ -111,6 +113,9 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Open-Meteos höjd-API räknar varje koordinat som ett anrop och stoppar efter cirka 1 000 punkter (429). Höjdmodellen läses därför direkt som GeoTIFF från AWS.
 - Formuleringar om sol ska säga hur länge det är sol (”Sol i backarna resten av dagen (till kl. 15:30)”). Skriv inte ”Sol till …”, som kan läsas som tid tills solen kommer.
 - Ockra (`#B7862B`) duger för ikoner men inte för text. Soltexten använder `#7A5A12`.
+- Freeride.se och SkiStar mäter olika: 4 dec 2026 visade Freeride (via Fnugg) 60 cm när SkiStar visade 12 cm. `lastSeason` från Freeride går därför bara att jämföra ungefär med SkiStars värden, och den har inga mätningar före 11 jan.
+- Gamla stapeldiagrammets axel låg 13 px fel, eftersom kolumnbredder i `em` räknades med olika teckenstorlek i rader och axel. Undvik `em` för kolumner som ska linjera mellan element med olika teckenstorlek.
+- `--last` mörkades (`#6E8FA5` / `#7FA3BC`) så att den streckade linjen klarar 3:1 mot bakgrunden.
 
 ## Kvar att göra / idéer
 
