@@ -153,9 +153,12 @@ def main():
             z0, ze, zw, zn, zs_ = (h(x + dx, y + dy) for dx, dy in ((0, 0), (D, 0), (-D, 0), (0, D), (0, -D)))
             if None in (z0, ze, zw, zn, zs_):
                 continue
+            # Lutning och väderstreck från höjdskillnaden öst–väst och nord–syd
             gx, gy = (ze - zw) / (2 * D), (zn - zs_) / (2 * D)
             slope = math.degrees(math.atan(math.hypot(gx, gy)))
             aspect = (math.degrees(math.atan2(-gx, -gy)) + 360) % 360  # riktning nedför, 0 = norr
+            # Horisontprofil: för varje riktning, den största höjdvinkeln till terrängen ut till
+            # MARGIN_M, sett från ögonhöjd (1,7 m). Täta steg nära (60 m), sedan 4 % längre per steg.
             hor = []
             for a in range(0, 360, AZ_STEP):
                 sa, ca = math.sin(math.radians(a)), math.cos(math.radians(a))
@@ -166,9 +169,11 @@ def main():
                         break
                     dz = hz - (z0 + 1.7) - r * r / (2 * R_EARTH) * 0.87  # jordkrökning med refraktion
                     best = max(best, math.degrees(math.atan2(dz, r)))
-                    r *= 1.04 if r > 1000 else 1.0
-                    r += 60 if r <= 1000 else 0
-                hor.append(round(best * 10))
+                    if r > 1000:
+                        r *= 1.04
+                    else:
+                        r += 60
+                hor.append(round(best * 10))  # tiondels grader
             lat, lon = to_ll(x, y)
             rows.append({"lat": round(lat, 5), "lon": round(lon, 5), "z": round(z0), "s": round(slope, 1), "a": round(aspect), "h": hor})
         if not rows:

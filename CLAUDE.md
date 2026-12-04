@@ -10,7 +10,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 | Fil | Vad |
 |---|---|
-| `index.html` | Hela sidan i en fil: HTML, CSS och JS. Läser `data.json` med fetch, annars reservdata i `<script id="fallback">`. |
+| `index.html` | Hela sidan i en fil: HTML, CSS och JS. Läser `data.json` med fetch, annars reservdata i `<script id="fallback">`. Skriptet är indelat i numrerade avsnitt (inställningar, tillstånd, tid, öppettider, nedräkning, sol, snödjup, `renderTop`, `renderLists`, laddning) med en översikt överst. |
 | `data.json` | Data som skriptet skriver. Redigera inte för hand. |
 | `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar och hämtar prognos från Open-Meteo. |
 | `terrain.json` | Statisk terrängdata per nedfart: punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Byggs av `build_terrain.py`. |
@@ -95,6 +95,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - simulera tider med `page.clock.set_fixed_time(...)`: öppet, stängt, före säsongen, julafton, tidig åkning och non-stop;
   - kontrollera att `scrollWidth` är 390 på mobil och att det inte finns några skriptfel.
 - Efter ändring i `index.html`: kör `python3 scripts/embed_fallback.py` innan commit.
+- **Vid städning eller omskrivning utan avsedd ändring**: spara först DOM-ögonblicksbilder (`document.body.innerHTML` utan script-taggar) för många tider (öppet, stängt, före säsongen, julafton, tidig åkning, non-stop, kvällsåkning, efter säsongen), båda bredderna och några klick (Bara öppna, sök, svårighetsgrad, Soligast först, Visa stängda). Servera en fast kopia av `data.json` och stoppa anropen till Open-Meteo och GitHub, så blir bilderna identiska mellan körningar. Jämför efteråt, och jämför skärmdumpar pixel för pixel mot den gamla versionen.
 - Workflowen committar `data.json` varje gång datan ändras. Hämta därför alltid (`git pull`) före ändringar.
 
 ## Terrängdata (terrain.json)
@@ -117,6 +118,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Ockra (`#B7862B`) duger för ikoner men inte för text. Soltexten använder `#7A5A12`.
 - Freeride.se och SkiStar mäter olika: 4 dec 2026 visade Freeride (via Fnugg) 60 cm när SkiStar visade 12 cm. `lastSeason` från Freeride går därför bara att jämföra ungefär med SkiStars värden, och den har inga mätningar före 22 dec. Freeride hade samma värde (84 cm) varje dag 22 dec–1 jan, så siffran uppdaterades troligen sällan.
 - Gamla stapeldiagrammets axel låg 13 px fel, eftersom kolumnbredder i `em` räknades med olika teckenstorlek i rader och axel. Undvik `em` för kolumner som ska linjera mellan element med olika teckenstorlek.
+- Ett hårt mellanslag skrivet direkt i koden kan bli ett vanligt mellanslag när filen skrivs om. Skriptet använder därför `'\u00a0'` (konstanten `NB`).
 - `--last` mörkades (`#6E8FA5` / `#7FA3BC`) så att den streckade linjen klarar 3:1 mot bakgrunden.
 
 ## Kvar att göra / idéer

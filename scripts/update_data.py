@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Hämtar snödjup/status från SkiStar och prognos från Open-Meteo till data.json.
+"""Hämtar snödjup och status från SkiStar och prognos från Open-Meteo till data.json.
 
-Bara standardbiblioteket. Om en källa fallerar behålls föregående värden,
-så sidan aldrig blir tom. Avslutar med kod 0 även vid källfel (loggas).
+Körs varje timme av workflowen update-data.yml. Bara standardbiblioteket.
+
+- Om en källa fallerar behålls föregående värden, så att sidan aldrig blir tom.
+- data.json skrivs bara när datan ändrats (tidsstämplarna räknas inte), så att det
+  inte blir en commit varje timme.
+- Avslutar med kod 2 om SkiStar inte gick att läsa, annars 0.
 """
 import datetime as dt
 import html
@@ -83,6 +87,11 @@ def parse_updated(text, now=None):
 
 
 def parse_skistar(page, known_names):
+    """Läser SkiStars sida som textrader och letar upp värdena med reguljära uttryck.
+
+    known_names är alla liftar och nedfarter i data.json. Status hittas som en känd rad
+    följd av en statusrad. Saknade värden blir None.
+    """
     p = Text()
     p.feed(page)
     lines = [html.unescape(x) for x in p.lines]
@@ -121,15 +130,22 @@ def parse_skistar(page, known_names):
 
 
 def parse_meteo(raw):
+    """Femdagarsprognos per dag: snöfall (cm), max/min-temperatur, högsta medelvind och byar (m/s)."""
     d = json.loads(raw)["daily"]
+
+    def opt(key, i):
+        """Värde som får saknas (vinden): 0 om kolumnen eller värdet saknas."""
+        col = d.get(key) or []
+        return (col[i] if i < len(col) else None) or 0
+
     rows = []
     for i, day in enumerate(d["time"]):
         rows.append({"date": day,
                      "snow": round(d["snowfall_sum"][i] or 0, 1),
                      "tmax": round(d["temperature_2m_max"][i]),
                      "tmin": round(d["temperature_2m_min"][i]),
-                     "wind": round(d.get("wind_speed_10m_max", [None] * (i + 1))[i] or 0),
-                     "gust": round(d.get("wind_gusts_10m_max", [None] * (i + 1))[i] or 0)})
+                     "wind": round(opt("wind_speed_10m_max", i)),
+                     "gust": round(opt("wind_gusts_10m_max", i))})
     return rows
 
 
@@ -146,17 +162,19 @@ def main():
             data = json.load(f)
     except (OSError, ValueError):
         data = {}
-    before = json.loads(json.dumps(data))
+    before = json.loads(json.dumps(data))  # kopia, för att se om något ändrats
     data["lastSeason"] = [{"date": d, "slope": v} for d, v in LAST_SEASON]
     known = set(data.get("names", []))
     ok = []
     skistar_failed = False
 
+    # 1. SkiStar: snödjup, nysnö, antal öppna och status per namn
     try:
         sk = parse_skistar(get(SKISTAR_URL), known)
         required = ("slope", "updated", "liftsOpen", "slopesOpen")
         if any(sk[k] is None for k in required):
             raise ValueError("SkiStar-sidan saknar väntade fält: " + ", ".join(k for k in required if sk[k] is None))
+        # Slå ihop med de gamla värdena: saknade värden och namn behålls
         old = data.get("skistar", {})
         for k, v in sk.items():
             if k == "status":
@@ -165,7 +183,7 @@ def main():
                 old[k] = v
         data["skistar"] = old
         ok.append("skistar")
-        # logga ett värde per dag i historiken
+        # Ett värde per dag i historiken (SkiStars mätdatum), högst 200 dagar
         day = sk["updated"][:10]
         hist = [h for h in data.get("history", []) if h.get("date") != day]
         hist.append({"date": day, "slope": sk["slope"], "terrain": sk["terrain"]})
@@ -174,6 +192,7 @@ def main():
         print("SkiStar misslyckades:", e, file=sys.stderr)
         skistar_failed = True
 
+    # 2. Open-Meteo: prognos per dag och molnighet per timme
     try:
         raw = get(METEO_URL)
         data["forecast"] = parse_meteo(raw)
@@ -186,6 +205,8 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("Open-Meteo misslyckades:", e, file=sys.stderr)
 
+    # 3. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
+    #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
     stamp = ("fetched", "forecastFetched", "sourcesOk")
     same = {k: v for k, v in data.items() if k not in stamp} == {k: v for k, v in before.items() if k not in stamp}
     if same:
