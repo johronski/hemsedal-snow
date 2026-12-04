@@ -68,7 +68,9 @@ def overpass():
 (way["piste:type"="downhill"](around:{SEARCH_M},{lat},{lon});
  relation["piste:type"="downhill"](around:{SEARCH_M},{lat},{lon}););
 out tags geom;"""
-    for url in ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"):
+    mirrors = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
+               "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+    for url in mirrors * 2:
         try:
             return json.loads(http(url, data=urllib.parse.urlencode({"data": q}).encode(), tries=2))["elements"]
         except Exception as e:  # noqa: BLE001
