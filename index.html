@@ -36,16 +36,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hero .mut{color:var(--hero-mut)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .badge{display:inline-block;background:var(--badge-bg);color:var(--badge-ink);font-weight:600;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:12px}
-.cd{margin:0 0 18px}
-.cd-label{font-size:clamp(17px,2.4vw,22px);font-weight:650;margin:0 0 8px;display:flex;align-items:center;gap:10px}
-.cd-label::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--mut)}
-.cd.on .cd-label{color:var(--ok)}.cd.on .cd-label::before{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
-.cd-digits{display:flex;gap:clamp(6px,1.5vw,12px);font-variant-numeric:tabular-nums}
-.cd-digits div{flex:1 1 0;max-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(8px,1.6vw,14px) 4px;text-align:center}
-.cd-digits b{display:block;font-size:clamp(40px,11vw,84px);font-weight:750;line-height:1;letter-spacing:-.02em}
-.cd-digits span{display:block;font-size:13px;color:var(--mut);margin-top:6px}
-.cd.on .cd-digits b{color:var(--ok)}
-.cd-sub{margin:8px 0 0;font-size:15px;color:var(--hero-mut)}
+/* Nedräkning: eget mörkt band överst, nyårsstil */
+.cdband{background:#2B3640;color:#fff;padding:clamp(18px,3vw,36px) max(5vw,16px) clamp(20px,3.4vw,40px);text-align:center}
+.cdband.on{background:#1E4D3A}
+.cd-label{margin:0 0 clamp(10px,1.6vw,16px);font-size:clamp(18px,2.6vw,26px);font-weight:700;letter-spacing:.01em;display:inline-flex;align-items:center;gap:10px}
+.cd-label::before{content:"";width:14px;height:14px;border-radius:50%;background:#C9D2D9}
+.cdband.on .cd-label::before{background:#6FE0A3;box-shadow:0 0 0 5px rgba(111,224,163,.25)}
+.cd-digits{display:flex;justify-content:center;align-items:flex-start;gap:clamp(4px,1vw,10px);font-variant-numeric:tabular-nums}
+.cd-digits .seg{min-width:0;flex:0 1 clamp(78px,22vw,190px);background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:clamp(12px,2vw,20px);padding:clamp(8px,1.6vw,16px) 2px clamp(6px,1.2vw,12px)}
+.cd-digits b{display:block;font-size:clamp(52px,15vw,132px);font-weight:800;line-height:1;letter-spacing:-.03em;color:#fff}
+.cd-digits .u{display:block;font-size:clamp(12px,1.6vw,15px);font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#D5DDE3;margin-top:6px}
+.cd-digits .col{font-size:clamp(40px,11vw,104px);font-weight:800;line-height:1.05;color:rgba(255,255,255,.55);padding-top:clamp(6px,1.4vw,14px)}
+.cd-digits.days .seg{flex-basis:clamp(64px,19vw,170px)}.cd-digits.days b{font-size:clamp(40px,11.5vw,120px)}.cd-digits.days .col{font-size:clamp(30px,8vw,90px)}
+.cd-sub{margin:clamp(10px,1.6vw,16px) 0 0;font-size:clamp(16px,2vw,19px);color:#E6ECEF;font-weight:500}
+@media(max-width:380px){.cd-digits .col{display:none}}
 .nowline{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:2px 0 12px}
 .pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:5px 14px 5px 11px;font-weight:650;background:var(--off-bg);color:var(--ink)}
 .pill::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--mut)}
@@ -129,14 +133,15 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 </head>
 <body>
 
+<section class="cdband" id="cd" hidden aria-labelledby="cd-label">
+  <p class="cd-label" id="cd-label">Liftarna stänger om</p>
+  <div class="cd-digits" aria-hidden="true" id="cd-digits"></div>
+  <p class="cd-sub" id="cd-sub"></p>
+  <p class="sr" id="cd-sr"></p>
+</section>
+
 <header class="band hero" id="hero"><div class="wrap hgrid">
   <div>
-    <div class="cd" id="cd" hidden>
-      <p class="cd-label" id="cd-label">Liftarna stänger om</p>
-      <div class="cd-digits" aria-hidden="true" id="cd-digits"></div>
-      <p class="cd-sub" id="cd-sub"></p>
-      <p class="sr" id="cd-sr"></p>
-    </div>
     <span class="badge" id="badge">Säsong 4 dec 2026 – 2 maj 2027</span>
     <h1 id="h1">Hemsedal: 12&nbsp;cm snö</h1>
     <span class="sr" aria-live="polite" id="live"></span>
@@ -295,8 +300,9 @@ const pad=n=>String(n).padStart(2,'0');
 const tick=()=>{if(!CD)return;const left=CD.t-nowWall();if(left<=0){CD=null;all();return}
   const s=Math.floor(left/1e3),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
   const seg=(d?[[d,d===1?'dygn':'dygn']]:[]).concat([[pad(h),'tim'],[pad(m),'min'],[pad(sec),'sek']]);
-  const html=seg.map(([v,u])=>`<div><b>${v}</b><span>${u}</span></div>`).join('');const el=$('cd-digits');
-  if(el.childElementCount!==seg.length)el.innerHTML=html;else seg.forEach(([v],i)=>setT(el.children[i].firstChild,String(v)));
+  const el=$('cd-digits');el.classList.toggle('days',!!d);
+  if(el.querySelectorAll('.seg').length!==seg.length)el.innerHTML=seg.map(([v,u])=>`<div class="seg"><b>${v}</b><span class="u">${u}</span></div>`).join('<span class="col">:</span>');
+  else el.querySelectorAll('.seg b').forEach((b,i)=>setT(b,String(seg[i][0])));
   setT($('cd-sr'),`${CD.label} ${d?d+' dygn ':''}${h} timmar och ${m} minuter.`)};
 const dur=ms=>{const m=Math.max(1,Math.round(ms/6e4));if(m<60)return m+NB+'min';const h=Math.floor(m/60),mm=m%60;if(h<24)return h+NB+'h'+(mm?' '+mm+NB+'min':'');const d=Math.round(h/24);return d+(d===1?' dygn':' dygn')};
 
