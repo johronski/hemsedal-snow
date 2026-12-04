@@ -51,6 +51,27 @@ class Text(HTMLParser):
                 self.lines.append(t)
 
 
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
+
+
+def parse_updated(text, now=None):
+    """'Updated: 2026-11-30 15:24', 'Updated: Today 09:52', 'Updated: Yesterday 18:00' eller 'Updated: 2 Dec 10:00'."""
+    now = now or dt.datetime.now(TZ)
+    m = re.search(r"Updated:?\s*(\d{4}-\d{2}-\d{2})\s+(\d{1,2}):(\d{2})", text, re.I)
+    if m:
+        return f"{m.group(1)} {int(m.group(2)):02d}:{m.group(3)}"
+    m = re.search(r"Updated:?\s*(Today|Yesterday)\s+(\d{1,2}):(\d{2})", text, re.I)
+    if m:
+        day = now.date() - dt.timedelta(days=1 if m.group(1).lower() == "yesterday" else 0)
+        return f"{day.isoformat()} {int(m.group(2)):02d}:{m.group(3)}"
+    m = re.search(r"Updated:?\s*(\d{1,2})\.?\s+([A-Za-z]{3})[a-z]*\.?\s+(\d{1,2}):(\d{2})", text, re.I)
+    if m and m.group(2).lower() in MONTHS:
+        mon = MONTHS[m.group(2).lower()]
+        year = now.year - (1 if mon > now.month + 1 else 0)
+        return f"{year}-{mon:02d}-{int(m.group(1)):02d} {int(m.group(3)):02d}:{m.group(4)}"
+    return None
+
+
 def parse_skistar(page, known_names):
     p = Text()
     p.feed(page)
@@ -67,8 +88,7 @@ def parse_skistar(page, known_names):
         "new24": num(r"24[ -]hour snowfall\s*\n?\s*(\d+)\s*cm"),
         "new72": num(r"72[ -]hour snowfall\s*\n?\s*(\d+)\s*cm"),
     }
-    m = re.search(r"Updated:?\s*(\d{4}-\d{2}-\d{2}\s+\d{1,2}:\d{2})", text)
-    out["updated"] = m.group(1) if m else None
+    out["updated"] = parse_updated(text)
     m = re.search(r"(\d+)\s*/\s*(\d+)\s*\n?\s*Open lifts", text, re.I)
     out["liftsOpen"], out["liftsTotal"] = (int(m.group(1)), int(m.group(2))) if m else (None, None)
     m = re.search(r"(\d+)\s*/\s*(\d+)\s*\n?\s*Open slopes", text, re.I)
