@@ -121,6 +121,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .fc td.snow.has{color:var(--b)}
 .fc th:last-child,.fc td:last-child{padding-right:0}
 .sverdict{font-size:17px;margin:0 0 8px}.sverdict b{font-weight:700}
+.slink{margin:0}.slink a{display:inline-flex;align-items:center;min-height:44px;color:var(--btn);font-weight:600}
 #schart{display:block;width:100%;max-width:560px;height:auto;margin:4px 0 6px}
 
 /* Karta och sidfot */
@@ -211,6 +212,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
     <p class="sverdict" id="sverdict"></p>
     <svg id="schart" viewBox="0 0 360 210" role="img" aria-label="Snödjup över säsongen"></svg>
     <p class="mut small" id="snote"></p>
+    <p class="small slink"><a href="https://www.freeride.se/snodjup/hemsedal/">Snödjup i Hemsedal på Freeride.se</a></p>
   </div>
 </div></section>
 
@@ -228,7 +230,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/">SkiStar: liftar, nedfarter och väder</a> <span class="mut">(officiell status och snödjup)</span></li>
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/opening-hours/">SkiStar: öppettider</a></li>
     <li><a href="https://open-meteo.com/">Open-Meteo</a> <span class="mut">(prognos, CC BY 4.0)</span></li>
-    <li><a href="https://www.freeride.se/snodjup/hemsedal/">Freeride.se: snödjupshistorik</a></li>
+    <li><a href="https://www.freeride.se/snodjup/hemsedal/">Freeride.se: snödjup</a> <span class="mut">(förra säsongens jämförelsevärden)</span></li>
     <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <span class="mut">(nedfarternas lägen, © OpenStreetMap-bidragsgivare, ODbL)</span> och Copernicus GLO-90 via Open-Meteo <span class="mut">(höjdmodell för skugga)</span></li>
   </ul>
 </div></footer>
@@ -361,7 +363,7 @@ const seasonChart=(hs,sl,td)=>{
   const shift=raw.length?cur-sy(raw[0][0]):1;
   const ls=raw.map(([t,v])=>{const x=new Date(t);return [Date.UTC(x.getUTCFullYear()+shift,x.getUTCMonth(),x.getUTCDate()),v]});
   const tn=hs.map(r=>[wallLocal(r.date),num(r.slope)]);if(!tn.length)tn.push([td,sl]);
-  const x0=Math.min(op,tn[0][0])-7*DAY,x1=cl,vmax=Math.max(sl,...tn.map(p=>p[1]),...ls.map(p=>p[1]));
+  const x0=Math.min(op,tn[0][0],...ls.map(p=>p[0]))-7*DAY,x1=Math.max(cl,...ls.map(p=>p[0]))+2*DAY,vmax=Math.max(sl,...tn.map(p=>p[1]),...ls.map(p=>p[1]));
   const ymax=Math.max(100,Math.ceil(vmax/50)*50);
   const X=t=>L+(t-x0)/(x1-x0)*(W-L-R),Y=v=>T+(1-Math.min(v,ymax)/ymax)*(Hh-T-B);
   const f=n=>n.toFixed(1);let g='';
@@ -371,7 +373,7 @@ const seasonChart=(hs,sl,td)=>{
     const mid=X((m+Math.min(nx,x1))/2);if(X(Math.min(nx,x1))-X(m)>18)g+=`<text x="${f(mid)}" y="${Hh-8}" text-anchor="middle" font-size="11" fill="var(--mut)">${MON[x.getUTCMonth()]}</text>`;m=nx}
   if(td>=x0&&td<=x1)g+=`<line x1="${f(X(td))}" x2="${f(X(td))}" y1="${T}" y2="${Hh-B}" stroke="var(--mut)" stroke-dasharray="2 3"/><text x="${f(X(td)+4)}" y="${T+6}" font-size="11" fill="var(--mut)">i dag</text>`;
   if(ls.length){const pts=ls.map(([t,v])=>[X(t),Y(v)]);
-    g+=`<polyline points="${pts.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="none" stroke="var(--last)" stroke-width="2" stroke-dasharray="4 4"/>`+pts.map(p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="3.5" fill="var(--last)"/>`).join('');
+    g+=`<polyline points="${pts.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="none" stroke="var(--last)" stroke-width="2" stroke-dasharray="4 4"/>`+pts.map(p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${pts.length>8?2.5:3.5}" fill="var(--last)"/>`).join('');
     const pl=pts[pts.length-1];g+=`<text x="${f(Math.min(pl[0]+4,W-R))}" y="${f(pl[1]+22)}" text-anchor="end" ${HALO} font-size="12" font-weight="600" fill="var(--mut)">Förra säsongen</text>`}
   const pn=tn.map(([t,v])=>[X(t),Y(v)]),e=pn[pn.length-1],right=e[0]>W-R-90;
   if(pn.length>1)g+=`<polyline points="${pn.map(p=>f(p[0])+','+f(p[1])).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;

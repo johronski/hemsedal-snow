@@ -21,6 +21,15 @@ METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
 TZ = ZoneInfo("Europe/Oslo")
+# Förra säsongens snödjup i nedfarterna vid toppen (”Slopes top”) enligt Freeride.se/Fnugg. Statiskt:
+# Freeride visar bara innevarande säsong. 22 dec–1 jan och 26 apr–3 maj kommer från en sökmotors kopia
+# av freeride.com/snow-report/hemsedal/ (4 dec 2026), övriga från freeride.se tidigare.
+LAST_SEASON = [
+    ("2025-12-22", 84), ("2025-12-24", 84), ("2025-12-25", 84), ("2025-12-26", 84), ("2025-12-29", 84),
+    ("2025-12-30", 84), ("2025-12-31", 84), ("2026-01-01", 84), ("2026-01-11", 86), ("2026-01-30", 68),
+    ("2026-02-18", 92), ("2026-04-13", 80), ("2026-04-26", 70), ("2026-04-27", 70), ("2026-04-28", 65),
+    ("2026-04-29", 65), ("2026-04-30", 65), ("2026-05-01", 65), ("2026-05-02", 65), ("2026-05-03", 58),
+]
 STATUSES = {"open", "closed", "on hold", "opening soon", "preparing", "partially open"}
 
 
@@ -138,6 +147,7 @@ def main():
     except (OSError, ValueError):
         data = {}
     before = json.loads(json.dumps(data))
+    data["lastSeason"] = [{"date": d, "slope": v} for d, v in LAST_SEASON]
     known = set(data.get("names", []))
     ok = []
     skistar_failed = False

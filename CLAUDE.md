@@ -27,7 +27,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - öppna liftar och nedfarter (X / Y);
   - status per namn: Open, Closed, On hold, Partially open.
 - **Open-Meteo**: femdagarsprognos med lat 60.85, lon 8.50 och höjd 1450. Hämtar snöfall, max/min-temperatur, maxvind och byar i m/s per dag, och molnighet per timme (`hourly.time`, `hourly.cloud`).
-- **Freeride.se**: förra säsongens snödjup (`lastSeason`). Värdena är statiska.
+- **Freeride.se**: förra säsongens snödjup i nedfarterna vid toppen (`lastSeason`, 20 mätningar 22 dec 2025–3 maj 2026). Värdena är statiska och ligger i `LAST_SEASON` i `update_data.py`, som skriver dem till `data.json` vid varje körning. Freeride visar bara innevarande säsong, så fler fjolårsvärden går inte att hämta där. 22 dec–1 jan och 26 apr–3 maj kom från en sökmotors kopia av freeride.com. Länken under säsongsgrafen går till Freeride.
 - Fält i `data.json`:
   - `names`, `slopes` (n, d = g/b/r/k/o), `lifts` (n, t), `season` (open/close);
   - `skistar{…}`, `forecast[{date,snow,tmax,tmin,wind,gust}]`;
@@ -113,7 +113,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Open-Meteos höjd-API räknar varje koordinat som ett anrop och stoppar efter cirka 1 000 punkter (429). Höjdmodellen läses därför direkt som GeoTIFF från AWS.
 - Formuleringar om sol ska säga hur länge det är sol (”Sol i backarna resten av dagen (till kl. 15:30)”). Skriv inte ”Sol till …”, som kan läsas som tid tills solen kommer.
 - Ockra (`#B7862B`) duger för ikoner men inte för text. Soltexten använder `#7A5A12`.
-- Freeride.se och SkiStar mäter olika: 4 dec 2026 visade Freeride (via Fnugg) 60 cm när SkiStar visade 12 cm. `lastSeason` från Freeride går därför bara att jämföra ungefär med SkiStars värden, och den har inga mätningar före 11 jan.
+- Freeride.se och SkiStar mäter olika: 4 dec 2026 visade Freeride (via Fnugg) 60 cm när SkiStar visade 12 cm. `lastSeason` från Freeride går därför bara att jämföra ungefär med SkiStars värden, och den har inga mätningar före 22 dec. Freeride hade samma värde (84 cm) varje dag 22 dec–1 jan, så siffran uppdaterades troligen sällan.
 - Gamla stapeldiagrammets axel låg 13 px fel, eftersom kolumnbredder i `em` räknades med olika teckenstorlek i rader och axel. Undvik `em` för kolumner som ska linjera mellan element med olika teckenstorlek.
 - `--last` mörkades (`#6E8FA5` / `#7FA3BC`) så att den streckade linjen klarar 3:1 mot bakgrunden.
 
