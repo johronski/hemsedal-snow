@@ -56,7 +56,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - om SkiStars rapport inte har uppdaterats i dag, mer än 2 h efter öppning.
 - **GitHubs API** (60 anrop/h per IP) anropas bara när `data.json` är äldre än 70 min, och högst var 15:e minut per enhet. Svaret cachas i localStorage.
 - **Stängd backe**: rutor och listor märks ”senaste rapport” och visas i neutral färg. ”Bara öppna” är förvalt bara när backen är öppen, och besökarens eget val sparas.
-- **Listor**: med ”Bara öppna” visas ingen etikett på öppna rader, bara avvikelser som ”Delvis öppen”. ”Ingen sol” visas inte, bara nedfarter som får sol. Öppna sorteras först. På mobil fälls bara stängda ihop (”Visa N stängda”), öppna visas alltid. Filter med 0 träffar döljs.
+- **Listor**: med ”Bara öppna” visas ingen etikett på öppna rader, bara avvikelser som ”Delvis öppen”. Nedfarter med terrängdata visar ”Ingen sol” eller ”☀ Sol ca 45 min, kl. 10–11” (användarens önskemål 4 dec 2026, ersätter att bara soliga visades). Öppna sorteras först. På mobil fälls bara stängda ihop (”Visa N stängda”), öppna visas alltid. Filter med 0 träffar döljs.
 - Sidan hämtar ny data var 10:e minut och när fliken blir synlig igen.
 - **Prognos och molnighet hämtas direkt från Open-Meteo** i webbläsaren (CORS tillåts), högst var 30:e minut. Svaret ersätter `forecast` och `hourly` från `data.json`, och om anropet misslyckas används `data.json`. Prognos och sol är alltså färska även när GitHubs schema står still. SkiStar går inte att läsa så: sidan saknar CORS och det finns inget öppet API.
 - **Prognosen** har en väderkolumn: snittmolnighet under dagens ordinarie öppettid (annars 09–15:30) ger ☀️ sol (under 30 %), ⛅ växlande eller ☁️ mulet (över 70 %). Symbolerna har U+FE0F, annars blir ☀ och ☁ svartvita bredvid färgade ⛅. Snö visas i hela cm och under 0,5 cm som ”–”.
@@ -67,7 +67,8 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - För varje kvart räknas solens höjd och riktning ut, med en förenklad NOAA-algoritm och refraktion.
   - En punkt räknas som solbelyst om solen står över horisontprofilen i den riktningen och sluttningen lutar mot solen.
   - Andelen solbelysta punkter vägs med klart väder (1 − molnighet). Snittet över fönstret räknas om till tid och visas i klartext: ”Sol ca 1 h 15 min” (avrundat till kvart) eller ”Ingen sol”. Visa inte procent: ”Skugga 0 %” och ”Sol till stängning” var svåra att förstå.
-  - En sammanfattning överst visar de soligaste nedfarterna, eller förklarar varför dagen är solfri: solen är under horisonten, skyms av fjällen eller döljs av moln. Den räknar bara öppna nedfarter (när backen är stängd: öppna enligt senaste rapporten). Knappen ”Visa för alla nedfarter” byter till alla, och valet sparas (`hs-sunall`). Finns ingen öppen nedfart räknas alla och knappen döljs. Knappen ”Soligast först” sorterar listan.
+  - **Klockslag** (`win`, `sunSpan`): perioder då minst halva nedfarten har sol och molnigheten är under 70 %. Avrundas till halvtimme (kvart om perioden annars blir tom). Två perioder skrivs ”kl. 10–11 och 13–13:30”, fler slås ihop till första–sista. Klockslaget kan saknas fast tiden finns (t.ex. sol på mindre än halva nedfarten).
+  - En sammanfattning överst visar de soligaste nedfarterna med klockslag, eller förklarar varför dagen är solfri: solen är under horisonten, skyms av fjällen eller döljs av moln. Den räknar bara öppna nedfarter (när backen är stängd: öppna enligt senaste rapporten). Knappen ”Visa för alla nedfarter” byter till alla, och valet sparas (`hs-sunall`). Finns ingen öppen nedfart räknas alla och knappen döljs. Knappen ”Soligast först” sorterar listan.
 
 ## Designbeslut
 

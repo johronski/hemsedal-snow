@@ -207,7 +207,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
   </div>
   <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--g)"></i>Mycket lätt</span><span><i class="dot" style="background:var(--b)"></i>Lätt</span><span><i class="dot" style="background:var(--r)"></i>Medel</span><span><i class="dot" style="background:var(--k)"></i>Svår</span><span><i class="dot" style="background:var(--o)"></i>Park/övrigt</span><span><i class="ring"></i>Lift</span></div>
   <p class="mut small note" id="statusnote">Status enligt SkiStar.</p>
-  <p class="mut small note" id="sunnote" hidden>Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
+  <p class="mut small note" id="sunnote" hidden>Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
 </div></section>
 
 <section class="band sec2"><div class="wrap cols2">
@@ -470,24 +470,26 @@ const lit=(p,s,step,u)=>{
 // Ger {slopes: {namn: {v, geo}}, anyUp, meanCloud}, där
 //  v   = procent av tiden i sol, vägt med molnigheten
 //  geo = procent av tiden i sol om det vore helt klart (för att förklara varför det blir solfritt)
+//  win = perioder [start, slut] när minst halva nedfarten har sol och molnigheten är under 70 %
 const sunWindow=(a,b)=>{
   if(!T||!T.slopes||b<=a)return null;
   const off=wall(new Date())-Date.now(); // väggtid → riktig tid
   const cloud={};                         // molnighet per timme (väggtid → procent)
   const hr=D.hourly;if(hr)hr.time.forEach((t,i)=>cloud[wallLocal(t)]=hr.cloud[i]);
   const steps=[];
-  for(let t=a+75e4;t<b;t+=9e5){const s=sunPos(t-off),c=cloud[t-t%H];steps.push({s,clear:c==null?null:1-c/100})}
+  for(let t=a+75e4;t<b;t+=9e5){const s=sunPos(t-off),c=cloud[t-t%H];steps.push({s,clear:c==null?null:1-c/100,t0:t-75e4,t1:Math.min(t+75e4,b)})}
   if(!steps.length)return null;
   const anyUp=steps.some(x=>x.s.el>0),known=steps.filter(x=>x.clear!=null);
   const meanCloud=known.length?1-known.reduce((a,x)=>a+x.clear,0)/known.length:null;
   const out={};
   for(const[n,pts]of Object.entries(T.slopes)){
-    let sum=0,geo=0;
+    let sum=0,geo=0;const win=[];
     for(const x of steps){
       const g=x.s.el>0?pts.reduce((a,p)=>a+lit(p,x.s,T.azStep,T.hUnit),0)/pts.length:0; // andel punkter i sol
       geo+=g;sum+=g*(x.clear??1);
+      if(g>=0.5&&(x.clear??1)>0.3){const w=win[win.length-1];if(w&&w[1]===x.t0)w[1]=x.t1;else win.push([x.t0,x.t1])}
     }
-    out[n]={v:Math.round(100*sum/steps.length),geo:Math.round(100*geo/steps.length)};
+    out[n]={v:Math.round(100*sum/steps.length),geo:Math.round(100*geo/steps.length),win};
   }
   return{slopes:out,anyUp,meanCloud}};
 
@@ -499,8 +501,16 @@ const sunTime=z=>{
   if(q<1)return 'under 15'+NB+'min';
   const h=Math.floor(q/4),m=q%4*15;
   return 'ca '+(h?h+NB+'h':'')+(h&&m?' ':'')+(m?m+NB+'min':'')};
+// Klockslag för solen: 'kl. 10–11' eller 'kl. 10–11 och 13–13:30'. Avrundat till halvtimme
+// (kvart om halvtimmen gör perioden tom). Fler än två perioder slås ihop till första–sista.
+const sunSpan=z=>{
+  let w=z&&z.win||[];if(!w.length)return '';
+  if(w.length>2)w=[[w[0][0],w[w.length-1][1]]];
+  const k=t=>hm(t).replace(/:00$/,'').replace(/^0/,'');
+  const rd=(t,u)=>Math.round(t/u)*u;
+  return 'kl. '+w.map(([a,b])=>{let x=rd(a,18e5),y=rd(b,18e5);if(y<=x){x=rd(a,9e5);y=rd(b,9e5)}return k(x)+'–'+k(y)}).join(' och ')};
 // Klass (färg) och text för solraden i listan
-const sunLevel=z=>{const t=sunTime(z);return !t?['none','Ingen sol']:[z.v>=60?'hi':z.v>=30?'mid':'','Sol '+t]};
+const sunLevel=z=>{const t=sunTime(z),k=t&&sunSpan(z);return !t?['none','Ingen sol']:[z.v>=60?'hi':z.v>=30?'mid':'','Sol '+t+(k?', '+k:'')]};
 
 // Väder per dag: snittmolnighet under dagens ordinarie öppettid (annars 09–15:30)
 const skyOf=date=>{
@@ -708,7 +718,7 @@ const updateSun=(S,now,td)=>{
   const head=S.cur&&S.cur.k!=='ev'?`Sol i backarna resten av dagen (till kl. ${hm(S.end)})`:`Sol i backarna ${label} (kl. ${hm(win[0])}–${hm(win[1])})`;
   const cloud=SUN.meanCloud==null?'':` Molnighet i snitt ${Math.round(SUN.meanCloud*100)}${NB}%.`;
   let txt;
-  if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(n)} (${sunTime(z)})`).join(', ')}.`;
+  if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(n)} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
   else{
     // Förklara varför det blir solfritt: solen är nere, skyms av fjällen eller döljs av moln
     const geo=Math.max(0,...open.map(x=>x[1].geo));
@@ -753,7 +763,7 @@ const renderLists=()=>{
 
   fill(sortOpen(pool.filter(s=>(levelFilter==='all'||s.d===levelFilter)&&match(s))),'sl','slopes','sl-more','nedfarter',s=>{
     const z=SUN.slopes&&SUN.slopes[s.n],lv=z&&sunLevel(z);
-    const sun=z&&lv[0]!=='none'?`<span class="sun ${lv[0]}"><span aria-hidden="true">☀ </span>${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''; // bara nedfarter som får sol
+    const sun=z?`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''; // nedfarter utan terrängdata får ingen rad
     return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${LEVEL[s.d]||'övrigt'}</span>${sun}</span>${tag(s.n)}</li>`});
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
     l=>`<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span></span>${tag(l.n)}</li>`);
