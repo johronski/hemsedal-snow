@@ -118,6 +118,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .fc td{padding:9px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
 .fc th:first-child,.fc td:first-child{text-align:left;padding-left:0}
 .fc td.snow{font-weight:700}
+.fc th:nth-child(2),.fc td.sky{text-align:center}.fc td.sky{font-size:20px;line-height:1}
 .fc td.snow.has{color:var(--b)}
 .fc th:last-child,.fc td:last-child{padding-right:0}
 .sverdict{font-size:17px;margin:0 0 8px}.sverdict b{font-weight:700}
@@ -202,7 +203,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
   <div>
     <h2>Prognos vid toppen</h2>
     <table class="fc">
-      <thead><tr><th scope="col">Dag</th><th scope="col">Snö</th><th scope="col">Max / min</th><th scope="col" id="fc-wh">Vind</th></tr></thead>
+      <thead><tr><th scope="col">Dag</th><th scope="col">Väder</th><th scope="col">Snö</th><th scope="col">Max / min</th><th scope="col" id="fc-wh">Vind</th></tr></thead>
       <tbody id="fc"></tbody>
     </table>
     <p class="mut small" id="fcnote">Vid toppen (1450&nbsp;m).</p>
@@ -287,6 +288,15 @@ const dm=w=>{const x=new Date(w);return x.getUTCDate()+' '+MON[x.getUTCMonth()]}
 const fd=w=>dm(w)+' '+new Date(w).getUTCFullYear();
 const rel=(w,now)=>{if(!Number.isFinite(w)||!w)return 'okänd tid';const d=(dayOf(now)-dayOf(w))/DAY;const x=new Date(w);
   return (d===0?'i dag':d===1?'i går':d>1&&d<7?WD[x.getUTCDay()]+' '+dm(w):d<0||x.getUTCFullYear()===new Date(now).getUTCFullYear()?dm(w):fd(w))+' kl. '+hm(w)};
+// Snö i hela cm; under en halv centimeter visas som streck
+const snowTxt=v=>num(v)<0.5?'–':Math.round(num(v))+NB+'cm';
+// Väder per dag: snittmolnighet under dagens ordinarie öppettid (annars 09–15:30)
+// U+FE0F ger färgemoji, så att alla tre symbolerna ser likadana ut
+const SKY=[['☀️','Sol'],['⛅','Växlande moln'],['☁️','Mulet']];
+const skyOf=date=>{const h=D&&D.hourly;if(!h||!h.time)return null;const day=wallLocal(date),s=sessions(day).find(x=>x.k==='day');
+  const a=s?s.a:day+9*H,b=s?s.b:day+15.5*H,v=[];
+  h.time.forEach((t,i)=>{const w=wallLocal(t);if(w>=a-H/2&&w<b&&h.cloud[i]!=null)v.push(num(h.cloud[i]))});
+  if(!v.length)return null;const m=v.reduce((x,y)=>x+y,0)/v.length;return SKY[m<30?0:m<=70?1:2]};
 const toMin=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
 const inRule=(r,d,wd)=>r.dates?r.dates.includes(d):(d>=r.from&&d<=r.to&&r.days.includes(wd));
 const sessions=day=>{const d=iso(day),wd=new Date(day).getUTCDay();if(!D||d<D.season.open||d>D.season.close)return[];
@@ -396,9 +406,10 @@ const render=()=>{
     $(ul).innerHTML=vis.map(item).join('')||`<li class="empty">${o&&!q?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`;
     $(btn).hidden=!cut;if(cut)$(btn).textContent=`Visa ${rest.length} stängda ${label}`};
   const cls=n=>isOpen(n)&&!CLOSED?'open':'';
-  const sc=n=>`<span class="st${isOpen(n)&&!CLOSED?' on':''}">${esc(stat(n))}</span>`;
+  // Med ”Bara öppna” är allt i listan öppet, så bara avvikelser (t.ex. ”Delvis öppen”) får en etikett
+  const sc=n=>o&&st(n)==='Open'?'':`<span class="st${isOpen(n)&&!CLOSED?' on':''}">${esc(stat(n))}</span>`;
   lim(sortOpen(pool.filter(s=>(f==='all'||s.d===f)&&m(s))),'sl','slopes','sl-more','nedfarter',
-    s=>{const z=SUN.slopes&&SUN.slopes[s.n],lv=z&&sunLevel(z);return `<li class="${cls(s.n)}"><i style="background:${C[s.d]||C.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${L[s.d]||'övrigt'}</span>${z?`<span class="sun ${lv[0]}"><span aria-hidden="true">${lv[0]==='none'?'':'☀ '}</span>${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''}</span>${sc(s.n)}</li>`});
+    s=>{const z=SUN.slopes&&SUN.slopes[s.n],lv=z&&sunLevel(z);return `<li class="${cls(s.n)}"><i style="background:${C[s.d]||C.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${L[s.d]||'övrigt'}</span>${z&&lv[0]!=='none'?`<span class="sun ${lv[0]}"><span aria-hidden="true">${lv[0]==='none'?'':'☀ '}</span>${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''}</span>${sc(s.n)}</li>`});
   lim(sortOpen(lifts.filter(l=>(!o||isOpen(l.n))&&m(l))),'li','lifts','li-more','liftar',
     l=>`<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)} <span class="mut small">· ${esc(l.t)}</span></span>${sc(l.n)}</li>`);
 };
@@ -445,7 +456,7 @@ const top=()=>{
   setT($('f-new'),`${num(k.new24)} / ${num(k.new72)}${NB}cm`);
   setT($('f-temp'),t0?`${deg(t0.tmax)} / ${deg(t0.tmin)}`:'–');
   setT($('f-wind'),hasW?`${num(t0.wind)}${NB}m/s`:'–');setT($('l-wind'),hasW?`Vind (byar ${num(t0.gust)})`:'Vind');
-  setT($('f-fc'),fc.length?`${dec(fsum)}${NB}cm`:'–');
+  setT($('f-fc'),fc.length?`${Math.round(fsum)}${NB}cm`:'–');
   const ter=num(k.terrain);
   setT($('intro'),`Mätt av SkiStar ${rel(upd,now)}.`+(ter&&ter!==sl?` I terrängen ${ter}${NB}cm.`:''));
   setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
@@ -471,8 +482,8 @@ const top=()=>{
   setT($('statusnote'),`Status enligt SkiStar ${rel(upd,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:''));
   // Prognos
   $('fc-wh').hidden=!hasW;
-  $('fc').innerHTML=fc.map(r=>{const x=new Date(wallLocal(r.date)),s=num(r.snow);return `<tr><td>${iso(td)===r.date?'I dag':WD[x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)}</td><td class="snow${s>=1?' has':''}">${dec(s)}${NB}cm</td><td>${deg(r.tmax)} / ${deg(r.tmin)}</td>`+(hasW?`<td>${num(r.wind)}${NB}m/s</td>`:'')+'</tr>'}).join('');
-  setT($('fcnote'),`Vid toppen (1450${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`+(hasW?'. Vind är dagens högsta medelvind':'')+(D.forecastFetched?`. Hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.'));
+  $('fc').innerHTML=fc.map(r=>{const x=new Date(wallLocal(r.date)),s=num(r.snow),sk=skyOf(r.date);return `<tr><td>${iso(td)===r.date?'I dag':WD[x.getUTCDay()]+' '+x.getUTCDate()+'/'+(x.getUTCMonth()+1)}</td><td class="sky">${sk?`<span aria-hidden="true" title="${sk[1]}">${sk[0]}</span><span class="sr">${sk[1]}</span>`:'–'}</td><td class="snow${s>=0.5?' has':''}">${snowTxt(s)}</td><td>${deg(r.tmax)} / ${deg(r.tmin)}</td>`+(hasW?`<td>${num(r.wind)}${NB}m/s</td>`:'')+'</tr>'}).join('');
+  setT($('fcnote'),`Vid toppen (1450${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`+(hasW?'. Vind är dagens högsta medelvind':'')+(D.hourly&&D.hourly.time?'. Väder är molnigheten under öppettiden: ☀️ sol (under 30 %), ⛅ växlande, ☁️ mulet (över 70 %)':'')+(D.forecastFetched?`. Hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.'));
   // Säsong
   $('sverdict').innerHTML=`<b>${ZONES[zi]}, ${sl}${NB}cm.</b> ${esc(tr)}`;
   seasonChart(hs,sl,td);
