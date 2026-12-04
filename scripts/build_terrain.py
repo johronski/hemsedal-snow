@@ -4,8 +4,8 @@
 Körs sällan (terrängen ändras inte), manuellt via workflowen build-terrain.yml.
 Källor:
   - Nedfarternas lägen: OpenStreetMap via Overpass (piste:type=downhill), © OpenStreetMap-bidragsgivare, ODbL.
-  - Höjder: Copernicus GLO-90 via Open-Meteos höjd-API.
-Bara standardbiblioteket.
+  - Höjder: Copernicus GLO-90 (öppen data på AWS), läses med rasterio.
+Kräver numpy och rasterio (installeras i workflowen). Det timvisa skriptet använder fortfarande bara standardbiblioteket.
 """
 import json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
@@ -16,13 +16,14 @@ UA = {"User-Agent": "hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)"}
 CENTER = (60.857, 8.475)          # ungefär mitt i skidområdet
 SEARCH_M = 7000                   # sökradie för nedfarter
 MARGIN_M = 10000                  # höjdmodell runt nedfarterna för horisonten
-GRID_M = 250                      # rutnät för horisonten
+DEM_URL = ("https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N60_00_E008_00_DEM/"
+           "Copernicus_DSM_COG_30_N60_00_E008_00_DEM.tif")
 SAMPLES = 6                       # punkter per nedfart
 AZ_STEP = 10                      # grader mellan horisontriktningar
 R_EARTH = 6371000.0
 
 # OSM-namn som skiljer sig från SkiStars. Fyll på utifrån loggen.
-ALIAS = {}
+ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen": "Sentrumssvingen"}
 
 
 def http(url, data=None, tries=4):
@@ -38,8 +39,8 @@ def http(url, data=None, tries=4):
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKC", s or "").lower()
-    s = s.replace("ø", "o").replace("æ", "ae").replace("å", "a")
+    s = (s or "").lower().replace("ø", "o").replace("æ", "ae").replace("å", "a")
+    s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
     return re.sub(r"[^a-z0-9]", "", s)
 
 
@@ -51,15 +52,24 @@ to_xy = lambda lat, lon: ((lon - LON0) * KX, (lat - LAT0) * KY)
 to_ll = lambda x, y: (LAT0 + y / KY, LON0 + x / KX)
 
 
-def elevations(points):
-    out = []
-    for i in range(0, len(points), 100):
-        chunk = points[i:i + 100]
-        q = urllib.parse.urlencode({"latitude": ",".join(f"{p[0]:.5f}" for p in chunk),
-                                    "longitude": ",".join(f"{p[1]:.5f}" for p in chunk)})
-        out += json.loads(http("https://api.open-meteo.com/v1/elevation?" + q))["elevation"]
-        time.sleep(0.4)
-    return out
+class Dem:
+    """Copernicus GLO-90-ruta som numpy-array, bilinjär interpolation i lat/lon."""
+    def __init__(self, url):
+        import numpy as np, rasterio
+        with rasterio.open(url) as ds:
+            self.a = ds.read(1).astype("float64")
+            self.inv = ~ds.transform
+        self.ny, self.nx = self.a.shape
+        print(f"Höjdmodell {self.nx}×{self.ny} pixlar, {self.a.min():.0f}–{self.a.max():.0f} m")
+
+    def __call__(self, lat, lon):
+        c, r = self.inv * (lon, lat)
+        c -= 0.5; r -= 0.5
+        if not (0 <= c < self.nx - 1 and 0 <= r < self.ny - 1):
+            return None
+        i, j = int(c), int(r); tx, ty = c - i, r - j
+        a = self.a
+        return float((a[j, i] * (1 - tx) + a[j, i + 1] * tx) * (1 - ty) + (a[j + 1, i] * (1 - tx) + a[j + 1, i + 1] * tx) * ty)
 
 
 def overpass():
@@ -110,7 +120,7 @@ def main():
 
     els = overpass()
     print(f"Overpass: {len(els)} element")
-    found, osm_names = {}, set()
+    found, osm_names, used = {}, set(), set()
     for el in els:
         t = el.get("tags", {})
         nm = t.get("piste:name") or t.get("name") or ""
@@ -120,10 +130,10 @@ def main():
         if not target:  # tillåt "Trolløypa" mot "Trolløypa (nedre)" osv.
             target = next((v for k, v in want.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)
         if target:
-            found.setdefault(target, []).extend(lines(el))
+            found.setdefault(target, []).extend(lines(el)); used.add(nm)
     print(f"Matchade {len(found)} av {len(names)} nedfarter")
     print("Saknas i OSM:", ", ".join(n for n in names if n not in found) or "inga")
-    print("OSM-namn utan match:", ", ".join(sorted(n for n in osm_names if n and not any(norm(n) == norm(f) for f in found))) or "inga")
+    print("OSM-namn utan match:", ", ".join(sorted(n for n in osm_names if n and n not in used)) or "inga")
 
     # punkter längs nedfarterna
     pts = {n: sample(p, SAMPLES) for n, p in found.items()}
@@ -132,38 +142,17 @@ def main():
     if not allxy:
         raise SystemExit("Inga punkter, avbryter")
 
-    # lutning och väderstreck: höjd i fem punkter (mitt + ±45 m) för varje punkt
-    D = 45.0
-    req, idx = [], []
-    for n, p in pts.items():
-        for (x, y) in p:
-            for dx, dy in ((0, 0), (D, 0), (-D, 0), (0, D), (0, -D)):
-                req.append(to_ll(x + dx, y + dy))
-    print(f"Hämtar {len(req)} höjder för lutning …")
-    zs = elevations(req)
+    dem = Dem(DEM_URL)
+    h = lambda x, y: dem(*to_ll(x, y))
+    D = 90.0  # halva baslinjen för lutning (en pixel)
 
-    # rutnät för horisonten
-    xs = [q[0] for q in allxy]; ys = [q[1] for q in allxy]
-    x0, x1 = min(xs) - MARGIN_M, max(xs) + MARGIN_M
-    y0, y1 = min(ys) - MARGIN_M, max(ys) + MARGIN_M
-    nx, ny = int((x1 - x0) / GRID_M) + 1, int((y1 - y0) / GRID_M) + 1
-    grid_ll = [to_ll(x0 + i * GRID_M, y0 + j * GRID_M) for j in range(ny) for i in range(nx)]
-    print(f"Hämtar höjdrutnät {nx}×{ny} = {len(grid_ll)} punkter …")
-    G = elevations(grid_ll)
-
-    def h(x, y):
-        fx, fy = (x - x0) / GRID_M, (y - y0) / GRID_M
-        if not (0 <= fx < nx - 1 and 0 <= fy < ny - 1):
-            return None
-        i, j = int(fx), int(fy); tx, ty = fx - i, fy - j
-        a = G[j * nx + i]; b = G[j * nx + i + 1]; c = G[(j + 1) * nx + i]; d = G[(j + 1) * nx + i + 1]
-        return (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty
-
-    out, k = {}, 0
+    out = {}
     for n, p in pts.items():
         rows = []
         for (x, y) in p:
-            z0, ze, zw, zn, zs_ = zs[k:k + 5]; k += 5
+            z0, ze, zw, zn, zs_ = (h(x + dx, y + dy) for dx, dy in ((0, 0), (D, 0), (-D, 0), (0, D), (0, -D)))
+            if None in (z0, ze, zw, zn, zs_):
+                continue
             gx, gy = (ze - zw) / (2 * D), (zn - zs_) / (2 * D)
             slope = math.degrees(math.atan(math.hypot(gx, gy)))
             aspect = (math.degrees(math.atan2(-gx, -gy)) + 360) % 360  # riktning nedför, 0 = norr
@@ -182,12 +171,14 @@ def main():
                 hor.append(round(best * 10))
             lat, lon = to_ll(x, y)
             rows.append({"lat": round(lat, 5), "lon": round(lon, 5), "z": round(z0), "s": round(slope, 1), "a": round(aspect), "h": hor})
+        if not rows:
+            continue
         out[n] = rows
         print(f"  {n}: {len(rows)} punkter, lutning {sum(r['s'] for r in rows) / len(rows):.0f}°, "
               f"riktning {', '.join(str(r['a']) for r in rows)}")
 
     doc = {"built": time.strftime("%Y-%m-%d"), "azStep": AZ_STEP, "hUnit": 0.1,
-           "source": "Lägen: © OpenStreetMap-bidragsgivare (ODbL). Höjd: Copernicus GLO-90 via Open-Meteo.",
+           "source": "Lägen: © OpenStreetMap-bidragsgivare (ODbL). Höjd: Copernicus GLO-90 (© DLR/Airbus, ESA).",
            "slopes": out, "missing": [n for n in names if n not in out]}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
