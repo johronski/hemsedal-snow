@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Bygger terrain.json: lutning, väderstreck och horisontprofil för punkter längs varje nedfart.
+"""Bygger terrain.json: lutning, väderstreck och horisontprofil för punkter längs varje nedfart,
+samt horisontprofil och färdriktning uppåt för stolliftarna.
 
 Körs sällan (terrängen ändras inte), manuellt via workflowen build-terrain.yml.
 Källor:
-  - Nedfarternas lägen: OpenStreetMap via Overpass (piste:type=downhill), © OpenStreetMap-bidragsgivare, ODbL.
+  - Nedfarternas och liftarnas lägen: OpenStreetMap via Overpass (piste:type=downhill, aerialway), © OpenStreetMap-bidragsgivare, ODbL.
   - Höjder: Copernicus GLO-90 (öppen data på AWS), läses med rasterio.
 Kräver numpy och rasterio (installeras i workflowen). Det timvisa skriptet använder fortfarande bara standardbiblioteket.
 """
@@ -24,6 +25,8 @@ R_EARTH = 6371000.0
 
 # OSM-namn som skiljer sig från SkiStars. Fyll på utifrån loggen.
 ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen": "Sentrumssvingen"}
+LIFT_TYPES = ("Stollift",)        # liftar som får sol (man sitter still och kan sola)
+LIFT_EYE = 8.0                    # ungefärlig höjd över marken i stolen, meter
 
 
 def http(url, data=None, tries=4):
@@ -76,7 +79,8 @@ def overpass():
     lat, lon = CENTER
     q = f"""[out:json][timeout:90];
 (way["piste:type"="downhill"](around:{SEARCH_M},{lat},{lon});
- relation["piste:type"="downhill"](around:{SEARCH_M},{lat},{lon}););
+ relation["piste:type"="downhill"](around:{SEARCH_M},{lat},{lon});
+ way["aerialway"](around:{SEARCH_M},{lat},{lon}););
 out tags geom;"""
     mirrors = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
                "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
@@ -114,12 +118,38 @@ def sample(polys, n):
     return pts
 
 
+def horizon(h, x, y, z0):
+    """Horisontprofil: för varje riktning den största höjdvinkeln till terrängen ut till MARGIN_M,
+    sett från höjden z0. Täta steg nära (60 m), sedan 4 % längre per steg. Tiondels grader."""
+    hor = []
+    for a in range(0, 360, AZ_STEP):
+        sa, ca = math.sin(math.radians(a)), math.cos(math.radians(a))
+        best, r = -90.0, 120.0
+        while r < MARGIN_M:
+            hz = h(x + sa * r, y + ca * r)
+            if hz is None:
+                break
+            dz = hz - z0 - r * r / (2 * R_EARTH) * 0.87  # jordkrökning med refraktion
+            best = max(best, math.degrees(math.atan2(dz, r)))
+            if r > 1000:
+                r *= 1.04
+            else:
+                r += 60
+        hor.append(round(best * 10))
+    return hor
+
+
 def main():
-    names = [s["n"] for s in json.load(open(DATA, encoding="utf-8"))["slopes"]]
+    data = json.load(open(DATA, encoding="utf-8"))
+    names = [s["n"] for s in data["slopes"]]
     want = {norm(ALIAS.get(n, n)): n for n in names}
+    lift_names = [l["n"] for l in data["lifts"] if l.get("t") in LIFT_TYPES]
+    want_lift = {norm(ALIAS.get(n, n)): n for n in lift_names}
 
     els = overpass()
     print(f"Overpass: {len(els)} element")
+    lift_els = [e for e in els if e.get("tags", {}).get("aerialway")]
+    els = [e for e in els if not e.get("tags", {}).get("aerialway")]
     found, osm_names, used = {}, set(), set()
     for el in els:
         t = el.get("tags", {})
@@ -157,23 +187,7 @@ def main():
             gx, gy = (ze - zw) / (2 * D), (zn - zs_) / (2 * D)
             slope = math.degrees(math.atan(math.hypot(gx, gy)))
             aspect = (math.degrees(math.atan2(-gx, -gy)) + 360) % 360  # riktning nedför, 0 = norr
-            # Horisontprofil: för varje riktning, den största höjdvinkeln till terrängen ut till
-            # MARGIN_M, sett från ögonhöjd (1,7 m). Täta steg nära (60 m), sedan 4 % längre per steg.
-            hor = []
-            for a in range(0, 360, AZ_STEP):
-                sa, ca = math.sin(math.radians(a)), math.cos(math.radians(a))
-                best, r = -90.0, 120.0
-                while r < MARGIN_M:
-                    hz = h(x + sa * r, y + ca * r)
-                    if hz is None:
-                        break
-                    dz = hz - (z0 + 1.7) - r * r / (2 * R_EARTH) * 0.87  # jordkrökning med refraktion
-                    best = max(best, math.degrees(math.atan2(dz, r)))
-                    if r > 1000:
-                        r *= 1.04
-                    else:
-                        r += 60
-                hor.append(round(best * 10))  # tiondels grader
+            hor = horizon(h, x, y, z0 + 1.7)  # från ögonhöjd
             lat, lon = to_ll(x, y)
             rows.append({"lat": round(lat, 5), "lon": round(lon, 5), "z": round(z0), "s": round(slope, 1), "a": round(aspect), "h": hor})
         if not rows:
@@ -182,13 +196,46 @@ def main():
         print(f"  {n}: {len(rows)} punkter, lutning {sum(r['s'] for r in rows) / len(rows):.0f}°, "
               f"riktning {', '.join(str(r['a']) for r in rows)}")
 
+    # Stolliftar: punkter längs linjen, horisont från stolens höjd och färdriktning uppåt
+    # (från dalstationen mot toppstationen, 0 = norr). Lutning och väderstreck spelar ingen roll.
+    lifts, lift_osm = {}, set()
+    for el in lift_els:
+        nm = el["tags"].get("name") or ""
+        lift_osm.add(f"{nm} ({el['tags'].get('aerialway')})")
+        key = norm(nm)
+        target = want_lift.get(key) or next((v for k, v in want_lift.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)
+        if not target or target in lifts:
+            continue
+        line = [(p["lat"], p["lon"]) for p in el.get("geometry", [])]
+        if len(line) < 2:
+            continue
+        a, b = to_xy(*line[0]), to_xy(*line[-1])
+        za, zb = h(*a), h(*b)
+        if za is None or zb is None:
+            continue
+        if za > zb:
+            a, b = b, a
+        up = (math.degrees(math.atan2(b[0] - a[0], b[1] - a[1])) + 360) % 360
+        rows = []
+        for (x, y) in sample([line], SAMPLES):
+            z0 = h(x, y)
+            if z0 is None:
+                continue
+            lat, lon = to_ll(x, y)
+            rows.append({"lat": round(lat, 5), "lon": round(lon, 5), "z": round(z0), "h": horizon(h, x, y, z0 + LIFT_EYE)})
+        if rows:
+            lifts[target] = {"up": round(up), "pts": rows}
+            print(f"  lift {target}: {len(rows)} punkter, uppåt {round(up)}°, {min(za, zb):.0f}–{max(za, zb):.0f} m")
+    print(f"Matchade {len(lifts)} av {len(lift_names)} stolliftar. Saknas:", ", ".join(n for n in lift_names if n not in lifts) or "inga")
+    print("OSM-liftar:", ", ".join(sorted(lift_osm)) or "inga")
+
     doc = {"built": time.strftime("%Y-%m-%d"), "azStep": AZ_STEP, "hUnit": 0.1,
            "source": "Lägen: © OpenStreetMap-bidragsgivare (ODbL). Höjd: Copernicus GLO-90 (© DLR/Airbus, ESA).",
-           "slopes": out, "missing": [n for n in names if n not in out]}
+           "slopes": out, "missing": [n for n in names if n not in out], "lifts": lifts}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-    print(f"Skrev terrain.json: {len(out)} nedfarter")
+    print(f"Skrev terrain.json: {len(out)} nedfarter, {len(lifts)} liftar")
 
 
 if __name__ == "__main__":
