@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hämtar snödjup och status från SkiStar (Hemsedal, Trysil), tanndalen.com/SLAO (Tänndalen) och
+"""Hämtar snödjup och status från SkiStar (Hemsedal, Trysil), tanndalen.com/SLAO (Tänndalen),
 klappen.se (Kläppen) och lescontamines.net (Les Contamines), samt prognos från Open-Meteo för alla fem, till data.json.
 
 Körs varje timme av workflowen update-data.yml. Bara standardbiblioteket.
@@ -19,10 +19,16 @@ import urllib.request
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
+
+def meteo_url(lat, lon, elev):
+    """Open-Meteo: femdagarsprognos per dag och molnighet per timme, i Oslo-tid. Sidan använder samma adress."""
+    return (f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&elevation={elev}"
+            "&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max"
+            "&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5")
+
+
 SKISTAR_URL = "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/"
-METEO_URL = ("https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.50&elevation=1450"
-             "&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max"
-             "&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5")
+METEO_URL = meteo_url("60.85", "8.50", "1450")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
 TZ = ZoneInfo("Europe/Oslo")
@@ -36,17 +42,10 @@ LAST_SEASON = [
     ("2026-04-29", 65), ("2026-04-30", 65), ("2026-05-01", 65), ("2026-05-02", 65), ("2026-05-03", 58),
 ]
 STATUSES = {"open", "closed", "on hold", "opening soon", "preparing", "partially open"}
-
-# Tänndalen (5 dec 2026). Liftlistan finns på ”Tänndalen today” (robots.txt tillåter sidan).
-# Snödjupet kommer från SLAO-flödet som tanndalen.com själv läser in på samma sida.
-TD_LIFTS_URL = "https://www.tanndalen.com/en/on-site/tdidag"
-TD_SLAO_URL = "https://velitftp.swedencentral.cloudapp.azure.com/ftp/shared/TanndalenSlaoFtp.json"
-TD_METEO_URL = METEO_URL.replace("latitude=60.85&longitude=8.50&elevation=1450",
-                                 "latitude=62.54&longitude=12.30&elevation=1000")
-# Liftsymbolernas namn på sidan → samma typnamn som för Hemsedal
-TD_TYPES = {"Fyrstol": "Stollift", "Sexstol": "Stollift"}
-# Statusikonerna (Font Awesome) → SkiStars statusord, som sidan redan översätter
-TD_ICONS = {"fa-check": "Open", "fa-times": "Closed", "fa-xmark": "Closed", "fa-pause": "On hold"}
+# Svårighetsgrad: färgen hos källan → g/b/r/k som sidan använder (o = park och övrigt)
+DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
+# Orterna utöver Hemsedal, var och en i en egen del av data.json
+ORTER = ("tanndalen", "trysil", "klappen", "contamines")
 
 
 def get(url, timeout=30):
@@ -110,9 +109,7 @@ def parse_skistar(page, known_names):
     known_names är alla liftar och nedfarter i data.json. Status hittas som en känd rad
     följd av en statusrad. Saknade värden blir None.
     """
-    p = Text()
-    p.feed(page)
-    lines = [html.unescape(x) for x in p.lines]
+    lines = [html.unescape(x) for x in text_lines(page)]
     text = "\n".join(lines)
 
     def num(pattern):
@@ -145,6 +142,75 @@ def parse_skistar(page, known_names):
             if re.search(r"updat|uppdat|\d{4}-\d{2}-\d{2}|\d{1,2}:\d{2}", line, re.I):
                 print("DEBUG", i, repr(line[:120]), file=sys.stderr)
     return out
+
+
+# ===== Gemensamt: historik och prognos =====
+
+def today():
+    """Dagens datum i Oslo-tid, '2026-12-05'."""
+    return dt.datetime.now(TZ).strftime("%Y-%m-%d")
+
+
+def add_history(d, day, row):
+    """Ett värde per dag i d['history'] (ersätter dagens om det finns), sorterat, högst 200 dagar."""
+    hist = [h for h in d.get("history", []) if h.get("date") != day]
+    hist.append({"date": day, **row})
+    d["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+
+
+def meteo_into(d, url, ok, label):
+    """Prognos och molnighet till d. Lägger till "open-meteo" i ok och svarar True om det gick."""
+    try:
+        raw = get(url)
+        d["forecast"] = parse_meteo(raw)
+        hourly = parse_meteo_hourly(raw)
+        if hourly:
+            d["hourly"] = hourly
+        d["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
+        ok.append("open-meteo")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"Prognosen för {label} misslyckades:", e, file=sys.stderr)
+        return False
+
+
+def parse_meteo(raw):
+    """Femdagarsprognos per dag: snöfall (cm), max/min-temperatur, högsta medelvind och byar (m/s)."""
+    d = json.loads(raw)["daily"]
+
+    def opt(key, i):
+        """Värde som får saknas (vinden): 0 om kolumnen eller värdet saknas."""
+        col = d.get(key) or []
+        return (col[i] if i < len(col) else None) or 0
+
+    rows = []
+    for i, day in enumerate(d["time"]):
+        rows.append({"date": day,
+                     "snow": round(d["snowfall_sum"][i] or 0, 1),
+                     "tmax": round(d["temperature_2m_max"][i]),
+                     "tmin": round(d["temperature_2m_min"][i]),
+                     "wind": round(opt("wind_speed_10m_max", i)),
+                     "gust": round(opt("wind_gusts_10m_max", i))})
+    return rows
+
+
+def parse_meteo_hourly(raw):
+    """Molnighet per timme (lokal tid), används för solberäkningen per nedfart."""
+    h = json.loads(raw).get("hourly") or {}
+    t, c = h.get("time") or [], h.get("cloud_cover") or []
+    return {"time": t, "cloud": [None if v is None else round(v) for v in c]} if t and c else None
+
+
+# ===== Tänndalen (5 dec 2026) =====
+# Liftlistan finns på ”Tänndalen today” (robots.txt tillåter sidan).
+# Snödjupet kommer från SLAO-flödet som tanndalen.com själv läser in på samma sida.
+TD_LIFTS_URL = "https://www.tanndalen.com/en/on-site/tdidag"
+TD_SLAO_URL = "https://velitftp.swedencentral.cloudapp.azure.com/ftp/shared/TanndalenSlaoFtp.json"
+TD_METEO_URL = meteo_url("62.54", "12.30", "1000")
+# Liftsymbolernas namn på sidan → samma typnamn som för Hemsedal
+TD_TYPES = {"Fyrstol": "Stollift", "Sexstol": "Stollift"}
+# Statusikonerna (Font Awesome) → SkiStars statusord, som sidan redan översätter
+TD_ICONS = {"fa-check": "Open", "fa-times": "Closed", "fa-xmark": "Closed", "fa-pause": "On hold"}
 
 
 def parse_tanndalen_lifts(page):
@@ -198,23 +264,11 @@ def update_tanndalen(data):
         if sn["slope"] is None or not sn["updated"]:
             raise ValueError("SLAO saknar snödjup")
         td.setdefault("snow", {}).update({k: v for k, v in sn.items() if v is not None})
-        day = sn["updated"][:10]
-        hist = [h for h in td.get("history", []) if h.get("date") != day]
-        hist.append({"date": day, "slope": sn["slope"], "terrain": sn["terrain"]})
-        td["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+        add_history(td, sn["updated"][:10], {"slope": sn["slope"], "terrain": sn["terrain"]})
         ok.append("slao")
     except Exception as e:  # noqa: BLE001
         print("Tänndalens snödjup (SLAO) misslyckades:", e, file=sys.stderr)
-    try:
-        raw = get(TD_METEO_URL)
-        td["forecast"] = parse_meteo(raw)
-        hourly = parse_meteo_hourly(raw)
-        if hourly:
-            td["hourly"] = hourly
-        td["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
-        ok.append("open-meteo")
-    except Exception as e:  # noqa: BLE001
-        print("Tänndalens prognos misslyckades:", e, file=sys.stderr)
+    meteo_into(td, TD_METEO_URL, ok, "Tänndalen")
     # Ändras bara när liftlistan börjar eller slutar fungera, så att det inte blir en commit i timmen.
     # Sidan räknar GitHubs senaste lyckade körning som en kontroll av Tänndalen bara när failing är falskt.
     td["failing"] = "tanndalen" not in ok
@@ -230,11 +284,9 @@ TR_PAGE = "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/w
 TR_LPV = "https://www.skistar.com/Lpv/{kind}?lang=en&area={area}"
 TR_AREAS = [("turistsenteret", "Turistsenteret"), ("hoyfjellssenteret", "Fageråsen"),
             ("skihytta", "Skihytta"), ("hogegga", "Høgegga")]
-TR_METEO_URL = METEO_URL.replace("latitude=60.85&longitude=8.50&elevation=1450",
-                                 "latitude=61.31&longitude=12.20&elevation=1100")
+TR_METEO_URL = meteo_url("61.31", "12.20", "1100")
 LPV_TYPES = {"Gondolas": "Gondol", "Chairlifts": "Stollift", "T-bars": "Ankarlift",
              "Button lifts": "Knapplift", "Conveyor belts": "Rullband"}
-LPV_DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
 
 
 def parse_lpv(page, area):
@@ -275,7 +327,7 @@ def parse_lpv(page, area):
                 lifts.append({"n": f"{code} {name}", "t": LPV_TYPES.get(head, head), "s": status, "note": note})
             else:
                 col = re.search(r'slope-icon--([a-z]+)(-park)?\b', icon.group(1))
-                d = "o" if (col and col.group(2)) else LPV_DIFF.get(col.group(1) if col else "", "o")
+                d = "o" if (col and col.group(2)) else DIFF.get(col.group(1) if col else "", "o")
                 # Nedfarter utan namn heter bara numret: skriv ”17 Turistsenteret” så att de går att skilja åt
                 n = f"{code} {area}" if name == code else f"{code} {name}"
                 slopes.append({"n": n, "d": d, "a": area, "s": status, "note": note})
@@ -334,10 +386,7 @@ def update_trysil(data):
         if "Turistsenteret" not in sn:
             raise ValueError(f"snödjup saknas ({sorted(sn)})")
         tr["snow"] = sn
-        day = (tr.get("updated") or dt.datetime.now(TZ).strftime("%Y-%m-%d"))[:10]
-        hist = [h for h in tr.get("history", []) if h.get("date") != day]
-        hist.append({"date": day, **{k: v["depth"] for k, v in sn.items()}})
-        tr["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+        add_history(tr, (tr.get("updated") or today())[:10], {k: v["depth"] for k, v in sn.items()})
         ok.append("skistar-snow")
     except Exception as e:  # noqa: BLE001
         print("Trysils snödjup misslyckades:", e, file=sys.stderr)
@@ -351,10 +400,16 @@ def update_trysil(data):
 # en rad per nedfart med ikon (check-green = öppen, cross-red = stängd), pistmarkering (färg + nummer/bokstav)
 # och namn. Snödjup (pist, terräng, nysnö) och antal öppna står på samma sida. Sidan anger ingen tid för statusen.
 KL_URL = "https://www.klappen.se/en/klappen-today/"
-KL_METEO_URL = METEO_URL.replace("latitude=60.85&longitude=8.50&elevation=1450",
-                                 "latitude=61.04&longitude=13.33&elevation=600")
+KL_METEO_URL = meteo_url("61.04", "13.33", "600")
 KL_ICONS = {"check-green": "Open", "cross-red": "Closed"}
-KL_DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
+# Kläppens lifttyper (sidan anger inte typ) enligt OSM:s aerialway 5 dec 2026: gondola, chair_lift, t-bar,
+# platter, rope_tow, magic_carpet. Beckasin och Falken heter 1/2 resp. gamla/nya i OSM, båda är t-bar.
+KL_TYPES = {"Gondol Sälen": "Gondol", "Gladan": "Stollift", "Beckasin Norr": "Ankarlift", "Beckasin Syd": "Ankarlift",
+            "Falken Norr": "Ankarlift", "Falken Syd": "Ankarlift", "Örnen": "Ankarlift", "Uven": "Ankarlift",
+            "Ärlan": "Ankarlift", "Lommen": "Knapplift", "Ripan Norr": "Knapplift", "Ripan Syd": "Knapplift",
+            "Sparven": "Knapplift", "Duvan": "Knapplift", "Ugglan": "Knapplift", "Höken": "Knapplift",
+            "Orren": "Knapplift", "Tjädern": "Knapplift", "Domherren Norr": "Replift", "Domherren Syd": "Replift",
+            "Rödhaken": "Rullband", "Blåmesen": "Rullband"}
 
 
 def parse_klappen(page):
@@ -371,8 +426,8 @@ def parse_klappen(page):
         seen.add((kind, name))
         if kind == "lift":
             lifts.append({"n": name, "s": status})
-        elif kind in KL_DIFF:
-            slopes.append({"n": f"{mark} {name}", "d": KL_DIFF[kind], "s": status})
+        elif kind in DIFF:
+            slopes.append({"n": f"{mark} {name}", "d": DIFF[kind], "s": status})
     L = [html.unescape(x) for x in text_lines(page)]
     text = "\n".join(L)
 
@@ -402,26 +457,13 @@ def update_klappen(data):
                 kl[k] = r[k]
         if r["snow"]["slope"] is not None:
             kl["snow"] = r["snow"]
-            day = dt.datetime.now(TZ).strftime("%Y-%m-%d")
-            hist = [h for h in kl.get("history", []) if h.get("date") != day]
-            hist.append({"date": day, "slope": r["snow"]["slope"], "terrain": r["snow"]["terrain"]})
-            kl["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+            add_history(kl, today(), {"slope": r["snow"]["slope"], "terrain": r["snow"]["terrain"]})
         ok.append("klappen")
     except Exception as e:  # noqa: BLE001
         print("Kläppen misslyckades:", e, file=sys.stderr)
     meteo_into(kl, KL_METEO_URL, ok, "Kläppen")
     kl["failing"] = "klappen" not in ok
     return ok
-
-
-# Kläppens lifttyper (sidan anger inte typ) enligt OSM:s aerialway 5 dec 2026: gondola, chair_lift, t-bar,
-# platter, rope_tow, magic_carpet. Beckasin och Falken heter 1/2 resp. gamla/nya i OSM, båda är t-bar.
-KL_TYPES = {"Gondol Sälen": "Gondol", "Gladan": "Stollift", "Beckasin Norr": "Ankarlift", "Beckasin Syd": "Ankarlift",
-            "Falken Norr": "Ankarlift", "Falken Syd": "Ankarlift", "Örnen": "Ankarlift", "Uven": "Ankarlift",
-            "Ärlan": "Ankarlift", "Lommen": "Knapplift", "Ripan Norr": "Knapplift", "Ripan Syd": "Knapplift",
-            "Sparven": "Knapplift", "Duvan": "Knapplift", "Ugglan": "Knapplift", "Höken": "Knapplift",
-            "Orren": "Knapplift", "Tjädern": "Knapplift", "Domherren Norr": "Replift", "Domherren Syd": "Replift",
-            "Rödhaken": "Rullband", "Blåmesen": "Rullband"}
 
 
 # ===== Les Contamines (5 dec 2026) =====
@@ -434,8 +476,7 @@ KL_TYPES = {"Gondol Sälen": "Gondol", "Gladan": "Stollift", "Beckasin Norr": "A
 # Village) och automatisk mätning med tid och nysnö 24 h vid Signal.
 CO_URL = "https://www.lescontamines.net/ouverture.html"
 CO_SNOW_URL = "https://www.lescontamines.net/meteo.html"
-CO_METEO_URL = METEO_URL.replace("latitude=60.85&longitude=8.50&elevation=1450",
-                                 "latitude=45.79&longitude=6.68&elevation=2000")
+CO_METEO_URL = meteo_url("45.79", "6.68", "2000")
 CO_ICONS = {"O": "Open", "F": "Closed", "P": "Closed", "H": "Closed"}
 CO_TYPES = {"TC": "Gondol", "TSD": "Stollift", "TS": "Stollift", "TK": "Släplift", "TLC": "Replift"}
 CO_DIFF = {"V": "g", "B": "b", "R": "r", "N": "k", "S": "o"}
@@ -533,56 +574,13 @@ def update_contamines(data):
             raise ValueError(f"snödjup vid Signal saknas ({sorted(sites)}, auto {auto})")
         snow = {"sites": sites, "new24": auto["new24"] if auto else None, "updated": auto["updated"] if auto else None}
         co["snow"] = snow
-        day = (snow["updated"] or dt.datetime.now(TZ).strftime("%Y-%m-%d"))[:10]
-        hist = [h for h in co.get("history", []) if h.get("date") != day]
-        hist.append({"date": day, **{k: v["depth"] for k, v in sites.items()}})
-        co["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+        add_history(co, (snow["updated"] or today())[:10], {k: v["depth"] for k, v in sites.items()})
         ok.append("contamines-snow")
     except Exception as e:  # noqa: BLE001
         print("Les Contamines (snödjup) misslyckades:", e, file=sys.stderr)
     meteo_into(co, CO_METEO_URL, ok, "Les Contamines")
     co["failing"] = "contamines" not in ok
     return ok
-
-
-def meteo_into(d, url, ok, label):
-    try:
-        raw = get(url)
-        d["forecast"] = parse_meteo(raw)
-        hourly = parse_meteo_hourly(raw)
-        if hourly:
-            d["hourly"] = hourly
-        d["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
-        ok.append("open-meteo")
-    except Exception as e:  # noqa: BLE001
-        print(f"Prognosen för {label} misslyckades:", e, file=sys.stderr)
-
-
-def parse_meteo(raw):
-    """Femdagarsprognos per dag: snöfall (cm), max/min-temperatur, högsta medelvind och byar (m/s)."""
-    d = json.loads(raw)["daily"]
-
-    def opt(key, i):
-        """Värde som får saknas (vinden): 0 om kolumnen eller värdet saknas."""
-        col = d.get(key) or []
-        return (col[i] if i < len(col) else None) or 0
-
-    rows = []
-    for i, day in enumerate(d["time"]):
-        rows.append({"date": day,
-                     "snow": round(d["snowfall_sum"][i] or 0, 1),
-                     "tmax": round(d["temperature_2m_max"][i]),
-                     "tmin": round(d["temperature_2m_min"][i]),
-                     "wind": round(opt("wind_speed_10m_max", i)),
-                     "gust": round(opt("wind_gusts_10m_max", i))})
-    return rows
-
-
-def parse_meteo_hourly(raw):
-    """Molnighet per timme (lokal tid), används för solberäkningen per nedfart."""
-    h = json.loads(raw).get("hourly") or {}
-    t, c = h.get("time") or [], h.get("cloud_cover") or []
-    return {"time": t, "cloud": [None if v is None else round(v) for v in c]} if t and c else None
 
 
 def main():
@@ -612,43 +610,28 @@ def main():
                 old[k] = v
         data["skistar"] = old
         ok.append("skistar")
-        # Ett värde per dag i historiken (SkiStars mätdatum), högst 200 dagar
-        day = sk["updated"][:10]
-        hist = [h for h in data.get("history", []) if h.get("date") != day]
-        hist.append({"date": day, "slope": sk["slope"], "terrain": sk["terrain"]})
-        data["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+        # Ett värde per dag i historiken (SkiStars mätdatum)
+        add_history(data, sk["updated"][:10], {"slope": sk["slope"], "terrain": sk["terrain"]})
     except Exception as e:  # noqa: BLE001 - logga och behåll gamla värden
         print("SkiStar misslyckades:", e, file=sys.stderr)
         skistar_failed = True
 
     # 2. Open-Meteo: prognos per dag och molnighet per timme
-    try:
-        raw = get(METEO_URL)
-        data["forecast"] = parse_meteo(raw)
-        hourly = parse_meteo_hourly(raw)
-        if hourly:
-            data["hourly"] = hourly
+    if meteo_into(data, METEO_URL, ok, "Hemsedal"):
         data["forecastSource"] = "Open-Meteo"
-        data["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
-        ok.append("open-meteo")
-    except Exception as e:  # noqa: BLE001
-        print("Open-Meteo misslyckades:", e, file=sys.stderr)
 
-    # 3. Tänndalen: liftar, snödjup och prognos i en egen del. Påverkar inte exit-koden.
-    td_ok = update_tanndalen(data)
-    # 4. Trysil och Kläppen på samma sätt, var för sig
-    tr_ok = update_trysil(data)
-    kl_ok = update_klappen(data)
-    # 5. Les Contamines (Frankrike, samma tid som Oslo)
-    co_ok = update_contamines(data)
+    # 3. Övriga orter, var och en i en egen del. Påverkar inte exit-koden.
+    #    oks[ort] = (källor som gick att läsa, källan som avgör om orten räknas som kontrollerad)
+    oks = {"tanndalen": (update_tanndalen(data), "tanndalen"), "trysil": (update_trysil(data), "skistar-lists"),
+           "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines")}
 
-    # 6. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
+    # 4. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
     stamp = ("fetched", "forecastFetched", "sourcesOk")
 
     def strip(d):
         out = {k: v for k, v in d.items() if k not in stamp}
-        for o in ("tanndalen", "trysil", "klappen", "contamines"):
+        for o in ORTER:
             if isinstance(out.get(o), dict):
                 out[o] = {k: v for k, v in out[o].items() if k not in stamp}
         return out
@@ -658,24 +641,16 @@ def main():
         return 2 if skistar_failed else 0
     data["fetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
     data["sourcesOk"] = ok
-    data["tanndalen"]["sourcesOk"] = td_ok
-    if "tanndalen" in td_ok:
-        data["tanndalen"]["fetched"] = data["fetched"]
-    data["trysil"]["sourcesOk"] = tr_ok
-    if "skistar-lists" in tr_ok:
-        data["trysil"]["fetched"] = data["fetched"]
-    data["klappen"]["sourcesOk"] = kl_ok
-    if "klappen" in kl_ok:
-        data["klappen"]["fetched"] = data["fetched"]
-    data["contamines"]["sourcesOk"] = co_ok
-    if "contamines" in co_ok:
-        data["contamines"]["fetched"] = data["fetched"]
+    for o, (o_ok, main_src) in oks.items():
+        data[o]["sourcesOk"] = o_ok
+        if main_src in o_ok:
+            data[o]["fetched"] = data["fetched"]
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)", "| Tänndalen:", ", ".join(td_ok) or "inget",
-          "| Trysil:", ", ".join(tr_ok) or "inget", "| Kläppen:", ", ".join(kl_ok) or "inget",
-          "| Les Contamines:", ", ".join(co_ok) or "inget")
+    names = {"tanndalen": "Tänndalen", "trysil": "Trysil", "klappen": "Kläppen", "contamines": "Les Contamines"}
+    print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)",
+          *(f"| {names[o]}: {', '.join(o_ok) or 'inget'}" for o, (o_ok, _) in oks.items()))
     return 2 if skistar_failed else 0
 
 
