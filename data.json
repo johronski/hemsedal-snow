@@ -578,12 +578,12 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-05T14:31+01:00",
+ "fetched": "2026-12-05T15:01+01:00",
  "sourcesOk": [
   "skistar",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-05T14:31+01:00",
+ "forecastFetched": "2026-12-05T15:01+01:00",
  "hourly": {
   "time": [
    "2026-12-05T00:00",
@@ -722,10 +722,10 @@
    65,
    87,
    94,
+   94,
    95,
-   97,
-   92,
-   88,
+   91,
+   86,
    90,
    54,
    73,
@@ -1234,14 +1234,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T14:31+01:00",
+  "forecastFetched": "2026-12-05T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T14:31+01:00"
+  "fetched": "2026-12-05T15:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2158,10 +2158,10 @@
     100,
     95,
     91,
-    100,
-    100,
-    100,
-    92,
+    89,
+    91,
+    95,
+    90,
     88,
     66,
     100,
@@ -2266,7 +2266,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T14:31+01:00",
+  "forecastFetched": "2026-12-05T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2274,7 +2274,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T14:31+01:00"
+  "fetched": "2026-12-05T15:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2794,9 +2794,9 @@
     55,
     33,
     2,
-    29,
+    28,
     93,
-    98,
+    97,
     100,
     100,
     100,
@@ -2902,12 +2902,12 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T14:31+01:00",
+  "forecastFetched": "2026-12-05T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T14:31+01:00"
+  "fetched": "2026-12-05T15:01+01:00"
  }
 }
