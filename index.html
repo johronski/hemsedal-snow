@@ -890,11 +890,14 @@ const renderTop=()=>{
   setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
   const cn=$('closednote');cn.hidden=!CLOSED;
   if(CLOSED)setT(cn,`Backen är stängd nu. ${O.full||O.st?'Listorna':'Liftlistan'} visar ${O.srcs} senaste rapport (${rel(Number.isFinite(lu)?lu:checked,now)}).`);
+  // Noten under listorna: statusens tid, senaste kontroll och ortens egna förklaringar
   const nter=T&&T.slopes?Object.keys(T.slopes).length:0;
-  setT($('statusnote'),(Number.isFinite(lu)||!O.st?`Status enligt ${O.src} ${rel(lu,now)}.`:`Status enligt ${O.src} (sidan anger ingen tid).`)+(checked?` Senast kontrollerat ${rel(checked,now)}.`:'')
-    +(O.st?(ORT==='trysil'?' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).':'')
-      +` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i OpenStreetMap, övriga saknar solrad.`:'')
-    +(O.full||O.st?'':` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i OpenStreetMap, övriga saknar solrad.`));
+  let note=Number.isFinite(lu)||!O.st?`Status enligt ${O.src} ${rel(lu,now)}.`:`Status enligt ${O.src} (sidan anger ingen tid).`;
+  if(checked)note+=` Senast kontrollerat ${rel(checked,now)}.`;
+  if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
+  if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i OpenStreetMap, övriga saknar solrad.`;
+  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i OpenStreetMap, övriga saknar solrad.`;
+  setT($('statusnote'),note);
 
   updateSun(S,now,td);
 
@@ -1043,15 +1046,20 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   };
 }
 
-// Tänndalen: RAW.tanndalen i samma form som Hemsedals data, så att renderTop och renderLists
-// fungerar som de är. Nedfarterna kommer från pistkartan (SLOPES_T) och har ingen status. Statusen per lift ('Open'/'Closed') läggs i skistar.status. Antalet öppna
-// liftar räknas i listan (sidans egen räknare utelämnar stormliftarna S1–S3).
+// Vyer: RAW.tanndalen eller RAW[ORT] i samma form som Hemsedals data, så att renderTop och renderLists
+// fungerar som de är.
+// Tänndalen: nedfarterna kommer från pistkartan (SLOPES_T) och har ingen status. Statusen per lift
+// ('Open'/'Closed') läggs i skistar.status. Antalet öppna liftar räknas i listan (sidans egen räknare
+// utelämnar stormliftarna S1–S3).
+// Det som är lika för alla orter utom Hemsedal. t är ortens del av data.json.
+const viewBase=t=>({season:O.season,lifts:(t.lifts||[]).map(l=>({n:l.n,t:l.t})),forecast:t.forecast||[],hourly:t.hourly,
+  forecastSource:'Open-Meteo',forecastFetched:t.forecastFetched,fetched:t.fetched,failing:!!t.failing});
+// Liftarnas status (l.s) läggs till i status
+const liftStatus=(lifts,status)=>{lifts.forEach(l=>{if(l.s)status[l.n]=l.s});return status};
+
 const viewT=r=>{
-  const t=r.tanndalen||{},sn=t.snow||{},lifts=t.lifts||[],status={};
-  lifts.forEach(l=>{if(l.s)status[l.n]=l.s});
-  return{season:O.season,lifts:lifts.map(l=>({n:l.n,t:l.t})),slopes:SLOPES_T,history:t.history||[],
-    forecast:t.forecast||[],hourly:t.hourly,forecastSource:'Open-Meteo',forecastFetched:t.forecastFetched,
-    fetched:t.fetched,failing:!!t.failing,liftsUpdated:t.liftsUpdated,
+  const t=r.tanndalen||{},sn=t.snow||{},lifts=t.lifts||[],status=liftStatus(lifts,{});
+  return{...viewBase(t),slopes:SLOPES_T,history:t.history||[],liftsUpdated:t.liftsUpdated,
     skistar:{slope:sn.slope,terrain:sn.terrain,new24:sn.new24,updated:sn.updated,status,
       liftsOpen:lifts.filter(l=>l.s==='Open').length,liftsTotal:lifts.length,slopesOpen:sn.slopesOpen,slopesTotal:t.slopesTotal}}};
 
@@ -1060,8 +1068,7 @@ const viewT=r=>{
 // Turistsenteret och Fageråsen (slope, slope2), trend och nivå räknas på Turistsenteret. Les Contamines
 // har snödjup per mätställe (se nedan).
 const viewS=r=>{
-  const t=r[ORT]||{},lifts=t.lifts||[],slopes=t.slopes||[],status={...(t.status||{})},sn=t.snow||{};
-  lifts.forEach(l=>{if(l.s)status[l.n]=l.s});
+  const t=r[ORT]||{},lifts=t.lifts||[],slopes=t.slopes||[],status=liftStatus(lifts,{...(t.status||{})}),sn=t.snow||{};
   const op=n=>status[n]==='Open'||status[n]==='Partially open';
   let snow,hist=t.history||[],pre='';
   if(ORT==='trysil'){
@@ -1079,16 +1086,17 @@ const viewS=r=>{
     const sites=['Village','Étape','Ruelle','Signal','Aiguille'].filter(x=>st[x]).map(x=>`${x} ${num(st[x].depth)}${NB}cm`);
     pre=(sites.length?sites.join(', ')+'. ':'')+'Nysnö vid Signal. ';
   }else snow={slope:sn.slope,terrain:sn.terrain,new24:sn.new24};
-  return{season:O.season,lifts:lifts.map(l=>({n:l.n,t:l.t})),slopes:slopes.map(x=>({n:x.n,d:x.d})),history:hist,
-    forecast:t.forecast||[],hourly:t.hourly,forecastSource:'Open-Meteo',forecastFetched:t.forecastFetched,
-    fetched:t.fetched,failing:!!t.failing,liftsUpdated:t.updated,notes:t.notes,snowPre:pre,
+  return{...viewBase(t),slopes:slopes.map(x=>({n:x.n,d:x.d})),history:hist,liftsUpdated:t.updated,notes:t.notes,snowPre:pre,
     skistar:{...snow,updated:ORT==='contamines'?sn.updated:t.updated,status,liftsOpen:lifts.filter(l=>op(l.n)).length,liftsTotal:lifts.length,
       slopesOpen:slopes.filter(x=>op(x.n)).length,slopesTotal:slopes.length}}};
 
 // Fasta texter som skiljer sig för de andra orterna. Originalet sparas och läggs tillbaka för Hemsedal,
 // så att Hemsedal-vyn blir exakt som förut.
 const ORIG=new Map();
-const alt=(el,prop,v)=>{if(!el)return;const k=[el,prop];for(const[x]of ORIG)if(x[0]===el&&x[1]===prop){el[prop]=v;return}ORIG.set(k,el[prop]);el[prop]=v};
+const alt=(el,prop,v)=>{
+  if(!el)return;
+  if(![...ORIG.keys()].some(([e,p])=>e===el&&p===prop))ORIG.set([el,prop],el[prop]); // bara första gången
+  el[prop]=v};
 const setOrt=o=>{
   ORT=ORTS[o]?o:'hemsedal';O=ORTS[ORT];
   document.documentElement.dataset.ort=ORT;

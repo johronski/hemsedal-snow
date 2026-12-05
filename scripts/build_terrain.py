@@ -89,6 +89,16 @@ def http(url, data=None, tries=4):
     raise RuntimeError("gav upp: " + url[:120])
 
 
+def osm_name(t):
+    """Nedfartens eller liftens namn i OSM-taggarna t (piste:name går före name), annars ''."""
+    return t.get("piste:name") or t.get("name") or ""
+
+
+def prefix_match(want, key):
+    """Värdet i want vars nyckel börjar som key eller tvärtom, minst 5 tecken (”trolloypa” mot ”trolloypanedre”)."""
+    return next((v for k, v in want.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)
+
+
 def norm(s):
     s = (s or "").lower().replace("ø", "o").replace("æ", "ae").replace("å", "a")
     s = "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c))
@@ -106,7 +116,7 @@ to_ll = lambda x, y: (LAT0 + y / KY, LON0 + x / KX)
 class Dem:
     """Copernicus GLO-90-ruta som numpy-array, bilinjär interpolation i lat/lon."""
     def __init__(self, url):
-        import numpy as np, rasterio
+        import rasterio  # kräver numpy
         with rasterio.open(url) as ds:
             self.a = ds.read(1).astype("float64")
             self.inv = ~ds.transform
@@ -211,7 +221,7 @@ def osm_names_list(els, diff):
     info, unnamed = {}, 0
     for el in els:
         t = el.get("tags", {})
-        nm = t.get("piste:name") or t.get("name") or (f"Nr {t['piste:ref']}" if t.get("piste:ref") else "") or (f"Nr {t['ref']}" if t.get("ref") else "")
+        nm = osm_name(t) or (f"Nr {t['piste:ref']}" if t.get("piste:ref") else "") or (f"Nr {t['ref']}" if t.get("ref") else "")
         if not nm:
             unnamed += 1
             continue
@@ -262,10 +272,10 @@ def match_list(els, lift_els, names, osm_names):
        mitt i backen men räknas till Turistsenteret). Namnträffar måste däremot ligga i rätt område. Allt loggas."""
     areas = CFG.get("areas")
     acen = {}
+    # Liftens nummer står i ref eller först i namnet (”H1 Høgekspressen”)
+    code = lambda e: (e["tags"].get("ref") or (e["tags"].get("name") or "").split(" ")[0]).strip()
     if areas:
         for area, letter in areas.items():
-            # Liftens nummer står i ref eller först i namnet (”H1 Høgekspressen”)
-            code = lambda e: (e["tags"].get("ref") or (e["tags"].get("name") or "").split(" ")[0]).strip()
             pts = [centroid(e) for e in lift_els if re.fullmatch(letter + r"R?\d+", code(e))]
             pts = [p for p in pts if p]
             if pts:
@@ -281,7 +291,7 @@ def match_list(els, lift_els, names, osm_names):
     by_name, by_ref = {}, {}
     for el in els:
         t = el.get("tags", {})
-        nm = t.get("piste:name") or t.get("name") or ""
+        nm = osm_name(t)
         osm_names.add(nm)
         if nm:
             by_name.setdefault(norm(nm), []).append(el)
@@ -320,7 +330,7 @@ def match_list(els, lift_els, names, osm_names):
             for e in hit:
                 found.setdefault(n, []).extend(lines(e))
                 t = e.get("tags", {})
-                used.add(t.get("piste:name") or t.get("name") or f"ref {t.get('piste:ref') or t.get('ref')}")
+                used.add(osm_name(t) or f"ref {t.get('piste:ref') or t.get('ref')}")
     print("Matchning per nedfart:")
     for n in names:
         print(f"  {n}: {how.get(n, 'SAKNAS')}")
@@ -351,12 +361,9 @@ def match_plain(els, slopes, osm_names):
     alias = CFG.get("alias", {})
     by_name = {}
     for el in els:
-        t = el.get("tags", {})
-        nm = t.get("piste:name") or t.get("name") or ""
+        nm = osm_name(el.get("tags", {}))
         c = centroid(el)
-        if not nm or not c:
-            continue
-        if not in_contamines(c):
+        if not nm or not c or not in_contamines(c):
             continue
         osm_names.add(nm)
         by_name.setdefault(norm_fr(nm), []).append(el)
@@ -375,7 +382,7 @@ def match_plain(els, slopes, osm_names):
             continue
         for e in ok:
             found.setdefault(n, []).extend(lines(e))
-            used.add(e["tags"].get("piste:name") or e["tags"].get("name"))
+            used.add(osm_name(e["tags"]))
         print(f"  {n}: namn ({len(ok)} OSM-vägar)")
     return found, used
 
@@ -424,13 +431,12 @@ def main():
     elif CFG["names"] == "plain":
         found, used = match_plain(els, data[ORT]["slopes"], osm_names)
     for el in (els if CFG["names"] not in ("list", "plain") else []):
-        t = el.get("tags", {})
-        nm = t.get("piste:name") or t.get("name") or ""
+        nm = osm_name(el.get("tags", {}))
         osm_names.add(nm)
         key = norm(nm)
         target = want.get(key)
         if not target and CFG["names"] == "data":  # tillåt "Trolløypa" mot "Trolløypa (nedre)" osv.
-            target = next((v for k, v in want.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)
+            target = prefix_match(want, key)
         if target:
             found.setdefault(target, []).extend(lines(el)); used.add(nm)
     print(f"Matchade {len(found)} av {len(names)} nedfarter")
@@ -478,7 +484,7 @@ def main():
         nm = re.sub(r"^[A-Z]{1,2}\d*\s+", "", el["tags"].get("name") or "")  # ”F2 Toppekspressen” → ”Toppekspressen”
         lift_osm.add(f"{el['tags'].get('ref', '')} {nm} ({el['tags'].get('aerialway')})".strip())
         key = norm(nm)
-        target = want_lift.get(key) or next((v for k, v in want_lift.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)
+        target = want_lift.get(key) or prefix_match(want_lift, key)
         if not target or target in lifts:
             continue
         line = [(p["lat"], p["lon"]) for p in el.get("geometry", [])]
