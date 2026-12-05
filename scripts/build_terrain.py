@@ -12,19 +12,31 @@ import json, math, os, re, sys, time, unicodedata, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
-OUT = os.path.join(ROOT, "terrain.json")
 UA = {"User-Agent": "hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)"}
-CENTER = (60.857, 8.475)          # ungefär mitt i skidområdet
-SEARCH_M = 7000                   # sökradie för nedfarter
+DEM_BASE = "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t}_DEM/Copernicus_DSM_COG_30_{t}_DEM.tif"
+# Inställningar per ort. Välj med argumentet (standard hemsedal).
+#   names: "data" = nedfarternas namn från data.json (SkiStar); "osm" = alla namngivna OSM-nedfarter (Tänndalen saknar namnlista)
+ORTS = {
+    "hemsedal": {"center": (60.857, 8.475), "search": 7000, "tile": "N60_00_E008_00",
+                 "out": "terrain.json", "names": "data"},
+    "tanndalen": {"center": (62.545, 12.305), "search": 6000, "tile": "N62_00_E012_00",
+                  "out": "terrain-tanndalen.json", "names": "osm"},
+}
+ORT = sys.argv[1] if len(sys.argv) > 1 else "hemsedal"
+CFG = ORTS[ORT]
+OUT = os.path.join(ROOT, CFG["out"])
+CENTER = CFG["center"]            # ungefär mitt i skidområdet
+SEARCH_M = CFG["search"]          # sökradie för nedfarter
 MARGIN_M = 10000                  # höjdmodell runt nedfarterna för horisonten
-DEM_URL = ("https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_N60_00_E008_00_DEM/"
-           "Copernicus_DSM_COG_30_N60_00_E008_00_DEM.tif")
+DEM_URL = DEM_BASE.format(t=CFG["tile"])
 SAMPLES = 6                       # punkter per nedfart
 AZ_STEP = 10                      # grader mellan horisontriktningar
 R_EARTH = 6371000.0
 
 # OSM-namn som skiljer sig från SkiStars. Fyll på utifrån loggen.
-ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen": "Sentrumssvingen"}
+ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen": "Sentrumssvingen",
+         "TP Express": "Tännporten Express"}
+DIFF = {"novice": "g", "easy": "g", "intermediate": "b", "advanced": "r", "expert": "k", "freeride": "k", "extreme": "k"}
 LIFT_TYPES = ("Stollift",)        # liftar som får sol (man sitter still och kan sola)
 LIFT_EYE = 8.0                    # ungefärlig höjd över marken i stolen, meter
 
@@ -139,17 +151,63 @@ def horizon(h, x, y, z0):
     return hor
 
 
+def osm_names_list(els, diff):
+    """Alla namngivna nedfarter i OSM (namn eller ref), med svårighet, längd och läge i loggen."""
+    info, unnamed = {}, 0
+    for el in els:
+        t = el.get("tags", {})
+        nm = t.get("piste:name") or t.get("name") or (f"Nr {t['piste:ref']}" if t.get("piste:ref") else "") or (f"Nr {t['ref']}" if t.get("ref") else "")
+        if not nm:
+            unnamed += 1
+            continue
+        length = 0.0; lat = lon = 0.0; k = 0
+        for poly in lines(el):
+            xy = [to_xy(*p) for p in poly]
+            length += sum(math.dist(a, b) for a, b in zip(xy, xy[1:]))
+            for p in poly:
+                lat += p[0]; lon += p[1]; k += 1
+        r = info.setdefault(nm, {"len": 0.0, "lat": 0.0, "lon": 0.0, "k": 0, "d": set(), "ref": set(), "area": set()})
+        r["len"] += length; r["lat"] += lat; r["lon"] += lon; r["k"] += k
+        if t.get("piste:difficulty"):
+            r["d"].add(t["piste:difficulty"])
+        for key in ("ref", "piste:ref"):
+            if t.get(key):
+                r["ref"].add(t[key])
+        if el["type"] == "way" and el.get("geometry") and el["geometry"][0]["lat"] == el["geometry"][-1]["lat"] and el["geometry"][0]["lon"] == el["geometry"][-1]["lon"]:
+            r["area"].add("yta")
+    print("OSM-nedfarter (namn | ref | svårighet | längd | läge):")
+    for nm in sorted(info):
+        r = info[nm]
+        d = sorted(r["d"])
+        diff[nm] = DIFF.get(d[0], "") if len(d) == 1 else ""
+        print(f"  {nm} | {','.join(sorted(r['ref'])) or '-'} | {','.join(d) or '-'} | {r['len']:.0f} m | "
+              f"{r['lat'] / max(r['k'], 1):.4f},{r['lon'] / max(r['k'], 1):.4f}{' | ' + ','.join(r['area']) if r['area'] else ''}")
+    cnt = {}
+    for v in diff.values():
+        cnt[v or "?"] = cnt.get(v or "?", 0) + 1
+    print("Svårighet i OSM (g/b/r/k/?):", cnt)
+    return sorted(info), unnamed
+
+
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
-    names = [s["n"] for s in data["slopes"]]
-    want = {norm(ALIAS.get(n, n)): n for n in names}
-    lift_names = [l["n"] for l in data["lifts"] if l.get("t") in LIFT_TYPES]
-    want_lift = {norm(ALIAS.get(n, n)): n for n in lift_names}
+    src = data if ORT == "hemsedal" else data[ORT]
+    lift_names = [l["n"] for l in src["lifts"] if l.get("t") in LIFT_TYPES]
+    # Tänndalen: "L2 TP Express" -> "TP Express" -> alias "Tännporten Express"
+    bare = lambda n: re.sub(r"^[LRS]\d+\.?\s+", "", n) if ORT != "hemsedal" else n
+    want_lift = {norm(ALIAS.get(bare(n), bare(n))): n for n in lift_names}
 
     els = overpass()
     print(f"Overpass: {len(els)} element")
     lift_els = [e for e in els if e.get("tags", {}).get("aerialway")]
     els = [e for e in els if not e.get("tags", {}).get("aerialway")]
+    diff = {}
+    if CFG["names"] == "data":
+        names = [s["n"] for s in data["slopes"]]
+    else:
+        names, unnamed = osm_names_list(els, diff)
+        print(f"OSM: {len(names)} namngivna nedfarter, {unnamed} namnlösa vägar (räknas inte)")
+    want = {norm(ALIAS.get(n, n)): n for n in names}
     found, osm_names, used = {}, set(), set()
     for el in els:
         t = el.get("tags", {})
@@ -232,10 +290,12 @@ def main():
     doc = {"built": time.strftime("%Y-%m-%d"), "azStep": AZ_STEP, "hUnit": 0.1,
            "source": "Lägen: © OpenStreetMap-bidragsgivare (ODbL). Höjd: Copernicus GLO-90 (© DLR/Airbus, ESA).",
            "slopes": out, "missing": [n for n in names if n not in out], "lifts": lifts}
+    if diff:
+        doc["diff"] = {n: diff[n] for n in out if diff.get(n)}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
-    print(f"Skrev terrain.json: {len(out)} nedfarter, {len(lifts)} liftar")
+    print(f"Skrev {CFG['out']}: {len(out)} nedfarter, {len(lifts)} liftar")
 
 
 if __name__ == "__main__":

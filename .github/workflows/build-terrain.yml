@@ -1,7 +1,13 @@
 name: Bygg terrängdata
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      ort:
+        description: "Ort (hemsedal eller tanndalen)"
+        default: hemsedal
+        type: choice
+        options: [hemsedal, tanndalen]
 
 permissions:
   contents: write
@@ -22,13 +28,13 @@ jobs:
       - name: Installera numpy och rasterio
         run: pip install numpy rasterio
       - name: Hämta nedfarter och höjdmodell
-        run: python scripts/build_terrain.py
-      - name: Committa terrain.json
+        run: python scripts/build_terrain.py "${{ inputs.ort }}"
+      - name: Committa terrängfilen
         run: |
-          git add terrain.json
+          git add terrain.json terrain-tanndalen.json 2>/dev/null || git add terrain.json
           if git diff --cached --quiet; then echo "Ingen ändring."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Bygg terrängdata"
+          git commit -m "Bygg terrängdata (${{ inputs.ort }})"
           git pull --rebase
           git push
