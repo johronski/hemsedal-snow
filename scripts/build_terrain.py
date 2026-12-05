@@ -234,7 +234,7 @@ def centroid(el):
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
 
 
-REF_OK = {("trysil", "Fun Ride")}
+REF_OK = {("trysil", "Fun Ride"), ("trysil", "Self timer")}  # Self timer (ref 60): kartans 60 vid tidtagningen
 AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil), fylls i main()
 
 
