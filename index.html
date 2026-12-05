@@ -159,9 +159,29 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .btn:hover{filter:brightness(1.08)}
 footer ul{list-style:none;padding:0;margin:.4em 0}
 footer li a{display:inline-block;padding:10px 0;min-height:44px}
+
+/* Ortväljaren allra överst och Tänndalens enklare vy (5 dec 2026).
+   html[data-ort] sätts av skriptet. Element som bara gäller Tänndalen har klassen t-only;
+   Hemsedals egna delar döljs med selektorer, så att Hemsedal-vyns DOM inte ändras. */
+.ortbar{display:flex;justify-content:center;padding:6px max(5vw,16px);background:var(--bg)}
+.seg2{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--off-bg)}
+.seg2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
+.seg2 a[aria-current=page]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+html:not([data-ort=tanndalen]) .t-only{display:none!important}
+html[data-ort=tanndalen] :is(section:not(.t-only):has(.mapcard),footer:not(.t-only),.cols>div:has(#slopes),.cols2>div:has(#schart),.legend,#chips){display:none!important}
+html[data-ort=tanndalen] .cols,html[data-ort=tanndalen] .cols2{grid-template-columns:minmax(0,1fr)}
+html[data-ort=tanndalen] #lifts{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
+html[data-ort=tanndalen] .fc{max-width:640px}
+html[data-ort=tanndalen] #lists h2{display:none} /* bara liftar: rubriken "Liftar (N av M öppna)" räcker */
+html[data-ort=tanndalen] #lists h3{font-size:clamp(22px,3.4vw,30px);margin:0 0 .4em}
 </style>
 </head>
 <body>
+
+<nav class="ortbar" id="ort" aria-label="Välj ort"><div class="seg2">
+  <a href="?ort=hemsedal" data-o="hemsedal" aria-current="page">Hemsedal</a>
+  <a href="?ort=tanndalen" data-o="tanndalen">Tänndalen</a>
+</div></nav>
 
 <p class="fetchbar" id="fetchbar" hidden></p>
 
@@ -260,6 +280,25 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
   </div>
 </div></section>
 
+<section class="band t-only" style="padding-bottom:0"><div class="wrap">
+  <div class="mapcard">
+    <div><h2 style="margin-bottom:.2em">Pistkarta och webbkameror</h2><p class="mut">Hos Tänndalen: kartan visar var liftar och nedfarter ligger, och kamerorna visar hur det ser ut just nu.</p></div>
+    <div class="btns"><a class="btn" href="https://www.tanndalen.com/paa-plats/kartor/" target="_blank" rel="noopener">Pistkarta ↗</a>
+    <a class="btn" href="https://www.tanndalen.com/paa-plats/webbkamera/" target="_blank" rel="noopener">Webbkameror ↗</a></div>
+  </div>
+</div></section>
+
+<footer class="band t-only"><div class="wrap">
+  <h2>Källor</h2>
+  <p class="mut">Sidan hämtar ny data från Tänndalen och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är Tänndalens planerade tider för allmänheten och kan ändras. I slutet av säsongen håller bara delar av området öppet.</p>
+  <ul>
+    <li><a href="https://www.tanndalen.com/paa-plats/liftstatus/">Tänndalen: liftstatus</a> <span class="mut">(officiell status per lift)</span></li>
+    <li><a href="https://www.tanndalen.com/paa-plats/oeppettider/">Tänndalen: öppettider</a></li>
+    <li><a href="https://www.slao.se/">SLAO</a> <span class="mut">(snödjup och öppna nedfarter, via Tänndalens snörapport)</span></li>
+    <li><a href="https://open-meteo.com/">Open-Meteo</a> <span class="mut">(prognos, CC BY 4.0)</span></li>
+  </ul>
+</div></footer>
+
 <footer class="band"><div class="wrap">
   <h2>Källor</h2>
   <p class="mut">Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras.</p>
@@ -274,7 +313,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 
 <script type="application/json" id="fallback">{"names":["Trolløypa","Valleløypa 1","Panoramaløypa","Turistløypa","Veslestølløypa","Fjellsvingen","Fjelløypa","Solløypa","Fjellvegen","Transporten","Valleløypa 2","Hagaløypa","Holdeløypa","Omveien","Bekkeløypa","Tjernløypa","Hjemveien","Rådyrstien","Totteskogen Inn","Valles Snarvei","Fyriløypa","Hemsedalløypa","Midtløypa","Veslebreidalen","Lialøypa","Dortheløypa","Hallinghovdløypa","Superbreidalen","Alpinstien","Sentrumsløypa","Sentrumsvingen","Kamelpukkelen","Roniløypa","Røggeløypa","Skarløypa","Tindenløypa","SkiStar Snow Park Red","Bergaløypa","Hamarløypa","Utsikten","Hjallerløypa","Tottenløypa","Såhaugløypa","Kuleløypa","SkiStar Fun Ride","SkiStar Snow Park Blue","Ski Cross Arena","Hollvin Express","Lodge Express","Roniheisen","Tindenheisen","Skarsnuten","Hamarheisen","Totten 2","Valle 1","Valle 2","Fjellreven","Fjellugla","Olaheisen","Fjellheisen 1","Fjellheisen 2","Ulven","Elgen","Totteskogheisen","Jerven","Gaupa","Lille-Olav","Fjellnest 1","Fjellnest 2"],"slopes":[{"n":"Trolløypa","d":"g"},{"n":"Valleløypa 1","d":"g"},{"n":"Panoramaløypa","d":"g"},{"n":"Turistløypa","d":"g"},{"n":"Veslestølløypa","d":"g"},{"n":"Fjellsvingen","d":"g"},{"n":"Fjelløypa","d":"g"},{"n":"Solløypa","d":"g"},{"n":"Fjellvegen","d":"g"},{"n":"Transporten","d":"g"},{"n":"Valleløypa 2","d":"g"},{"n":"Hagaløypa","d":"g"},{"n":"Holdeløypa","d":"g"},{"n":"Omveien","d":"g"},{"n":"Bekkeløypa","d":"g"},{"n":"Tjernløypa","d":"g"},{"n":"Hjemveien","d":"g"},{"n":"Rådyrstien","d":"g"},{"n":"Totteskogen Inn","d":"g"},{"n":"Valles Snarvei","d":"g"},{"n":"Fyriløypa","d":"g"},{"n":"Hemsedalløypa","d":"b"},{"n":"Midtløypa","d":"b"},{"n":"Veslebreidalen","d":"b"},{"n":"Lialøypa","d":"b"},{"n":"Dortheløypa","d":"b"},{"n":"Hallinghovdløypa","d":"b"},{"n":"Superbreidalen","d":"b"},{"n":"Alpinstien","d":"b"},{"n":"Sentrumsløypa","d":"b"},{"n":"Sentrumsvingen","d":"b"},{"n":"Kamelpukkelen","d":"r"},{"n":"Roniløypa","d":"r"},{"n":"Røggeløypa","d":"r"},{"n":"Skarløypa","d":"r"},{"n":"Tindenløypa","d":"r"},{"n":"SkiStar Snow Park Red","d":"r"},{"n":"Bergaløypa","d":"r"},{"n":"Hamarløypa","d":"r"},{"n":"Utsikten","d":"r"},{"n":"Hjallerløypa","d":"k"},{"n":"Tottenløypa","d":"k"},{"n":"Såhaugløypa","d":"k"},{"n":"Kuleløypa","d":"k"},{"n":"SkiStar Fun Ride","d":"o"},{"n":"SkiStar Snow Park Blue","d":"o"},{"n":"Ski Cross Arena","d":"o"}],"lifts":[{"n":"Hollvin Express","t":"Stollift"},{"n":"Lodge Express","t":"Stollift"},{"n":"Roniheisen","t":"Stollift"},{"n":"Tindenheisen","t":"Stollift"},{"n":"Skarsnuten","t":"Stollift"},{"n":"Hamarheisen","t":"Ankarlift"},{"n":"Totten 2","t":"Ankarlift"},{"n":"Valle 1","t":"Knapplift"},{"n":"Valle 2","t":"Knapplift"},{"n":"Fjellreven","t":"Knapplift"},{"n":"Fjellugla","t":"Knapplift"},{"n":"Olaheisen","t":"Knapplift"},{"n":"Fjellheisen 1","t":"Knapplift"},{"n":"Fjellheisen 2","t":"Knapplift"},{"n":"Ulven","t":"Knapplift"},{"n":"Elgen","t":"Knapplift"},{"n":"Totteskogheisen","t":"Knapplift"},{"n":"Jerven","t":"Rullband"},{"n":"Gaupa","t":"Rullband"},{"n":"Lille-Olav","t":"Rullband"},{"n":"Fjellnest 1","t":"Rullband"},{"n":"Fjellnest 2","t":"Rullband"}],"season":{"open":"2026-12-04","close":"2027-05-02"},"skistar":{"updated":"2026-12-05 09:44","terrain":12,"slope":12,"new24":0,"new72":0,"liftsOpen":5,"liftsTotal":22,"slopesOpen":11,"slopesTotal":47,"status":{"Trolløypa":"Open","Valleløypa 1":"Open","Panoramaløypa":"Closed","Turistløypa":"Partially open","Veslestølløypa":"Open","Fjellsvingen":"Open","Fjelløypa":"Closed","Solløypa":"Closed","Fjellvegen":"Closed","Transporten":"Closed","Valleløypa 2":"Open","Hagaløypa":"Closed","Holdeløypa":"Closed","Omveien":"Closed","Bekkeløypa":"Open","Tjernløypa":"Closed","Hjemveien":"Closed","Rådyrstien":"Closed","Totteskogen Inn":"Closed","Valles Snarvei":"Open","Fyriløypa":"Closed","Hemsedalløypa":"Open","Midtløypa":"Closed","Veslebreidalen":"Closed","Lialøypa":"Closed","Dortheløypa":"Closed","Hallinghovdløypa":"Open","Superbreidalen":"Closed","Alpinstien":"Closed","Sentrumsløypa":"Closed","Sentrumsvingen":"Closed","Kamelpukkelen":"Closed","Roniløypa":"Closed","Røggeløypa":"Closed","Skarløypa":"Closed","Tindenløypa":"Closed","SkiStar Snow Park Red":"Closed","Bergaløypa":"Closed","Hamarløypa":"Closed","Utsikten":"Closed","Hjallerløypa":"Closed","Tottenløypa":"Closed","Såhaugløypa":"Closed","Kuleløypa":"Closed","SkiStar Fun Ride":"Closed","SkiStar Snow Park Blue":"Partially open","Ski Cross Arena":"Closed","Hollvin Express":"Closed","Lodge Express":"Open","Roniheisen":"Closed","Tindenheisen":"Closed","Skarsnuten":"Closed","Hamarheisen":"Closed","Totten 2":"Closed","Valle 1":"Open","Valle 2":"Open","Fjellreven":"Closed","Fjellugla":"Closed","Olaheisen":"Closed","Fjellheisen 1":"Closed","Fjellheisen 2":"Open","Ulven":"Closed","Elgen":"Closed","Totteskogheisen":"Closed","Jerven":"Closed","Gaupa":"Closed","Lille-Olav":"Open","Fjellnest 1":"Closed","Fjellnest 2":"Closed"}},"forecast":[{"date":"2026-12-05","snow":0.1,"tmax":1,"tmin":-5,"wind":10,"gust":16},{"date":"2026-12-06","snow":0,"tmax":-3,"tmin":-4,"wind":11,"gust":18},{"date":"2026-12-07","snow":0,"tmax":-2,"tmin":-6,"wind":11,"gust":23},{"date":"2026-12-08","snow":0.1,"tmax":-6,"tmin":-10,"wind":7,"gust":19},{"date":"2026-12-09","snow":2.9,"tmax":-6,"tmin":-10,"wind":2,"gust":6}],"forecastSource":"Open-Meteo","lastSeason":[{"date":"2025-12-22","slope":84},{"date":"2025-12-24","slope":84},{"date":"2025-12-25","slope":84},{"date":"2025-12-26","slope":84},{"date":"2025-12-29","slope":84},{"date":"2025-12-30","slope":84},{"date":"2025-12-31","slope":84},{"date":"2026-01-01","slope":84},{"date":"2026-01-11","slope":86},{"date":"2026-01-30","slope":68},{"date":"2026-02-18","slope":92},{"date":"2026-04-13","slope":80},{"date":"2026-04-26","slope":70},{"date":"2026-04-27","slope":70},{"date":"2026-04-28","slope":65},{"date":"2026-04-29","slope":65},{"date":"2026-04-30","slope":65},{"date":"2026-05-01","slope":65},{"date":"2026-05-02","slope":65},{"date":"2026-05-03","slope":58}],"history":[{"date":"2026-11-30","slope":12,"terrain":12},{"date":"2026-12-04","slope":12,"terrain":12},{"date":"2026-12-05","slope":12,"terrain":12}],"fetched":"2026-12-05T11:01+01:00","sourcesOk":["skistar","open-meteo"],"forecastFetched":"2026-12-05T11:01+01:00","hourly":{"time":["2026-12-05T00:00","2026-12-05T01:00","2026-12-05T02:00","2026-12-05T03:00","2026-12-05T04:00","2026-12-05T05:00","2026-12-05T06:00","2026-12-05T07:00","2026-12-05T08:00","2026-12-05T09:00","2026-12-05T10:00","2026-12-05T11:00","2026-12-05T12:00","2026-12-05T13:00","2026-12-05T14:00","2026-12-05T15:00","2026-12-05T16:00","2026-12-05T17:00","2026-12-05T18:00","2026-12-05T19:00","2026-12-05T20:00","2026-12-05T21:00","2026-12-05T22:00","2026-12-05T23:00","2026-12-06T00:00","2026-12-06T01:00","2026-12-06T02:00","2026-12-06T03:00","2026-12-06T04:00","2026-12-06T05:00","2026-12-06T06:00","2026-12-06T07:00","2026-12-06T08:00","2026-12-06T09:00","2026-12-06T10:00","2026-12-06T11:00","2026-12-06T12:00","2026-12-06T13:00","2026-12-06T14:00","2026-12-06T15:00","2026-12-06T16:00","2026-12-06T17:00","2026-12-06T18:00","2026-12-06T19:00","2026-12-06T20:00","2026-12-06T21:00","2026-12-06T22:00","2026-12-06T23:00","2026-12-07T00:00","2026-12-07T01:00","2026-12-07T02:00","2026-12-07T03:00","2026-12-07T04:00","2026-12-07T05:00","2026-12-07T06:00","2026-12-07T07:00","2026-12-07T08:00","2026-12-07T09:00","2026-12-07T10:00","2026-12-07T11:00","2026-12-07T12:00","2026-12-07T13:00","2026-12-07T14:00","2026-12-07T15:00","2026-12-07T16:00","2026-12-07T17:00","2026-12-07T18:00","2026-12-07T19:00","2026-12-07T20:00","2026-12-07T21:00","2026-12-07T22:00","2026-12-07T23:00","2026-12-08T00:00","2026-12-08T01:00","2026-12-08T02:00","2026-12-08T03:00","2026-12-08T04:00","2026-12-08T05:00","2026-12-08T06:00","2026-12-08T07:00","2026-12-08T08:00","2026-12-08T09:00","2026-12-08T10:00","2026-12-08T11:00","2026-12-08T12:00","2026-12-08T13:00","2026-12-08T14:00","2026-12-08T15:00","2026-12-08T16:00","2026-12-08T17:00","2026-12-08T18:00","2026-12-08T19:00","2026-12-08T20:00","2026-12-08T21:00","2026-12-08T22:00","2026-12-08T23:00","2026-12-09T00:00","2026-12-09T01:00","2026-12-09T02:00","2026-12-09T03:00","2026-12-09T04:00","2026-12-09T05:00","2026-12-09T06:00","2026-12-09T07:00","2026-12-09T08:00","2026-12-09T09:00","2026-12-09T10:00","2026-12-09T11:00","2026-12-09T12:00","2026-12-09T13:00","2026-12-09T14:00","2026-12-09T15:00","2026-12-09T16:00","2026-12-09T17:00","2026-12-09T18:00","2026-12-09T19:00","2026-12-09T20:00","2026-12-09T21:00","2026-12-09T22:00","2026-12-09T23:00"],"cloud":[98,82,15,39,32,20,21,29,59,86,57,93,93,98,99,99,96,92,86,53,71,58,10,10,13,18,19,22,22,27,32,45,55,62,52,40,54,52,31,49,52,73,98,96,98,99,93,96,100,100,100,100,100,100,65,65,46,35,41,45,45,52,49,26,12,20,44,49,49,33,50,65,75,77,67,66,62,60,69,78,74,65,97,82,94,96,96,98,99,99,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100]}}</script>
 <script>
-/* Hemsedal-sidan: allt skript i en fil.
+/* Hemsedal-sidan: allt skript i en fil. Visar Hemsedal eller Tänndalen (ortväljaren överst).
 
    Avsnitt:
     1. Inställningar: öppettider, adresser och texter
@@ -289,7 +328,9 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
    10. Listorna över liftar och nedfarter (renderLists)
    11. Hämta data och håll sidan uppdaterad
 
-   Flödet: data.json (eller reservdatan i sidan) läses in i D. all() ritar om allt:
+   Flödet: data.json (eller reservdatan i sidan) läses in i RAW. all() gör D av den för
+   vald ort (ORT, inställningar i O): för Hemsedal är D samma som RAW, för Tänndalen byggs
+   en vy med samma form av RAW.tanndalen (viewT). Sedan ritas allt:
    renderTop() först, eftersom den räknar ut läget (CLOSED) och solen (SUN) som
    renderLists() sedan använder. */
 {
@@ -313,6 +354,23 @@ const HOURS={
   red:['2026-12-25','2026-12-26','2026-12-31','2027-01-01','2027-03-25','2027-03-26','2027-03-28','2027-03-29']
 };
 
+// Öppettider 2026/27 för allmänheten enligt tanndalen.com (Tänndalen → Öppettider → Lift).
+// Samma form som HOURS, plus två tillägg i base: days (bara de veckodagarna) och none (stängt).
+// Förhandssäsongen: bara helger 7/11–13/12, sedan stängt för allmänheten till 19/12.
+// Kvällsåkning i Hamra: tis och fre v. 52–53, tis v. 1, fre v. 6–12 och tis v. 7–9.
+// Morgonåkning (bara L12 Vigelliften) torsdagar v. 52–13. Säsongen slutar 3/5 (bara Vigelliften).
+const HOURS_T={
+  base:[{to:'2026-12-13',a:'09:00',b:'15:00',days:[0,6]},{to:'2026-12-18',none:true},
+        {to:'2027-02-07',a:'09:00',b:'15:00'},{to:'2099-12-31',a:'09:00',b:'16:00'}],
+  rules:[
+    {kind:'day',dates:['2026-12-24'],a:'09:00',b:'14:00'},
+    {kind:'early',days:[4],from:'2026-12-24',to:'2027-04-01',a:'07:30',b:'09:00'},
+    {kind:'ev',dates:['2026-12-22','2026-12-25','2026-12-29','2027-01-01','2027-01-05',
+      '2027-02-12','2027-02-16','2027-02-19','2027-02-23','2027-02-26','2027-03-02',
+      '2027-03-05','2027-03-12','2027-03-19','2027-03-26'],a:'19:00',b:'21:00'}],
+  red:[]
+};
+
 const STALE_H=3;      // under öppettid: varna om senaste kontroll mot SkiStar är äldre än så (timmar)
 const REFRESH_MIN=10; // hämta data.json så här ofta (minuter)
 const GH_MIN=15;      // fråga GitHubs API högst så här ofta per enhet (minuter)
@@ -324,6 +382,14 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Samma prognos som skriptet hämtar, men direkt från sidan (Open-Meteo tillåter CORS).
 const METEO='https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.50&elevation=1450&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5';
+
+// Orterna. src: vems status det är, srcs: genitiv, snow: vem som mäter snödjupet, sun: sol per nedfart
+// och säsongsgraf (bara Hemsedal). Tänndalens säsong ligger här, Hemsedals i data.json.
+const ORTS={
+  hemsedal:{name:'Hemsedal',src:'SkiStar',srcs:'SkiStars',snow:'SkiStar',url:SKISTAR,hoursUrl:HOURS_URL,hours:HOURS,elev:'1450',meteo:METEO,sun:true},
+  tanndalen:{name:'Tänndalen',src:'Tänndalen',srcs:'Tänndalens',snow:'Tänndalen (SLAO)',url:'https://www.tanndalen.com/paa-plats/liftstatus/',
+    hoursUrl:'https://www.tanndalen.com/paa-plats/oeppettider/',hours:HOURS_T,season:{open:'2026-11-07',close:'2027-05-03'},elev:'ca 1000',
+    meteo:METEO.replace('latitude=60.85&longitude=8.50&elevation=1450','latitude=62.54&longitude=12.30&elevation=1000'),sun:false}};
 
 // Svårighetsgrad: g = grön, b = blå, r = röd, k = svart, o = park och övrigt
 const COLOR={g:'var(--g)',b:'var(--b)',r:'var(--r)',k:'var(--k)',o:'var(--o)'};
@@ -346,15 +412,17 @@ const SKY=[['☀️','Sol'],['⛅','Växlande moln'],['☁️','Mulet']];
 
 // ===== 2. Tillstånd =====
 
-let D=null;          // data.json, eller reservdatan som ligger inbakad i sidan
+let RAW=null;        // data.json, eller reservdatan som ligger inbakad i sidan
+let D=null;          // det som visas: RAW för Hemsedal, viewT(RAW) för Tänndalen
+let ORT='hemsedal',O=ORTS.hemsedal; // vald ort, se setOrt()
 let T=null;          // terrain.json: lutning, väderstreck och horisont per nedfart (för solen)
-let LIVE=null;       // färsk prognos direkt från Open-Meteo, ersätter den i D
+const LIVE={};       // färsk prognos per ort direkt från Open-Meteo, ersätter den i D
 let SUN={};          // senaste solberäkning, se updateSun()
 let CD=null;         // nedräkningens mål {t, label}, eller null
 let CLOSED=false;    // backen är stängd just nu
 let ghRun=null;      // tidpunkt för senaste lyckade workflow-körning enligt GitHub
 let ghAt=0;          // när vi senast frågade GitHub (sparas i localStorage)
-let liveAt=0;        // när vi senast frågade Open-Meteo
+const liveAt={};     // när vi senast frågade Open-Meteo, per ort
 let lastLoad=0;      // när vi senast hämtade data.json
 let lastLive='';     // senaste text till skärmläsarnas aria-live-zon
 // Listornas filter. Svårighetsgrad och "Bara öppna" sparas i localStorage.
@@ -424,13 +492,13 @@ const inRule=(r,d,wd)=>r.dates?r.dates.includes(d):(d>=r.from&&d<=r.to&&r.days.i
 const sessions=day=>{
   const d=iso(day),wd=new Date(day).getUTCDay();
   if(!D||d<D.season.open||d>D.season.close)return[];
-  const base=HOURS.base.find(x=>d<=x.to);
-  let a=base.a,b=base.b;const out=[];
-  HOURS.rules.filter(r=>inRule(r,d,wd)).forEach(r=>{
-    if(r.kind==='day'){a=r.a||a;b=r.b||b}   // ändrad ordinarie tid
+  const base=O.hours.base.find(x=>d<=x.to);
+  let a=base.a,b=base.b,has=!base.none&&(!base.days||base.days.includes(wd));const out=[];
+  O.hours.rules.filter(r=>inRule(r,d,wd)).forEach(r=>{
+    if(r.kind==='day'){a=r.a||a;b=r.b||b;if(r.a&&r.b)has=true}   // ändrad ordinarie tid
     else out.push({k:r.kind,a:r.a,b:r.b}); // eget pass
   });
-  out.push({k:'day',a,b});
+  if(has)out.push({k:'day',a,b});
   return out.map(s=>({k:s.k,a:day+toMin(s.a)*6e4,b:day+toMin(s.b)*6e4})).sort((x,y)=>x.a-y.a)};
 
 // Läget vid tiden now:
@@ -443,7 +511,7 @@ const state=now=>{
   if(cur){end=cur.b;let n;while((n=today.find(s=>s.a===end)))end=n.b}
   for(let i=0;i<=200&&!next;i++)next=sessions(t+i*DAY).find(s=>s.a>now)||null;
   for(let i=0;i<=14&&!last;i++){const p=sessions(t-i*DAY).filter(s=>s.b<=now);if(p.length)last=p[p.length-1]}
-  return{today,cur,end,next,last,red:HOURS.red.includes(iso(t))}};
+  return{today,cur,end,next,last,red:O.hours.red.includes(iso(t))}};
 
 // ===== 6. Nedräkningen =====
 // Tickar varje sekund. Rutorna byggs om bara när antalet ändras (dygn försvinner), annars byts bara siffrorna.
@@ -496,7 +564,7 @@ const lit=(p,s,step,u)=>{
 //  geo = procent av tiden i sol om det vore helt klart (för att förklara varför det blir solfritt)
 //  win = perioder [start, slut] när minst halva nedfarten har sol och molnigheten är under 70 %
 const sunWindow=(a,b)=>{
-  if(!T||!T.slopes||b<=a)return null;
+  if(!O.sun||!T||!T.slopes||b<=a)return null;
   const off=wall(new Date())-Date.now(); // väggtid → riktig tid
   const cloud={};                         // molnighet per timme (väggtid → procent)
   const hr=D.hourly;if(hr)hr.time.forEach((t,i)=>cloud[wallLocal(t)]=hr.cloud[i]);
@@ -639,8 +707,9 @@ const renderTop=()=>{
   const now=wall(new Date()),k=D.skistar,sl=num(k.slope);
   const lo=num(k.liftsOpen),lt=num(k.liftsTotal)||D.lifts.length,so=num(k.slopesOpen),stt=num(k.slopesTotal)||D.slopes.length;
   const op=wallLocal(D.season.open),cl=wallLocal(D.season.close),td=dayOf(now),upd=wallLocal(k.updated);
+  const lu=O.sun?upd:wallLocal(D.liftsUpdated); // statusens tid: SkiStars rapport, eller Tänndalens liftlista
   setT($('badge'),td<op?`Säsongen öppnar ${fd(op)}`:td>cl?'Säsongen är slut':`Säsong till ${fd(cl)}`);
-  setT($('h1'),`Hemsedal: ${sl}${NB}cm snö`);
+  setT($('h1'),`${O.name}: ${sl}${NB}cm snö`);
 
   // --- Öppet eller stängt ---
   const S=state(now),pill=$('pill');
@@ -668,23 +737,25 @@ const renderTop=()=>{
   if(lv!==lastLive){lastLive=lv;$('live').textContent=lv}
   // Dagens öppettider
   const ht=S.today.length?'I dag '+S.today.map(s=>KIND_TXT[s.k]+hm(s.a)+'–'+hm(s.b)).join(', '):(td>=op&&td<=cl?'Inga öppettider i dag':'');
-  $('hours').innerHTML=esc(ht)+(S.red?` · helgdag, tiderna kan avvika (<a href="${HOURS_URL}">SkiStar</a>)`:'');
+  $('hours').innerHTML=esc(ht)+(S.red?` · helgdag, tiderna kan avvika (<a href="${O.hoursUrl}">${O.src}</a>)`:'');
 
   // --- Varning för gammal data ---
   // Räknas från senaste lyckade kontroll mot SkiStar (data.json eller GitHubs körning), inte från SkiStars mättid.
-  const checked=Math.max(wallInstant(D.fetched)||0,wallInstant(ghRun)||0);
+  // Tänndalen: en lyckad körning räknas bara när Tänndalens liftlista inte fallerar (failing).
+  const checked=Math.max(wallInstant(D.fetched)||0,D.failing?0:wallInstant(ghRun)||0);
   let stale=null;
-  if(S.cur&&now-checked>STALE_H*H)
-    stale=`Senaste kontroll mot SkiStar var ${rel(checked,now)}.`;
+  if(!O.sun&&!checked)stale=null; // Tänndalen utan data ännu (gammal reservdata): ingen varning
+  else if(S.cur&&now-checked>STALE_H*H)
+    stale=`Senaste kontroll mot ${O.src} var ${rel(checked,now)}.`;
   else if(!S.cur&&S.last&&now-S.last.b<20*H&&checked<S.last.b-90*6e4)
-    stale=`Senaste kontroll mot SkiStar var ${rel(checked,now)}, före stängningen ${rel(S.last.b,now)}.`;
-  else if(S.cur&&S.cur.k==='day'&&now-S.cur.a>2*H&&dayOf(upd)<td)
-    stale=`SkiStar har inte uppdaterat sin rapport i dag (senast ${rel(upd,now)}).`;
+    stale=`Senaste kontroll mot ${O.src} var ${rel(checked,now)}, före stängningen ${rel(S.last.b,now)}.`;
+  else if(S.cur&&S.cur.k==='day'&&now-S.cur.a>2*H&&dayOf(lu)<td)
+    stale=O.sun?`SkiStar har inte uppdaterat sin rapport i dag (senast ${rel(upd,now)}).`:`${O.src} har inte uppdaterat liftstatus i dag (senast ${rel(lu,now)}).`;
   // Notis överst: senaste hämtning (data.json eller GitHubs körning)
   const fb=$('fetchbar');fb.hidden=!checked;
   if(checked)setT(fb,`Senast hämtat ${rel(checked,now)}`);
   const w=$('warn');w.hidden=!stale;
-  if(stale)w.innerHTML=`<b aria-hidden="true">⚠</b><span>Kan vara inaktuellt. ${esc(stale)} <a href="${SKISTAR}">Se SkiStar</a></span>`;
+  if(stale)w.innerHTML=`<b aria-hidden="true">⚠</b><span>Kan vara inaktuellt. ${esc(stale)} <a href="${O.url}">Se ${O.src}</a></span>`;
 
   // --- Faktarutorna ---
   const fc=D.forecast||[],t0=fc.find(r=>r.date===iso(td))||fc[0],hasW=t0&&t0.wind!=null;
@@ -692,7 +763,7 @@ const renderTop=()=>{
   setT($('f-lifts'),`${lo} / ${lt}`);setT($('f-slopes'),`${so} / ${stt}`);
   setT($('l-lifts'),CLOSED?'Liftar, senaste rapport':'Öppna liftar');
   setT($('l-slopes'),CLOSED?'Nedfarter, senaste rapport':'Öppna nedfarter');
-  setT($('f-new'),`${num(k.new24)} / ${num(k.new72)}${NB}cm`);
+  setT($('f-new'),O.sun?`${num(k.new24)} / ${num(k.new72)}${NB}cm`:`${num(k.new24)}${NB}cm`);
   setT($('f-temp'),t0?`${deg(t0.tmax)} / ${deg(t0.tmin)}`:'–');
   setT($('f-wind'),hasW?`${num(t0.wind)}${NB}m/s`:'–');
   setT($('l-wind'),hasW?`Vind (byar ${num(t0.gust)})`:'Vind');
@@ -702,13 +773,13 @@ const renderTop=()=>{
   wh.hidden=!(td>=op&&td<=cl&&gu>=GUST_WINDY);
   if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=GUST_HARD?'Hård vind på toppen':'Blåsigt på toppen'} i dag</b> (byar upp till ${gu}${NB}m/s). `+(gu>=GUST_HARD?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
   const ter=num(k.terrain);
-  setT($('intro'),`Mätt av SkiStar ${rel(upd,now)}.`+(ter&&ter!==sl?` I terrängen ${ter}${NB}cm.`:''));
+  setT($('intro'),`Mätt av ${O.snow} ${rel(upd,now)}.`+(ter&&ter!==sl?` I terrängen ${ter}${NB}cm.`:''));
 
   // --- Rubriker och noter vid listorna ---
   setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
   const cn=$('closednote');cn.hidden=!CLOSED;
-  if(CLOSED)setT(cn,`Backen är stängd nu. Listorna visar SkiStars senaste rapport (${rel(upd,now)}).`);
-  setT($('statusnote'),`Status enligt SkiStar ${rel(upd,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:''));
+  if(CLOSED)setT(cn,`Backen är stängd nu. ${O.sun?'Listorna':'Listan'} visar ${O.srcs} senaste rapport (${rel(lu,now)}).`);
+  setT($('statusnote'),`Status enligt ${O.src} ${rel(lu,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:''));
 
   updateSun(S,now,td);
 
@@ -728,12 +799,13 @@ const renderTop=()=>{
     const sky=sk?`<span aria-hidden="true" title="${sk[1]}">${sk[0]}</span><span class="sr">${sk[1]}</span>`:'–';
     const wind=windy?`<span aria-hidden="true">💨 </span><span class="sr">Blåsigt, byar ${num(r.gust)}${NB}m/s. </span>`:'';
     return `<tr><td>${day}</td><td class="sky">${sky}</td><td class="snow${s>=0.5?' has':''}">${snowTxt(s)}</td><td>${deg(r.tmax)} / ${deg(r.tmin)}</td>`+(hasW?`<td class="wind">${wind}${num(r.wind)} (${num(r.gust)})</td>`:'')+'</tr>'}).join('');
-  setT($('fcnote'),`Vid toppen (1450${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`
+  setT($('fcnote'),`Vid toppen (${O.elev}${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`
     +(hasW?`. Vind är dagens högsta medelvind i m/s med byar inom parentes, 💨 betyder byar på minst ${GUST_WINDY}${NB}m/s`:'')
     +(D.hourly&&D.hourly.time?`. Väder är molnigheten under öppettiden: ☀️ sol (under 30${NB}%), ⛅ växlande, ☁️ mulet (över 70${NB}%)`:'')
     +(D.forecastFetched?`. Hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.'));
 
-  // --- Snödjup över säsongen ---
+  // --- Snödjup över säsongen (bara Hemsedal) ---
+  if(!O.sun)return;
   $('sverdict').innerHTML=`<b>${ZONES[zi]}, ${sl}${NB}cm.</b> ${esc(tr)}`;
   seasonChart(hs,sl,td);
 };
@@ -852,23 +924,67 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   };
 }
 
+// Tänndalen: RAW.tanndalen i samma form som Hemsedals data, så att renderTop och renderLists
+// fungerar som de är. Statusen per lift ('Open'/'Closed') läggs i skistar.status. Antalet öppna
+// liftar räknas i listan (sidans egen räknare utelämnar stormliftarna S1–S3).
+const viewT=r=>{
+  const t=r.tanndalen||{},sn=t.snow||{},lifts=t.lifts||[],status={};
+  lifts.forEach(l=>{if(l.s)status[l.n]=l.s});
+  return{season:O.season,lifts:lifts.map(l=>({n:l.n,t:l.t})),slopes:[],history:t.history||[],
+    forecast:t.forecast||[],hourly:t.hourly,forecastSource:'Open-Meteo',forecastFetched:t.forecastFetched,
+    fetched:t.fetched,failing:!!t.failing,liftsUpdated:t.liftsUpdated,
+    skistar:{slope:sn.slope,terrain:sn.terrain,new24:sn.new24,updated:sn.updated,status,
+      liftsOpen:lifts.filter(l=>l.s==='Open').length,liftsTotal:lifts.length,slopesOpen:sn.slopesOpen,slopesTotal:t.slopesTotal}}};
+
+// Fasta texter som skiljer sig för Tänndalen. Originalet sparas och läggs tillbaka för Hemsedal,
+// så att Hemsedal-vyn blir exakt som förut.
+const ORIG=new Map();
+const alt=(el,prop,v)=>{if(!el)return;const k=[el,prop];for(const[x]of ORIG)if(x[0]===el&&x[1]===prop){el[prop]=v;return}ORIG.set(k,el[prop]);el[prop]=v};
+const setOrt=o=>{
+  ORT=ORTS[o]?o:'hemsedal';O=ORTS[ORT];
+  document.documentElement.dataset.ort=ORT;
+  document.querySelectorAll('#ort [data-o]').forEach(a=>{if(a.dataset.o===ORT)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  try{localStorage.setItem('hs-ort',ORT)}catch(e){}
+  ORIG.forEach((v,[el,prop])=>{el[prop]=v});ORIG.clear();
+  if(!O.sun){
+    alt(document,'title','Tänndalen: öppet och snödjup');
+    alt($('q'),'placeholder','Sök lift');alt($('q'),'ariaLabel','Sök lift');
+    alt($('f-new').nextElementSibling,'innerHTML','Nysnö 24&nbsp;h');
+    alt(document.querySelector('#depth .small'),'textContent','Snödjup i nedfarterna enligt Tänndalen (SLAO).');
+  }
+  query='';$('q').value='';showAll.li=showAll.sl=false;
+  ['warn','windhint','closednote','sunsum'].forEach(i=>{$(i).hidden=true;$(i).textContent=''}); // inget kvar från förra orten
+  all();
+  if(RAW&&Date.now()-(liveAt[ORT]||0)>METEO_MIN*6e4)loadMeteo();
+};
+// Väljaren: länkarna fungerar utan skript, med skript byts orten utan omladdning och adressen
+// får ?ort=… så att den går att dela.
+$('ort').addEventListener('click',e=>{
+  const a=e.target.closest('[data-o]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  e.preventDefault();
+  if(a.dataset.o===ORT)return;
+  const u=new URL(location.href);u.searchParams.set('ort',a.dataset.o);history.replaceState(null,'',u);
+  setOrt(a.dataset.o)});
+
 // Rita om allt. Den färska prognosen från Open-Meteo ersätter den i data.json.
 const all=()=>{
-  if(!D)return;
-  if(LIVE){D.forecast=LIVE.forecast;if(LIVE.hourly)D.hourly=LIVE.hourly;D.forecastFetched=LIVE.at;D.forecastSource='Open-Meteo'}
+  if(!RAW)return;
+  D=O.sun?RAW:viewT(RAW);
+  const L=LIVE[ORT];
+  if(L){D.forecast=L.forecast;if(L.hourly)D.hourly=L.hourly;D.forecastFetched=L.at;D.forecastSource='Open-Meteo'}
   renderTop();renderLists()};
 
 // Prognos och molnighet direkt från Open-Meteo, så att de är färska även om data.json inte uppdaterats
-const loadMeteo=()=>{
-  liveAt=Date.now();
-  fetch(METEO).then(r=>r.ok?r.json():null).then(j=>{
+const loadMeteo=(o=ORT)=>{
+  liveAt[o]=Date.now();
+  fetch(ORTS[o].meteo).then(r=>r.ok?r.json():null).then(j=>{
     const d=j&&j.daily,h=j&&j.hourly;if(!d||!d.time)return;
     const R=(a,i)=>Math.round(num(a&&a[i]));
-    LIVE={
+    LIVE[o]={
       forecast:d.time.map((t,i)=>({date:t,snow:Math.round(num(d.snowfall_sum[i])*10)/10,tmax:R(d.temperature_2m_max,i),tmin:R(d.temperature_2m_min,i),wind:R(d.wind_speed_10m_max,i),gust:R(d.wind_gusts_10m_max,i)})),
       hourly:h&&h.time?{time:h.time,cloud:h.cloud_cover.map(v=>v==null?null:Math.round(v))}:null,
       at:new Date().toISOString()};
-    all()}).catch(()=>{})};
+    if(o===ORT)all()}).catch(()=>{})};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
 // data.json kan ändå vara nyss kontrollerad. Frågar bara när data.json är äldre än 70 minuter,
@@ -886,13 +1002,19 @@ const checkGh=()=>{
 
 const load=()=>{
   lastLoad=Date.now();
-  if(Date.now()-liveAt>METEO_MIN*6e4)loadMeteo();
+  if(Date.now()-(liveAt[ORT]||0)>METEO_MIN*6e4)loadMeteo();
   fetch('data.json',{cache:'no-store'}).then(r=>r.ok?r.json():Promise.reject(r.status))
-    .then(j=>{if(j&&j.skistar&&j.slopes&&j.lifts&&j.season){D=j;all()}})
+    .then(j=>{if(j&&j.skistar&&j.slopes&&j.lifts&&j.season){RAW=j;all()}})
     .catch(()=>{}).finally(checkGh)};
 
+// Ort: adressen (?ort=tanndalen) går före det sparade valet
+{
+  let o=new URLSearchParams(location.search).get('ort');
+  if(!ORTS[o])try{o=localStorage.getItem('hs-ort')}catch(e){}
+  setOrt(ORTS[o]?o:'hemsedal');
+}
 // Rita direkt med reservdatan i sidan, och sedan igen när data.json och terrain.json kommit
-try{const j=JSON.parse($('fallback').textContent);if(j&&j.skistar){D=j;all()}}catch(e){}
+try{const j=JSON.parse($('fallback').textContent);if(j&&j.skistar){RAW=j;all()}}catch(e){}
 fetch('terrain.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.slopes){T=j;all()}}).catch(()=>{});
 load();
 setInterval(load,REFRESH_MIN*6e4);

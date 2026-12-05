@@ -1,6 +1,6 @@
 # Hemsedal-sidan: bygge, beslut och erfarenheter
 
-Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är i Hemsedal just nu.
+Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är i Hemsedal just nu, och sedan 5 dec 2026 även i Tänndalen (enklare vy, se nedan).
 
 - Publik sida: https://johronski.github.io/hemsedal-snow/
 - Repo: github.com/johronski/hemsedal-snow (publikt, GitHub Pages från `main` / rot)
@@ -12,7 +12,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 |---|---|
 | `index.html` | Hela sidan i en fil: HTML, CSS och JS. Läser `data.json` med fetch, annars reservdata i `<script id="fallback">`. Skriptet är indelat i numrerade avsnitt (inställningar, tillstånd, tid, öppettider, nedräkning, sol, snödjup, `renderTop`, `renderLists`, laddning) med en översikt överst. |
 | `data.json` | Data som skriptet skriver. Redigera inte för hand. |
-| `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar och hämtar prognos från Open-Meteo. |
+| `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar, Tänndalens liftlista och SLAO-flödet, och hämtar prognos från Open-Meteo för båda orterna. |
 | `terrain.json` | Statisk terrängdata per nedfart: punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns stolliftarna: färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från 8 m (stolens höjd). Byggs av `build_terrain.py`. |
 | `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar läggs i `ALIAS`. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (5 dec 2026). Service workern hämtar nätet först för allt på egna sidan och faller tillbaka på cachen utan täckning. Andra adresser (Open-Meteo, GitHub) går förbi. Byt `CACHE` i `sw.js` om listan över förhämtade filer ändras. |
@@ -35,6 +35,22 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - `skistar{…}`, `forecast[{date,snow,tmax,tmin,wind,gust}]`;
   - `lastSeason`, `history` (en post per dag);
   - `fetched`, `forecastFetched`, `sourcesOk`.
+
+## Tänndalen (5 dec 2026)
+
+- **Väljare allra överst** (`#ort`, två länkar `?ort=hemsedal` / `?ort=tanndalen`). Valet sparas i localStorage (`hs-ort`) och läggs i adressen, så att länken går att dela. Adressen går före det sparade valet. Byte sker utan omladdning (`setOrt`).
+- **Enklare vy**: nedräkning, snödjup (rubrik och snödjup i ord), öppna liftar och nedfarter, nysnö 24 h, liftlista med status, prognos, pistkarta/webbkameror och källor. Ingen sol per nedfart, ingen nedfartslista och ingen säsongsgraf.
+- **Källor**:
+  - Liftar: `https://www.tanndalen.com/en/on-site/tdidag` (”Tänndalen today”). Varje lift är en rad med symbolbild (`liftsymbols/<Typ>.svg`, alt = typ), namn (”L1. Lången”, sparas som ”L1 Lången”) och en Font Awesome-ikon: `fa-check` = öppen, `fa-times` = stängd. Okända ikoner loggas. ”Liftar uppdaterad: dd/mm/yyyy hh:mm:ss” ger statusens tid. 18 liftar: L1–L12, R1–R3 (rullband), S1–S3 (stormliftar). Sidans egen räknare (`var openLifts`, `numberOfLifts = '/15'`) utelämnar stormliftarna; vår sida räknar listan (x / 18). Den svenska adressen `/sv/pa-plats/tdidag` finns inte (404). robots.txt tillåter sidan.
+  - Snödjup: SLAO-flödet `https://velitftp.swedencentral.cloudapp.azure.com/ftp/shared/TanndalenSlaoFtp.json`, samma som tanndalen.com läser in (via `/umbraco/…`, som robots.txt stänger, därför hämtas flödet direkt). Ger `SnowDepthSlopes`, `SnowDepthTerrain`, `SnowDepthNatural24`, `SlopesOpen` och `DateUpdated` (UTC, mäts ungefär en gång per dag).
+  - Prognos: Open-Meteo, lat 62.54, lon 12.30, höjd 1000 m (topphöjden ca 1040 m).
+  - Undersökta men inte använda: skiresort.info (samma SLAO-värde, onödig mellanhand) och freeride.com (svarar 403 till skript).
+- **data.json** `tanndalen{lifts[{n,t,s}], liftsUpdated, liftsOpen, liftsTotal, slopesTotal, snow{slope,terrain,new24,slopesOpen,updated}, history, forecast, hourly, forecastFetched, fetched, failing, sourcesOk}`. Varje källa för sig: fallerar en behålls dess gamla värden. Tänndalen påverkar inte exit-koden. `failing` ändras bara när liftlistan börjar eller slutar fungera; sidan räknar GitHubs senaste lyckade körning som kontroll av Tänndalen bara när `failing` är falskt.
+- **Öppettider** i `HOURS_T` (samma form som `HOURS`, plus `days` och `none` i `base`). 2026/27 för allmänheten: helger 09–15 7 nov–13 dec, stängt 14–18 dec, dagligen 09–15 19 dec–7 feb (julafton 09–14), 09–16 8 feb–3 maj (från 19 apr bara delar av området). Kvällsåkning 19–21 i Hamra (tis och fre v. 52–53, tis v. 1, fre v. 6–12, tis v. 7–9). Morgonåkning 07:30–09 torsdagar v. 52–13 (bara L12 Vigelliften). Säsongen (`ORTS.tanndalen.season`) 7 nov–3 maj. **Uppdatera inför varje säsong** från tanndalen.com → Öppettider.
+- **Varning**: som för Hemsedal, men ”inte uppdaterat i dag” räknas från liftlistans tid.
+- **Kod**: `ORTS` har inställningarna per ort. `all()` gör `D` av `RAW` (Hemsedal: `D = RAW`; Tänndalen: `viewT(RAW)` i samma form, med status i `skistar.status`). Hemsedal-delar döljs med selektorer på `html[data-ort=tanndalen]`; Tänndalens egna element har klassen `t-only`. Fasta texter som skiljer sig byts med `alt()` och läggs tillbaka vid byte till Hemsedal.
+- **Hemsedal-vyn ändrades inte**: DOM-ögonblicksbilder (32 lägen) och skärmdumpar (44, med `#ort` dold) var identiska före och efter. Byte Tänndalen → Hemsedal ger samma DOM som en färsk Hemsedal-sida (bortsett från tomma `class=""`).
+- Namnet: sidan och appen heter fortfarande ”Hemsedal” (fråga om gemensamt namn, t.ex. ”Snöläget”, var obesvarad 5 dec 2026). Fliktiteln byts till ”Tänndalen: öppet och snödjup” i Tänndalen-vyn.
 
 ## Skriptets regler
 
@@ -96,6 +112,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   `gh api repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/dispatches -X POST -f ref=main`
 - Se körningar: `gh api repos/johronski/hemsedal-snow/actions/runs --jq '.workflow_runs[:5][]|[.event,.status,.conclusion,.created_at]|@tsv'`
 - Sessionens nätverk når inte SkiStar, Open-Meteo eller github.io. Testa skraparen genom att köra workflowen och läsa loggen (`gh run view <id> -R johronski/hemsedal-snow --log`).
+- **Testa båda orterna** (`?ort=tanndalen`). Tänndalens tider att prova: helgvardag i förhandssäsongen (15 dec), morgonåkning (tors 31 dec 08:00) och kvällsåkning (fre 12 feb 19:30).
 - **Testa sidan lokalt** med `python3 -m http.server 8765` och Playwright (Chromium finns i `/opt/pw-browsers`):
   - mobil 390 px och dator, ljust och mörkt läge;
   - simulera tider med `page.clock.set_fixed_time(...)`: öppet, stängt, före säsongen, julafton, tidig åkning och non-stop;
@@ -133,4 +150,5 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Gruppera öppna nedfarter efter område eller lift. Det kräver en egen tabell från nedfart till område, eftersom SkiStars statussida inte grupperar dem.
 
 - Förnya GitHub-nyckeln för cron-job.org innan den går ut (1 år).
-- Uppdatera `HOURS` och `season` inför 2027/28.
+- Uppdatera `HOURS` och `season` inför 2027/28, och `HOURS_T` och `ORTS.tanndalen.season` för Tänndalen.
+- Tänndalen: sol per nedfart och säsongsgraf (kräver terrängdata och nedfartsstatus, som tanndalen.com inte visar).
