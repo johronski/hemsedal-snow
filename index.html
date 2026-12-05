@@ -710,12 +710,13 @@ const sunWindow=(a,b)=>{
   // solen dessutom står inom ±60° från färdriktningen uppåt, alltså i ansiktet.
   const lifts={};
   for(const[n,L]of Object.entries(T.lifts||{})){
-    const win=[],face=[];
+    const win=[],face=[];let geo=0;
     for(const x of steps){
       const g=x.s.el>0?L.pts.reduce((a,p)=>a+lit({...p,s:0,a:0},x.s,T.azStep,T.hUnit),0)/L.pts.length:0;
+      if(g>=0.5)geo++;
       if(g>=0.5&&(x.clear??1)>0.3){add(win,x);if(Math.abs((x.s.az-L.up+540)%360-180)<=60)add(face,x)}
     }
-    lifts[n]={win,face};
+    lifts[n]={win,face,geo:Math.round(100*geo/steps.length)}; // geo: andel kvartar i sol utan moln
   }
   return{slopes:out,lifts,anyUp,meanCloud}};
 
@@ -735,14 +736,17 @@ const sunSpan=z=>{
   const k=t=>hm(t).replace(/:00$/,'').replace(/^0/,'');
   const rd=(t,u)=>Math.round(t/u)*u;
   return 'kl. '+w.map(([a,b])=>{let x=rd(a,18e5),y=rd(b,18e5);if(y<=x){x=rd(a,9e5);y=rd(b,9e5)}return k(x)+'–'+k(y)}).join(' och ')};
-// Solrad för en stollift: 'Sol i ansiktet kl. 11–13', 'Sol kl. 10–14, i ansiktet kl. 11–13' eller 'Ingen sol'
+// Varför det inte blir någon sol: solen är nere, skyms av fjällen (geo = andel sol utan moln, %), döljs av moln
+// (v = andel sol med moln, bara nedfarter) eller räcker bara en kort stund (under 5 minuter)
+const noSunWhy=z=>'Ingen sol: '+(!SUN.anyUp?'solen är under horisonten':z.geo<5?'skugga från fjällen':z.v!=null&&z.v>=5?'bara en kort stund':'molnigt');
+// Solrad för en stollift: 'Sol i ansiktet kl. 11–13', 'Sol kl. 10–14, i ansiktet kl. 11–13' eller 'Ingen sol: …'
 const liftSun=z=>{
   const all=sunSpan(z),f=sunSpan({win:z.face});
-  if(!all)return ['none','Ingen sol'];
+  if(!all)return ['none',noSunWhy(z)];
   if(!f)return ['mid','Sol '+all];
   return ['hi',f===all?'Sol i ansiktet '+f:`Sol ${all}, i ansiktet ${f.slice(4)}`]};
 // Klass (färg) och text för solraden i listan
-const sunLevel=z=>{const t=sunTime(z),k=t&&sunSpan(z);return !t?['none','Ingen sol']:[z.v>=60?'hi':z.v>=30?'mid':'','Sol '+t+(k?', '+k:'')]};
+const sunLevel=z=>{const t=sunTime(z),k=t&&sunSpan(z);return !t?['none',noSunWhy(z)]:[z.v>=60?'hi':z.v>=30?'mid':'','Sol '+t+(k?', '+k:'')]};
 
 // Väder per dag: snittmolnighet under dagens ordinarie öppettid (annars 09–15:30)
 const skyOf=date=>{
@@ -908,8 +912,8 @@ const renderTop=()=>{
   let note=Number.isFinite(lu)||!O.st?`Status enligt ${O.src} ${rel(lu,now)}.`:`Status enligt ${O.src} (sidan anger ingen tid).`;
   if(checked)note+=` Senast kontrollerat ${rel(checked,now)}.`;
   if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
-  if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i OpenStreetMap, övriga saknar solrad.`;
-  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i OpenStreetMap, övriga saknar solrad.`;
+  if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.`;
   setT($('statusnote'),note);
 
   updateSun(S,now,td);
@@ -956,6 +960,9 @@ const updateSun=(S,now,td)=>{
   SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;SUN.ms=win?win[1]-win[0]:0;
   const ss=$('sunsum'),has=!!SUN.slopes;
   ss.hidden=!has;$('sunnote').hidden=!has;$('sunsort').hidden=!has;
+  // Ingen åkdag att räkna på (efter säsongen eller långt uppehåll): säg det i stället för att tiga.
+  // Saknas terrängdatan (laddas fortfarande, eller gick inte att hämta) visas inget.
+  if(!has&&T&&T.slopes&&!win){ss.hidden=false;ss.textContent='Ingen solprognos: ingen åkdag de närmaste två veckorna.'}
   if(!has)return;
   // De tre soligaste bland öppna nedfarter (enligt senaste rapport), eller bland alla om besökaren valt det.
   // Finns ingen öppen nedfart räknas alla och knappen döljs.
@@ -1011,15 +1018,19 @@ const renderLists=()=>{
   const noteOf=n=>D.notes&&D.notes[n]?`<span class="nt">${esc(NOTE_TXT[D.notes[n]]||D.notes[n])}</span>`:'';
   // Med "Bara öppna" är allt i listan öppet, så bara avvikelser (t.ex. "Delvis öppen") får en etikett
   const tag=n=>onlyOpen&&statusOf(n)==='Open'?'':`<span class="st${isOpen(n)&&!CLOSED?' on':''}">${esc(statusText(n))}</span>`;
-  // Solrad: lv = [klass, text] från sunLevel eller liftSun. Utan terrängdata ingen rad.
-  const sunRow=lv=>lv?`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:'';
+  // Solrad: lv = [klass, text] från sunLevel eller liftSun
+  const sunRow=lv=>`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`;
+  // Rad utan solprognos säger varför. Räknas ingen sol alls (ingen åkdag, ingen terrängdata) står det i sammanfattningen i stället.
+  const noSun=why=>SUN.slopes?`<span class="sun na">Ingen solprognos: ${why}</span>`:'';
 
   fill(sortOpen(pool.filter(s=>(levelFilter==='all'||s.d===levelFilter)&&match(s))),'sl','slopes','sl-more','nedfarter',s=>{
     const z=SUN.slopes&&SUN.slopes[s.n];
-    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${LEVEL[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sunRow(z&&sunLevel(z))}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
+    const sun=z?sunRow(sunLevel(z)):noSun('saknas i OpenStreetMap');
+    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${LEVEL[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sun}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
-    l=>{const z=SUN.lifts&&SUN.lifts[l.n]; // bara stolliftar har solrad
-      return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}${sunRow(z&&liftSun(z))}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
+    l=>{const z=SUN.lifts&&SUN.lifts[l.n]; // bara stolliftar räknas
+      const sun=z?sunRow(liftSun(z)):noSun(l.t==='Stollift'?'saknas i OpenStreetMap':'görs bara för stolliftar');
+      return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}${sun}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
 };
 
 const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch(e){}renderLists()};

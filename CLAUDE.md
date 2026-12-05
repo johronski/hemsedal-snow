@@ -172,6 +172,15 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Pistkartan**: varje nedfart (alla orter) är en länk till ortens pistkarta (`MAPS`) i ny flik. Länken täcker hela raden (`.pl::after`). Liftarna länkar inte. Skärmläsare hör ”…, öppnar pistkartan”. SkiStars karta har ingen adress per nedfart, så länken går till kartsidan.
 - **Kontroll**: med testdatan (utan `slopeNr`) var alla 1 445 lägen identiska med baslinjen när länken togs bort ur DOM.
 
+## Varför solprognos saknas (5 dec 2026)
+
+- Användarens önskemål: en rad utan solprognos ska säga varför.
+- **Rader utan beräkning** (`noSun()` i `renderLists`): nedfart eller stollift utan terrängdata → ”Ingen solprognos: saknas i OpenStreetMap”; annan lifttyp (släp-, knapp-, ankarlift, rullband, replift, gondol, okänd typ) → ”Ingen solprognos: görs bara för stolliftar”.
+- **”Ingen sol” med orsak** (`noSunWhy()`): ”Ingen sol: solen är under horisonten”, ”… skugga från fjällen” (`geo` under 5 %), ”… molnigt” eller ”… bara en kort stund” (nedfarter: `v` minst 5 % men under 5 minuter). Stolliftarna har nu också `geo` (andel kvartar i sol utan moln).
+- **Ingen åkdag inom 14 dagar** (efter säsongen): sammanfattningen säger ”Ingen solprognos: ingen åkdag de närmaste två veckorna.” och raderna får ingen solrad. Innan terrängdatan har laddats visas inget.
+- Noten under listorna: ”… som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.”
+- **Kontroll**: 1 780 lägen (rättad klocka, se Erfarenheter) var identiska med den städade versionen när de nya texterna och länkarna normaliserades bort.
+
 ## Städning 5 dec 2026
 
 - **index.html**: `O.sun` → `O.full`. Hjälpfunktioner i stället för upprepningar: `meteoUrl(lat, lon, höjd)` (prognosadressen), `mapCard()` och `sources()` (pistkartekort och källor för Kläppen, Trysil och Les Contamines), `sunRow()` (solraden i listorna), `meteoDue()` och `add()` i `sunWindow` för båda listorna. CSS: `html[data-ort]:not([data-ort=hemsedal])` i stället för fyra uppräknade orter. Utdaterade kommentarer rättade.
@@ -203,6 +212,7 @@ Tänndalens terrängdata (`terrain-tanndalen.json`) beskrivs under Tänndalen ov
 - Freeride.se och SkiStar mäter olika: 4 dec 2026 visade Freeride (via Fnugg) 60 cm när SkiStar visade 12 cm. `lastSeason` från Freeride går därför bara att jämföra ungefär med SkiStars värden, och den har inga mätningar före 22 dec. Freeride hade samma värde (84 cm) varje dag 22 dec–1 jan, så siffran uppdaterades troligen sällan.
 - Gamla stapeldiagrammets axel låg 13 px fel, eftersom kolumnbredder i `em` räknades med olika teckenstorlek i rader och axel. Undvik `em` för kolumner som ska linjera mellan element med olika teckenstorlek.
 - Ett hårt mellanslag skrivet direkt i koden kan bli ett vanligt mellanslag när filen skrivs om. Skriptet använder därför `'\u00a0'` (konstanten `NB`).
+- **Playwrights `clock.set_fixed_time` tolkar ett tal som sekunder** (Python). Millisekunder gav år ~59 000: alla tider blev samma läge utanför säsongen utan solrader, så jämförelserna 5 dec testade först bara det. Skicka ett `datetime` med tidszon. Efter rättningen gav 1 780 lägen (1 225 med solrader) samma DOM före och efter städningen.
 - `--last` mörkades (`#6E8FA5` / `#7FA3BC`) så att den streckade linjen klarar 3:1 mot bakgrunden.
 
 ## Kvar att göra / idéer
