@@ -340,7 +340,7 @@ def in_contamines(c):
 
 def norm_fr(s):
     """Normalisering utan inledande artikel: ”Les Coins Bas” → ”coinsbas”, ”La Bûche” → ”buche”."""
-    s = re.sub(r"^(la|le|les|l')\s*", "", (s or "").strip().lower())
+    s = re.sub(r"^(?:(?:les|la|le)\s+|l')", "", (s or "").strip().lower())  # ”les” före ”le”
     return norm(s)
 
 
