@@ -578,12 +578,12 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-05T14:25+01:00",
+ "fetched": "2026-12-05T14:31+01:00",
  "sourcesOk": [
   "skistar",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-05T14:25+01:00",
+ "forecastFetched": "2026-12-05T14:31+01:00",
  "hourly": {
   "time": [
    "2026-12-05T00:00",
@@ -950,16 +950,16 @@
    {
     "date": "2026-12-05",
     "snow": 0.9,
-    "tmax": -2,
+    "tmax": -1,
     "tmin": -6,
     "wind": 9,
     "gust": 16
    },
    {
     "date": "2026-12-06",
-    "snow": 0.2,
+    "snow": 0.1,
     "tmax": 0,
-    "tmin": -3,
+    "tmin": -2,
     "wind": 14,
     "gust": 24
    },
@@ -1234,14 +1234,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T14:25+01:00",
+  "forecastFetched": "2026-12-05T14:31+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T14:25+01:00"
+  "fetched": "2026-12-05T14:31+01:00"
  },
  "trysil": {
   "lifts": [
@@ -1449,327 +1449,408 @@
   "slopes": [
    {
     "n": "14 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "19 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "21 Eventyr",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "24 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "34 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "39 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "56 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "60 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "65 Turistsenteret",
-    "d": "g"
+    "d": "g",
+    "a": "Turistsenteret"
    },
    {
     "n": "13 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "25 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "26 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "35 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "61 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "62 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "64 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "78 Turistsenteret",
-    "d": "b"
+    "d": "b",
+    "a": "Turistsenteret"
    },
    {
     "n": "15 Turistsenteret",
-    "d": "r"
+    "d": "r",
+    "a": "Turistsenteret"
    },
    {
     "n": "23 Turistsenteret",
-    "d": "r"
+    "d": "r",
+    "a": "Turistsenteret"
    },
    {
     "n": "77 Turistsenteret",
-    "d": "r"
+    "d": "r",
+    "a": "Turistsenteret"
    },
    {
     "n": "22 Turistsenteret",
-    "d": "k"
+    "d": "k",
+    "a": "Turistsenteret"
    },
    {
     "n": "28 Turistsenteret",
-    "d": "k"
+    "d": "k",
+    "a": "Turistsenteret"
    },
    {
     "n": "20 Fun Ride",
-    "d": "o"
+    "d": "o",
+    "a": "Turistsenteret"
    },
    {
     "n": "79 Snowpark black, red and blue",
-    "d": "o"
+    "d": "o",
+    "a": "Turistsenteret"
    },
    {
     "n": "36 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "37 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "38 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "40 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "41 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "43 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "45 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "47 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "48 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "51 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "57 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "66 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "71 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "72 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "73 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "74 Fageråsen",
-    "d": "g"
+    "d": "g",
+    "a": "Fageråsen"
    },
    {
     "n": "29 Fageråsen",
-    "d": "b"
+    "d": "b",
+    "a": "Fageråsen"
    },
    {
     "n": "50 Fageråsen",
-    "d": "b"
+    "d": "b",
+    "a": "Fageråsen"
    },
    {
     "n": "81 Fageråsen",
-    "d": "b"
+    "d": "b",
+    "a": "Fageråsen"
    },
    {
     "n": "44 Fageråsen",
-    "d": "r"
+    "d": "r",
+    "a": "Fageråsen"
    },
    {
     "n": "46 Fageråsen",
-    "d": "r"
+    "d": "r",
+    "a": "Fageråsen"
    },
    {
     "n": "52 Fageråsen",
-    "d": "r"
+    "d": "r",
+    "a": "Fageråsen"
    },
    {
     "n": "53 Fageråsen",
-    "d": "r"
+    "d": "r",
+    "a": "Fageråsen"
    },
    {
     "n": "54 Fageråsen",
-    "d": "r"
+    "d": "r",
+    "a": "Fageråsen"
    },
    {
     "n": "58 Fageråsen",
-    "d": "r"
+    "d": "r",
+    "a": "Fageråsen"
    },
    {
     "n": "68 Fageråsen",
-    "d": "r"
+    "d": "r",
+    "a": "Fageråsen"
    },
    {
     "n": "2 Skihytta",
-    "d": "g"
+    "d": "g",
+    "a": "Skihytta"
    },
    {
     "n": "3 Skihytta",
-    "d": "g"
+    "d": "g",
+    "a": "Skihytta"
    },
    {
     "n": "10 Skihytta",
-    "d": "g"
+    "d": "g",
+    "a": "Skihytta"
    },
    {
     "n": "11 Skihytta",
-    "d": "g"
+    "d": "g",
+    "a": "Skihytta"
    },
    {
     "n": "16 Skihytta",
-    "d": "g"
+    "d": "g",
+    "a": "Skihytta"
    },
    {
     "n": "27 Skihytta",
-    "d": "g"
+    "d": "g",
+    "a": "Skihytta"
    },
    {
     "n": "55 Skihytta",
-    "d": "g"
+    "d": "g",
+    "a": "Skihytta"
    },
    {
     "n": "6 Skihytta",
-    "d": "b"
+    "d": "b",
+    "a": "Skihytta"
    },
    {
     "n": "8 Skihytta",
-    "d": "b"
+    "d": "b",
+    "a": "Skihytta"
    },
    {
     "n": "9 Skihytta",
-    "d": "b"
+    "d": "b",
+    "a": "Skihytta"
    },
    {
     "n": "18 Skihytta",
-    "d": "b"
+    "d": "b",
+    "a": "Skihytta"
    },
    {
     "n": "4 Skihytta",
-    "d": "r"
+    "d": "r",
+    "a": "Skihytta"
    },
    {
     "n": "5 Skihytta",
-    "d": "r"
+    "d": "r",
+    "a": "Skihytta"
    },
    {
     "n": "12 Skihytta",
-    "d": "r"
+    "d": "r",
+    "a": "Skihytta"
    },
    {
     "n": "1 Skihytta",
-    "d": "k"
+    "d": "k",
+    "a": "Skihytta"
    },
    {
     "n": "7 Skihytta",
-    "d": "k"
+    "d": "k",
+    "a": "Skihytta"
    },
    {
     "n": "17 Høgegga",
-    "d": "g"
+    "d": "g",
+    "a": "Høgegga"
    },
    {
     "n": "31 Høgegga",
-    "d": "g"
+    "d": "g",
+    "a": "Høgegga"
    },
    {
     "n": "32 Høgegga",
-    "d": "g"
+    "d": "g",
+    "a": "Høgegga"
    },
    {
     "n": "33 Høgegga",
-    "d": "g"
+    "d": "g",
+    "a": "Høgegga"
    },
    {
     "n": "49 Høgegga",
-    "d": "b"
+    "d": "b",
+    "a": "Høgegga"
    },
    {
     "n": "59 Høgegga",
-    "d": "b"
+    "d": "b",
+    "a": "Høgegga"
    },
    {
     "n": "84 Vihammerskogen",
-    "d": "b"
+    "d": "b",
+    "a": "Høgegga"
    },
    {
     "n": "30 Høgegga",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    },
    {
     "n": "63 Høgegga",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    },
    {
     "n": "69 Høgegga",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    },
    {
     "n": "70 Høgegga",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    },
    {
     "n": "75 Ekspert´n",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    },
    {
     "n": "76 Høgegga",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    },
    {
     "n": "80 Høgegga",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    },
    {
     "n": "82 Offpiste",
-    "d": "k"
+    "d": "k",
+    "a": "Høgegga"
    }
   ],
   "status": {
@@ -2185,7 +2266,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T14:25+01:00",
+  "forecastFetched": "2026-12-05T14:31+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2193,7 +2274,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T14:25+01:00"
+  "fetched": "2026-12-05T14:31+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2204,107 +2285,107 @@
    },
    {
     "n": "Beckasin Norr",
-    "t": "",
+    "t": "Ankarlift",
     "s": "Closed"
    },
    {
     "n": "Beckasin Syd",
-    "t": "",
+    "t": "Ankarlift",
     "s": "Closed"
    },
    {
     "n": "Falken Norr",
-    "t": "",
+    "t": "Ankarlift",
     "s": "Closed"
    },
    {
     "n": "Gladan",
-    "t": "",
+    "t": "Stollift",
     "s": "Closed"
    },
    {
     "n": "Falken Syd",
-    "t": "",
+    "t": "Ankarlift",
     "s": "Closed"
    },
    {
     "n": "Örnen",
-    "t": "",
+    "t": "Ankarlift",
     "s": "Closed"
    },
    {
     "n": "Uven",
-    "t": "",
+    "t": "Ankarlift",
     "s": "Closed"
    },
    {
     "n": "Lommen",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Ripan Norr",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Ripan Syd",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Sparven",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Duvan",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Ugglan",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Höken",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Orren",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Tjädern",
-    "t": "",
+    "t": "Knapplift",
     "s": "Closed"
    },
    {
     "n": "Domherren Norr",
-    "t": "",
+    "t": "Replift",
     "s": "Closed"
    },
    {
     "n": "Domherren Syd",
-    "t": "",
+    "t": "Replift",
     "s": "Closed"
    },
    {
     "n": "Rödhaken",
-    "t": "",
+    "t": "Rullband",
     "s": "Closed"
    },
    {
     "n": "Blåmesen",
-    "t": "",
+    "t": "Rullband",
     "s": "Closed"
    },
    {
     "n": "Ärlan",
-    "t": "",
+    "t": "Ankarlift",
     "s": "Closed"
    }
   ],
@@ -2821,12 +2902,12 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T14:25+01:00",
+  "forecastFetched": "2026-12-05T14:31+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T14:25+01:00"
+  "fetched": "2026-12-05T14:31+01:00"
  }
 }
