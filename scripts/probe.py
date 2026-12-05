@@ -1,206 +1,59 @@
-"""Tillfällig undersökning: Les Contamines-Montjoie som ort 5. Tas bort efteråt."""
-import json, os, re, sys, urllib.request, urllib.parse, math
-
-OUT = "probe-out"
-os.makedirs(OUT, exist_ok=True)
+"""Tillfällig undersökning: Les Contamines, källans nedfarter mot OSM. Tas bort efteråt."""
+import json, re, unicodedata, urllib.request, urllib.parse, html as H
 UA = {"User-Agent": "Mozilla/5.0 (hemsedal-snow probe; github.com/johronski/hemsedal-snow)"}
-
-
-def get(url, data=None, timeout=40):
+def get(url, data=None, t=120):
     try:
-        req = urllib.request.Request(url, data=data, headers=UA)
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, r.headers.get("Content-Type", ""), r.read()
-    except urllib.error.HTTPError as e:
-        return e.code, "", e.read()[:2000]
+        with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=UA), timeout=t) as r:
+            return r.status, r.read()
     except Exception as e:
-        return None, "", str(e).encode()
-
-
-def save(name, body):
-    with open(os.path.join(OUT, name), "wb") as f:
-        f.write(body)
-
-
-def text(html):
-    t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", html)
-    t = re.sub(r"<[^>]+>", " ", t)
-    return re.sub(r"\s+", " ", t)
-
-
-URLS0 = {
-    "net_robots.txt": "https://www.lescontamines.net/robots.txt",
-    "net_home.html": "https://www.lescontamines.net/",
-    "net_ouverture.html": "https://www.lescontamines.net/ouverture.html",
-    "net_live.html": "https://www.lescontamines.net/live/",
-    "net_meteo.html": "https://www.lescontamines.net/meteo.html",
-    "net_domaine.html": "https://www.lescontamines.net/domaine.html",
-    "com_robots.txt": "https://www.lescontamines.com/robots.txt",
-    "com_meteo.html": "https://www.lescontamines.com/hiver/meteo",
-    "com_alpin.html": "https://www.lescontamines.com/hiver/skier/domaine-alpin",
-    "com_plan.html": "https://www.lescontamines.com/hiver/skier/domaine-alpin/presentation-et-plan-des-pistes",
-    "com_horaires.html": "https://www.lescontamines.com/hiver/skier/domaine-alpin/horaires-des-remontees-mecaniques",
-    "skiplan1.xml": "https://www.skiplan.com/php/genererOpenData.php?pays=france&region=alpes&station=lescontamines&lang=fr",
-    "skiplan2.xml": "https://www.skiplan.com/php/genererOpenData.php?pays=france&region=alpes&station=contamines&lang=fr",
-    "skiplan3.xml": "https://www.skiplan.com/php/genererOpenData.php?pays=france&region=alpes&station=lescontaminesmontjoie&lang=fr",
-    "skipass_neige.html": "https://www.skipass.com/neige/les-contamines-montjoie.html",
-    "skipass_robots.txt": "https://www.skipass.com/robots.txt",
-}
-
-URLS = {}
-_X = {
-    "ouvL_fr.html": "https://www.lescontamines.net/ouverture-L-fr.html",
-    "horaires.html": "https://www.lescontas.ski/fr/horaires-hiver",
-    "ski_robots.txt": "https://www.lescontas.ski/robots.txt",
-    "zones.html": "https://www.lescontamines.net/ouverture_zones.html",
-    "calendar.html": "https://www.lescontamines.net/ouverture_calendar.html",
-}
-print("=== Källor ===")
-for name, url in URLS.items():
-    st, ct, body = get(url)
-    save(name, body)
-    print(f"{st} {len(body):>8} {ct[:30]:30} {url}")
-    if not st or st >= 400:
-        continue
-    h = body.decode("utf-8", "replace")
-    if name.endswith(".txt"):
-        print(h[:1500])
-        continue
-    refs = set(re.findall(r'(?:src|href|data-src|url)\s*[=:]\s*["\']([^"\']+)["\']', h))
-    hits = sorted(r for r in refs if re.search(r"json|xml|api|ajax|php|lumiplan|skiplan|infosnow|neige|snow|ouvert|live|horaire|pdf|plan", r, re.I))
-    for r in hits[:60]:
-        print("   ref:", r)
-    for kw in ["lumiplan", "skiplan", "infosnow", "fetch(", "XMLHttpRequest", "$.get", "$.ajax", "setInterval", "Mise à jour", "mise à jour", "Neige", "neige", "cm"]:
-        for m in list(re.finditer(re.escape(kw), h))[:3]:
-            print(f"   [{kw}] …{text(h[max(0, m.start()-150):m.end()+200])[:300]}…")
-
-for nm in []:
-    st, ct, body = get(nm)
-    t = text(body.decode("utf-8","replace"))
-    print("\n=== snö i", nm, "===")
-    for m in re.finditer(r"(Bulletin neige|Hauteur de neige|Neige total|Neige fra|Mesure automatique|cm)", t):
-        print("  …", t[max(0,m.start()-120):m.end()+160])
-    for m in re.finditer(r"meteoNeige\w+'>[^<]*", body.decode("utf-8","replace")):
-        print("  id:", m.group(0))
-for nm in ["https://www.lescontas.ski/fr/horaires-hiver"]:
-    st, ct, body = get(nm)
-    print("\n=== text", st, nm, "===")
-    t=text(body.decode("utf-8","replace")); i=t.find("HORAIRES DES"); print(t[i:i+6000])
-# Rader i ouverture.html
-st, ct, body = get(URLS0["net_ouverture.html"])
-if st == 200:
-    h = body.decode("utf-8", "replace")
-    print("\n=== ouverture.html: första 4000 tecken i body (rå) ===")
-    for kw in ["Légende", "Legende", "legend", "Ouvert", "iconO", "icons/O", "icons/P", "Prévision", "prévision"]:
-        for m in list(re.finditer(re.escape(kw), h))[:2]:
-            print(f"[{kw}]", re.sub(r"\s+"," ",h[max(0,m.start()-300):m.end()+700]))
-    j = h.find("domaineVILLAGE")
-    k = [m.start() for m in re.finditer("VILLAGE", h)]
-    print("VILLAGE-positioner:", k[:10], "längd", len(h))
-    last = h.rfind("TELEBABY")
-    print("Kring sista TELEBABY:", re.sub(r"\s+"," ",h[max(0,last-2500):last+2500]))
-    print("Klasser:", sorted(set(re.findall(r"class='(icon[^']*)'", h))))
-    print("Status-png:", sorted(set(re.findall(r"icons/([A-Za-z_]+)\.png", h))))
-    print("\n=== img alt/src-mönster ===")
-    from collections import Counter
-    c = Counter(re.findall(r'<img[^>]*?(?:alt|title)="([^"]*)"', h))
-    for k, v in c.most_common(40):
-        print(f"{v:4} {k}")
-    c2 = Counter(re.sub(r"\d+", "#", s) for s in re.findall(r'<img[^>]*?src="([^"]*)"', h))
-    for k, v in c2.most_common(30):
-        print(f"{v:4} {k}")
-
-# OSM
-print("\n=== OSM (Overpass) ===")
-BB = "45.73,6.60,45.87,6.80"
-Q = f"""[out:json][timeout:90];
-(way["piste:type"="downhill"]({BB});relation["piste:type"="downhill"]({BB});way["aerialway"]({BB}););
-out tags center;"""
+        return None, str(e).encode()
+st, b = get("https://www.lescontamines.net/ouverture.html")
+h = b.decode("utf-8", "replace")
+lst = h[h.find("class='listSecteurs'"):]
+rows = []
+for sec in re.finditer(r"id='([A-Z]+)'>\1</h1>(.*?)(?=<div class='secteur'>|$)", lst, re.S):
+    for li in re.finditer(r"<li class='ouverture'>(.*?)</li>", sec.group(2), re.S):
+        x = li.group(1)
+        s = re.search(r"icons/([A-Z])\.png' title=\"([^\"]*)\"[^>]*id=\"list(\w+)\" class='(icon\w+)", x)
+        kind = "lift" if "iconRM" in x[:400] else "piste"
+        col = re.search(r"title='A (\w+)'", x)
+        typ = re.search(r"title='(TC|TS|TSD|TK|TLC) '", x)
+        name = H.unescape(re.sub(r"<[^>]+>", "", re.split(r"<sup", x)[0])).replace("\xa0", " ").strip()
+        rows.append((sec.group(1), kind, s.group(1) if s else "?", (col.group(1) if col else (typ.group(1) if typ else "")), name))
+print("Rader:", len(rows), " nedfarter:", sum(r[1] == "piste" for r in rows), " liftar:", sum(r[1] == "lift" for r in rows))
+from collections import Counter
+print("Färger:", Counter(r[3] for r in rows if r[1] == "piste"), " status:", Counter(r[2] for r in rows))
+def norm(s):
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().upper()
+    s = re.sub(r"^(VERTE|BLEUE|ROUGE|NOIRE)\s+", "", s)
+    s = re.sub(r"^(LA|LE|LES|L'|DE LA|DU|DES)\s*", "", s)
+    return re.sub(r"[^A-Z0-9]", "", s)
+BB = "45.755,6.635,45.83,6.74"
+Q = f'[out:json][timeout:90];(way["piste:type"="downhill"]({BB});relation["piste:type"="downhill"]({BB});way["aerialway"]({BB}););out center tags;'
 best = None
-Q = Q.replace("out tags center;", "out center tags;")
 for ep in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
            "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]:
-    st, ct, body = get(ep, data=urllib.parse.urlencode({"data": Q}).encode(), timeout=120)
-    n = None
-    if st == 200:
-        try:
-            j = json.loads(body); n = len(j["elements"])
-            if not best or n > len(best["elements"]):
-                best = j
-        except Exception:
-            pass
-    print(st, n, ep, body[:200] if n is None else "")
-if best:
-    save("osm.json", json.dumps(best).encode())
-    pistes, lifts = {}, {}
-    for e in best["elements"]:
-        t = e.get("tags", {})
-        c = e.get("center", {})
-        if "aerialway" in t:
-            lifts.setdefault(t.get("name", "?"), (t["aerialway"], round(c.get("lat", 0), 4), round(c.get("lon", 0), 4)))
-        else:
-            key = (t.get("name") or t.get("piste:name") or "(utan namn)")
-            pistes.setdefault(key, []).append((t.get("piste:difficulty"), t.get("piste:ref") or t.get("ref"), e["type"],
-                                               round(c.get("lat", 0), 4), round(c.get("lon", 0), 4)))
-    print(f"Nedfarter (namn): {len(pistes)}")
-    for k in sorted(pistes):
-        v = pistes[k]
-        print(f"  {k!r:34} n={len(v)} {v[0]}")
-    print(f"Liftar: {len(lifts)}")
-    for k in sorted(lifts):
-        print(f"  {k!r:34} {lifts[k]}")
-
-# Höjdmodell
-print("\n=== Copernicus GLO-90 ===")
-BASE = "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t}_DEM/Copernicus_DSM_COG_30_{t}_DEM.tif"
-for t in ["N45_00_E006_00", "N45_00_E007_00", "N44_00_E006_00", "N46_00_E006_00"]:
-    req = urllib.request.Request(BASE.format(t=t), method="HEAD", headers=UA)
+    st, body = get(ep, urllib.parse.urlencode({"data": Q}).encode())
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            print(r.status, r.headers.get("Content-Length"), t)
-    except Exception as e:
-        print("FEL", e, t)
-
-try:
-    import numpy as np, rasterio
-    TILES = {}
-    for lo0, t in [(6, "N45_00_E006_00"), (7, "N45_00_E007_00")]:
-        with rasterio.open(BASE.format(t=t)) as ds:
-            TILES[lo0] = (ds.read(1), ds.transform)
-    def z(lat, lon):
-        a, tr = TILES[int(lon)]
-        col, row = ~tr * (lon, lat)
-        return float(a[min(max(int(row),0),a.shape[0]-1), min(max(int(col),0),a.shape[1]-1)])
-    print("Höjder:", {k: round(z(*p)) for k, p in {
-        "Contamines by 45.821/6.727": (45.821, 6.727),
-        "Mont Blanc 45.8326/6.8652": (45.8326, 6.8652),
-        "Dômes de Miage 45.812/6.797": (45.812, 6.797),
-        "Aig. Bionnassay 45.836/6.818": (45.836, 6.818),
-        "Mont Joly 45.836/6.668": (45.836, 6.668),
-        "Aig. Croche 45.79/6.677": (45.790, 6.677),
-    }.items()})
-    # Horisont från några punkter: max höjdvinkel per 10° inom 10 km resp. 30 km
-    R = 6371000.0
-    def horizon(lat, lon, h0, rmax):
-        out = []
-        for az in range(0, 360, 10):
-            best = -90.0
-            for d in range(90, rmax, 90):
-                dlat = d * math.cos(math.radians(az)) / 111320
-                dlon = d * math.sin(math.radians(az)) / (111320 * math.cos(math.radians(lat)))
-                la, lo = lat + dlat, lon + dlon
-                if not (45 <= la < 46 and 6 <= lo < 8):
-                    break
-                zz = z(la, lo) - d * d / (2 * R) * 0.87
-                best = max(best, math.degrees(math.atan2(zz - h0, d)))
-            out.append(round(best, 1))
-        return out
-    for nm, (la, lo) in {"Signal ~1850 m": (45.807, 6.700), "Tierces ~2200 m": (45.790, 6.690),
-                         "Village/La Gorge ~1200 m": (45.808, 6.724), "Col du Joly ~2000 m": (45.775, 6.690), "Hauteluce/Val Joly ~1600 m": (45.770, 6.655)}.items():
-        h0 = z(la, lo) + 2
-        h10, h30 = horizon(la, lo, h0, 10000), horizon(la, lo, h0, 30000)
-        diff = [(az*10, h10[az], h30[az]) for az in range(36) if h30[az] - h10[az] >= 0.3]
-        print(f"{nm} (z={round(h0)}): horisont 10 km SO-SV (90–270°): {h10[9:28]}")
-        print(f"   ökning 10→30 km (≥0,3°): {diff}")
-except Exception as e:
-    print("Höjdmodell kunde inte läsas:", e)
+        j = json.loads(body); n = len(j["elements"])
+        if not best or n > len(best["elements"]): best = j
+    except Exception:
+        n = None
+    print(st, n, ep)
+osm = {}
+for e in best["elements"]:
+    t = e.get("tags", {}); nm = t.get("name") or t.get("piste:name")
+    if nm: osm.setdefault(norm(nm), []).append((nm, t.get("aerialway") or t.get("piste:difficulty")))
+print("OSM-namn i området:", len(osm))
+hit = miss = 0
+used = set()
+for sec, kind, s, col, name in rows:
+    k = norm(name)
+    m = osm.get(k)
+    if not m and kind == "lift":
+        k2 = norm(re.sub(r"^(TC|TSD|TS|TK|TLC)\s+", "", name)); m = osm.get(k2); k = k2 if m else k
+    used.add(k) if m else None
+    hit += bool(m) and kind == "piste"; miss += (not m) and kind == "piste"
+    print(f"{'OK ' if m else '-- '} {sec:9} {kind:5} {s} {col:6} {name:28} {m[0] if m else ''}")
+print(f"Nedfarter matchade {hit}, saknas {miss}")
+print("OSM-namn utan motsvarighet:", sorted(v[0][0] for k, v in osm.items() if k not in used))
