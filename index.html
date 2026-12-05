@@ -730,12 +730,20 @@ const sunTime=z=>{
   return 'ca '+(h?h+NB+'h':'')+(h&&m?' ':'')+(m?m+NB+'min':'')};
 // Klockslag för solen: 'kl. 10–11' eller 'kl. 10–11 och 13–13:30'. Avrundat till halvtimme
 // (kvart om halvtimmen gör perioden tom). Fler än två perioder slås ihop till första–sista.
+// Perioderna avrundas först (halvtimme, kvart om perioden annars blir tom). Perioder som då möts eller
+// överlappar slås ihop (inte ”12:45–13:15 och 13–13:30”), och fler än två blir första–sista.
 const sunSpan=z=>{
-  let w=z&&z.win||[];if(!w.length)return '';
-  if(w.length>2)w=[[w[0][0],w[w.length-1][1]]];
+  const w0=z&&z.win||[];if(!w0.length)return '';
   const k=t=>hm(t).replace(/:00$/,'').replace(/^0/,'');
   const rd=(t,u)=>Math.round(t/u)*u;
-  return 'kl. '+w.map(([a,b])=>{let x=rd(a,18e5),y=rd(b,18e5);if(y<=x){x=rd(a,9e5);y=rd(b,9e5)}return k(x)+'–'+k(y)}).join(' och ')};
+  let w=[];
+  for(const[a,b]of w0){
+    let x=rd(a,18e5),y=rd(b,18e5);if(y<=x){x=rd(a,9e5);y=rd(b,9e5)}
+    const l=w[w.length-1];
+    if(l&&x<=l[1])l[1]=Math.max(l[1],y);else w.push([x,y]);
+  }
+  if(w.length>2)w=[[w[0][0],w[w.length-1][1]]];
+  return 'kl. '+w.map(([x,y])=>k(x)+'–'+k(y)).join(' och ')};
 // Varför det inte blir någon sol: solen är nere, skyms av fjällen (geo = andel sol utan moln, %), döljs av moln
 // (v = andel sol med moln, bara nedfarter) eller räcker bara en kort stund (under 5 minuter)
 const noSunWhy=z=>'Ingen sol: '+(!SUN.anyUp?'solen är under horisonten':z.geo<5?'skugga från fjällen':z.v!=null&&z.v>=5?'bara en kort stund':'molnigt');
