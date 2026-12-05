@@ -133,7 +133,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - Andelen solbelysta punkter vägs med klart väder (1 − molnighet). Snittet över fönstret räknas om till tid och visas i klartext: ”Sol ca 1 h 15 min” (avrundat till kvart) eller ”Ingen sol”. Visa inte procent: ”Skugga 0 %” och ”Sol till stängning” var svåra att förstå.
   - **Klockslag** (`win`, `sunSpan`): perioder då minst halva nedfarten har sol och molnigheten är under 70 %. Avrundas till halvtimme (kvart om perioden annars blir tom). Två perioder skrivs ”kl. 10–11 och 13–13:30”, fler slås ihop till första–sista. Klockslaget kan saknas fast tiden finns (t.ex. sol på mindre än halva nedfarten).
   - **Avrundning** (5 dec 2026): `sunSpan` avrundar först varje period och slår sedan ihop perioder som möts eller överlappar (förut kunde det bli ”kl. 12:45–13:15 och 13–13:30”). Först därefter blir fler än två perioder första–sista. 20 000 slumpade fall: inga överlapp kvar, 10 % fick ändrad text (ihopslagna eller två perioder i stället för ett för brett spann).
-  - **Stolliftar** (bara typen Stollift, `LIFT_TYPES`): bara skugga från fjällen och moln räknas. ”I ansiktet” betyder att solen står inom ±60° från färdriktningen uppåt, där man kan sola på väg upp. Raden blir ”☀ Sol i ansiktet kl. 11–13”, ”☀ Sol kl. 9–16:30, i ansiktet 11–16:30” eller ”Ingen sol”. Ankar-, knapplift och rullband får ingen solrad. Stolliftarna ligger lågt (650–1340 m) och är i skugga mitt i vintern. De får sol från februari, Roniheisen först.
+  - **Liftar** (alla typer sedan 5 dec 2026, förut bara stolliftar): bara skugga från fjällen och moln räknas. ”I ansiktet” betyder att solen står inom ±60° från färdriktningen uppåt, där man kan sola på väg upp. Raden blir ”☀ Sol i ansiktet kl. 11–13”, ”☀ Sol kl. 9–16:30, i ansiktet 11–16:30” eller ”Ingen sol: …”. Stolliftarna ligger lågt (650–1340 m) och är i skugga mitt i vintern. De får sol från februari, Roniheisen först.
   - En sammanfattning överst visar de soligaste nedfarterna med klockslag, eller förklarar varför dagen är solfri: solen är under horisonten, skyms av fjällen eller döljs av moln. Den räknar bara öppna nedfarter (när backen är stängd: öppna enligt senaste rapporten). Knappen ”Visa för alla nedfarter” byter till alla, och valet sparas (`hs-sunall`). Finns ingen öppen nedfart räknas alla och knappen döljs. Knappen ”Soligast först” sorterar listan.
 
 ## Designbeslut
@@ -176,11 +176,18 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 ## Varför solprognos saknas (5 dec 2026)
 
 - Användarens önskemål: en rad utan solprognos ska säga varför.
-- **Rader utan beräkning** (`noSun()` i `renderLists`): nedfart eller stollift utan terrängdata → ”Ingen solprognos: saknas i OpenStreetMap”; annan lifttyp (släp-, knapp-, ankarlift, rullband, replift, gondol, okänd typ) → ”Ingen solprognos: görs bara för stolliftar”.
-- **”Ingen sol” med orsak** (`noSunWhy()`): ”Ingen sol: solen är under horisonten”, ”… skugga från fjällen” (`geo` under 5 %), ”… molnigt” eller ”… bara en kort stund” (nedfarter: `v` minst 5 % men under 5 minuter). Stolliftarna har nu också `geo` (andel kvartar i sol utan moln).
+- **Rader utan beräkning** (`noSun()` i `renderLists`): nedfart eller lift utan terrängdata → ”Ingen solprognos: saknas i OpenStreetMap”. (Fram till sent 5 dec fick andra lifttyper än stollift ”görs bara för stolliftar”; nu räknas alla typer, se nedan.)
+- **”Ingen sol” med orsak** (`noSunWhy()`): ”Ingen sol: solen är under horisonten”, ”… skugga från fjällen” (`geo` under 5 %), ”… molnigt” eller ”… bara en kort stund” (nedfarter: `v` minst 5 % men under 5 minuter). Liftarna har också `geo` (andel kvartar i sol utan moln).
 - **Ingen åkdag inom 14 dagar** (efter säsongen): sammanfattningen säger ”Ingen solprognos: ingen åkdag de närmaste två veckorna.” och raderna får ingen solrad. Innan terrängdatan har laddats visas inget.
 - Noten under listorna: ”… som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.”
 - **Kontroll**: 1 780 lägen (rättad klocka, se Erfarenheter) var identiska med den städade versionen när de nya texterna och länkarna normaliserades bort.
+
+## Sol för alla lifttyper (5 dec 2026, kväll)
+
+- Användarens önskemål: solprognos för alla lifttyper, inte bara stolliftar.
+- `build_terrain.py` tar med alla liftar i `data.json`. Typen måste stämma med OSM:s `aerialway` (`OSM_TYPES`: Stollift → chair_lift/mixed_lift, Gondol → gondola/mixed_lift/cable_car, Ankar-/Knapp-/Släp-/Replift → drag_lift, t-bar, j-bar, platter, rope_tow, Rullband → magic_carpet). Namn utan typ kan krocka (TC/TK du Signal), så `want_lift` har en lista per namn och typen väljer. Ögonhöjd 8 m i stol och kabin, 1,7 m stående (`LIFT_EYE`, `LIFT_EYE_GROUND`). Stationer och master (andra `aerialway`) räknas inte.
+- **Matchat 5 dec**: Hemsedal 17 av 22 (saknas Valle 1, Valle 2, Totteskogheisen, Fjellnest 1 och 2), Tänndalen 11 av 18 (saknas L5 Parkliften, L9 Fäbodknappen, R2, R3, S1–S3), Trysil 29 av 40 (bl.a. Hygglo 2, Eventyr 2, Stormyra 2 och flera rullband: OSM har ”Stormyra II” och ”Hyggloheisene”, som prefixmatchningen ger den redan matchade liften), Kläppen 18 av 22 (Beckasin och Falken Norr/Syd), Les Contamines 21 av 25 (TC de la Gorge, TC de Montjoie Lay, TK Pierre Blanche, TK du Plan). Loggraden ”typen stämmer inte … eller redan matchad” gäller oftast en andra OSM-väg för samma lift.
+- Sidan räknar alla liftar i `T.lifts` på samma sätt: skugga från fjällen och moln, och ”i ansiktet” när solen står inom ±60° från färdriktningen uppåt (gäller även i släplift, man står vänd uppför). Liftar som saknas i OSM får ”Ingen solprognos: saknas i OpenStreetMap”.
 
 ## Städning 5 dec 2026
 

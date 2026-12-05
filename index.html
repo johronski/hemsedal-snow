@@ -265,7 +265,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
   </div>
   <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--g)"></i>Mycket lätt</span><span><i class="dot" style="background:var(--b)"></i>Lätt</span><span><i class="dot" style="background:var(--r)"></i>Medel</span><span><i class="dot" style="background:var(--k)"></i>Svår</span><span><i class="dot" style="background:var(--o)"></i>Park/övrigt</span><span><i class="ring"></i>Lift</span></div>
   <p class="mut small note" id="statusnote">Status enligt SkiStar.</p>
-  <p class="mut small note" id="sunnote" hidden>Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För stolliftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
+  <p class="mut small note" id="sunnote" hidden>Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
 </div></section>
 
 <section class="band sec2"><div class="wrap cols2">
@@ -706,7 +706,7 @@ const sunWindow=(a,b)=>{
     }
     out[n]={v:Math.round(100*sum/steps.length),geo:Math.round(100*geo/steps.length),win};
   }
-  // Stolliftar: bara skugga från fjällen och moln räknas (platt punkt, s=0). face = perioder då
+  // Liftar (alla typer): bara skugga från fjällen och moln räknas (platt punkt, s=0). face = perioder då
   // solen dessutom står inom ±60° från färdriktningen uppåt, alltså i ansiktet.
   const lifts={};
   for(const[n,L]of Object.entries(T.lifts||{})){
@@ -747,7 +747,7 @@ const sunSpan=z=>{
 // Varför det inte blir någon sol: solen är nere, skyms av fjällen (geo = andel sol utan moln, %), döljs av moln
 // (v = andel sol med moln, bara nedfarter) eller räcker bara en kort stund (under 5 minuter)
 const noSunWhy=z=>'Ingen sol: '+(!SUN.anyUp?'solen är under horisonten':z.geo<5?'skugga från fjällen':z.v!=null&&z.v>=5?'bara en kort stund':'molnigt');
-// Solrad för en stollift: 'Sol i ansiktet kl. 11–13', 'Sol kl. 10–14, i ansiktet kl. 11–13' eller 'Ingen sol: …'
+// Solrad för en lift (alla typer): 'Sol i ansiktet kl. 11–13', 'Sol kl. 10–14, i ansiktet kl. 11–13' eller 'Ingen sol: …'
 const liftSun=z=>{
   const all=sunSpan(z),f=sunSpan({win:z.face});
   if(!all)return ['none',noSunWhy(z)];
@@ -1036,8 +1036,8 @@ const renderLists=()=>{
     const sun=z?sunRow(sunLevel(z)):noSun('saknas i OpenStreetMap');
     return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${LEVEL[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sun}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
-    l=>{const z=SUN.lifts&&SUN.lifts[l.n]; // bara stolliftar räknas
-      const sun=z?sunRow(liftSun(z)):noSun(l.t==='Stollift'?'saknas i OpenStreetMap':'görs bara för stolliftar');
+    l=>{const z=SUN.lifts&&SUN.lifts[l.n];
+      const sun=z?sunRow(liftSun(z)):noSun('saknas i OpenStreetMap');
       return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}${sun}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
 };
 
