@@ -47,7 +47,8 @@ URLS0 = {
     "skipass_robots.txt": "https://www.skipass.com/robots.txt",
 }
 
-URLS = {
+URLS = {}
+_X = {
     "ouvL_fr.html": "https://www.lescontamines.net/ouverture-L-fr.html",
     "horaires.html": "https://www.lescontas.ski/fr/horaires-hiver",
     "ski_robots.txt": "https://www.lescontas.ski/robots.txt",
@@ -73,7 +74,7 @@ for name, url in URLS.items():
         for m in list(re.finditer(re.escape(kw), h))[:3]:
             print(f"   [{kw}] …{text(h[max(0, m.start()-150):m.end()+200])[:300]}…")
 
-for nm in ["https://www.lescontamines.net/meteo.html","https://www.lescontamines.net/live/"]:
+for nm in []:
     st, ct, body = get(nm)
     t = text(body.decode("utf-8","replace"))
     print("\n=== snö i", nm, "===")
@@ -81,12 +82,12 @@ for nm in ["https://www.lescontamines.net/meteo.html","https://www.lescontamines
         print("  …", t[max(0,m.start()-120):m.end()+160])
     for m in re.finditer(r"meteoNeige\w+'>[^<]*", body.decode("utf-8","replace")):
         print("  id:", m.group(0))
-for nm in ["https://www.lescontas.ski/fr/horaires-hiver","https://www.lescontamines.net/ouverture_calendar.html","https://www.lescontamines.net/ouverture_zones.html"]:
+for nm in ["https://www.lescontas.ski/fr/horaires-hiver"]:
     st, ct, body = get(nm)
     print("\n=== text", st, nm, "===")
-    print(text(body.decode("utf-8","replace"))[:5000])
+    t=text(body.decode("utf-8","replace")); i=t.find("HORAIRES DES"); print(t[i:i+6000])
 # Rader i ouverture.html
-st, ct, body = get(URLS["net_ouverture.html"])
+st, ct, body = get(URLS0["net_ouverture.html"])
 if st == 200:
     h = body.decode("utf-8", "replace")
     print("\n=== ouverture.html: första 4000 tecken i body (rå) ===")
@@ -116,6 +117,7 @@ Q = f"""[out:json][timeout:90];
 (way["piste:type"="downhill"]({BB});relation["piste:type"="downhill"]({BB});way["aerialway"]({BB}););
 out tags center;"""
 best = None
+Q = Q.replace("out tags center;", "out center tags;")
 for ep in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
            "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]:
     st, ct, body = get(ep, data=urllib.parse.urlencode({"data": Q}).encode(), timeout=120)
