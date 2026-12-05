@@ -165,6 +165,13 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Vid städning eller omskrivning utan avsedd ändring**: spara först DOM-ögonblicksbilder (`document.body.innerHTML` utan script-taggar) för många tider (öppet, stängt, före säsongen, julafton, tidig åkning, non-stop, kvällsåkning, efter säsongen), båda bredderna och några klick (Bara öppna, sök, svårighetsgrad, Soligast först, Visa stängda). Servera en fast kopia av `data.json` och stoppa anropen till Open-Meteo och GitHub, så blir bilderna identiska mellan körningar. Jämför efteråt, och jämför skärmdumpar pixel för pixel mot den gamla versionen.
 - Workflowen committar `data.json` varje gång datan ändras. Hämta därför alltid (`git pull`) före ändringar.
 
+## Nedfartsnummer i Hemsedal och länk till pistkartan (5 dec 2026)
+
+- **Nummer**: `update_hemsedal_numbers()` i `update_data.py` läser SkiStars pistkartmodul `Lpv/PistMap?lang=en&area=hemsedal` med samma `parse_lpv()` som Trysil och sparar `data.json` `slopeNr` = {namn: nummer}, bara för namn i `slopes`. Första körningen: 47 av 47. Modulen har fem nedfarter som väder-sidan saknar (Broadway, High Line, Sentrumsstien, Silverstone, The Rock); de tas inte med. Numren är inte unika (1 Trolløypa och 1 Broadway), så de används bara för visning. Påverkar inte exit-koden (`sourcesOk` får `skistar-numbers`).
+- **Sidan**: `slopeName(n)` ger ”1 Trolløypa” i listan, i solsammanfattningen och i sökningen (sök ”11” hittar 11 Turistløypa). Statusen och solen slås fortfarande upp på namnet utan nummer.
+- **Pistkartan**: varje nedfart (alla orter) är en länk till ortens pistkarta (`MAPS`) i ny flik. Länken täcker hela raden (`.pl::after`). Liftarna länkar inte. Skärmläsare hör ”…, öppnar pistkartan”. SkiStars karta har ingen adress per nedfart, så länken går till kartsidan.
+- **Kontroll**: med testdatan (utan `slopeNr`) var alla 1 445 lägen identiska med baslinjen när länken togs bort ur DOM.
+
 ## Städning 5 dec 2026
 
 - **index.html**: `O.sun` → `O.full`. Hjälpfunktioner i stället för upprepningar: `meteoUrl(lat, lon, höjd)` (prognosadressen), `mapCard()` och `sources()` (pistkartekort och källor för Kläppen, Trysil och Les Contamines), `sunRow()` (solraden i listorna), `meteoDue()` och `add()` i `sunWindow` för båda listorna. CSS: `html[data-ort]:not([data-ort=hemsedal])` i stället för fyra uppräknade orter. Utdaterade kommentarer rättade.

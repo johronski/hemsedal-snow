@@ -114,6 +114,10 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.list li:has(.pl){position:relative}
+/* Nedfartens namn länkar till pistkartan, och hela raden går att trycka på */
+.pl{color:inherit;text-decoration:none}.pl::after{content:"";position:absolute;inset:0;border-radius:10px}
+.pl:hover{text-decoration:underline}.list li:has(.pl:hover){border-color:var(--btn)}
 .list li.open{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
 .list li>i{flex:none;width:14px;height:14px;border-radius:3px}
 .list li>i.ring{border-radius:50%}
@@ -436,6 +440,13 @@ const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflo
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
 const meteoUrl=(lat,lon,elev)=>`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&elevation=${elev}&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5`;
 
+// Pistkartan per ort: knappen i pistkartekortet, och dit en nedfart i listan länkar
+const MAPS={hemsedal:'https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/piste-maps/',
+  tanndalen:'https://www.tanndalen.com/paa-plats/kartor/',
+  klappen:'https://www.klappen.se/skidakning/backar-och-liftar/pistkarta/',
+  trysil:'https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/piste-maps/',
+  contamines:'https://www.lescontamines.com/hiver/skier/domaine-alpin/presentation-et-plan-des-pistes'};
+
 // Innehåll i de delade t-only-delarna (pistkartekortet och källorna) för Kläppen, Trysil och Les Contamines
 const mapCard=(who,map,cams)=>`<div><h2 style="margin-bottom:.2em">Pistkarta och webbkameror</h2><p class="mut">Hos ${who}: kartan visar var liftar och nedfarter ligger, och kamerorna visar hur det ser ut just nu.</p></div>`
   +`<div class="btns"><a class="btn" href="${map}" target="_blank" rel="noopener">Pistkarta ↗</a>`
@@ -462,7 +473,7 @@ const ORTS={
     meteo:meteoUrl('61.04','13.33','600'),full:false,st:true,
     terrain:'terrain-klappen.json',lat:61.035,lon:13.335,
     depthTxt:'Snödjup i nedfarterna enligt Kläppen.',
-    map:mapCard('Kläppen','https://www.klappen.se/skidakning/backar-och-liftar/pistkarta/','https://www.klappen.se/klappen-idag/#webcam-section'),
+    map:mapCard('Kläppen',MAPS.klappen,'https://www.klappen.se/klappen-idag/#webcam-section'),
     srcs2:sources('Sidan hämtar ny data från Kläppen och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är Kläppens planerade tider och kan ändras. Gondolen, Beckasin, Ripan södra och Ärlan går till 18:00.',[
       ['https://www.klappen.se/klappen-idag/','Kläppen idag','officiell status per lift och nedfart, snödjup'],
       ['https://www.klappen.se/om-klappen/oppettider/liftarnas/','Kläppen: liftarnas öppettider']],
@@ -472,7 +483,7 @@ const ORTS={
     season:{open:'2026-11-27',close:'2027-04-18'},elev:'1100',
     meteo:meteoUrl('61.31','12.20','1100'),full:false,st:true,n72:true,
     terrain:'terrain-trysil.json',lat:61.31,lon:12.2,depthTxt:'Snödjup vid Turistsenteret enligt SkiStar.',
-    map:mapCard('SkiStar','https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/piste-maps/','https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/webcams-trysil/'),
+    map:mapCard('SkiStar',MAPS.trysil,'https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/webcams-trysil/'),
     srcs2:sources('Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras. Fageråsen öppnar 12 december, Skihytta och Høgegga 18 december.',[
       ['https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/','SkiStar: liftar, nedfarter och väder i Trysil','officiell status per område och snödjup'],
       ['https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/opening-hours-lifts/','SkiStar: öppettider i Trysil']],
@@ -483,7 +494,7 @@ const ORTS={
     hoursUrl:'https://www.lescontas.ski/fr/horaires-hiver',hours:HOURS_C,season:{open:'2026-12-05',close:'2027-04-10'},elev:'2000',
     meteo:meteoUrl('45.79','6.68','2000'),full:false,st:true,
     terrain:'terrain-contamines.json',lat:45.795,lon:6.69,depthTxt:'Snödjup vid Signal (1 880 m) enligt Les Contamines.',
-    map:mapCard('Les Contamines','https://www.lescontamines.com/hiver/skier/domaine-alpin/presentation-et-plan-des-pistes','https://www.lescontamines.com/hiver/decouvrir/la-station/webcams'),
+    map:mapCard('Les Contamines',MAPS.contamines,'https://www.lescontamines.com/hiver/decouvrir/la-station/webcams'),
     srcs2:sources('Sidan hämtar ny data från Les Contamines och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är skidområdets planerade tider och kan ändras: delvis öppet 5–6 och 12–18 december, hela området från 19 december om snön räcker. Liftarna har olika sista uppfart, de flesta 16:00 (från 1 februari 16:15). Les Contamines har samma tid som Sverige och Norge.',[
       ['https://www.lescontamines.net/ouverture.html','Les Contamines: ouverture','officiell status per lift och nedfart'],
       ['https://www.lescontamines.net/meteo.html','Les Contamines: météo','snödjup per mätställe'],
@@ -560,6 +571,8 @@ const snowTxt=v=>num(v)<0.5?'–':Math.round(num(v))+NB+'cm';
 // Status för en lift eller nedfart enligt källan
 const statusOf=n=>D.skistar.status&&D.skistar.status[n];
 const isOpen=n=>{const v=statusOf(n);return v==='Open'||v==='Partially open'};
+// Nedfartens namn som det visas: med SkiStars nummer först i Hemsedal (”1 Trolløypa”), annars som det är
+const slopeName=n=>{const nr=D.slopeNr&&D.slopeNr[n];return nr?nr+' '+n:n};
 const statusText=n=>{const v=statusOf(n);return v?(STATUS_TXT[v]||v):'Okänd'};
 
 // ===== 4. Tid =====
@@ -952,7 +965,7 @@ const updateSun=(S,now,td)=>{
   const head=S.cur&&S.cur.k!=='ev'&&S.cur.k!=='ext'?`Sol i backarna resten av dagen (till kl. ${hm(S.end)})`:`Sol i backarna ${label} (kl. ${hm(win[0])}–${hm(win[1])})`;
   const cloud=SUN.meanCloud==null?'':` Molnighet i snitt ${Math.round(SUN.meanCloud*100)}${NB}%.`;
   let txt;
-  if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(n)} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
+  if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(slopeName(n))} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
   else{
     // Förklara varför det blir solfritt: solen är nere, skyms av fjällen eller döljs av moln
     const geo=Math.max(0,...open.map(x=>x[1].geo));
@@ -975,7 +988,7 @@ const sunOf=x=>SUN.slopes[x.n]?.v??-1;
 const sortOpen=a=>[...a].sort((x,y)=>sunSort&&SUN.slopes?(sunOf(y)-sunOf(x))||(rank(x)-rank(y)):rank(x)-rank(y));
 
 const renderLists=()=>{
-  const onlyOpen=only(),match=s=>s.n.toLowerCase().includes(query);
+  const onlyOpen=only(),match=s=>slopeName(s.n).toLowerCase().includes(query);
   $('only').setAttribute('aria-pressed',onlyOpen);setT($('only'),(onlyOpen?'✓ ':'')+'Bara öppna');
   const pool=onlyOpen&&(O.full||O.st)?D.slopes.filter(s=>isOpen(s.n)):D.slopes; // Tänndalen: ingen status per nedfart
 
@@ -1003,7 +1016,7 @@ const renderLists=()=>{
 
   fill(sortOpen(pool.filter(s=>(levelFilter==='all'||s.d===levelFilter)&&match(s))),'sl','slopes','sl-more','nedfarter',s=>{
     const z=SUN.slopes&&SUN.slopes[s.n];
-    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${LEVEL[s.d]||'övrigt'}</span>${sunRow(z&&sunLevel(z))}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
+    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${LEVEL[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sunRow(z&&sunLevel(z))}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
     l=>{const z=SUN.lifts&&SUN.lifts[l.n]; // bara stolliftar har solrad
       return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}${sunRow(z&&liftSun(z))}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
