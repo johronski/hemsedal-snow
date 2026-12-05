@@ -1,0 +1,28 @@
+name: Probe Tänndalen
+on:
+  push:
+    branches: [probe-tanndalen]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out; cd out
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
+          for u in \
+            "https://www.tanndalen.com/sv/pa-plats/tdidag" \
+            "https://www.tanndalen.com/en/on-site/tdidag" \
+            "https://www.tanndalen.com/robots.txt" \
+            "https://www.skiresort.info/ski-resort/tanndalen/snow-report/" \
+            "https://www.skiresort.info/robots.txt" \
+            "https://www.freeride.com/snow-report/funasfjallen" \
+            "https://www.freeride.com/robots.txt" \
+            "https://www.tanndalen.com/sv/" ; do
+            f=$(echo "$u" | sed 's#https://##; s#[/?=&]#_#g')
+            code=$(curl -sL -A "$UA" -o "$f.html" -w '%{http_code}' "$u")
+            echo "$code $(wc -c < "$f.html") $u"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: probe
+          path: out
