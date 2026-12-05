@@ -1,7 +1,7 @@
 {
   "name": "Snö- och solläget",
   "short_name": "Snö- och solläget",
-  "description": "Vad som är öppet, snödjup, sol och prognos i Hemsedal, Tänndalen, Kläppen och Trysil.",
+  "description": "Vad som är öppet, snödjup, sol och prognos i Hemsedal, Tänndalen, Kläppen, Trysil och Les Contamines.",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

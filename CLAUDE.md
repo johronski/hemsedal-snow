@@ -1,6 +1,6 @@
 # Snö- och solläget (Hemsedal-sidan): bygge, beslut och erfarenheter
 
-Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är i Hemsedal just nu, och sedan 5 dec 2026 även i Tänndalen (enklare vy), Kläppen och Trysil (se nedan).
+Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är i Hemsedal just nu, och sedan 5 dec 2026 även i Tänndalen (enklare vy), Kläppen, Trysil och Les Contamines (Frankrike) (se nedan).
 
 - Publik sida: https://johronski.github.io/hemsedal-snow/
 - Repo: github.com/johronski/hemsedal-snow (publikt, GitHub Pages från `main` / rot)
@@ -12,12 +12,12 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 |---|---|
 | `index.html` | Hela sidan i en fil: HTML, CSS och JS. Läser `data.json` med fetch, annars reservdata i `<script id="fallback">`. Skriptet är indelat i numrerade avsnitt (inställningar, tillstånd, tid, öppettider, nedräkning, sol, snödjup, `renderTop`, `renderLists`, laddning) med en översikt överst. |
 | `data.json` | Data som skriptet skriver. Redigera inte för hand. |
-| `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar (Hemsedal och Trysil), Tänndalens liftlista och SLAO-flödet samt klappen.se, och hämtar prognos från Open-Meteo för alla fyra orterna. |
-| `terrain.json`, `terrain-tanndalen.json`, `terrain-klappen.json`, `terrain-trysil.json` | Statisk terrängdata per nedfart (en fil per ort): punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns stolliftarna: färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från 8 m (stolens höjd). Byggs av `build_terrain.py`. |
-| `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Argument: `hemsedal` (standard), `tanndalen`, `trysil` eller `klappen`, inställningar i `ORTS`. Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar/pistkartan läggs i `ALIAS` (officiellt namn → OSM-namn). Tänndalens nedfartslista är `MAP_T`. |
+| `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar (Hemsedal och Trysil), Tänndalens liftlista och SLAO-flödet, klappen.se och lescontamines.net, och hämtar prognos från Open-Meteo för alla fem orterna. |
+| `terrain.json`, `terrain-tanndalen.json`, `terrain-klappen.json`, `terrain-trysil.json`, `terrain-contamines.json` | Statisk terrängdata per nedfart (en fil per ort): punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns stolliftarna: färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från 8 m (stolens höjd). Byggs av `build_terrain.py`. |
+| `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Argument: `hemsedal` (standard), `tanndalen`, `trysil`, `klappen` eller `contamines`, inställningar i `ORTS`. Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar/pistkartan läggs i `ALIAS` (officiellt namn → OSM-namn). Tänndalens nedfartslista är `MAP_T`. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (5 dec 2026). Service workern hämtar nätet först för allt på egna sidan och faller tillbaka på cachen utan täckning. Andra adresser (Open-Meteo, GitHub) går förbi. Byt `CACHE` i `sw.js` om listan över förhämtade filer ändras. |
 | `scripts/make_icons.py` | Ritar ikonerna med Pillow (egen design: fjäll, sol och snö). Allt viktigt inom mittersta 80 % så att ikonen tål rund beskärning. |
-| `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt för vald ort (indata `ort`: hemsedal, tanndalen, trysil, klappen) och committar terrängfilen. Starta: `gh api repos/johronski/hemsedal-snow/actions/workflows/build-terrain.yml/dispatches -X POST -f ref=main -f 'inputs[ort]=tanndalen'` |
+| `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt för vald ort (indata `ort`: hemsedal, tanndalen, trysil, klappen, contamines) och committar terrängfilen. Starta: `gh api repos/johronski/hemsedal-snow/actions/workflows/build-terrain.yml/dispatches -X POST -f ref=main -f 'inputs[ort]=tanndalen'` |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
 | `.github/workflows/update-data.yml` | Startas varje timme vid minut 7 av cron-job.org (`workflow_dispatch`), och kan också startas manuellt. GitHubs eget schema (`29 * * * *`) startar aldrig men ligger kvar som reserv. Committar `data.json` och `index.html` om något ändrats. |
 
@@ -81,6 +81,21 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - Trysil: 77 av 81 och alla 5 stolliftar. Saknas: 21 Eventyr, 20 Fun Ride, 79 Snowpark, 82 Offpiste. Pistkartan (användaren 5 dec) bekräftade att OSM:s ”Fun Ride” (ref 81) är kartans 81 vid Fun Ride-skylten i Høyfjellssenteret, och att ”Self timer” (ref 60) är kartans 60 vid tidtagningen i Turistsenteret.
   - Kläppen: 35 av 41. Saknas: 10 Skogssnigeln, 41 Kläppen Blue Line och snowparkerna 36–39. Gladan (stollift) matchad, går uppåt österut (101°).
 
+## Les Contamines (5 dec 2026)
+
+- **Undersökning och beslut**: användaren bad om en undersökning och sedan om bygget (5 dec). Full vy som Kläppen/Trysil (`st: true`, `sun: false`). Namnet i väljaren är ”Contamines”, rubriken och fliken ”Les Contamines”.
+- **Status**: `https://www.lescontamines.net/ouverture.html` (skidområdets egen sida, ren HTML). Listan `listSecteurs` har en `secteur` per sektor (Village, Montjoie, Roselette, Tierces, Hauteluce) med `<li class='ouverture'>` per lift och nedfart. Statusikon `icons/<X>.png` med `id="list…"` och klass `iconRM` (lift) eller `iconPiste` (nedfart): `O` öppen, `F` stängd, `P` prognos (”prévision d'ouverture”: sätts på kvällen för liftar som väntas öppna nästa åkdag), `H` utanför säsongen. **P räknas som stängd** med noten ”Väntas öppna nästa åkdag” (`NOTE_TXT`). Lifttyp ur ikonen: TC Gondol, TSD/TS Stollift, TK Släplift (téléski, sidan skiljer inte ankar- och knapplift), TLC Replift. Nedfartens färg ur svårighetsikonens `alt` (V/B/R/N), Ludopark har `S` = park (`o`). Text i `messageLumiplan` (oftast tom) sparas som not och visas på franska. Okända ikoner loggas. 25 liftar, 50 nedfarter (9 gröna, 12 blå, 19 röda, 9 svarta, 1 park), **inga nummer**. Sidan anger ingen tid för statusen.
+  - Namnen står med versaler utan accenter. `co_name()` gör ”TC DE LA GORGE” → ”TC de la Gorge” och ”LA GREVETTAZ” → ”La Grevettaz”; accenter från pistkartan/OSM i `CO_ACCENT` (Frédzé, Bûche, Foyères, Écureuils, Prés, Véleray, Télébaby …). Liftnamnen behåller typen först, annars är de inte unika (TC du Signal / TK du Signal, TC / TK de la Ruelle).
+  - robots.txt: `/json/`, `/xml/` m.fl. är stängda för alla, och AI-sökrobotar (anthropic-ai, GPTBot …) helt. Vår skrapa läser bara HTML-sidorna, en gång i timmen. Använd inte JSON-flödena som sidans eget skript läser.
+- **Snödjup**: `https://www.lescontamines.net/meteo.html`. ”Bulletin neige” ger mätställen i versaler med höjd och djup (”AIGUILLE 2450m ❄ 78 cm”, Signal 1880, Ruelle 1600, Étape 1450, Village 1160). Den automatiska mätningen vid Signal ger tid (`updated`, flera gånger per dag) och nysnö 24 h. Rubriken: ”Les Contamines: 56 / 78 cm snö” (Signal / Aiguille, `slope2`). Raden under faktarutorna ger alla mätställen. Nivå och trend räknas på Signal. Tiden i ”Mätt av …” gäller den automatiska mätningen; bulletinens värden kan skilja någon cm.
+- **Tid**: Frankrike har samma tid och sommartid som Oslo, så `Europe/Oslo` ger rätt väggtid, mättider och prognos. `red` är tom (inga egna tider för helgdagar).
+- **Öppettider** `HOURS_C` (2026/27, `lescontas.ski/fr/horaires-hiver`): delvis öppet 5–6 dec och 12–18 dec, hela området 19 dec–10 apr (enligt guide-ski.fr delvis från 29 mar, inte bekräftat). Liftarna öppnar 08:50–10:00 och har olika sista uppfart; nedräkningen går till 16:00 till 31 jan och 16:15 därefter (de flesta liftarna). Säsongen `ORTS.contamines.season` 5 dec–10 apr. **Uppdatera inför varje säsong.**
+- **Prognos**: lat 45.79, lon 6.68, höjd 2000 m (Col du Joly; området 1164–2487 m).
+- **Terräng** (`terrain-contamines.json`, `names: "plain"`, `match_plain()`): exakt namnträff utan inledande artikel (`norm_fr`, ”les” före ”le”), inom `in_contamines()` (utesluter Saint-Gervais/Megève väster om 6.655 norr om 45.795 och Les Saisies väster om 6.625, där samma namn finns). Har OSM-vägen en svårighet måste den stämma med källans färg (`DIFF_FR`: novice grön, easy blå, intermediate röd, advanced svart). Alias: Col Signal → Route Col-Signal, Route Col Ruelle → Route Col - Ruelle, liften Col → Col du Joly. 43 av 50 nedfarter och alla 8 stolliftar. Saknas: Écureuils, Chon Gorge, Chon Lay (OSM har Retour Gorge/Retour Lay, troligen samma men inte bekräftat), Les Coins Bas och Haut (OSM har bara ”Coins”, delas inte utan att gissa), Ludopark, La Ruelle. En höjdruta (N45 E006). Mont Blanc ligger 11–12 km bort mot öst-nordost, utanför 10 km-horisonten, men horisont till 30 km skilde bara mot 0–70°, där solen inte står under öppettid på vintern.
+- **Väljaren**: fem länkar. Under 560 px radbryts den: tre överst och två centrerade under (`flex-basis` en tredjedel). Hemsedals, Tänndalens, Kläppens och Trysils DOM (utom väljaren) var identisk före och efter i 64 lägen (8 tider, 2 bredder), ortbyten till och från Contamines gav samma DOM och titel som en färsk sida, och skärmdumpar under väljaren skilde bara på kantutjämning (57 pixlar, högst 7/255) på mobil, där väljaren blev 46 px högre.
+- **data.json** `contamines{lifts[{n,t,s}], slopes[{n,d,a}], status, notes, liftsOpen/Total, slopesOpen/Total, snow{sites{namn:{alt,depth}}, new24, updated}, history, forecast, hourly, …}`. Påverkar inte exit-koden.
+- Undersökta men inte använda: Skiplan (`genererOpenData.php` 404 för orten), skipass.com/skiinfo (mellanhänder), lescontamines.com (turistbyrån, länkar till .net-sidan).
+
 ## Skriptets regler
 
 - Om en källa fallerar behålls de gamla värdena.
@@ -89,7 +104,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 ## Sidans logik (index.html)
 
-- **Tid**: allt räknas i Oslo-tid (”väggtid”) via `Intl` med `Europe/Oslo`, oavsett var besökaren är.
+- **Tid**: allt räknas i Oslo-tid (”väggtid”) via `Intl` med `Europe/Oslo`, oavsett var besökaren är. Les Contamines har samma tid (CET/CEST). En ort i annan tidszon skulle kräva tidszon per ort.
 - **Öppettider**: ligger i konstanten `HOURS` överst i skriptet och följer SkiStars sida om öppettider. **Den måste uppdateras varje säsong.** 2026/27:
   - ordinarie 09:00–15:30 till 5 feb, sedan 09:00–16:30;
   - julafton 09:00–14:00;
@@ -141,7 +156,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   `gh api repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/dispatches -X POST -f ref=main`
 - Se körningar: `gh api repos/johronski/hemsedal-snow/actions/runs --jq '.workflow_runs[:5][]|[.event,.status,.conclusion,.created_at]|@tsv'`
 - Sessionens nätverk når inte SkiStar, Open-Meteo eller github.io. Testa skraparen genom att köra workflowen och läsa loggen (`gh run view <id> -R johronski/hemsedal-snow --log`).
-- **Testa alla orterna** (`?ort=tanndalen`, `?ort=klappen`, `?ort=trysil`). Tänndalens tider att prova: helgvardag i förhandssäsongen (15 dec), morgonåkning (tors 31 dec 08:00) och kvällsåkning (fre 12 feb 19:30).
+- **Testa alla orterna** (`?ort=tanndalen`, `?ort=klappen`, `?ort=trysil`, `?ort=contamines`). Tänndalens tider att prova: helgvardag i förhandssäsongen (15 dec), morgonåkning (tors 31 dec 08:00) och kvällsåkning (fre 12 feb 19:30).
 - **Testa sidan lokalt** med `python3 -m http.server 8765` och Playwright (Chromium finns i `/opt/pw-browsers`):
   - mobil 390 px och dator, ljust och mörkt läge;
   - simulera tider med `page.clock.set_fixed_time(...)`: öppet, stängt, före säsongen, julafton, tidig åkning och non-stop;
@@ -181,6 +196,6 @@ Tänndalens terrängdata (`terrain-tanndalen.json`) beskrivs under Tänndalen ov
 - Gruppera öppna nedfarter efter område eller lift. Det kräver en egen tabell från nedfart till område, eftersom SkiStars statussida inte grupperar dem.
 
 - Förnya GitHub-nyckeln för cron-job.org innan den går ut (1 år).
-- Uppdatera `HOURS` och `season` inför 2027/28, och `HOURS_T`/`HOURS_K`/`HOURS_TR` och `ORTS.<ort>.season` för Tänndalen, Kläppen och Trysil.
+- Uppdatera `HOURS` och `season` inför 2027/28, och `HOURS_T`/`HOURS_K`/`HOURS_TR`/`HOURS_C` och `ORTS.<ort>.season` för Tänndalen, Kläppen, Trysil och Les Contamines.
 - Tänndalen: säsongsgraf (bara SLAO:s historik från 4 dec 2026). Fler nedfarter med sol kräver att de ritas in i OpenStreetMap.
 - Grenarna `probe-tanndalen` och `probe-pistkarta` ska tas bort på GitHub (sessionen får 403 vid borttagning).

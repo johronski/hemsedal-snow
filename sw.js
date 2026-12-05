@@ -2,8 +2,8 @@
 // index.html och data.json alltid är färska när det finns täckning. Utan nät
 // visas senast sparade versionen. Open-Meteo och GitHubs API går förbi (andra adresser).
 // Byt CACHE om listan nedan ändras, så att gamla cachar rensas.
-const CACHE='hemsedal-v4';
-const PRE=['./','index.html','data.json','terrain.json','terrain-tanndalen.json','terrain-klappen.json','terrain-trysil.json','manifest.webmanifest',
+const CACHE='hemsedal-v5';
+const PRE=['./','index.html','data.json','terrain.json','terrain-tanndalen.json','terrain-klappen.json','terrain-trysil.json','terrain-contamines.json','manifest.webmanifest',
   'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
 
 self.addEventListener('install',e=>{
