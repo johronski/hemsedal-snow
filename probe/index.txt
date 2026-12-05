@@ -1,0 +1,6 @@
+200 216459 https://www.tanndalen.com/en/on-site/tdidag
+200 66959 https://www.tanndalen.com/en/on-site/opening-hours
+200 544 https://www.tanndalen.com/robots.txt
+200 123571 https://www.skiresort.info/ski-resort/tanndalen/snow-report/
+200 1290 https://www.skiresort.info/robots.txt
+200 2676 https://www.freeride.com/robots.txt
