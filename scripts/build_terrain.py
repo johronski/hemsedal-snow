@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bygger terrain.json: lutning, väderstreck och horisontprofil för punkter längs varje nedfart,
-samt horisontprofil och färdriktning uppåt för stolliftarna.
+samt horisontprofil och färdriktning uppåt för liftarna (alla typer).
 
 Körs sällan (terrängen ändras inte), manuellt via workflowen build-terrain.yml.
 Källor:
@@ -73,8 +73,15 @@ ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen"
          # Tänndalen: kartans namn → OSM:s stavning
          "Skrållan": "Srållan", "Svanlöpan": "Svanslöparen", "Santa Cruz": "Santa Crus"}
 DIFF = {"novice": "g", "easy": "g", "intermediate": "b", "advanced": "r", "expert": "k", "freeride": "k", "extreme": "k"}
-LIFT_TYPES = ("Stollift",)        # liftar som får sol (man sitter still och kan sola)
-LIFT_EYE = 8.0                    # ungefärlig höjd över marken i stolen, meter
+# Liftarna (alla typer, 5 dec 2026; förut bara stolliftar). Typen i data.json måste stämma med OSM:s
+# aerialway, annars kan t.ex. en stollift och en gondol med samma namn förväxlas.
+DRAG = {"drag_lift", "t-bar", "j-bar", "platter", "rope_tow"}
+OSM_TYPES = {"Stollift": {"chair_lift", "mixed_lift"}, "Gondol": {"gondola", "mixed_lift", "cable_car"},
+             "Ankarlift": DRAG, "Knapplift": DRAG, "Släplift": DRAG, "Replift": DRAG, "Rullband": {"magic_carpet"}}
+ALL_OSM = set().union(*OSM_TYPES.values())
+# Ungefärlig ögonhöjd över marken: i stol eller kabin ca 8 m, stående i släplift eller på rullband ca 1,7 m
+LIFT_EYE = {"chair_lift": 8.0, "mixed_lift": 8.0, "gondola": 8.0, "cable_car": 8.0}
+LIFT_EYE_GROUND = 1.7
 
 
 def http(url, data=None, tries=4):
@@ -392,20 +399,23 @@ def main():
     src = data if ORT == "hemsedal" else data[ORT]
     if "slopes" not in src and CFG["names"] in ("list", "plain"):
         raise SystemExit(f"data.json saknar {ORT}: kör update_data.py först")
-    lift_names = [l["n"] for l in src["lifts"] if l.get("t") in LIFT_TYPES]
+    lift_type = {l["n"]: l.get("t") for l in src["lifts"]}
+    lift_names = list(lift_type)
     # Tänndalen: "L2 TP Express" -> "TP Express" -> alias "Tännporten Express"
     bare = lambda n: re.sub(r"^[A-Z]{1,2}\d+\.?\s+", "", n) if ORT != "hemsedal" else n
     if CFG["names"] == "plain":  # ”TSD de Nant Rouge” → ”Nant Rouge”, ”TSD du Col” → alias ”Col du Joly”
         bare = lambda n: re.sub(r"^(TC|TSD|TS|TK|TLC)\s+((de la|de l'|des|du|de|d')\s*)?", "", n)
     lalias = {**ALIAS, **CFG.get("lift_alias", {})}
-    want_lift = {norm(lalias.get(bare(n), bare(n))): n for n in lift_names}
+    # Namn utan typ kan krocka (Les Contamines: TC du Signal och TK du Signal), så varje nyckel har en lista
+    want_lift = {}
+    for n in lift_names:
+        want_lift.setdefault(norm(lalias.get(bare(n), bare(n))), []).append(n)
 
     els = overpass()
     print(f"Overpass: {len(els)} element")
-    lift_els = [e for e in els if e.get("tags", {}).get("aerialway")]
-    if CFG["names"] == "plain":  # bara stolliftar inom området (Megève har t.ex. ”Col”; gondolen heter också Montjoie)
-        lift_els = [e for e in lift_els if e["tags"].get("aerialway") in ("chair_lift", "mixed_lift")
-                    and centroid(e) and in_contamines(centroid(e))]
+    lift_els = [e for e in els if e.get("tags", {}).get("aerialway") in ALL_OSM]  # inte stationer, master m.m.
+    if CFG["names"] == "plain":  # bara liftar inom området (Megève har t.ex. ”Col”)
+        lift_els = [e for e in lift_els if centroid(e) and in_contamines(centroid(e))]
     els = [e for e in els if not e.get("tags", {}).get("aerialway")]
     diff = {}
     if CFG["names"] == "data":
@@ -477,16 +487,21 @@ def main():
         print(f"  {n}: {len(rows)} punkter, lutning {sum(r['s'] for r in rows) / len(rows):.0f}°, "
               f"riktning {', '.join(str(r['a']) for r in rows)}")
 
-    # Stolliftar: punkter längs linjen, horisont från stolens höjd och färdriktning uppåt
+    # Liftar: punkter längs linjen, horisont från ögonhöjd (stol/kabin eller stående) och färdriktning uppåt
     # (från dalstationen mot toppstationen, 0 = norr). Lutning och väderstreck spelar ingen roll.
     lifts, lift_osm = {}, set()
     for el in lift_els:
         nm = re.sub(r"^[A-Z]{1,2}\d*\s+", "", el["tags"].get("name") or "")  # ”F2 Toppekspressen” → ”Toppekspressen”
         lift_osm.add(f"{el['tags'].get('ref', '')} {nm} ({el['tags'].get('aerialway')})".strip())
         key = norm(nm)
-        target = want_lift.get(key) or prefix_match(want_lift, key)
-        if not target or target in lifts:
+        cands = want_lift.get(key) or prefix_match(want_lift, key) or []
+        aw = el["tags"]["aerialway"]
+        target = next((n for n in cands if n not in lifts and aw in OSM_TYPES.get(lift_type[n], ALL_OSM)), None)
+        if not target:
+            if cands:
+                print(f"  OSM-liften {nm} ({aw}): typen stämmer inte med {', '.join(f'{n} ({lift_type[n]})' for n in cands)}, eller redan matchad")
             continue
+        eye = LIFT_EYE.get(aw, LIFT_EYE_GROUND)
         line = [(p["lat"], p["lon"]) for p in el.get("geometry", [])]
         if len(line) < 2:
             continue
@@ -503,11 +518,11 @@ def main():
             if z0 is None:
                 continue
             lat, lon = to_ll(x, y)
-            rows.append({"lat": round(lat, 5), "lon": round(lon, 5), "z": round(z0), "h": horizon(h, x, y, z0 + LIFT_EYE)})
+            rows.append({"lat": round(lat, 5), "lon": round(lon, 5), "z": round(z0), "h": horizon(h, x, y, z0 + eye)})
         if rows:
             lifts[target] = {"up": round(up), "pts": rows}
-            print(f"  lift {target}: {len(rows)} punkter, uppåt {round(up)}°, {min(za, zb):.0f}–{max(za, zb):.0f} m")
-    print(f"Matchade {len(lifts)} av {len(lift_names)} stolliftar. Saknas:", ", ".join(n for n in lift_names if n not in lifts) or "inga")
+            print(f"  lift {target} ({aw}): {len(rows)} punkter, uppåt {round(up)}°, {min(za, zb):.0f}–{max(za, zb):.0f} m")
+    print(f"Matchade {len(lifts)} av {len(lift_names)} liftar. Saknas:", ", ".join(n for n in lift_names if n not in lifts) or "inga")
     print("OSM-liftar:", ", ".join(sorted(lift_osm)) or "inga")
 
     doc = {"built": time.strftime("%Y-%m-%d"), "azStep": AZ_STEP, "hUnit": 0.1,
