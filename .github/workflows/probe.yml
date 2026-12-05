@@ -2,27 +2,29 @@ name: Probe Tänndalen
 on:
   push:
     branches: [probe-tanndalen]
+    paths: [.github/workflows/probe.yml]
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - run: |
-          mkdir out; cd out
+          mkdir -p probe; cd probe
           UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
           for u in \
-            "https://www.tanndalen.com/sv/pa-plats/tdidag" \
             "https://www.tanndalen.com/en/on-site/tdidag" \
+            "https://www.tanndalen.com/en/on-site/opening-hours" \
             "https://www.tanndalen.com/robots.txt" \
             "https://www.skiresort.info/ski-resort/tanndalen/snow-report/" \
             "https://www.skiresort.info/robots.txt" \
-            "https://www.freeride.com/snow-report/funasfjallen" \
-            "https://www.freeride.com/robots.txt" \
-            "https://www.tanndalen.com/sv/" ; do
+            "https://www.freeride.com/robots.txt" ; do
             f=$(echo "$u" | sed 's#https://##; s#[/?=&]#_#g')
             code=$(curl -sL -A "$UA" -o "$f.html" -w '%{http_code}' "$u")
-            echo "$code $(wc -c < "$f.html") $u"
+            echo "$code $(wc -c < "$f.html") $u" | tee -a index.txt
           done
-      - uses: actions/upload-artifact@v4
-        with:
-          name: probe
-          path: out
+          cd ..
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe && git commit -qm "Sondresultat" && git push
