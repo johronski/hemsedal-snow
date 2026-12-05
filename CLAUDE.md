@@ -15,6 +15,8 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar och hämtar prognos från Open-Meteo. |
 | `terrain.json` | Statisk terrängdata per nedfart: punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns stolliftarna: färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från 8 m (stolens höjd). Byggs av `build_terrain.py`. |
 | `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar läggs i `ALIAS`. |
+| `manifest.webmanifest`, `sw.js`, `icons/` | PWA (5 dec 2026). Service workern hämtar nätet först för allt på egna sidan och faller tillbaka på cachen utan täckning. Andra adresser (Open-Meteo, GitHub) går förbi. Byt `CACHE` i `sw.js` om listan över förhämtade filer ändras. |
+| `scripts/make_icons.py` | Ritar ikonerna med Pillow (egen design: fjäll, sol och snö). Allt viktigt inom mittersta 80 % så att ikonen tål rund beskärning. |
 | `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt och committar `terrain.json`. |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
 | `.github/workflows/update-data.yml` | Startas varje timme vid minut 7 av cron-job.org (`workflow_dispatch`), och kan också startas manuellt. GitHubs eget schema (`29 * * * *`) startar aldrig men ligger kvar som reserv. Committar `data.json` och `index.html` om något ändrats. |
@@ -55,6 +57,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - när backen är stängd om senaste kontroll gjordes mer än 90 min före stängning;
   - om SkiStars rapport inte har uppdaterats i dag, mer än 2 h efter öppning.
 - **Notis allra överst** (`#fetchbar`, 5 dec 2026): ”Senast hämtat i dag kl. 07:07”, alltså samma kontrolltid som varningen använder. Smal rad ovanför nedräkningen, 13 px i dämpad färg.
+- **PWA**: sidfoten har ett tips om hur man lägger sidan på hemskärmen (`#installtip`), som döljs när sidan körs som app. Pushnotiser finns inte: det kräver en server som skickar och håller reda på prenumeranter.
 - **GitHubs API** (60 anrop/h per IP) anropas bara när `data.json` är äldre än 70 min, och högst var 15:e minut per enhet. Svaret cachas i localStorage.
 - **Stängd backe**: rutor och listor märks ”senaste rapport” och visas i neutral färg. ”Bara öppna” är förvalt bara när backen är öppen, och besökarens eget val sparas.
 - **Listor**: med ”Bara öppna” visas ingen etikett på öppna rader, bara avvikelser som ”Delvis öppen”. Nedfarter med terrängdata visar ”Ingen sol” eller ”☀ Sol ca 45 min, kl. 10–11” (användarens önskemål 4 dec 2026, ersätter att bara soliga visades). Öppna sorteras först. På mobil fälls bara stängda ihop (”Visa N stängda”), öppna visas alltid. Filter med 0 träffar döljs.
