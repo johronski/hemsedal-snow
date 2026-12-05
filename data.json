@@ -456,7 +456,7 @@
   {
    "date": "2026-12-07",
    "snow": 0,
-   "tmax": -2,
+   "tmax": -3,
    "tmin": -7,
    "wind": 10,
    "gust": 22
@@ -573,12 +573,12 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-05T05:01+01:00",
+ "fetched": "2026-12-05T06:01+01:00",
  "sourcesOk": [
   "skistar",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-05T05:01+01:00",
+ "forecastFetched": "2026-12-05T06:01+01:00",
  "hourly": {
   "time": [
    "2026-12-05T00:00",
