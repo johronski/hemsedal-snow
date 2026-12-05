@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Hämtar snödjup och status från SkiStar (Hemsedal) och tanndalen.com/SLAO (Tänndalen),
-samt prognos från Open-Meteo för båda, till data.json.
+"""Hämtar snödjup och status från SkiStar (Hemsedal, Trysil), tanndalen.com/SLAO (Tänndalen) och
+klappen.se (Kläppen), samt prognos från Open-Meteo för alla fyra, till data.json.
 
 Körs varje timme av workflowen update-data.yml. Bara standardbiblioteket.
 
 - Om en källa fallerar behålls föregående värden, så att sidan aldrig blir tom.
 - data.json skrivs bara när datan ändrats (tidsstämplarna räknas inte), så att det
   inte blir en commit varje timme.
-- Avslutar med kod 2 om SkiStar inte gick att läsa, annars 0. Tänndalen påverkar inte koden.
+- Avslutar med kod 2 om SkiStar (Hemsedal) inte gick att läsa, annars 0. Övriga orter påverkar inte koden.
 """
 import datetime as dt
 import html
@@ -75,6 +75,12 @@ class Text(HTMLParser):
             t = " ".join(data.split())
             if t:
                 self.lines.append(t)
+
+
+def text_lines(page):
+    p = Text()
+    p.feed(page)
+    return p.lines
 
 
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
@@ -215,6 +221,218 @@ def update_tanndalen(data):
     return ok
 
 
+# ===== Trysil (SkiStar) =====
+# Väder-sidan visar bara antal. Listorna med status kommer från SkiStars pistkartmodul, en per område.
+# Nedfarterna har oftast bara nummer, och samma nummer finns i flera områden, därför områdesvisa listor.
+# Hela listan (area=trysil) har dessutom 16 namngivna nedfarter och dubbletter av liftar som inte står
+# i något område; de tas inte med (gissa inte område).
+TR_PAGE = "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/"
+TR_LPV = "https://www.skistar.com/Lpv/{kind}?lang=en&area={area}"
+TR_AREAS = [("turistsenteret", "Turistsenteret"), ("hoyfjellssenteret", "Fageråsen"),
+            ("skihytta", "Skihytta"), ("hogegga", "Høgegga")]
+TR_METEO_URL = METEO_URL.replace("latitude=60.85&longitude=8.50&elevation=1450",
+                                 "latitude=61.31&longitude=12.20&elevation=1100")
+LPV_TYPES = {"Gondolas": "Gondol", "Chairlifts": "Stollift", "T-bars": "Ankarlift",
+             "Button lifts": "Knapplift", "Conveyor belts": "Rullband"}
+LPV_DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
+
+
+def parse_lpv(page, area):
+    """Liftar och nedfarter ur SkiStars pistkartmodul för ett område. Gruppen ”Deviations” (avvikelser)
+    upprepar rader ur de andra grupperna och hoppas över. Status läses ur klassen (is-open/is-closed)
+    och texten: ”Partially open” → Partially open, annan text sparas som not (t.ex. ”Lower part open”)."""
+    lifts, slopes = [], []
+    for g in re.split(r'<div class="c-collapse c-collapse--plain c-lpv-list__group', page)[1:]:
+        if "--deviation" in g[:600]:
+            continue
+        head = re.search(r'c-lpv-list__group-toggle-text">\s*([^(<]+?)\s*\(', g)
+        head = head.group(1).strip() if head else ""
+        for li in re.findall(r'<li class="c-lpv-list__item[^"]*"(.*?)</li>', g, re.S):
+            icon = re.search(r'c-lpv-list__item-icon ([^"]*)"', li)
+            code = re.search(r'icon-text[^"]*">\s*([^<]*?)\s*<', li)
+            name = re.search(r'c-lpv-list__item-name">\s*([^<]*?)\s*<', li)
+            st = re.search(r'c-lpv-list__item-status--([a-z-]+)">(.*?)</div>', li, re.S)
+            if not (icon and code and name and st):
+                continue
+            code, name = html.unescape(code.group(1)).strip(), " ".join(html.unescape(name.group(1)).split())
+            parts = [" ".join(html.unescape(x).split()) for x in re.findall(r"<span>([^<]*)</span>", st.group(2))]
+            parts = [x for x in parts if x] or [" ".join(html.unescape(re.sub("<[^>]+>", " ", st.group(2))).split())]
+            text = parts[0]
+            if st.group(1) == "is-open":
+                status = "Partially open" if text.lower().startswith("partially") else "Open"
+            elif st.group(1) == "is-closed":
+                status = "Closed"
+            else:
+                print("Trysil: okänd status", st.group(1), repr(text), "för", code, name, file=sys.stderr)
+                status = None
+            note = None
+            if status == "Partially open" and len(parts) == 1 and os.environ.get("DEBUG_LPV"):
+                print("DEBUG delvis öppen:", re.sub(r"\s+", " ", li)[:1500], file=sys.stderr)
+            if status == "Partially open" and len(parts) > 1:
+                note = parts[1]  # t.ex. ”Lower part open”
+            elif status == "Closed" and text.lower() != "closed":
+                note = text  # t.ex. ”Closed due to competition/training”
+            if "lift-icon" in icon.group(1):
+                lifts.append({"n": f"{code} {name}", "t": LPV_TYPES.get(head, head), "s": status, "note": note})
+            else:
+                col = re.search(r'slope-icon--([a-z]+)(-park)?\b', icon.group(1))
+                d = "o" if (col and col.group(2)) else LPV_DIFF.get(col.group(1) if col else "", "o")
+                # Nedfarter utan namn heter bara numret: skriv ”17 Turistsenteret” så att de går att skilja åt
+                n = f"{code} {area}" if name == code else f"{code} {name}"
+                slopes.append({"n": n, "d": d, "s": status, "note": note})
+    return lifts, slopes
+
+
+def parse_trysil_snow(page):
+    """Snödjup per område ur SnowGraph: {"Turistsenteret": {"depth", "new24", "new72"}, …}."""
+    L = [html.unescape(x) for x in text_lines(page)]
+    out, names = {}, {"Turistsenteret": "Turistsenteret", "Høyfjellssenteret": "Fageråsen", "Skihytta": "Skihytta", "Høgegga": "Høgegga"}
+    for i, l in enumerate(L):
+        if l in names and names[l] not in out and i + 8 < len(L) and L[i + 2] == "cm" and L[i + 1].isdigit():
+            n24 = re.match(r"(\d+)\s*cm", L[i + 6]); n72 = re.match(r"(\d+)\s*cm", L[i + 8])
+            out[names[l]] = {"depth": int(L[i + 1]), "new24": int(n24.group(1)) if n24 else None,
+                             "new72": int(n72.group(1)) if n72 else None}
+    return out
+
+
+def update_trysil(data):
+    """Fyller data['trysil']. Varje källa för sig; påverkar inte exit-koden."""
+    tr = data.setdefault("trysil", {})
+    ok = []
+    try:
+        lifts, slopes = [], []
+        for slug, area in TR_AREAS:
+            li, sl = parse_lpv(get(TR_LPV.format(kind="PistMap", area=slug)), area)
+            if not li and not sl:
+                raise ValueError(f"tom lista för {area}")
+            seen = {x["n"] for x in lifts}
+            lifts += [x for x in li if x["n"] not in seen]
+            seen = {x["n"] for x in slopes}
+            slopes += [x for x in sl if x["n"] not in seen]
+        if len(lifts) < 20 or len(slopes) < 40:
+            raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
+        tr["lifts"] = [{"n": x["n"], "t": x["t"], "s": x["s"]} for x in lifts]
+        tr["slopes"] = [{"n": x["n"], "d": x["d"]} for x in slopes]
+        tr["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
+        tr["notes"] = {x["n"]: x["note"] for x in lifts + slopes if x["note"]}
+        tr["liftsOpen"] = sum(1 for x in lifts if x["s"] in ("Open", "Partially open"))
+        tr["liftsTotal"] = len(lifts)
+        tr["slopesOpen"] = sum(1 for x in slopes if x["s"] in ("Open", "Partially open"))
+        tr["slopesTotal"] = len(slopes)
+        ok.append("skistar-lists")
+    except Exception as e:  # noqa: BLE001
+        print("Trysils listor misslyckades:", e, file=sys.stderr)
+    try:
+        upd = parse_updated("\n".join(html.unescape(x) for x in text_lines(get(TR_PAGE))))
+        if not upd:
+            raise ValueError("ingen ”Updated:”")
+        tr["updated"] = upd
+        ok.append("skistar-page")
+    except Exception as e:  # noqa: BLE001
+        print("Trysils sida misslyckades:", e, file=sys.stderr)
+    try:
+        sn = parse_trysil_snow(get(TR_LPV.format(kind="SnowGraph", area="trysil")))
+        if "Turistsenteret" not in sn:
+            raise ValueError(f"snödjup saknas ({sorted(sn)})")
+        tr["snow"] = sn
+        day = (tr.get("updated") or dt.datetime.now(TZ).strftime("%Y-%m-%d"))[:10]
+        hist = [h for h in tr.get("history", []) if h.get("date") != day]
+        hist.append({"date": day, **{k: v["depth"] for k, v in sn.items()}})
+        tr["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+        ok.append("skistar-snow")
+    except Exception as e:  # noqa: BLE001
+        print("Trysils snödjup misslyckades:", e, file=sys.stderr)
+    meteo_into(tr, TR_METEO_URL, ok, "Trysil")
+    tr["failing"] = "skistar-lists" not in ok
+    return ok
+
+
+# ===== Kläppen =====
+# klappen.se/en/klappen-today/ har status per nedfart och lift i ren HTML (robots.txt stänger bara /umbraco/):
+# en rad per nedfart med ikon (check-green = öppen, cross-red = stängd), pistmarkering (färg + nummer/bokstav)
+# och namn. Snödjup (pist, terräng, nysnö) och antal öppna står på samma sida. Sidan anger ingen tid för statusen.
+KL_URL = "https://www.klappen.se/en/klappen-today/"
+KL_METEO_URL = METEO_URL.replace("latitude=60.85&longitude=8.50&elevation=1450",
+                                 "latitude=61.04&longitude=13.33&elevation=600")
+KL_ICONS = {"check-green": "Open", "cross-red": "Closed"}
+KL_DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
+
+
+def parse_klappen(page):
+    slopes, lifts, seen = [], [], set()
+    for m in re.finditer(r'<img[^>]*src="/images/icons/([a-z-]+)\.svg"[^>]*/>\s*<div class="piste-marking-container">\s*'
+                         r'<div class="piste-marking ([a-z]+)\s*">\s*<span class="marking-text">([^<]*)</span>\s*</div>\s*</div>\s*'
+                         r'<p[^>]*>([^<]+)</p>', page):
+        icon, kind, mark, name = m.group(1), m.group(2), html.unescape(m.group(3)).strip(), " ".join(html.unescape(m.group(4)).split())
+        status = KL_ICONS.get(icon)
+        if status is None:
+            print("Kläppen: okänd ikon", icon, "för", name, file=sys.stderr)
+        if (kind, name) in seen:
+            continue
+        seen.add((kind, name))
+        if kind == "lift":
+            lifts.append({"n": name, "s": status})
+        elif kind in KL_DIFF:
+            slopes.append({"n": f"{mark} {name}", "d": KL_DIFF[kind], "s": status})
+    L = [html.unescape(x) for x in text_lines(page)]
+    text = "\n".join(L)
+
+    def num(pat):
+        m = re.search(pat, text)
+        return int(m.group(1)) if m else None
+    lo = re.search(r"Open lifts\n(\d+)/(\d+)", text); so = re.search(r"Open pistes\n(\d+)/(\d+)", text)
+    return {"slopes": slopes, "lifts": lifts,
+            "snow": {"slope": num(r"Snow depth\nPiste\n(\d+) cm"), "terrain": num(r"Terrain\n(\d+) cm"),
+                     "new24": num(r"Fresh snow\n(\d+) cm")},
+            "liftsOpen": int(lo.group(1)) if lo else None, "liftsTotal": int(lo.group(2)) if lo else None,
+            "slopesOpen": int(so.group(1)) if so else None, "slopesTotal": int(so.group(2)) if so else None}
+
+
+def update_klappen(data):
+    kl = data.setdefault("klappen", {})
+    ok = []
+    try:
+        r = parse_klappen(get(KL_URL))
+        if len(r["slopes"]) < 20 or len(r["lifts"]) < 10:
+            raise ValueError(f"för få rader ({len(r['lifts'])} liftar, {len(r['slopes'])} nedfarter)")
+        types = {l["n"]: l["t"] for l in kl.get("lifts", [])}
+        kl["lifts"] = [{"n": l["n"], "t": types.get(l["n"]) or KL_TYPES.get(l["n"], "Knapplift"), "s": l["s"]} for l in r["lifts"]]
+        kl["slopes"] = [{"n": s["n"], "d": s["d"]} for s in r["slopes"]]
+        kl["status"] = {s["n"]: s["s"] for s in r["slopes"] if s["s"]}
+        for k in ("liftsOpen", "liftsTotal", "slopesOpen", "slopesTotal"):
+            if r[k] is not None:
+                kl[k] = r[k]
+        if r["snow"]["slope"] is not None:
+            kl["snow"] = r["snow"]
+            day = dt.datetime.now(TZ).strftime("%Y-%m-%d")
+            hist = [h for h in kl.get("history", []) if h.get("date") != day]
+            hist.append({"date": day, "slope": r["snow"]["slope"], "terrain": r["snow"]["terrain"]})
+            kl["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+        ok.append("klappen")
+    except Exception as e:  # noqa: BLE001
+        print("Kläppen misslyckades:", e, file=sys.stderr)
+    meteo_into(kl, KL_METEO_URL, ok, "Kläppen")
+    kl["failing"] = "klappen" not in ok
+    return ok
+
+
+# Kläppens liftar enligt pistkartan och OSM (sidan anger inte typ). Fylls på i terrängsteget.
+KL_TYPES = {"Gondol Sälen": "Gondol"}
+
+
+def meteo_into(d, url, ok, label):
+    try:
+        raw = get(url)
+        d["forecast"] = parse_meteo(raw)
+        hourly = parse_meteo_hourly(raw)
+        if hourly:
+            d["hourly"] = hourly
+        d["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
+        ok.append("open-meteo")
+    except Exception as e:  # noqa: BLE001
+        print(f"{label}s prognos misslyckades:", e, file=sys.stderr)
+
+
 def parse_meteo(raw):
     """Femdagarsprognos per dag: snöfall (cm), max/min-temperatur, högsta medelvind och byar (m/s)."""
     d = json.loads(raw)["daily"]
@@ -293,15 +511,19 @@ def main():
 
     # 3. Tänndalen: liftar, snödjup och prognos i en egen del. Påverkar inte exit-koden.
     td_ok = update_tanndalen(data)
+    # 4. Trysil och Kläppen på samma sätt, var för sig
+    tr_ok = update_trysil(data)
+    kl_ok = update_klappen(data)
 
-    # 4. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
+    # 5. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
     stamp = ("fetched", "forecastFetched", "sourcesOk")
 
     def strip(d):
         out = {k: v for k, v in d.items() if k not in stamp}
-        if isinstance(out.get("tanndalen"), dict):
-            out["tanndalen"] = {k: v for k, v in out["tanndalen"].items() if k not in stamp}
+        for o in ("tanndalen", "trysil", "klappen"):
+            if isinstance(out.get(o), dict):
+                out[o] = {k: v for k, v in out[o].items() if k not in stamp}
         return out
     same = strip(data) == strip(before)
     if same:
@@ -312,10 +534,17 @@ def main():
     data["tanndalen"]["sourcesOk"] = td_ok
     if "tanndalen" in td_ok:
         data["tanndalen"]["fetched"] = data["fetched"]
+    data["trysil"]["sourcesOk"] = tr_ok
+    if "skistar-lists" in tr_ok:
+        data["trysil"]["fetched"] = data["fetched"]
+    data["klappen"]["sourcesOk"] = kl_ok
+    if "klappen" in kl_ok:
+        data["klappen"]["fetched"] = data["fetched"]
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)", "| Tänndalen:", ", ".join(td_ok) or "inget")
+    print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)", "| Tänndalen:", ", ".join(td_ok) or "inget",
+          "| Trysil:", ", ".join(tr_ok) or "inget", "| Kläppen:", ", ".join(kl_ok) or "inget")
     return 2 if skistar_failed else 0
 
 
