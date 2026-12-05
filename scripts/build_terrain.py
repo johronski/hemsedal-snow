@@ -17,6 +17,7 @@ DEM_BASE = "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t
 # Inställningar per ort. Välj med argumentet (standard hemsedal).
 #   names: "data" = nedfarternas namn från data.json (SkiStar); "map" = listan MAP_T nedan (Tänndalens pistkarta);
 #          "list" = data.json[ort]["slopes"] med nummer först (”17 Turistsenteret”, ”1 Skidskolebacken”), se match_list()
+#          "plain" = data.json[ort]["slopes"] utan nummer (Les Contamines), se match_plain()
 #   tiles: höjdmodellens rutor (fler än en när horisonten når över en rutkant)
 ORTS = {
     "hemsedal": {"center": (60.857, 8.475), "search": 7000, "tiles": ["N60_00_E008_00"],
@@ -30,6 +31,14 @@ ORTS = {
                "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}},
     "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
                 "out": "terrain-klappen.json", "names": "list"},
+    # Les Contamines (5 dec 2026): nedfarterna har inga nummer, se match_plain(). Mont Blanc ligger 11–12 km bort
+    # mot öst-nordost, utanför MARGIN_M, men åt det hållet står solen aldrig under öppettid på vintern
+    # (horisont 10 mot 30 km skilde bara mot 0–70°). En höjdruta räcker.
+    "contamines": {"center": (45.795, 6.69), "search": 6500, "tiles": ["N45_00_E006_00"],
+                   "out": "terrain-contamines.json", "names": "plain",
+                   # Källans namn → OSM:s (pistkartan har ”route col-signal” vid Signal)
+                   "alias": {"Col Signal": "Route Col-Signal", "Route Col Ruelle": "Route Col - Ruelle"},
+                   "lift_alias": {"Col": "Col du Joly"}},
 }
 # Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
 # på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
@@ -318,24 +327,87 @@ def match_list(els, lift_els, names, osm_names):
     return found, used
 
 
+# Les Contamines: OSM-taggarnas svårighet i Frankrike (novice = grön, easy = blå, intermediate = röd, advanced = svart)
+DIFF_FR = {"novice": "g", "easy": "b", "intermediate": "r", "advanced": "k", "expert": "k"}
+
+
+def in_contamines(c):
+    """Grovt område för Les Contamines–Hauteluce. Utesluter Saint-Gervais och Megève på andra sidan Mont Joly
+    (väster om 6.655 norr om 45.795) och Les Saisies väster om 6.625, där samma namn finns (Chamois, Plan, Les Prés)."""
+    lat, lon = c
+    return lon >= 6.625 and (lon > 6.70 or lat < 45.795 or (lon >= 6.655 and lat < 45.812))
+
+
+def norm_fr(s):
+    """Normalisering utan inledande artikel: ”Les Coins Bas” → ”coinsbas”, ”La Bûche” → ”buche”."""
+    s = re.sub(r"^(la|le|les|l')\s*", "", (s or "").strip().lower())
+    return norm(s)
+
+
+def match_plain(els, slopes, osm_names):
+    """Namn utan nummer (Les Contamines). Bara exakt namnträff efter norm_fr (och alias), inom in_contamines().
+    Har OSM-vägen en svårighet måste den stämma med källans färg; annars matchas den inte (loggas).
+    Inga gissningar: delade namn i källan (Les Coins Bas/Haut) och namn som saknas lämnas utan sol."""
+    alias = CFG.get("alias", {})
+    by_name = {}
+    for el in els:
+        t = el.get("tags", {})
+        nm = t.get("piste:name") or t.get("name") or ""
+        c = centroid(el)
+        if not nm or not c:
+            continue
+        if not in_contamines(c):
+            continue
+        osm_names.add(nm)
+        by_name.setdefault(norm_fr(nm), []).append(el)
+    found, used = {}, set()
+    print("Matchning per nedfart:")
+    for s_ in slopes:
+        n, d = s_["n"], s_["d"]
+        hit = by_name.get(norm_fr(alias.get(n, n)), [])
+        ok = [e for e in hit if d == "o" or DIFF_FR.get(e["tags"].get("piste:difficulty"), d) == d]
+        if hit and not ok:
+            print(f"  {n}: OSM-namnet finns men färgen stämmer inte "
+                  f"({', '.join(sorted({e['tags'].get('piste:difficulty', '-') for e in hit}))} mot {d}): matchas inte")
+            continue
+        if not ok:
+            print(f"  {n}: SAKNAS")
+            continue
+        for e in ok:
+            found.setdefault(n, []).extend(lines(e))
+            used.add(e["tags"].get("piste:name") or e["tags"].get("name"))
+        print(f"  {n}: namn ({len(ok)} OSM-vägar)")
+    return found, used
+
+
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
     src = data if ORT == "hemsedal" else data[ORT]
-    if "slopes" not in src and CFG["names"] == "list":
+    if "slopes" not in src and CFG["names"] in ("list", "plain"):
         raise SystemExit(f"data.json saknar {ORT}: kör update_data.py först")
     lift_names = [l["n"] for l in src["lifts"] if l.get("t") in LIFT_TYPES]
     # Tänndalen: "L2 TP Express" -> "TP Express" -> alias "Tännporten Express"
     bare = lambda n: re.sub(r"^[A-Z]{1,2}\d+\.?\s+", "", n) if ORT != "hemsedal" else n
-    want_lift = {norm(ALIAS.get(bare(n), bare(n))): n for n in lift_names}
+    if CFG["names"] == "plain":  # ”TSD de Nant Rouge” → ”Nant Rouge”, ”TSD du Col” → alias ”Col du Joly”
+        bare = lambda n: re.sub(r"^(TC|TSD|TS|TK|TLC)\s+((de la|de l'|des|du|de|d')\s*)?", "", n)
+    lalias = {**ALIAS, **CFG.get("lift_alias", {})}
+    want_lift = {norm(lalias.get(bare(n), bare(n))): n for n in lift_names}
 
     els = overpass()
     print(f"Overpass: {len(els)} element")
     lift_els = [e for e in els if e.get("tags", {}).get("aerialway")]
+    if CFG["names"] == "plain":  # bara stolliftar inom området (Megève har t.ex. ”Col”; gondolen heter också Montjoie)
+        lift_els = [e for e in lift_els if e["tags"].get("aerialway") in ("chair_lift", "mixed_lift")
+                    and centroid(e) and in_contamines(centroid(e))]
     els = [e for e in els if not e.get("tags", {}).get("aerialway")]
     diff = {}
     if CFG["names"] == "data":
         names = [s["n"] for s in data["slopes"]]
         want = {norm(ALIAS.get(n, n)): n for n in names}
+    elif CFG["names"] == "plain":
+        osm_names_list([e for e in els if centroid(e) and in_contamines(centroid(e))], diff)  # bara loggen
+        names = [s_["n"] for s_ in data[ORT]["slopes"]]
+        want = {}
     elif CFG["names"] == "list":
         osm_names_list(els, diff)  # bara loggen
         names = [s_["n"] for s_ in data[ORT]["slopes"]]
@@ -349,7 +421,9 @@ def main():
     found, osm_names, used = {}, set(), set()
     if CFG["names"] == "list":
         found, used = match_list(els, lift_els, names, osm_names)
-    for el in (els if CFG["names"] != "list" else []):
+    elif CFG["names"] == "plain":
+        found, used = match_plain(els, data[ORT]["slopes"], osm_names)
+    for el in (els if CFG["names"] not in ("list", "plain") else []):
         t = el.get("tags", {})
         nm = t.get("piste:name") or t.get("name") or ""
         osm_names.add(nm)
