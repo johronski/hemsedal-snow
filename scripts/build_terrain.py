@@ -15,13 +15,29 @@ DATA = os.path.join(ROOT, "data.json")
 UA = {"User-Agent": "hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)"}
 DEM_BASE = "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t}_DEM/Copernicus_DSM_COG_30_{t}_DEM.tif"
 # Inställningar per ort. Välj med argumentet (standard hemsedal).
-#   names: "data" = nedfarternas namn från data.json (SkiStar); "osm" = alla namngivna OSM-nedfarter (Tänndalen saknar namnlista)
+#   names: "data" = nedfarternas namn från data.json (SkiStar); "map" = listan MAP_T nedan (Tänndalens pistkarta)
 ORTS = {
     "hemsedal": {"center": (60.857, 8.475), "search": 7000, "tile": "N60_00_E008_00",
                  "out": "terrain.json", "names": "data"},
     "tanndalen": {"center": (62.545, 12.305), "search": 6000, "tile": "N62_00_E012_00",
-                  "out": "terrain-tanndalen.json", "names": "osm"},
+                  "out": "terrain-tanndalen.json", "names": "map"},
 }
+# Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
+# på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
+MAP_T = [(1, "Hip-Hop", "b"), (2, "Fjället", "b"), (3, "Knix", "r"), (4, "Twist", "b"), (5, "Foxtrot", "r"),
+         (6, "Svarte Svan", "k"), (7, "Myksvängen", "r"), (8, "Renlöpan", "r"), (9, "Fjällhanget", "r"),
+         (10, "Skrållan", "r"), (11, "Svanlöpan", "b"), (12, "Pebe's Röda", "r"), (13, "Busklöpan", "b"),
+         (14, "T-svängen", "b"), (15, "Pebe's", "k"), (16, "Maggans Fall", "k"), (17, "", "g"), (18, "Ravinen", "r"),
+         (19, "", "b"), (20, "Park", "b"), (21, "Blåbärsbacken", "g"), (22, "", "g"), (23, "", "b"), (24, "", "g"),
+         (25, "", "g"), (26, "", "g"), (27, "", "g"), (28, "Tännlöpan", "b"), (29, "Kläpphanget", "r"),
+         (30, "Kläppbacken", "r"), (31, "Hamratraversen", "b"), (32, "Puckeln", "k"), (33, "Kläpptraversen", "r"),
+         (34, "Vallhanget", "r"), (35, "Snowboardbacken", "r"), (36, "Hamrasnabben", "b"), (37, "Valltraversen", "r"),
+         (38, "Vallbacken", "r"), (39, "Busktraversen", "b"), (40, "Röda Rappet", "r"), (41, "Röde Orm", "r"),
+         (42, "Skogsstigen", "g"), (43, "Renslingan", "b"), (44, "Renen", "r"), (45, "Vargstupet", "k"),
+         (46, "Santa Cruz", "r"), (47, "Komfort", "r"), (48, "Headstråket", "r"), (49, "4 Motion Hill", "r"),
+         (50, "Lodgesvängen", "b"), (51, "Gröngölingen", "g"), (52, "Boardercross", "b"), (53, "Barnbacken", "g"),
+         (54, "Fäbodsvängen", "g"), (55, "Evas Lilla Gröna", "g"), (56, "Lämmelstupet", "k"), (57, "Forbondelöpan", "g")]
+map_name = lambda nr, n: f"{nr} {n}" if n else f"Nr {nr}"
 ORT = sys.argv[1] if len(sys.argv) > 1 else "hemsedal"
 CFG = ORTS[ORT]
 OUT = os.path.join(ROOT, CFG["out"])
@@ -35,7 +51,9 @@ R_EARTH = 6371000.0
 
 # OSM-namn som skiljer sig från SkiStars. Fyll på utifrån loggen.
 ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen": "Sentrumssvingen",
-         "TP Express": "Tännporten Express"}
+         "TP Express": "Tännporten Express",
+         # Tänndalen: kartans namn → OSM:s stavning
+         "Skrållan": "Srållan", "Svanlöpan": "Svanslöparen", "Santa Cruz": "Santa Crus"}
 DIFF = {"novice": "g", "easy": "g", "intermediate": "b", "advanced": "r", "expert": "k", "freeride": "k", "extreme": "k"}
 LIFT_TYPES = ("Stollift",)        # liftar som får sol (man sitter still och kan sola)
 LIFT_EYE = 8.0                    # ungefärlig höjd över marken i stolen, meter
@@ -204,10 +222,12 @@ def main():
     diff = {}
     if CFG["names"] == "data":
         names = [s["n"] for s in data["slopes"]]
+        want = {norm(ALIAS.get(n, n)): n for n in names}
     else:
-        names, unnamed = osm_names_list(els, diff)
-        print(f"OSM: {len(names)} namngivna nedfarter, {unnamed} namnlösa vägar (räknas inte)")
-    want = {norm(ALIAS.get(n, n)): n for n in names}
+        osm_names_list(els, diff)  # bara loggen
+        names = [map_name(nr, n) for nr, n, _ in MAP_T]
+        # Bara namngivna nedfarter matchas, och bara exakt (kartans namnlösa och gissningar lämnas utan sol)
+        want = {norm(ALIAS.get(n, n)): map_name(nr, n) for nr, n, _ in MAP_T if n}
     found, osm_names, used = {}, set(), set()
     for el in els:
         t = el.get("tags", {})
@@ -215,7 +235,7 @@ def main():
         osm_names.add(nm)
         key = norm(nm)
         target = want.get(key)
-        if not target:  # tillåt "Trolløypa" mot "Trolløypa (nedre)" osv.
+        if not target and CFG["names"] == "data":  # tillåt "Trolløypa" mot "Trolløypa (nedre)" osv.
             target = next((v for k, v in want.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)
         if target:
             found.setdefault(target, []).extend(lines(el)); used.add(nm)
@@ -290,8 +310,7 @@ def main():
     doc = {"built": time.strftime("%Y-%m-%d"), "azStep": AZ_STEP, "hUnit": 0.1,
            "source": "Lägen: © OpenStreetMap-bidragsgivare (ODbL). Höjd: Copernicus GLO-90 (© DLR/Airbus, ESA).",
            "slopes": out, "missing": [n for n in names if n not in out], "lifts": lifts}
-    if diff:
-        doc["diff"] = {n: diff[n] for n in out if diff.get(n)}
+
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
