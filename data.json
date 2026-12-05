@@ -578,10 +578,9 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-05T17:35+01:00",
+ "fetched": "2026-12-05T17:36+01:00",
  "sourcesOk": [
-  "skistar",
-  "open-meteo"
+  "skistar"
  ],
  "forecastFetched": "2026-12-05T17:34+01:00",
  "hourly": {
@@ -1238,10 +1237,9 @@
   "failing": false,
   "sourcesOk": [
    "tanndalen",
-   "slao",
-   "open-meteo"
+   "slao"
   ],
-  "fetched": "2026-12-05T17:35+01:00"
+  "fetched": "2026-12-05T17:36+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2271,10 +2269,9 @@
   "sourcesOk": [
    "skistar-lists",
    "skistar-page",
-   "skistar-snow",
-   "open-meteo"
+   "skistar-snow"
   ],
-  "fetched": "2026-12-05T17:35+01:00"
+  "fetched": "2026-12-05T17:36+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2905,10 +2902,9 @@
   "forecastFetched": "2026-12-05T17:35+01:00",
   "failing": false,
   "sourcesOk": [
-   "klappen",
-   "open-meteo"
+   "klappen"
   ],
-  "fetched": "2026-12-05T17:35+01:00"
+  "fetched": "2026-12-05T17:36+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3639,8 +3635,44 @@
   "failing": false,
   "sourcesOk": [
    "contamines",
-   "open-meteo"
+   "contamines-snow"
   ],
-  "fetched": "2026-12-05T17:35+01:00"
+  "fetched": "2026-12-05T17:36+01:00",
+  "snow": {
+   "sites": {
+    "Aiguille": {
+     "alt": 2450,
+     "depth": 78
+    },
+    "Signal": {
+     "alt": 1880,
+     "depth": 56
+    },
+    "Ruelle": {
+     "alt": 1600,
+     "depth": 56
+    },
+    "Étape": {
+     "alt": 1450,
+     "depth": 23
+    },
+    "Village": {
+     "alt": 1160,
+     "depth": 0
+    }
+   },
+   "new24": 0,
+   "updated": "2026-12-05 17:29"
+  },
+  "history": [
+   {
+    "date": "2026-12-05",
+    "Aiguille": 78,
+    "Signal": 56,
+    "Ruelle": 56,
+    "Étape": 23,
+    "Village": 0
+   }
+  ]
  }
 }
