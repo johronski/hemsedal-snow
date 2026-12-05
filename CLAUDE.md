@@ -13,11 +13,11 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `index.html` | Hela sidan i en fil: HTML, CSS och JS. Läser `data.json` med fetch, annars reservdata i `<script id="fallback">`. Skriptet är indelat i numrerade avsnitt (inställningar, tillstånd, tid, öppettider, nedräkning, sol, snödjup, `renderTop`, `renderLists`, laddning) med en översikt överst. |
 | `data.json` | Data som skriptet skriver. Redigera inte för hand. |
 | `scripts/update_data.py` | Bara standardbiblioteket. Skrapar SkiStar, Tänndalens liftlista och SLAO-flödet, och hämtar prognos från Open-Meteo för båda orterna. |
-| `terrain.json` | Statisk terrängdata per nedfart: punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns stolliftarna: färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från 8 m (stolens höjd). Byggs av `build_terrain.py`. |
-| `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar läggs i `ALIAS`. |
+| `terrain.json`, `terrain-tanndalen.json` | Statisk terrängdata per nedfart (Hemsedal respektive Tänndalen): punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns stolliftarna: färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från 8 m (stolens höjd). Byggs av `build_terrain.py`. |
+| `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Argument: `hemsedal` (standard) eller `tanndalen`, inställningar i `ORTS`. Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar/pistkartan läggs i `ALIAS` (officiellt namn → OSM-namn). Tänndalens nedfartslista är `MAP_T`. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (5 dec 2026). Service workern hämtar nätet först för allt på egna sidan och faller tillbaka på cachen utan täckning. Andra adresser (Open-Meteo, GitHub) går förbi. Byt `CACHE` i `sw.js` om listan över förhämtade filer ändras. |
 | `scripts/make_icons.py` | Ritar ikonerna med Pillow (egen design: fjäll, sol och snö). Allt viktigt inom mittersta 80 % så att ikonen tål rund beskärning. |
-| `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt och committar `terrain.json`. |
+| `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt för vald ort (indata `ort`) och committar terrängfilen. Starta: `gh api repos/johronski/hemsedal-snow/actions/workflows/build-terrain.yml/dispatches -X POST -f ref=main -f 'inputs[ort]=tanndalen'` |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
 | `.github/workflows/update-data.yml` | Startas varje timme vid minut 7 av cron-job.org (`workflow_dispatch`), och kan också startas manuellt. GitHubs eget schema (`29 * * * *`) startar aldrig men ligger kvar som reserv. Committar `data.json` och `index.html` om något ändrats. |
 
@@ -39,7 +39,12 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 ## Tänndalen (5 dec 2026)
 
 - **Väljare allra överst** (`#ort`, två länkar `?ort=hemsedal` / `?ort=tanndalen`). Valet sparas i localStorage (`hs-ort`) och läggs i adressen, så att länken går att dela. Adressen går före det sparade valet. Byte sker utan omladdning (`setOrt`).
-- **Enklare vy**: nedräkning, snödjup (rubrik och snödjup i ord), öppna liftar och nedfarter, nysnö 24 h, liftlista med status, prognos, pistkarta/webbkameror och källor. Ingen sol per nedfart, ingen nedfartslista och ingen säsongsgraf.
+- **Enklare vy**: nedräkning, snödjup (rubrik och snödjup i ord), öppna liftar och nedfarter (antal), nysnö 24 h, liftlista med status, nedfartslista utan status med sol, prognos, pistkarta/webbkameror och källor. Ingen säsongsgraf.
+- **Nedfarterna** (5 dec 2026): alla 57 enligt Tänndalens pistkarta 2026/27 (PDF `tanndalen.com/media/ahjpjfk2/tanndalen_pistkarta_2026-2027_webb.pdf`), med nummer, namn och färg (`SLOPES_T` i sidan, `MAP_T` i `build_terrain.py`: ändra båda). Namnen skrivs ”2 Fjället”; tio saknar namn på kartan och heter ”Nr 17” osv. (17, 19, 22–27 i Krokskogen och 23). Kartans färger: grön cirkel = mycket lätt, blå = lätt, röd = medelsvår, svart romb = svår (13/16/22/6). OSM:s svårighetsgrader stämde inte (inga svarta), så färgen kommer från kartan.
+  - **Ingen status per nedfart**: tanndalen.com och SLAO ger bara antal (”3 av 57 öppna”), och skiresort.info/peakvisor har inte heller status. Visa aldrig gissad status (t.ex. utifrån öppna liftar). Listan har ingen statusetikett, ”Bara öppna” gäller bara liftarna, och på mobil visas de tio första med knappen ”Visa alla 57 nedfarter”.
+  - **Sol** som i Hemsedal, med Tänndalens läge (`ORTS.tanndalen.lat/lon` 62.555/12.24) och `terrain-tanndalen.json`. Sammanfattningen och ”Soligast först” räknar alla nedfarter med terrängdata (det finns inga öppna att välja), och sammanfattningen säger det. Stolliftarna L2 TP Express och L10 Hamra Komfort får solrad; båda går uppåt mot sydväst (227–228°) och får sol i ansiktet mitt på dagen från februari.
+  - **Terrängdata**: 28 av 57 nedfarter finns i OSM med kartans namn (alias för OSM:s stavningar Srållan, Svanslöparen, Santa Crus). Saknas bl.a. Hip-Hop, Myksvängen, Renlöpan, Tännlöpan, Busklöpan, de namnlösa och nästan hela Hamra-sidan under Big Bench. Fem OSM-namn finns inte på kartan och matchas inte (Blåbärsliden, Familjebacken, Örnsvängen, Pelikanen, Vigelsvängen): de ligger troligen på några av kartans nedfarter, men gissa inte. Fem OSM-nedfarter runt 62.537/12.30 (Bananen, Huvudbacke, Elefantstigen, Lejonstigen, Överfarten) ligger utanför Tänndalens område och är inte med. Svansjön på kartan är västra änden vid L1 Lången.
+  - Nästan alla nedfarter vetter mot nordost. Mitt i vintern får därför nästan inga sol: med klart väder kl. 9–15 får 3 av 28 minst en kvart den 15 dec och 11 den 15 jan, mest Twist och Fjället. Från början av februari får alla sol. Solfria dagar förklaras som i Hemsedal (”solen står för lågt och skyms av fjällen”).
 - **Källor**:
   - Liftar: `https://www.tanndalen.com/en/on-site/tdidag` (”Tänndalen today”). Varje lift är en rad med symbolbild (`liftsymbols/<Typ>.svg`, alt = typ), namn (”L1. Lången”, sparas som ”L1 Lången”) och en Font Awesome-ikon: `fa-check` = öppen, `fa-times` = stängd. Okända ikoner loggas. ”Liftar uppdaterad: dd/mm/yyyy hh:mm:ss” ger statusens tid. 18 liftar: L1–L12, R1–R3 (rullband), S1–S3 (stormliftar). Sidans egen räknare (`var openLifts`, `numberOfLifts = '/15'`) utelämnar stormliftarna; vår sida räknar listan (x / 18). Den svenska adressen `/sv/pa-plats/tdidag` finns inte (404). robots.txt tillåter sidan.
   - Snödjup: SLAO-flödet `https://velitftp.swedencentral.cloudapp.azure.com/ftp/shared/TanndalenSlaoFtp.json`, samma som tanndalen.com läser in (via `/umbraco/…`, som robots.txt stänger, därför hämtas flödet direkt). Ger `SnowDepthSlopes`, `SnowDepthTerrain`, `SnowDepthNatural24`, `SlopesOpen` och `DateUpdated` (UTC, mäts ungefär en gång per dag).
@@ -48,8 +53,9 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **data.json** `tanndalen{lifts[{n,t,s}], liftsUpdated, liftsOpen, liftsTotal, slopesTotal, snow{slope,terrain,new24,slopesOpen,updated}, history, forecast, hourly, forecastFetched, fetched, failing, sourcesOk}`. Varje källa för sig: fallerar en behålls dess gamla värden. Tänndalen påverkar inte exit-koden. `failing` ändras bara när liftlistan börjar eller slutar fungera; sidan räknar GitHubs senaste lyckade körning som kontroll av Tänndalen bara när `failing` är falskt.
 - **Öppettider** i `HOURS_T` (samma form som `HOURS`, plus `days` och `none` i `base`). 2026/27 för allmänheten: helger 09–15 7 nov–13 dec, stängt 14–18 dec, dagligen 09–15 19 dec–7 feb (julafton 09–14), 09–16 8 feb–3 maj (från 19 apr bara delar av området). Kvällsåkning 19–21 i Hamra (tis och fre v. 52–53, tis v. 1, fre v. 6–12, tis v. 7–9). Morgonåkning 07:30–09 torsdagar v. 52–13 (bara L12 Vigelliften). Säsongen (`ORTS.tanndalen.season`) 7 nov–3 maj. **Uppdatera inför varje säsong** från tanndalen.com → Öppettider.
 - **Varning**: som för Hemsedal, men ”inte uppdaterat i dag” räknas från liftlistans tid.
-- **Kod**: `ORTS` har inställningarna per ort. `all()` gör `D` av `RAW` (Hemsedal: `D = RAW`; Tänndalen: `viewT(RAW)` i samma form, med status i `skistar.status`). Hemsedal-delar döljs med selektorer på `html[data-ort=tanndalen]`; Tänndalens egna element har klassen `t-only`. Fasta texter som skiljer sig byts med `alt()` och läggs tillbaka vid byte till Hemsedal.
+- **Kod**: `ORTS` har inställningarna per ort, även terrängfil och läge för solen (`terrain`, `lat`, `lon`); båda terrängfilerna hämtas vid start till `TER`, och `all()` sätter `T` för vald ort. `O.sun` betyder Hemsedals fulla vy (status per nedfart, säsongsgraf), inte om solen räknas. `all()` gör `D` av `RAW` (Hemsedal: `D = RAW`; Tänndalen: `viewT(RAW)` i samma form, med status i `skistar.status`). Hemsedal-delar döljs med selektorer på `html[data-ort=tanndalen]`; Tänndalens egna element har klassen `t-only`. Fasta texter som skiljer sig byts med `alt()` och läggs tillbaka vid byte till Hemsedal.
 - **Hemsedal-vyn ändrades inte**: DOM-ögonblicksbilder (32 lägen) och skärmdumpar (44, med `#ort` dold) var identiska före och efter. Byte Tänndalen → Hemsedal ger samma DOM som en färsk Hemsedal-sida (bortsett från tomma `class=""`).
+- **Sol i Tänndalen (5 dec 2026), Hemsedal oförändrad**: 130 DOM-ögonblicksbilder (10 tider, 2 bredder, klick) var identiska utanför Tänndalens dolda `t-only`-delar (sidfotens källor), och 40 skärmdumpar (ljust/mörkt, båda bredderna) var pixelidentiska. Byte åt båda hållen ger samma DOM som en färsk sida. `setOrt` tömmer nu även `sl-more`/`li-more` och Hemsedals dolda säsongsgraf.
 - Namnet: sidan och appen heter fortfarande ”Hemsedal” (fråga om gemensamt namn, t.ex. ”Snöläget”, var obesvarad 5 dec 2026). Fliktiteln byts till ”Tänndalen: öppet och snödjup” i Tänndalen-vyn.
 
 ## Skriptets regler
@@ -107,7 +113,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 ## Arbetssätt för Claude-sessioner
 
-- Sessionen kan pusha till repot men kan inte skapa repon, slå på Pages eller använda GraphQL.
+- Sessionen kan pusha till repot men kan inte skapa repon, slå på Pages, använda GraphQL eller ta bort grenar (403). Skapa därför inga tillfälliga grenar.
 - Starta workflowen via REST:
   `gh api repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/dispatches -X POST -f ref=main`
 - Se körningar: `gh api repos/johronski/hemsedal-snow/actions/runs --jq '.workflow_runs[:5][]|[.event,.status,.conclusion,.created_at]|@tsv'`
@@ -122,6 +128,8 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Workflowen committar `data.json` varje gång datan ändras. Hämta därför alltid (`git pull`) före ändringar.
 
 ## Terrängdata (terrain.json)
+
+Tänndalens terrängdata (`terrain-tanndalen.json`) beskrivs under Tänndalen ovan.
 
 - 41 av 47 nedfarter finns i OSM. Valleløypa 1, Valleløypa 2, Panoramaløypa och parkerna saknas. De visas utan solvärde.
 - Sex punkter per nedfart. Lutning och väderstreck räknas över ±90 m, och horisonten går ut till 10 km med jordkrökning.
@@ -151,4 +159,5 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 - Förnya GitHub-nyckeln för cron-job.org innan den går ut (1 år).
 - Uppdatera `HOURS` och `season` inför 2027/28, och `HOURS_T` och `ORTS.tanndalen.season` för Tänndalen.
-- Tänndalen: sol per nedfart och säsongsgraf (kräver terrängdata och nedfartsstatus, som tanndalen.com inte visar).
+- Tänndalen: säsongsgraf (bara SLAO:s historik från 4 dec 2026). Fler nedfarter med sol kräver att de ritas in i OpenStreetMap.
+- Grenarna `probe-tanndalen` och `probe-pistkarta` ska tas bort på GitHub (sessionen får 403 vid borttagning).

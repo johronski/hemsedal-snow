@@ -168,12 +168,11 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 .seg2 a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink)}
 .seg2 a[aria-current=page]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 html:not([data-ort=tanndalen]) .t-only{display:none!important}
-html[data-ort=tanndalen] :is(section:not(.t-only):has(.mapcard),footer:not(.t-only),.cols>div:has(#slopes),.cols2>div:has(#schart),.legend,#chips){display:none!important}
+html[data-ort=tanndalen] :is(section:not(.t-only):has(.mapcard),footer:not(.t-only),.cols2>div:has(#schart),.legend span:has(.dot[style*="--o"])){display:none!important}
 html[data-ort=tanndalen] .cols,html[data-ort=tanndalen] .cols2{grid-template-columns:minmax(0,1fr)}
 html[data-ort=tanndalen] #lifts{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))!important}
 html[data-ort=tanndalen] .fc{max-width:640px}
-html[data-ort=tanndalen] #lists h2{display:none} /* bara liftar: rubriken "Liftar (N av M öppna)" räcker */
-html[data-ort=tanndalen] #lists h3{font-size:clamp(22px,3.4vw,30px);margin:0 0 .4em}
+html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
 </style>
 </head>
 <body>
@@ -294,8 +293,10 @@ html[data-ort=tanndalen] #lists h3{font-size:clamp(22px,3.4vw,30px);margin:0 0 .
   <ul>
     <li><a href="https://www.tanndalen.com/paa-plats/liftstatus/">Tänndalen: liftstatus</a> <span class="mut">(officiell status per lift)</span></li>
     <li><a href="https://www.tanndalen.com/paa-plats/oeppettider/">Tänndalen: öppettider</a></li>
-    <li><a href="https://www.slao.se/">SLAO</a> <span class="mut">(snödjup och öppna nedfarter, via Tänndalens snörapport)</span></li>
-    <li><a href="https://open-meteo.com/">Open-Meteo</a> <span class="mut">(prognos, CC BY 4.0)</span></li>
+    <li><a href="https://www.slao.se/">SLAO</a> <span class="mut">(snödjup och antal öppna nedfarter, via Tänndalens snörapport)</span></li>
+    <li><a href="https://www.tanndalen.com/paa-plats/kartor/">Tänndalens pistkarta 2026/27</a> <span class="mut">(nedfarternas nummer, namn och svårighetsgrad)</span></li>
+    <li><a href="https://open-meteo.com/">Open-Meteo</a> <span class="mut">(prognos och molnighet, CC BY 4.0)</span></li>
+    <li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> <span class="mut">(nedfarternas lägen, © OpenStreetMap-bidragsgivare, ODbL)</span> och Copernicus GLO-90 <span class="mut">(höjdmodell för skugga, © DLR/Airbus, ESA)</span></li>
   </ul>
 </div></footer>
 
@@ -383,13 +384,18 @@ const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflo
 // Samma prognos som skriptet hämtar, men direkt från sidan (Open-Meteo tillåter CORS).
 const METEO='https://api.open-meteo.com/v1/forecast?latitude=60.85&longitude=8.50&elevation=1450&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5';
 
-// Orterna. src: vems status det är, srcs: genitiv, snow: vem som mäter snödjupet, sun: sol per nedfart
-// och säsongsgraf (bara Hemsedal). Tänndalens säsong ligger här, Hemsedals i data.json.
+// Orterna. src: vems status det är, srcs: genitiv, snow: vem som mäter snödjupet, sun: Hemsedals fulla vy
+// (status per nedfart och säsongsgraf). terrain, lat, lon: terrängfil och läge för solberäkningen.
+// Tänndalens säsong ligger här, Hemsedals i data.json.
 const ORTS={
-  hemsedal:{name:'Hemsedal',src:'SkiStar',srcs:'SkiStars',snow:'SkiStar',url:SKISTAR,hoursUrl:HOURS_URL,hours:HOURS,elev:'1450',meteo:METEO,sun:true},
+  hemsedal:{name:'Hemsedal',src:'SkiStar',srcs:'SkiStars',snow:'SkiStar',url:SKISTAR,hoursUrl:HOURS_URL,hours:HOURS,elev:'1450',meteo:METEO,sun:true,terrain:'terrain.json',lat:60.857,lon:8.475},
   tanndalen:{name:'Tänndalen',src:'Tänndalen',srcs:'Tänndalens',snow:'Tänndalen (SLAO)',url:'https://www.tanndalen.com/paa-plats/liftstatus/',
     hoursUrl:'https://www.tanndalen.com/paa-plats/oeppettider/',hours:HOURS_T,season:{open:'2026-11-07',close:'2027-05-03'},elev:'ca 1000',
-    meteo:METEO.replace('latitude=60.85&longitude=8.50&elevation=1450','latitude=62.54&longitude=12.30&elevation=1000'),sun:false}};
+    meteo:METEO.replace('latitude=60.85&longitude=8.50&elevation=1450','latitude=62.54&longitude=12.30&elevation=1000'),sun:false,
+    terrain:'terrain-tanndalen.json',lat:62.555,lon:12.24}};
+// Tänndalens 57 nedfarter enligt pistkartan 2026/27: nummer, namn och färg. Tio saknar namn på kartan.
+// Samma lista finns som MAP_T i scripts/build_terrain.py: ändra båda. Tänndalen redovisar inte status per nedfart.
+const SLOPES_T=[{"n":"1 Hip-Hop","d":"b"},{"n":"2 Fjället","d":"b"},{"n":"3 Knix","d":"r"},{"n":"4 Twist","d":"b"},{"n":"5 Foxtrot","d":"r"},{"n":"6 Svarte Svan","d":"k"},{"n":"7 Myksvängen","d":"r"},{"n":"8 Renlöpan","d":"r"},{"n":"9 Fjällhanget","d":"r"},{"n":"10 Skrållan","d":"r"},{"n":"11 Svanlöpan","d":"b"},{"n":"12 Pebe's Röda","d":"r"},{"n":"13 Busklöpan","d":"b"},{"n":"14 T-svängen","d":"b"},{"n":"15 Pebe's","d":"k"},{"n":"16 Maggans Fall","d":"k"},{"n":"Nr 17","d":"g"},{"n":"18 Ravinen","d":"r"},{"n":"Nr 19","d":"b"},{"n":"20 Park","d":"b"},{"n":"21 Blåbärsbacken","d":"g"},{"n":"Nr 22","d":"g"},{"n":"Nr 23","d":"b"},{"n":"Nr 24","d":"g"},{"n":"Nr 25","d":"g"},{"n":"Nr 26","d":"g"},{"n":"Nr 27","d":"g"},{"n":"28 Tännlöpan","d":"b"},{"n":"29 Kläpphanget","d":"r"},{"n":"30 Kläppbacken","d":"r"},{"n":"31 Hamratraversen","d":"b"},{"n":"32 Puckeln","d":"k"},{"n":"33 Kläpptraversen","d":"r"},{"n":"34 Vallhanget","d":"r"},{"n":"35 Snowboardbacken","d":"r"},{"n":"36 Hamrasnabben","d":"b"},{"n":"37 Valltraversen","d":"r"},{"n":"38 Vallbacken","d":"r"},{"n":"39 Busktraversen","d":"b"},{"n":"40 Röda Rappet","d":"r"},{"n":"41 Röde Orm","d":"r"},{"n":"42 Skogsstigen","d":"g"},{"n":"43 Renslingan","d":"b"},{"n":"44 Renen","d":"r"},{"n":"45 Vargstupet","d":"k"},{"n":"46 Santa Cruz","d":"r"},{"n":"47 Komfort","d":"r"},{"n":"48 Headstråket","d":"r"},{"n":"49 4 Motion Hill","d":"r"},{"n":"50 Lodgesvängen","d":"b"},{"n":"51 Gröngölingen","d":"g"},{"n":"52 Boardercross","d":"b"},{"n":"53 Barnbacken","d":"g"},{"n":"54 Fäbodsvängen","d":"g"},{"n":"55 Evas Lilla Gröna","d":"g"},{"n":"56 Lämmelstupet","d":"k"},{"n":"57 Forbondelöpan","d":"g"}];
 
 // Svårighetsgrad: g = grön, b = blå, r = röd, k = svart, o = park och övrigt
 const COLOR={g:'var(--g)',b:'var(--b)',r:'var(--r)',k:'var(--k)',o:'var(--o)'};
@@ -415,7 +421,8 @@ const SKY=[['☀️','Sol'],['⛅','Växlande moln'],['☁️','Mulet']];
 let RAW=null;        // data.json, eller reservdatan som ligger inbakad i sidan
 let D=null;          // det som visas: RAW för Hemsedal, viewT(RAW) för Tänndalen
 let ORT='hemsedal',O=ORTS.hemsedal; // vald ort, se setOrt()
-let T=null;          // terrain.json: lutning, väderstreck och horisont per nedfart (för solen)
+let T=null;          // vald orts terrängfil: lutning, väderstreck och horisont per nedfart (för solen)
+const TER={};        // terrängfilerna per ort
 const LIVE={};       // färsk prognos per ort direkt från Open-Meteo, ersätter den i D
 let SUN={};          // senaste solberäkning, se updateSun()
 let CD=null;         // nedräkningens mål {t, label}, eller null
@@ -530,9 +537,9 @@ const tick=()=>{
 
 // ===== 7. Sol per nedfart =====
 // För varje kvart i ett tidsfönster: var står solen, och hur stor del av nedfartens punkter
-// (från terrain.json) ligger i sol? Det vägs med hur klart det är enligt prognosen.
+// (från ortens terrängfil) ligger i sol? Det vägs med hur klart det är enligt prognosen.
 
-const RAD=Math.PI/180, LAT=60.857, LON=8.475;
+const RAD=Math.PI/180;
 // Solens höjd (el) och riktning (az, 0 = norr) i grader vid tiden t (riktig tid i ms).
 // Förenklad NOAA-algoritm, med refraktion nära horisonten.
 const sunPos=t=>{
@@ -542,7 +549,7 @@ const sunPos=t=>{
   const Ls=(q+1.915*Math.sin(g)+0.020*Math.sin(2*g))*RAD; // ekliptisk longitud
   const e=(23.439-0.00000036*d)*RAD;               // jordaxelns lutning
   const ra=Math.atan2(Math.cos(e)*Math.sin(Ls),Math.cos(Ls)),dec=Math.asin(Math.sin(e)*Math.sin(Ls));
-  const gmst=((18.697374558+24.06570982441908*d)%24+24)%24,ha=(gmst*15+LON)*RAD-ra,la=LAT*RAD;
+  const gmst=((18.697374558+24.06570982441908*d)%24+24)%24,ha=(gmst*15+O.lon)*RAD-ra,la=O.lat*RAD;
   const el=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha));
   const az=Math.atan2(-Math.sin(ha),Math.tan(dec)*Math.cos(la)-Math.sin(la)*Math.cos(ha));
   let E=el/RAD;
@@ -564,7 +571,7 @@ const lit=(p,s,step,u)=>{
 //  geo = procent av tiden i sol om det vore helt klart (för att förklara varför det blir solfritt)
 //  win = perioder [start, slut] när minst halva nedfarten har sol och molnigheten är under 70 %
 const sunWindow=(a,b)=>{
-  if(!O.sun||!T||!T.slopes||b<=a)return null;
+  if(!T||!T.slopes||b<=a)return null;
   const off=wall(new Date())-Date.now(); // väggtid → riktig tid
   const cloud={};                         // molnighet per timme (väggtid → procent)
   const hr=D.hourly;if(hr)hr.time.forEach((t,i)=>cloud[wallLocal(t)]=hr.cloud[i]);
@@ -778,8 +785,9 @@ const renderTop=()=>{
   // --- Rubriker och noter vid listorna ---
   setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
   const cn=$('closednote');cn.hidden=!CLOSED;
-  if(CLOSED)setT(cn,`Backen är stängd nu. ${O.sun?'Listorna':'Listan'} visar ${O.srcs} senaste rapport (${rel(lu,now)}).`);
-  setT($('statusnote'),`Status enligt ${O.src} ${rel(lu,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:''));
+  if(CLOSED)setT(cn,`Backen är stängd nu. ${O.sun?'Listorna':'Liftlistan'} visar ${O.srcs} senaste rapport (${rel(lu,now)}).`);
+  setT($('statusnote'),`Status enligt ${O.src} ${rel(lu,now)}.`+(checked?` Senast kontrollerat ${rel(checked,now)}.`:'')
+    +(O.sun?'':` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${T&&T.slopes?Object.keys(T.slopes).length:0} nedfarter som finns i OpenStreetMap, övriga saknar solrad.`));
 
   updateSun(S,now,td);
 
@@ -841,7 +849,8 @@ const updateSun=(S,now,td)=>{
     txt=!SUN.anyUp?'solen går inte upp över horisonten under öppettiden.':geo<5?'solen står för lågt och skyms av fjällen.':'molnen väntas skymma solen.';
     txt='Ingen '+(useAll?'':'öppen ')+'nedfart väntas få sol: '+txt;
   }
-  const scope=!useAll&&CLOSED&&best.length?' Räknat på nedfarter som var öppna i senaste rapporten.':'';
+  const scope=!O.sun?` Tänndalen redovisar inte vilka nedfarter som är öppna, så alla ${all.length} med terrängdata räknas.`
+    :!useAll&&CLOSED&&best.length?' Räknat på nedfarter som var öppna i senaste rapporten.':'';
   const btn=anyOpen?` <button class="linkbtn sunall" id="sunall" aria-pressed="${sunAll}">${sunAll?'Visa bara öppna':'Visa för alla nedfarter'}</button>`:'';
   ss.innerHTML=`<span aria-hidden="true">☀ </span><b>${head}:</b> ${txt}${cloud}${scope}${btn}`};
 
@@ -858,7 +867,7 @@ const sortOpen=a=>[...a].sort((x,y)=>sunSort&&SUN.slopes?(sunOf(y)-sunOf(x))||(r
 const renderLists=()=>{
   const onlyOpen=only(),match=s=>s.n.toLowerCase().includes(query);
   $('only').setAttribute('aria-pressed',onlyOpen);setT($('only'),(onlyOpen?'✓ ':'')+'Bara öppna');
-  const pool=onlyOpen?D.slopes.filter(s=>isOpen(s.n)):D.slopes;
+  const pool=onlyOpen&&O.sun?D.slopes.filter(s=>isOpen(s.n)):D.slopes; // Tänndalen: ingen status per nedfart
 
   // Knappar för svårighetsgrad med antal. Grader utan träffar döljs (utom den som är vald).
   $('chips').innerHTML=[['all','Alla'],...Object.entries(LEVEL)]
@@ -867,12 +876,13 @@ const renderLists=()=>{
     .map(([k,v,n])=>`<button class="chip" data-f="${k}" aria-pressed="${k===levelFilter}">${k==='all'?'':`<i class="dot" style="background:${COLOR[k]}" aria-hidden="true"></i>`}${v} (${n})</button>`).join('');
 
   // Ritar en lista. På mobil fälls stängda ihop bakom en knapp när de är fler än fyra.
-  const fill=(arr,key,ul,btn,label,item)=>{
-    const open=arr.filter(s=>isOpen(s.n)),rest=arr.filter(s=>!isOpen(s.n));
+  // nost: listan saknar status (Tänndalens nedfarter). Då visas de tio första på mobil och resten fälls ihop.
+  const fill=(arr,key,ul,btn,label,item,nost)=>{
+    const open=nost?arr.slice(0,10):arr.filter(s=>isOpen(s.n)),rest=nost?arr.slice(10):arr.filter(s=>!isOpen(s.n));
     const cut=!query&&!showAll[key]&&small()&&rest.length>4,vis=cut?open:arr;
-    $(ul).innerHTML=vis.map(item).join('')||`<li class="empty">${onlyOpen&&!query?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`;
+    $(ul).innerHTML=vis.map(item).join('')||`<li class="empty">${onlyOpen&&!query&&!nost?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`;
     $(btn).hidden=!cut;
-    if(cut)$(btn).textContent=`Visa ${rest.length} stängda ${label}`};
+    if(cut)$(btn).textContent=nost?`Visa alla ${arr.length} ${label}`:`Visa ${rest.length} stängda ${label}`};
   const cls=n=>isOpen(n)&&!CLOSED?'open':'';
   // Med "Bara öppna" är allt i listan öppet, så bara avvikelser (t.ex. "Delvis öppen") får en etikett
   const tag=n=>onlyOpen&&statusOf(n)==='Open'?'':`<span class="st${isOpen(n)&&!CLOSED?' on':''}">${esc(statusText(n))}</span>`;
@@ -880,7 +890,7 @@ const renderLists=()=>{
   fill(sortOpen(pool.filter(s=>(levelFilter==='all'||s.d===levelFilter)&&match(s))),'sl','slopes','sl-more','nedfarter',s=>{
     const z=SUN.slopes&&SUN.slopes[s.n],lv=z&&sunLevel(z);
     const sun=z?`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''; // nedfarter utan terrängdata får ingen rad
-    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${LEVEL[s.d]||'övrigt'}</span>${sun}</span>${tag(s.n)}</li>`});
+    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span>${esc(s.n)}<span class="sr">, ${LEVEL[s.d]||'övrigt'}</span>${sun}</span>${O.sun?tag(s.n):''}</li>`},!O.sun);
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
     l=>{const z=SUN.lifts&&SUN.lifts[l.n],lv=z&&liftSun(z);
       const sun=z?`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`:''; // bara stolliftar
@@ -925,12 +935,12 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 }
 
 // Tänndalen: RAW.tanndalen i samma form som Hemsedals data, så att renderTop och renderLists
-// fungerar som de är. Statusen per lift ('Open'/'Closed') läggs i skistar.status. Antalet öppna
+// fungerar som de är. Nedfarterna kommer från pistkartan (SLOPES_T) och har ingen status. Statusen per lift ('Open'/'Closed') läggs i skistar.status. Antalet öppna
 // liftar räknas i listan (sidans egen räknare utelämnar stormliftarna S1–S3).
 const viewT=r=>{
   const t=r.tanndalen||{},sn=t.snow||{},lifts=t.lifts||[],status={};
   lifts.forEach(l=>{if(l.s)status[l.n]=l.s});
-  return{season:O.season,lifts:lifts.map(l=>({n:l.n,t:l.t})),slopes:[],history:t.history||[],
+  return{season:O.season,lifts:lifts.map(l=>({n:l.n,t:l.t})),slopes:SLOPES_T,history:t.history||[],
     forecast:t.forecast||[],hourly:t.hourly,forecastSource:'Open-Meteo',forecastFetched:t.forecastFetched,
     fetched:t.fetched,failing:!!t.failing,liftsUpdated:t.liftsUpdated,
     skistar:{slope:sn.slope,terrain:sn.terrain,new24:sn.new24,updated:sn.updated,status,
@@ -948,12 +958,13 @@ const setOrt=o=>{
   ORIG.forEach((v,[el,prop])=>{el[prop]=v});ORIG.clear();
   if(!O.sun){
     alt(document,'title','Tänndalen: öppet och snödjup');
-    alt($('q'),'placeholder','Sök lift');alt($('q'),'ariaLabel','Sök lift');
     alt($('f-new').nextElementSibling,'innerHTML','Nysnö 24&nbsp;h');
     alt(document.querySelector('#depth .small'),'textContent','Snödjup i nedfarterna enligt Tänndalen (SLAO).');
+    // Hemsedals säsongsgraf är dold här: töm den så att inget ligger kvar från Hemsedal
+    alt($('sverdict'),'innerHTML','');alt($('schart'),'innerHTML','');alt($('schart'),'ariaLabel','Snödjup över säsongen');alt($('snote'),'textContent','');
   }
   query='';$('q').value='';showAll.li=showAll.sl=false;
-  ['warn','windhint','closednote','sunsum'].forEach(i=>{$(i).hidden=true;$(i).textContent=''}); // inget kvar från förra orten
+  ['warn','windhint','closednote','sunsum','sl-more','li-more'].forEach(i=>{$(i).hidden=true;$(i).textContent=''}); // inget kvar från förra orten
   all();
   if(RAW&&Date.now()-(liveAt[ORT]||0)>METEO_MIN*6e4)loadMeteo();
 };
@@ -969,7 +980,7 @@ $('ort').addEventListener('click',e=>{
 // Rita om allt. Den färska prognosen från Open-Meteo ersätter den i data.json.
 const all=()=>{
   if(!RAW)return;
-  D=O.sun?RAW:viewT(RAW);
+  D=O.sun?RAW:viewT(RAW);T=TER[ORT]||null;
   const L=LIVE[ORT];
   if(L){D.forecast=L.forecast;if(L.hourly)D.hourly=L.hourly;D.forecastFetched=L.at;D.forecastSource='Open-Meteo'}
   renderTop();renderLists()};
@@ -1013,9 +1024,9 @@ const load=()=>{
   if(!ORTS[o])try{o=localStorage.getItem('hs-ort')}catch(e){}
   setOrt(ORTS[o]?o:'hemsedal');
 }
-// Rita direkt med reservdatan i sidan, och sedan igen när data.json och terrain.json kommit
+// Rita direkt med reservdatan i sidan, och sedan igen när data.json och ortens terrängfil kommit
 try{const j=JSON.parse($('fallback').textContent);if(j&&j.skistar){RAW=j;all()}}catch(e){}
-fetch('terrain.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.slopes){T=j;all()}}).catch(()=>{});
+for(const o in ORTS)fetch(ORTS[o].terrain).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.slopes){TER[o]=j;if(o===ORT)all()}}).catch(()=>{});
 load();
 setInterval(load,REFRESH_MIN*6e4);
 setInterval(all,6e4);   // en gång i minuten: läget, varningar och solen följer klockan
