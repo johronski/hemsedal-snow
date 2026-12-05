@@ -315,7 +315,7 @@ def parse_lpv(page, area):
             elif st.group(1) == "is-closed":
                 status = "Closed"
             else:
-                print("Trysil: okänd status", st.group(1), repr(text), "för", code, name, file=sys.stderr)
+                print(f"{area}: okänd status", st.group(1), repr(text), "för", code, name, file=sys.stderr)
                 status = None
             note = None
             info = re.search(r'c-lpv-list__item-status--is-info">(.*?)</div>', li, re.S)

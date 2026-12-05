@@ -730,8 +730,9 @@ const sunTime=z=>{
   return 'ca '+(h?h+NB+'h':'')+(h&&m?' ':'')+(m?m+NB+'min':'')};
 // Klockslag för solen: 'kl. 10–11' eller 'kl. 10–11 och 13–13:30'. Avrundat till halvtimme
 // (kvart om halvtimmen gör perioden tom). Fler än två perioder slås ihop till första–sista.
-// Perioderna avrundas först (halvtimme, kvart om perioden annars blir tom). Perioder som då möts eller
-// överlappar slås ihop (inte ”12:45–13:15 och 13–13:30”), och fler än två blir första–sista.
+// Perioderna avrundas först (halvtimme, kvart om perioden annars blir tom), men aldrig utanför fönstret
+// (inte ”till 16:30” när liftarna stänger 16:15). Perioder som då möts eller överlappar slås ihop
+// (inte ”12:45–13:15 och 13–13:30”), och fler än två blir första–sista.
 const sunSpan=z=>{
   const w0=z&&z.win||[];if(!w0.length)return '';
   const k=t=>hm(t).replace(/:00$/,'').replace(/^0/,'');
@@ -739,9 +740,12 @@ const sunSpan=z=>{
   let w=[];
   for(const[a,b]of w0){
     let x=rd(a,18e5),y=rd(b,18e5);if(y<=x){x=rd(a,9e5);y=rd(b,9e5)}
+    if(SUN.win){x=Math.max(x,SUN.win[0]);y=Math.min(y,SUN.win[1])}
+    if(y<=x)continue;
     const l=w[w.length-1];
     if(l&&x<=l[1])l[1]=Math.max(l[1],y);else w.push([x,y]);
   }
+  if(!w.length)return '';
   if(w.length>2)w=[[w[0][0],w[w.length-1][1]]];
   return 'kl. '+w.map(([x,y])=>k(x)+'–'+k(y)).join(' och ')};
 // Varför det inte blir någon sol: solen är nere, skyms av fjällen (geo = andel sol utan moln, %), döljs av moln
@@ -965,7 +969,7 @@ const updateSun=(S,now,td)=>{
     for(let i=0;i<=14&&!nx;i++)nx=sessions(td+i*DAY).find(x=>x.k==='day'&&x.a>now)||null;
     if(nx){win=[nx.a,nx.b];const dd=(dayOf(nx.a)-td)/DAY;label=dd===0?'i dag':dd===1?'i morgon':WD[new Date(nx.a).getUTCDay()]+' '+dm(nx.a)}
   }
-  SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;SUN.ms=win?win[1]-win[0]:0;
+  SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;SUN.ms=win?win[1]-win[0]:0;SUN.win=win;
   const ss=$('sunsum'),has=!!SUN.slopes;
   ss.hidden=!has;$('sunnote').hidden=!has;$('sunsort').hidden=!has;
   // Ingen åkdag att räkna på (efter säsongen eller långt uppehåll): säg det i stället för att tiga.
