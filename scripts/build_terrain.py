@@ -234,6 +234,9 @@ def centroid(el):
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
 
 
+AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil), fylls i main()
+
+
 def match_list(els, lift_els, names, osm_names):
     """Matchar listan ”nummer namn” mot OSM. Två sätt, inga gissningar:
     1. namnet (utan nummer) mot OSM:s name/piste:name, exakt efter normalisering;
@@ -244,7 +247,9 @@ def match_list(els, lift_els, names, osm_names):
     acen = {}
     if areas:
         for area, letter in areas.items():
-            pts = [centroid(e) for e in lift_els if re.fullmatch(letter + r"R?\d+", (e["tags"].get("ref") or "").strip())]
+            # Liftens nummer står i ref eller först i namnet (”H1 Høgekspressen”)
+            code = lambda e: (e["tags"].get("ref") or (e["tags"].get("name") or "").split(" ")[0]).strip()
+            pts = [centroid(e) for e in lift_els if re.fullmatch(letter + r"R?\d+", code(e))]
             pts = [p for p in pts if p]
             if pts:
                 acen[area] = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
@@ -272,6 +277,12 @@ def match_list(els, lift_els, names, osm_names):
         m = re.match(r"(\w+)\s+(.*)", n)
         nr, rest = (m.group(1), m.group(2)) if m else ("", n)
         hit = by_name.get(norm(ALIAS.get(rest, rest))) if rest not in (areas or {}) else None
+        if hit and areas:  # namnträff måste ligga i samma område som SkiStar anger
+            own = AREA_OF.get(n)
+            bad = [area_of(e)[0] for e in hit if area_of(e)[0] != own]
+            if bad:
+                print(f"  {n}: OSM-namnet finns men närmast {', '.join(sorted(set(b or '?' for b in bad)))}, inte {own}: matchas inte")
+                hit = None
         if hit:
             how[n] = "namn"
         else:
@@ -314,6 +325,7 @@ def main():
     elif CFG["names"] == "list":
         osm_names_list(els, diff)  # bara loggen
         names = [s_["n"] for s_ in data[ORT]["slopes"]]
+        AREA_OF.update({s_["n"]: s_["a"] for s_ in data[ORT]["slopes"] if s_.get("a")})
         want = {}
     else:
         osm_names_list(els, diff)  # bara loggen
@@ -375,7 +387,7 @@ def main():
     # (från dalstationen mot toppstationen, 0 = norr). Lutning och väderstreck spelar ingen roll.
     lifts, lift_osm = {}, set()
     for el in lift_els:
-        nm = el["tags"].get("name") or ""
+        nm = re.sub(r"^[A-Z]{1,2}\d*\s+", "", el["tags"].get("name") or "")  # ”F2 Toppekspressen” → ”Toppekspressen”
         lift_osm.add(f"{el['tags'].get('ref', '')} {nm} ({el['tags'].get('aerialway')})".strip())
         key = norm(nm)
         target = want_lift.get(key) or next((v for k, v in want_lift.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)

@@ -278,7 +278,7 @@ def parse_lpv(page, area):
                 d = "o" if (col and col.group(2)) else LPV_DIFF.get(col.group(1) if col else "", "o")
                 # Nedfarter utan namn heter bara numret: skriv ”17 Turistsenteret” så att de går att skilja åt
                 n = f"{code} {area}" if name == code else f"{code} {name}"
-                slopes.append({"n": n, "d": d, "s": status, "note": note})
+                slopes.append({"n": n, "d": d, "a": area, "s": status, "note": note})
     return lifts, slopes
 
 
@@ -311,7 +311,7 @@ def update_trysil(data):
         if len(lifts) < 20 or len(slopes) < 40:
             raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
         tr["lifts"] = [{"n": x["n"], "t": x["t"], "s": x["s"]} for x in lifts]
-        tr["slopes"] = [{"n": x["n"], "d": x["d"]} for x in slopes]
+        tr["slopes"] = [{"n": x["n"], "d": x["d"], "a": x["a"]} for x in slopes]
         tr["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
         tr["notes"] = {x["n"]: x["note"] for x in lifts + slopes if x["note"]}
         tr["liftsOpen"] = sum(1 for x in lifts if x["s"] in ("Open", "Partially open"))
@@ -414,8 +414,14 @@ def update_klappen(data):
     return ok
 
 
-# Kläppens lifttyper (sidan anger inte typ): bara kända. Övriga lämnas tomma i stället för att gissas.
-KL_TYPES = {"Gondol Sälen": "Gondol"}
+# Kläppens lifttyper (sidan anger inte typ) enligt OSM:s aerialway 5 dec 2026: gondola, chair_lift, t-bar,
+# platter, rope_tow, magic_carpet. Beckasin och Falken heter 1/2 resp. gamla/nya i OSM, båda är t-bar.
+KL_TYPES = {"Gondol Sälen": "Gondol", "Gladan": "Stollift", "Beckasin Norr": "Ankarlift", "Beckasin Syd": "Ankarlift",
+            "Falken Norr": "Ankarlift", "Falken Syd": "Ankarlift", "Örnen": "Ankarlift", "Uven": "Ankarlift",
+            "Ärlan": "Ankarlift", "Lommen": "Knapplift", "Ripan Norr": "Knapplift", "Ripan Syd": "Knapplift",
+            "Sparven": "Knapplift", "Duvan": "Knapplift", "Ugglan": "Knapplift", "Höken": "Knapplift",
+            "Orren": "Knapplift", "Tjädern": "Knapplift", "Domherren Norr": "Replift", "Domherren Syd": "Replift",
+            "Rödhaken": "Rullband", "Blåmesen": "Rullband"}
 
 
 def meteo_into(d, url, ok, label):
