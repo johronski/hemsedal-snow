@@ -269,6 +269,10 @@ def match_list(els, lift_els, names, osm_names):
         if nm:
             by_name.setdefault(norm(nm), []).append(el)
         ref = (t.get("piste:ref") or t.get("ref") or "").strip()
+        # En namngiven OSM-nedfart matchas bara på namn. Trysil: OSM:s ”Fun Ride” har ref 81 men ligger vid
+        # nedfart 74, som SkiStar och skiresort.info anger som Fun Ride (5 dec 2026); 81 är ett gammalt nummer.
+        if nm and not re.fullmatch(r"(Nr\s*)?[\d,\s]+", nm):
+            ref = ""
         if ref:
             a, dist = area_of(el) if areas else (None, None)
             by_ref.setdefault((ref, a), []).append((el, dist))
