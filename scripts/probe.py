@@ -28,7 +28,7 @@ def text(html):
     return re.sub(r"\s+", " ", t)
 
 
-URLS = {
+URLS0 = {
     "net_robots.txt": "https://www.lescontamines.net/robots.txt",
     "net_home.html": "https://www.lescontamines.net/",
     "net_ouverture.html": "https://www.lescontamines.net/ouverture.html",
@@ -47,6 +47,13 @@ URLS = {
     "skipass_robots.txt": "https://www.skipass.com/robots.txt",
 }
 
+URLS = {
+    "ouvL_fr.html": "https://www.lescontamines.net/ouverture-L-fr.html",
+    "horaires.html": "https://www.lescontas.ski/fr/horaires-hiver",
+    "ski_robots.txt": "https://www.lescontas.ski/robots.txt",
+    "zones.html": "https://www.lescontamines.net/ouverture_zones.html",
+    "calendar.html": "https://www.lescontamines.net/ouverture_calendar.html",
+}
 print("=== Källor ===")
 for name, url in URLS.items():
     st, ct, body = get(url)
@@ -66,13 +73,33 @@ for name, url in URLS.items():
         for m in list(re.finditer(re.escape(kw), h))[:3]:
             print(f"   [{kw}] …{text(h[max(0, m.start()-150):m.end()+200])[:300]}…")
 
+for nm in ["https://www.lescontamines.net/meteo.html","https://www.lescontamines.net/live/"]:
+    st, ct, body = get(nm)
+    t = text(body.decode("utf-8","replace"))
+    print("\n=== snö i", nm, "===")
+    for m in re.finditer(r"(Bulletin neige|Hauteur de neige|Neige total|Neige fra|Mesure automatique|cm)", t):
+        print("  …", t[max(0,m.start()-120):m.end()+160])
+    for m in re.finditer(r"meteoNeige\w+'>[^<]*", body.decode("utf-8","replace")):
+        print("  id:", m.group(0))
+for nm in ["https://www.lescontas.ski/fr/horaires-hiver","https://www.lescontamines.net/ouverture_calendar.html","https://www.lescontamines.net/ouverture_zones.html"]:
+    st, ct, body = get(nm)
+    print("\n=== text", st, nm, "===")
+    print(text(body.decode("utf-8","replace"))[:5000])
 # Rader i ouverture.html
 st, ct, body = get(URLS["net_ouverture.html"])
 if st == 200:
     h = body.decode("utf-8", "replace")
     print("\n=== ouverture.html: första 4000 tecken i body (rå) ===")
-    i = h.find("VILLAGE")
-    print(h[max(0, i-1500):i+4000])
+    for kw in ["Légende", "Legende", "legend", "Ouvert", "iconO", "icons/O", "icons/P", "Prévision", "prévision"]:
+        for m in list(re.finditer(re.escape(kw), h))[:2]:
+            print(f"[{kw}]", re.sub(r"\s+"," ",h[max(0,m.start()-300):m.end()+700]))
+    j = h.find("domaineVILLAGE")
+    k = [m.start() for m in re.finditer("VILLAGE", h)]
+    print("VILLAGE-positioner:", k[:10], "längd", len(h))
+    last = h.rfind("TELEBABY")
+    print("Kring sista TELEBABY:", re.sub(r"\s+"," ",h[max(0,last-2500):last+2500]))
+    print("Klasser:", sorted(set(re.findall(r"class='(icon[^']*)'", h))))
+    print("Status-png:", sorted(set(re.findall(r"icons/([A-Za-z_]+)\.png", h))))
     print("\n=== img alt/src-mönster ===")
     from collections import Counter
     c = Counter(re.findall(r'<img[^>]*?(?:alt|title)="([^"]*)"', h))
@@ -100,7 +127,7 @@ for ep in ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.sys
                 best = j
         except Exception:
             pass
-    print(st, n, ep)
+    print(st, n, ep, body[:200] if n is None else "")
 if best:
     save("osm.json", json.dumps(best).encode())
     pistes, lifts = {}, {}
@@ -134,11 +161,14 @@ for t in ["N45_00_E006_00", "N45_00_E007_00", "N44_00_E006_00", "N46_00_E006_00"
 
 try:
     import numpy as np, rasterio
-    with rasterio.open(BASE.format(t="N45_00_E006_00")) as ds:
-        a = ds.read(1); tr = ds.transform
+    TILES = {}
+    for lo0, t in [(6, "N45_00_E006_00"), (7, "N45_00_E007_00")]:
+        with rasterio.open(BASE.format(t=t)) as ds:
+            TILES[lo0] = (ds.read(1), ds.transform)
     def z(lat, lon):
+        a, tr = TILES[int(lon)]
         col, row = ~tr * (lon, lat)
-        return float(a[int(row), int(col)])
+        return float(a[min(max(int(row),0),a.shape[0]-1), min(max(int(col),0),a.shape[1]-1)])
     print("Höjder:", {k: round(z(*p)) for k, p in {
         "Contamines by 45.821/6.727": (45.821, 6.727),
         "Mont Blanc 45.8326/6.8652": (45.8326, 6.8652),
@@ -157,14 +187,14 @@ try:
                 dlat = d * math.cos(math.radians(az)) / 111320
                 dlon = d * math.sin(math.radians(az)) / (111320 * math.cos(math.radians(lat)))
                 la, lo = lat + dlat, lon + dlon
-                if not (45 <= la < 46 and 6 <= lo < 7):
+                if not (45 <= la < 46 and 6 <= lo < 8):
                     break
                 zz = z(la, lo) - d * d / (2 * R) * 0.87
                 best = max(best, math.degrees(math.atan2(zz - h0, d)))
             out.append(round(best, 1))
         return out
     for nm, (la, lo) in {"Signal ~1850 m": (45.807, 6.700), "Tierces ~2200 m": (45.790, 6.690),
-                         "Village/La Gorge ~1200 m": (45.808, 6.724), "Hauteluce/Val Joly ~1600 m": (45.770, 6.655)}.items():
+                         "Village/La Gorge ~1200 m": (45.808, 6.724), "Col du Joly ~2000 m": (45.775, 6.690), "Hauteluce/Val Joly ~1600 m": (45.770, 6.655)}.items():
         h0 = z(la, lo) + 2
         h10, h30 = horizon(la, lo, h0, 10000), horizon(la, lo, h0, 30000)
         diff = [(az*10, h10[az], h30[az]) for az in range(36) if h30[az] - h10[az] >= 0.3]
