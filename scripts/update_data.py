@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Hämtar snödjup och status från SkiStar (Hemsedal, Trysil), tanndalen.com/SLAO (Tänndalen) och
-klappen.se (Kläppen), samt prognos från Open-Meteo för alla fyra, till data.json.
+klappen.se (Kläppen) och lescontamines.net (Les Contamines), samt prognos från Open-Meteo för alla fem, till data.json.
 
 Körs varje timme av workflowen update-data.yml. Bara standardbiblioteket.
 
@@ -424,6 +424,123 @@ KL_TYPES = {"Gondol Sälen": "Gondol", "Gladan": "Stollift", "Beckasin Norr": "A
             "Rödhaken": "Rullband", "Blåmesen": "Rullband"}
 
 
+# ===== Les Contamines (5 dec 2026) =====
+# lescontamines.net/ouverture.html (skidområdets egen sida, ren HTML; robots.txt stänger bara /json/, /xml/ m.fl.):
+# en lista per sektor med en rad per lift och nedfart. Statusikon icons/<X>.png: O = öppen, F = stängd,
+# P = prognos (”prévision d'ouverture”: liften väntas öppna nästa åkdag, sätts på kvällen), H = utanför säsongen.
+# P räknas som stängd med not. Lifttyp ur ikonen (TC/TSD/TS/TK/TLC), färg ur svårighetsikonens alt (V/B/R/N, S = park).
+# Nedfarterna har inga nummer. Sidan anger ingen tid för statusen.
+# Snödjup: lescontamines.net/meteo.html, ”Bulletin neige” per mätställe (Aiguille 2450 m, Signal, Ruelle, Étape,
+# Village) och automatisk mätning med tid och nysnö 24 h vid Signal.
+CO_URL = "https://www.lescontamines.net/ouverture.html"
+CO_SNOW_URL = "https://www.lescontamines.net/meteo.html"
+CO_METEO_URL = METEO_URL.replace("latitude=60.85&longitude=8.50&elevation=1450",
+                                 "latitude=45.79&longitude=6.68&elevation=2000")
+CO_ICONS = {"O": "Open", "F": "Closed", "P": "Closed", "H": "Closed"}
+CO_TYPES = {"TC": "Gondol", "TSD": "Stollift", "TS": "Stollift", "TK": "Släplift", "TLC": "Replift"}
+CO_DIFF = {"V": "g", "B": "b", "R": "r", "N": "k", "S": "o"}
+# Källan skriver med versaler utan accenter. Accenterna enligt pistkartan och OSM.
+CO_ACCENT = {"Fredze": "Frédzé", "Buche": "Bûche", "Croisee": "Croisée", "Foyeres": "Foyères",
+             "Ecureuils": "Écureuils", "Pres": "Prés", "Veleray": "Véleray", "Telebaby": "Télébaby",
+             "Etape": "Étape"}
+CO_SMALL = {"de", "la", "le", "les", "des", "du", "d", "l", "et"}
+
+
+def co_name(s):
+    """”TC DE LA GORGE” → ”TC de la Gorge”, ”LA GREVETTAZ” → ”La Grevettaz”."""
+    out = []
+    for i, w in enumerate(s.split()):
+        if w in CO_TYPES:
+            out.append(w)
+        elif i > 0 and w.lower() in CO_SMALL:
+            out.append(w.lower())
+        else:
+            w = w.capitalize()
+            out.append(CO_ACCENT.get(w, w))
+    return " ".join(out)
+
+
+def parse_contamines(page):
+    lst = page[page.find("class='listSecteurs'"):]
+    lifts, slopes, unknown = [], [], set()
+    for sec in re.finditer(r"id='([A-Z]+)'>\1</h1>(.*?)(?=<div class='secteur'>|$)", lst, re.S):
+        area = co_name(sec.group(1))
+        for li in re.finditer(r"<li class='ouverture'>(.*?)</li>", sec.group(2), re.S):
+            x = li.group(1)
+            st = re.search(r"icons/([A-Z])\.png'[^>]*\bid=\"list\w+\"[^>]*class='icon(RM|Piste)", x)
+            if not st:
+                continue
+            code, kind = st.group(1), st.group(2)
+            status = CO_ICONS.get(code)
+            if status is None:
+                unknown.add(code)
+            name = html.unescape(re.sub(r"<[^>]+>", "", x.split("<sup")[0])).replace("\xa0", " ")
+            name = " ".join(name.split())
+            msg = re.search(r"class='messageLumiplan'[^>]*>(.*?)</div>", x, re.S)
+            msg = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", msg.group(1))).split()) if msg else ""
+            note = msg or ("Prévision d'ouverture" if code == "P" else "")
+            if kind == "RM":
+                typ = re.search(r"icons/(TC|TSD|TS|TK|TLC)\.png", x)
+                lifts.append({"n": co_name(name), "t": CO_TYPES.get(typ.group(1), "") if typ else "", "s": status,
+                              "a": area, "note": note})
+            else:
+                d = re.search(r"icons/A\.png'[^>]*alt='([A-Z])'", x)
+                d = CO_DIFF.get(d.group(1), "o") if d else "o"
+                name = re.sub(r"^(Verte|Bleue|Rouge|Noire)\s+", "", name, flags=re.I)
+                slopes.append({"n": co_name(name), "d": d, "s": status, "a": area, "note": note})
+    if unknown:
+        print("Les Contamines: okända statusikoner", sorted(unknown), file=sys.stderr)
+    return lifts, slopes
+
+
+def parse_contamines_snow(page):
+    """Snödjup per mätställe ur ”Bulletin neige”, och automatisk mätning vid Signal (tid, nysnö 24 h)."""
+    t = " ".join(html.unescape(x) for x in text_lines(page))
+    out = {}
+    b = re.search(r"Bulletin neige(.*?)Risque d", t, re.S)
+    for m in re.finditer(r"(?<![\w°])([A-ZÉ][A-ZÉ']*(?: [A-ZÉ']+)*) (\d{3,4}) ?m ❄ (\d+) ?cm", b.group(1) if b else ""):
+        out[co_name(m.group(1).strip())] = {"alt": int(m.group(2)), "depth": int(m.group(3))}
+    a = re.search(r"Hauteur de neige au Signal Mesure automatique à \d+ ?m (\d{4}-\d\d-\d\d \d\d:\d\d) ❄ Neige totale (\d+) ?cm"
+                  r" ❄ Neige fra[iî]che \(dernières 24h00\) \+?(-?\d+) ?cm", t)
+    return out, ({"updated": a.group(1), "depth": int(a.group(2)), "new24": int(a.group(3))} if a else None)
+
+
+def update_contamines(data):
+    co = data.setdefault("contamines", {})
+    ok = []
+    try:
+        lifts, slopes = parse_contamines(get(CO_URL))
+        if len(lifts) < 15 or len(slopes) < 30:
+            raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
+        co["lifts"] = [{"n": x["n"], "t": x["t"], "s": x["s"]} for x in lifts]
+        co["slopes"] = [{"n": x["n"], "d": x["d"], "a": x["a"]} for x in slopes]
+        co["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
+        co["notes"] = {x["n"]: x["note"] for x in lifts + slopes if x["note"]}
+        co["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
+        co["liftsTotal"] = len(lifts)
+        co["slopesOpen"] = sum(1 for x in slopes if x["s"] == "Open")
+        co["slopesTotal"] = len(slopes)
+        ok.append("contamines")
+    except Exception as e:  # noqa: BLE001
+        print("Les Contamines (status) misslyckades:", e, file=sys.stderr)
+    try:
+        sites, auto = parse_contamines_snow(get(CO_SNOW_URL))
+        if "Signal" not in sites:
+            raise ValueError(f"snödjup vid Signal saknas ({sorted(sites)}, auto {auto})")
+        snow = {"sites": sites, "new24": auto["new24"] if auto else None, "updated": auto["updated"] if auto else None}
+        co["snow"] = snow
+        day = (snow["updated"] or dt.datetime.now(TZ).strftime("%Y-%m-%d"))[:10]
+        hist = [h for h in co.get("history", []) if h.get("date") != day]
+        hist.append({"date": day, **{k: v["depth"] for k, v in sites.items()}})
+        co["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
+        ok.append("contamines-snow")
+    except Exception as e:  # noqa: BLE001
+        print("Les Contamines (snödjup) misslyckades:", e, file=sys.stderr)
+    meteo_into(co, CO_METEO_URL, ok, "Les Contamines")
+    co["failing"] = "contamines" not in ok
+    return ok
+
+
 def meteo_into(d, url, ok, label):
     try:
         raw = get(url)
@@ -434,7 +551,7 @@ def meteo_into(d, url, ok, label):
         d["forecastFetched"] = dt.datetime.now(TZ).isoformat(timespec="minutes")
         ok.append("open-meteo")
     except Exception as e:  # noqa: BLE001
-        print(f"{label}s prognos misslyckades:", e, file=sys.stderr)
+        print(f"Prognosen för {label} misslyckades:", e, file=sys.stderr)
 
 
 def parse_meteo(raw):
@@ -518,14 +635,16 @@ def main():
     # 4. Trysil och Kläppen på samma sätt, var för sig
     tr_ok = update_trysil(data)
     kl_ok = update_klappen(data)
+    # 5. Les Contamines (Frankrike, samma tid som Oslo)
+    co_ok = update_contamines(data)
 
-    # 5. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
+    # 6. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
     stamp = ("fetched", "forecastFetched", "sourcesOk")
 
     def strip(d):
         out = {k: v for k, v in d.items() if k not in stamp}
-        for o in ("tanndalen", "trysil", "klappen"):
+        for o in ("tanndalen", "trysil", "klappen", "contamines"):
             if isinstance(out.get(o), dict):
                 out[o] = {k: v for k, v in out[o].items() if k not in stamp}
         return out
@@ -544,11 +663,15 @@ def main():
     data["klappen"]["sourcesOk"] = kl_ok
     if "klappen" in kl_ok:
         data["klappen"]["fetched"] = data["fetched"]
+    data["contamines"]["sourcesOk"] = co_ok
+    if "contamines" in co_ok:
+        data["contamines"]["fetched"] = data["fetched"]
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)", "| Tänndalen:", ", ".join(td_ok) or "inget",
-          "| Trysil:", ", ".join(tr_ok) or "inget", "| Kläppen:", ", ".join(kl_ok) or "inget")
+          "| Trysil:", ", ".join(tr_ok) or "inget", "| Kläppen:", ", ".join(kl_ok) or "inget",
+          "| Les Contamines:", ", ".join(co_ok) or "inget")
     return 2 if skistar_failed else 0
 
 
