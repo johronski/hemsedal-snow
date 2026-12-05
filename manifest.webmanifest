@@ -1,7 +1,7 @@
 {
-  "name": "Hemsedal: öppet och snödjup",
-  "short_name": "Hemsedal",
-  "description": "Vad som är öppet, snödjup, sol och prognos i Hemsedal.",
+  "name": "Snö- och solläget",
+  "short_name": "Snö- och solläget",
+  "description": "Vad som är öppet, snödjup, sol och prognos i Hemsedal, Tänndalen, Kläppen och Trysil.",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

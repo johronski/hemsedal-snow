@@ -11,9 +11,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Hemsedal">
+<meta name="apple-mobile-web-app-title" content="Snö- och solläget">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Hemsedal: öppet och snödjup</title>
+<title>Snö- och solläget: Hemsedal</title>
 <style>
 /* Ljus skandinavisk palett: snövitt, fjällhimmel, skiffer, fjordblått och grangrönt.
    Varje färg anges som light-dark(ljust läge, mörkt läge) och är kontrollerad mot WCAG AA.
@@ -1053,7 +1053,7 @@ const setOrt=o=>{
   try{localStorage.setItem('hs-ort',ORT)}catch(e){}
   ORIG.forEach((v,[el,prop])=>{el[prop]=v});ORIG.clear();
   if(!O.sun){
-    alt(document,'title',`${O.name}: öppet och snödjup`);
+    alt(document,'title',`Snö- och solläget: ${O.name}`); // appens namn (5 dec 2026)
     if(!O.n72)alt($('f-new').nextElementSibling,'innerHTML','Nysnö 24&nbsp;h');
     alt(document.querySelector('#depth .small'),'textContent',O.depthTxt||'Snödjup i nedfarterna enligt Tänndalen (SLAO).');
     // Trysil och Kläppen: samma t-only-delar som Tänndalen, med eget innehåll

@@ -1,4 +1,4 @@
-# Hemsedal-sidan: bygge, beslut och erfarenheter
+# Snö- och solläget (Hemsedal-sidan): bygge, beslut och erfarenheter
 
 Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är i Hemsedal just nu, och sedan 5 dec 2026 även i Tänndalen (enklare vy), Kläppen och Trysil (se nedan).
 
@@ -56,7 +56,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Kod**: `ORTS` har inställningarna per ort, även terrängfil och läge för solen (`terrain`, `lat`, `lon`); båda terrängfilerna hämtas vid start till `TER`, och `all()` sätter `T` för vald ort. `O.sun` betyder Hemsedals fulla vy (status per nedfart, säsongsgraf), inte om solen räknas. `all()` gör `D` av `RAW` (Hemsedal: `D = RAW`; Tänndalen: `viewT(RAW)` i samma form, med status i `skistar.status`). Hemsedal-delar döljs med selektorer på `html[data-ort=tanndalen]`; Tänndalens egna element har klassen `t-only`. Fasta texter som skiljer sig byts med `alt()` och läggs tillbaka vid byte till Hemsedal.
 - **Hemsedal-vyn ändrades inte**: DOM-ögonblicksbilder (32 lägen) och skärmdumpar (44, med `#ort` dold) var identiska före och efter. Byte Tänndalen → Hemsedal ger samma DOM som en färsk Hemsedal-sida (bortsett från tomma `class=""`).
 - **Sol i Tänndalen (5 dec 2026), Hemsedal oförändrad**: 130 DOM-ögonblicksbilder (10 tider, 2 bredder, klick) var identiska utanför Tänndalens dolda `t-only`-delar (sidfotens källor), och 40 skärmdumpar (ljust/mörkt, båda bredderna) var pixelidentiska. Byte åt båda hållen ger samma DOM som en färsk sida. `setOrt` tömmer nu även `sl-more`/`li-more` och Hemsedals dolda säsongsgraf.
-- Namnet: sidan och appen heter fortfarande ”Hemsedal” (fråga om gemensamt namn, t.ex. ”Snöläget”, var obesvarad 5 dec 2026, och den gäller nu fyra orter). Fliktiteln byts till ”<Ort>: öppet och snödjup” i de andra vyerna.
+- **Namnet** (användarens beslut 5 dec 2026): appen heter ”Snö- och solläget” (`manifest.webmanifest` name/short_name, `apple-mobile-web-app-title`). Fliktiteln är ”Snö- och solläget: <Ort>”. Repot och adressen heter fortfarande hemsedal-snow, och rubriken på sidan är ortens namn. Redan installerade appar på iPhone behåller det gamla namnet tills de läggs till på hemskärmen igen; Android uppdaterar namnet själv efter en tid.
 
 ## Trysil och Kläppen (5 dec 2026)
 
