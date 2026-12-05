@@ -251,7 +251,7 @@ def parse_lpv(page, area):
             icon = re.search(r'c-lpv-list__item-icon ([^"]*)"', li)
             code = re.search(r'icon-text[^"]*">\s*([^<]*?)\s*<', li)
             name = re.search(r'c-lpv-list__item-name">\s*([^<]*?)\s*<', li)
-            st = re.search(r'c-lpv-list__item-status--([a-z-]+)">(.*?)</div>', li, re.S)
+            st = re.search(r'c-lpv-list__item-status--(is-open|is-closed|is-[a-z]+)">(.*?)</div>', li, re.S)
             if not (icon and code and name and st):
                 continue
             code, name = html.unescape(code.group(1)).strip(), " ".join(html.unescape(name.group(1)).split())
@@ -266,10 +266,9 @@ def parse_lpv(page, area):
                 print("Trysil: okänd status", st.group(1), repr(text), "för", code, name, file=sys.stderr)
                 status = None
             note = None
-            if status == "Partially open" and len(parts) == 1 and os.environ.get("DEBUG_LPV"):
-                print("DEBUG delvis öppen:", re.sub(r"\s+", " ", li)[:1500], file=sys.stderr)
-            if status == "Partially open" and len(parts) > 1:
-                note = parts[1]  # t.ex. ”Lower part open”
+            info = re.search(r'c-lpv-list__item-status--is-info">(.*?)</div>', li, re.S)
+            if status == "Partially open" and info:
+                note = " ".join(html.unescape(re.sub("<[^>]+>", " ", info.group(1))).split()) or None  # t.ex. ”Lower part open”
             elif status == "Closed" and text.lower() != "closed":
                 note = text  # t.ex. ”Closed due to competition/training”
             if "lift-icon" in icon.group(1):
@@ -395,8 +394,7 @@ def update_klappen(data):
         r = parse_klappen(get(KL_URL))
         if len(r["slopes"]) < 20 or len(r["lifts"]) < 10:
             raise ValueError(f"för få rader ({len(r['lifts'])} liftar, {len(r['slopes'])} nedfarter)")
-        types = {l["n"]: l["t"] for l in kl.get("lifts", [])}
-        kl["lifts"] = [{"n": l["n"], "t": types.get(l["n"]) or KL_TYPES.get(l["n"], "Knapplift"), "s": l["s"]} for l in r["lifts"]]
+        kl["lifts"] = [{"n": l["n"], "t": KL_TYPES.get(l["n"], ""), "s": l["s"]} for l in r["lifts"]]
         kl["slopes"] = [{"n": s["n"], "d": s["d"]} for s in r["slopes"]]
         kl["status"] = {s["n"]: s["s"] for s in r["slopes"] if s["s"]}
         for k in ("liftsOpen", "liftsTotal", "slopesOpen", "slopesTotal"):
@@ -416,7 +414,7 @@ def update_klappen(data):
     return ok
 
 
-# Kläppens liftar enligt pistkartan och OSM (sidan anger inte typ). Fylls på i terrängsteget.
+# Kläppens lifttyper (sidan anger inte typ): bara kända. Övriga lämnas tomma i stället för att gissas.
 KL_TYPES = {"Gondol Sälen": "Gondol"}
 
 

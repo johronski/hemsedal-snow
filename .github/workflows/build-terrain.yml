@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       ort:
-        description: "Ort (hemsedal eller tanndalen)"
+        description: "Ort (hemsedal, tanndalen, trysil eller klappen)"
         default: hemsedal
         type: choice
-        options: [hemsedal, tanndalen]
+        options: [hemsedal, tanndalen, trysil, klappen]
 
 permissions:
   contents: write
@@ -31,7 +31,7 @@ jobs:
         run: python scripts/build_terrain.py "${{ inputs.ort }}"
       - name: Committa terrängfilen
         run: |
-          git add terrain.json terrain-tanndalen.json 2>/dev/null || git add terrain.json
+          git add terrain*.json
           if git diff --cached --quiet; then echo "Ingen ändring."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

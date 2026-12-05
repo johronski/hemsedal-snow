@@ -15,12 +15,21 @@ DATA = os.path.join(ROOT, "data.json")
 UA = {"User-Agent": "hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)"}
 DEM_BASE = "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t}_DEM/Copernicus_DSM_COG_30_{t}_DEM.tif"
 # Inställningar per ort. Välj med argumentet (standard hemsedal).
-#   names: "data" = nedfarternas namn från data.json (SkiStar); "map" = listan MAP_T nedan (Tänndalens pistkarta)
+#   names: "data" = nedfarternas namn från data.json (SkiStar); "map" = listan MAP_T nedan (Tänndalens pistkarta);
+#          "list" = data.json[ort]["slopes"] med nummer först (”17 Turistsenteret”, ”1 Skidskolebacken”), se match_list()
+#   tiles: höjdmodellens rutor (fler än en när horisonten når över en rutkant)
 ORTS = {
-    "hemsedal": {"center": (60.857, 8.475), "search": 7000, "tile": "N60_00_E008_00",
+    "hemsedal": {"center": (60.857, 8.475), "search": 7000, "tiles": ["N60_00_E008_00"],
                  "out": "terrain.json", "names": "data"},
-    "tanndalen": {"center": (62.545, 12.305), "search": 6000, "tile": "N62_00_E012_00",
+    "tanndalen": {"center": (62.545, 12.305), "search": 6000, "tiles": ["N62_00_E012_00"],
                   "out": "terrain-tanndalen.json", "names": "map"},
+    "trysil": {"center": (61.31, 12.22), "search": 7000, "tiles": ["N61_00_E012_00"],
+               "out": "terrain-trysil.json", "names": "list",
+               # Områdenas namn i listan → liftnummerns bokstav (T7, F2, S1, H1). Områdets läge räknas
+               # fram ur OSM-liftarna med de bokstäverna, och numrerade nedfarter matchas mot närmaste område.
+               "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}},
+    "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
+                "out": "terrain-klappen.json", "names": "list"},
 }
 # Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
 # på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
@@ -44,7 +53,7 @@ OUT = os.path.join(ROOT, CFG["out"])
 CENTER = CFG["center"]            # ungefär mitt i skidområdet
 SEARCH_M = CFG["search"]          # sökradie för nedfarter
 MARGIN_M = 10000                  # höjdmodell runt nedfarterna för horisonten
-DEM_URL = DEM_BASE.format(t=CFG["tile"])
+DEM_URLS = [DEM_BASE.format(t=t) for t in CFG["tiles"]]
 SAMPLES = 6                       # punkter per nedfart
 AZ_STEP = 10                      # grader mellan horisontriktningar
 R_EARTH = 6371000.0
@@ -95,7 +104,7 @@ class Dem:
         self.ny, self.nx = self.a.shape
         print(f"Höjdmodell {self.nx}×{self.ny} pixlar, {self.a.min():.0f}–{self.a.max():.0f} m")
 
-    def __call__(self, lat, lon):
+    def at(self, lat, lon):
         c, r = self.inv * (lon, lat)
         c -= 0.5; r -= 0.5
         if not (0 <= c < self.nx - 1 and 0 <= r < self.ny - 1):
@@ -103,6 +112,19 @@ class Dem:
         i, j = int(c), int(r); tx, ty = c - i, r - j
         a = self.a
         return float((a[j, i] * (1 - tx) + a[j, i + 1] * tx) * (1 - ty) + (a[j + 1, i] * (1 - tx) + a[j + 1, i + 1] * tx) * ty)
+
+
+class Dems:
+    """Flera rutor: första som täcker punkten svarar."""
+    def __init__(self, urls):
+        self.d = [Dem(u) for u in urls]
+
+    def __call__(self, lat, lon):
+        for d in self.d:
+            v = d.at(lat, lon)
+            if v is not None:
+                return v
+        return None
 
 
 def overpass():
@@ -207,12 +229,78 @@ def osm_names_list(els, diff):
     return sorted(info), unnamed
 
 
+def centroid(el):
+    pts = [p for poly in lines(el) for p in poly]
+    return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
+
+
+def match_list(els, lift_els, names, osm_names):
+    """Matchar listan ”nummer namn” mot OSM. Två sätt, inga gissningar:
+    1. namnet (utan nummer) mot OSM:s name/piste:name, exakt efter normalisering;
+    2. numret mot OSM:s piste:ref/ref. Har orten områden (Trysil) gäller numret bara inom området:
+       OSM-nedfarten hör till det område vars liftar (OSM-ref med områdets bokstav) ligger närmast.
+    Ett nummer som finns flera gånger i samma område i OSM matchas inte. Allt loggas."""
+    areas = CFG.get("areas")
+    acen = {}
+    if areas:
+        for area, letter in areas.items():
+            pts = [centroid(e) for e in lift_els if re.fullmatch(letter + r"R?\d+", (e["tags"].get("ref") or "").strip())]
+            pts = [p for p in pts if p]
+            if pts:
+                acen[area] = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+            print(f"Område {area}: {len(pts)} OSM-liftar med bokstaven {letter}, mitt {acen.get(area)}")
+
+    def area_of(el):
+        c = centroid(el)
+        if not c or not acen:
+            return None, None
+        d = sorted((math.dist(to_xy(*c), to_xy(*v)), a) for a, v in acen.items())
+        return d[0][1], d[0][0]
+    by_name, by_ref = {}, {}
+    for el in els:
+        t = el.get("tags", {})
+        nm = t.get("piste:name") or t.get("name") or ""
+        osm_names.add(nm)
+        if nm:
+            by_name.setdefault(norm(nm), []).append(el)
+        ref = (t.get("piste:ref") or t.get("ref") or "").strip()
+        if ref:
+            a, dist = area_of(el) if areas else (None, None)
+            by_ref.setdefault((ref, a), []).append((el, dist))
+    found, used, how = {}, set(), {}
+    for n in names:
+        m = re.match(r"(\w+)\s+(.*)", n)
+        nr, rest = (m.group(1), m.group(2)) if m else ("", n)
+        hit = by_name.get(norm(ALIAS.get(rest, rest))) if rest not in (areas or {}) else None
+        if hit:
+            how[n] = "namn"
+        else:
+            key = (nr, rest if rest in (areas or {}) else None)
+            if areas and rest not in areas:  # namngiven nedfart utan namnträff: numret i vilket område som helst? Nej.
+                continue
+            cand = by_ref.get(key, [])
+            if cand:
+                hit = [e for e, _ in cand]
+                how[n] = "nummer" + (f" (närmast {rest}, {max(d for _, d in cand):.0f} m från områdets liftar)" if areas else "")
+        if hit:
+            for e in hit:
+                found.setdefault(n, []).extend(lines(e))
+                t = e.get("tags", {})
+                used.add(t.get("piste:name") or t.get("name") or f"ref {t.get('piste:ref') or t.get('ref')}")
+    print("Matchning per nedfart:")
+    for n in names:
+        print(f"  {n}: {how.get(n, 'SAKNAS')}")
+    return found, used
+
+
 def main():
     data = json.load(open(DATA, encoding="utf-8"))
     src = data if ORT == "hemsedal" else data[ORT]
+    if "slopes" not in src and CFG["names"] == "list":
+        raise SystemExit(f"data.json saknar {ORT}: kör update_data.py först")
     lift_names = [l["n"] for l in src["lifts"] if l.get("t") in LIFT_TYPES]
     # Tänndalen: "L2 TP Express" -> "TP Express" -> alias "Tännporten Express"
-    bare = lambda n: re.sub(r"^[LRS]\d+\.?\s+", "", n) if ORT != "hemsedal" else n
+    bare = lambda n: re.sub(r"^[A-Z]{1,2}\d+\.?\s+", "", n) if ORT != "hemsedal" else n
     want_lift = {norm(ALIAS.get(bare(n), bare(n))): n for n in lift_names}
 
     els = overpass()
@@ -223,13 +311,19 @@ def main():
     if CFG["names"] == "data":
         names = [s["n"] for s in data["slopes"]]
         want = {norm(ALIAS.get(n, n)): n for n in names}
+    elif CFG["names"] == "list":
+        osm_names_list(els, diff)  # bara loggen
+        names = [s_["n"] for s_ in data[ORT]["slopes"]]
+        want = {}
     else:
         osm_names_list(els, diff)  # bara loggen
         names = [map_name(nr, n) for nr, n, _ in MAP_T]
         # Bara namngivna nedfarter matchas, och bara exakt (kartans namnlösa och gissningar lämnas utan sol)
         want = {norm(ALIAS.get(n, n)): map_name(nr, n) for nr, n, _ in MAP_T if n}
     found, osm_names, used = {}, set(), set()
-    for el in els:
+    if CFG["names"] == "list":
+        found, used = match_list(els, lift_els, names, osm_names)
+    for el in (els if CFG["names"] != "list" else []):
         t = el.get("tags", {})
         nm = t.get("piste:name") or t.get("name") or ""
         osm_names.add(nm)
@@ -242,6 +336,9 @@ def main():
     print(f"Matchade {len(found)} av {len(names)} nedfarter")
     print("Saknas i OSM:", ", ".join(n for n in names if n not in found) or "inga")
     print("OSM-namn utan match:", ", ".join(sorted(n for n in osm_names if n and n not in used)) or "inga")
+    if CFG["names"] == "list":
+        refs = sorted({f"{e['tags'].get('piste:ref') or e['tags'].get('ref')}" for e in els if (e['tags'].get('piste:ref') or e['tags'].get('ref'))}, key=lambda r: (len(r), r))
+        print("OSM-ref (alla):", ", ".join(refs) or "inga")
 
     # punkter längs nedfarterna
     pts = {n: sample(p, SAMPLES) for n, p in found.items()}
@@ -250,7 +347,7 @@ def main():
     if not allxy:
         raise SystemExit("Inga punkter, avbryter")
 
-    dem = Dem(DEM_URL)
+    dem = Dems(DEM_URLS)
     h = lambda x, y: dem(*to_ll(x, y))
     D = 90.0  # halva baslinjen för lutning (en pixel)
 
@@ -279,7 +376,7 @@ def main():
     lifts, lift_osm = {}, set()
     for el in lift_els:
         nm = el["tags"].get("name") or ""
-        lift_osm.add(f"{nm} ({el['tags'].get('aerialway')})")
+        lift_osm.add(f"{el['tags'].get('ref', '')} {nm} ({el['tags'].get('aerialway')})".strip())
         key = norm(nm)
         target = want_lift.get(key) or next((v for k, v in want_lift.items() if key and (key.startswith(k) or k.startswith(key)) and min(len(k), len(key)) >= 5), None)
         if not target or target in lifts:
