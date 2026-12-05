@@ -1,6 +1,6 @@
-200 216459 https://www.tanndalen.com/en/on-site/tdidag
-200 66959 https://www.tanndalen.com/en/on-site/opening-hours
-200 544 https://www.tanndalen.com/robots.txt
-200 123571 https://www.skiresort.info/ski-resort/tanndalen/snow-report/
-200 1290 https://www.skiresort.info/robots.txt
-200 2676 https://www.freeride.com/robots.txt
+200 377 https://velitftp.swedencentral.cloudapp.azure.com/ftp/shared/TanndalenSlaoFtp.json
+200 45950 https://www.tanndalen.com/sitemap/
+404 52602 https://www.tanndalen.com/pa-plats/tdidag/
+200 56102 https://www.tanndalen.com/en/on-site/lift-status/
+200 175930 https://www.skiresort.info/ski-resort/taenndalen/snow-report/
+200 123571 https://www.skiresort.info/terms-of-use/
