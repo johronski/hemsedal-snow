@@ -497,9 +497,13 @@ def parse_contamines_snow(page):
     """Snödjup per mätställe ur ”Bulletin neige”, och automatisk mätning vid Signal (tid, nysnö 24 h)."""
     t = " ".join(html.unescape(x) for x in text_lines(page))
     out = {}
-    b = re.search(r"Bulletin neige(.*?)Risque d", t, re.S)
-    for m in re.finditer(r"(?<![\w°])([A-ZÉ][A-ZÉ']*(?: [A-ZÉ']+)*) (\d{3,4}) ?m ❄ (\d+) ?cm", b.group(1) if b else ""):
-        out[co_name(m.group(1).strip())] = {"alt": int(m.group(2)), "depth": int(m.group(3))}
+    # Mätställen i versaler med höjd och snödjup: ”AIGUILLE 2450m ❄ 78 cm”. Den automatiska mätningen
+    # (”Mesure auto. Signal 1870m Le 05/12 à 17h09 55 cm”) har inte det mönstret och räknas inte här.
+    for m in re.finditer(r"(?<![\w°])([A-ZÉ][A-ZÉ']*(?: [A-ZÉ']+)*) (\d{3,4}) ?m ❄\ufe0f? ?(\d+) ?cm", t):
+        out.setdefault(co_name(m.group(1).strip()), {"alt": int(m.group(2)), "depth": int(m.group(3))})
+    if not out:
+        i = t.find("AIGUILLE")
+        print("Les Contamines: inget snödjup per mätställe, text:", t[max(0, i - 100):i + 400], file=sys.stderr)
     a = re.search(r"Hauteur de neige au Signal Mesure automatique à \d+ ?m (\d{4}-\d\d-\d\d \d\d:\d\d) ❄ Neige totale (\d+) ?cm"
                   r" ❄ Neige fra[iî]che \(dernières 24h00\) \+?(-?\d+) ?cm", t)
     return out, ({"updated": a.group(1), "depth": int(a.group(2)), "new24": int(a.group(3))} if a else None)
