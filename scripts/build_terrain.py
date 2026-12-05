@@ -136,12 +136,10 @@ def overpass():
 out tags geom;"""
     mirrors = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
                "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
-    # Speglarna kan ligga efter (5 dec 2026 saknade en spegel Trysils nedfart 24). Fråga tills två har
-    # svarat och använd svaret med flest element.
+    # Speglarna kan ligga efter eller svara olika (5 dec 2026: 397 resp. 525 element för Trysil, nedfart 24
+    # fanns bara i det större). Fråga alla och använd svaret med flest element.
     got = []
-    for url in mirrors * 2:
-        if len(got) >= 2:
-            break
+    for url in mirrors:
         try:
             got.append(json.loads(http(url, data=urllib.parse.urlencode({"data": q}).encode(), tries=2))["elements"])
             print(f"Overpass {url}: {len(got[-1])} element")
