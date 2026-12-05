@@ -583,6 +583,32 @@ def update_contamines(data):
     return ok
 
 
+HE_LPV = "https://www.skistar.com/Lpv/PistMap?lang=en&area=hemsedal"
+
+
+def update_hemsedal_numbers(data):
+    """data['slopeNr'] = {namn: nummer} för Hemsedals nedfarter, ur SkiStars pistkartmodul. Bara namn som
+    finns i data['slopes'] tas med; övriga och saknade loggas. Svarar True om listan gick att läsa."""
+    try:
+        _, slopes = parse_lpv(get(HE_LPV), "Hemsedal")
+        if len(slopes) < 30:
+            raise ValueError(f"för få nedfarter ({len(slopes)})")
+        known = [x["n"] for x in data.get("slopes", [])]
+        nr = {}
+        for x in slopes:
+            code, name = x["n"].split(" ", 1)
+            if name in known and name not in nr:
+                nr[name] = code
+        other = sorted({x["n"].split(" ", 1)[1] for x in slopes} - set(known))
+        print("Hemsedal, nummer:", len(nr), "av", len(known), "| saknar nummer:", ", ".join(n for n in known if n not in nr) or "inga",
+              "| bara i pistkartmodulen:", ", ".join(other) or "inga", file=sys.stderr)
+        data["slopeNr"] = nr
+        return True
+    except Exception as e:  # noqa: BLE001
+        print("Hemsedals nummer misslyckades:", e, file=sys.stderr)
+        return False
+
+
 def main():
     try:
         with open(DATA, encoding="utf-8") as f:
@@ -616,16 +642,20 @@ def main():
         print("SkiStar misslyckades:", e, file=sys.stderr)
         skistar_failed = True
 
-    # 2. Open-Meteo: prognos per dag och molnighet per timme
+    # 2. Nedfarternas nummer enligt SkiStars pistkartmodul (samma som för Trysil). Påverkar inte exit-koden.
+    if update_hemsedal_numbers(data):
+        ok.append("skistar-numbers")
+
+    # 3. Open-Meteo: prognos per dag och molnighet per timme
     if meteo_into(data, METEO_URL, ok, "Hemsedal"):
         data["forecastSource"] = "Open-Meteo"
 
-    # 3. Övriga orter, var och en i en egen del. Påverkar inte exit-koden.
+    # 4. Övriga orter, var och en i en egen del. Påverkar inte exit-koden.
     #    oks[ort] = (källor som gick att läsa, källan som avgör om orten räknas som kontrollerad)
     oks = {"tanndalen": (update_tanndalen(data), "tanndalen"), "trysil": (update_trysil(data), "skistar-lists"),
            "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines")}
 
-    # 4. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
+    # 5. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
     stamp = ("fetched", "forecastFetched", "sourcesOk")
 
