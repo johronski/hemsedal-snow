@@ -355,7 +355,7 @@
   "close": "2027-05-02"
  },
  "skistar": {
-  "updated": "2026-12-04 09:52",
+  "updated": "2026-12-05 09:44",
   "terrain": 12,
   "slope": 12,
   "new24": 0,
@@ -440,7 +440,7 @@
   {
    "date": "2026-12-05",
    "snow": 0.1,
-   "tmax": 0,
+   "tmax": 2,
    "tmin": -5,
    "wind": 9,
    "gust": 16
@@ -448,7 +448,7 @@
   {
    "date": "2026-12-06",
    "snow": 0,
-   "tmax": -3,
+   "tmax": -2,
    "tmin": -4,
    "wind": 12,
    "gust": 19
@@ -571,14 +571,19 @@
    "date": "2026-12-04",
    "slope": 12,
    "terrain": 12
+  },
+  {
+   "date": "2026-12-05",
+   "slope": 12,
+   "terrain": 12
   }
  ],
- "fetched": "2026-12-05T09:01+01:00",
+ "fetched": "2026-12-05T10:01+01:00",
  "sourcesOk": [
   "skistar",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-05T09:01+01:00",
+ "forecastFetched": "2026-12-05T10:01+01:00",
  "hourly": {
   "time": [
    "2026-12-05T00:00",
