@@ -151,6 +151,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{filter:brightness(1.08)}
+button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.install{margin-bottom:28px}.install p{margin:10px 0 0;max-width:44em}
 footer ul{list-style:none;padding:0;margin:.4em 0}
 footer li a{display:inline-block;padding:10px 0;min-height:44px}
 </style>
@@ -250,8 +252,11 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 </div></section>
 
 <footer class="band"><div class="wrap">
+  <div class="install" id="install">
+    <button class="btn" id="installbtn" type="button" aria-expanded="false" aria-controls="installhelp">Installera som app</button>
+    <p class="mut small" id="installhelp" hidden></p>
+  </div>
   <h2>Källor</h2>
-  <p class="mut small" id="installtip"><b>Som app:</b> på iPhone, tryck Dela i Safari och välj ”Lägg till på hemskärmen”. På Android, välj ”Installera app” i Chromes meny. Utan täckning visar appen senast hämtade läge.</p>
   <p class="mut">Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras.</p>
   <ul>
     <li><a href="https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/">SkiStar: liftar, nedfarter och väder</a> <span class="mut">(officiell status och snödjup)</span></li>
@@ -824,7 +829,23 @@ $('li-more').addEventListener('click',()=>{showAll.li=true;renderLists()});
 // ===== 11. Hämta data och håll sidan uppdaterad =====
 // PWA: service worker för hemskärmen och läge utan nät. Tipset om att installera döljs i appen.
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)$('installtip').hidden=true;
+// Knappen "Installera som app": Chrome/Edge ger en installationsruta (beforeinstallprompt).
+// Safari på iPhone har ingen sådan, där visar knappen hur man gör i stället. Döljs i appen.
+{
+  const box=$('install'),btn=$('installbtn'),help=$('installhelp');let ask=null;
+  const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  box.hidden=isApp();
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+  addEventListener('appinstalled',()=>{box.hidden=true});
+  btn.onclick=()=>{
+    if(ask){ask.prompt();ask.userChoice.then(c=>{if(c.outcome==='accepted')box.hidden=true});ask=null;return}
+    help.textContent=ios
+      ?'Tryck på Dela (fyrkanten med en pil uppåt) och välj ”Lägg till på hemskärmen”. Appen visar senast hämtade läge även utan täckning.'
+      :'Öppna webbläsarens meny och välj ”Installera app” eller ”Lägg till på startskärmen”. Finns det inte där kan webbläsaren inte installera sidor som app.';
+    help.hidden=!help.hidden;btn.setAttribute('aria-expanded',String(!help.hidden));
+  };
+}
 
 // Rita om allt. Den färska prognosen från Open-Meteo ersätter den i data.json.
 const all=()=>{
