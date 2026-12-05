@@ -54,6 +54,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - under öppettid om kontrollen är äldre än 3 h;
   - när backen är stängd om senaste kontroll gjordes mer än 90 min före stängning;
   - om SkiStars rapport inte har uppdaterats i dag, mer än 2 h efter öppning.
+- **Notis allra överst** (`#fetchbar`, 5 dec 2026): ”Senast hämtat i dag kl. 07:07”, alltså samma kontrolltid som varningen använder. Smal rad ovanför nedräkningen, 13 px i dämpad färg.
 - **GitHubs API** (60 anrop/h per IP) anropas bara när `data.json` är äldre än 70 min, och högst var 15:e minut per enhet. Svaret cachas i localStorage.
 - **Stängd backe**: rutor och listor märks ”senaste rapport” och visas i neutral färg. ”Bara öppna” är förvalt bara när backen är öppen, och besökarens eget val sparas.
 - **Listor**: med ”Bara öppna” visas ingen etikett på öppna rader, bara avvikelser som ”Delvis öppen”. Nedfarter med terrängdata visar ”Ingen sol” eller ”☀ Sol ca 45 min, kl. 10–11” (användarens önskemål 4 dec 2026, ersätter att bara soliga visades). Öppna sorteras först. På mobil fälls bara stängda ihop (”Visa N stängda”), öppna visas alltid. Filter med 0 träffar döljs.
