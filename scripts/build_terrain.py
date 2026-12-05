@@ -234,15 +234,17 @@ def centroid(el):
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
 
 
+REF_OK = {("trysil", "Fun Ride")}
 AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil), fylls i main()
 
 
 def match_list(els, lift_els, names, osm_names):
     """Matchar listan ”nummer namn” mot OSM. Två sätt, inga gissningar:
     1. namnet (utan nummer) mot OSM:s name/piste:name, exakt efter normalisering;
-    2. numret mot OSM:s piste:ref/ref. Har orten områden (Trysil) gäller numret bara inom området:
-       OSM-nedfarten hör till det område vars liftar (OSM-ref med områdets bokstav) ligger närmast.
-    Ett nummer som finns flera gånger i samma område i OSM matchas inte. Allt loggas."""
+    2. numret mot OSM:s piste:ref/ref (eller ett namn som bara är ett nummer). Numren är unika över
+       Trysils fyra områden, så de matchas över hela orten. OSM-lägets närmaste område loggas som kontroll:
+       pistkartan 2026/27 visar att SkiStars områden inte är geografiska (14 och 78 ligger vid Skihytta resp.
+       mitt i backen men räknas till Turistsenteret). Namnträffar måste däremot ligga i rätt område. Allt loggas."""
     areas = CFG.get("areas")
     acen = {}
     if areas:
@@ -269,13 +271,15 @@ def match_list(els, lift_els, names, osm_names):
         if nm:
             by_name.setdefault(norm(nm), []).append(el)
         ref = (t.get("piste:ref") or t.get("ref") or "").strip()
-        # En namngiven OSM-nedfart matchas bara på namn. Trysil: OSM:s ”Fun Ride” har ref 81 men ligger vid
-        # nedfart 74, som SkiStar och skiresort.info anger som Fun Ride (5 dec 2026); 81 är ett gammalt nummer.
-        if nm and not re.fullmatch(r"(Nr\s*)?[\d,\s]+", nm):
+        num_name = re.fullmatch(r"(?:Nr\s*)?(\d+)", nm.strip())
+        if num_name and not ref:
+            ref = num_name.group(1)  # OSM-nedfart som heter ”47” utan ref
+        # En namngiven OSM-nedfart matchas bara på namn, utom kända fall som pistkartan bekräftar
+        # (REF_OK). Trysil: OSM:s ”Fun Ride” (ref 81) ligger där pistkartan 2026/27 har 81, vid Fun Ride-skylten.
+        if nm and not re.fullmatch(r"(Nr\s*)?[\d,\s]+", nm) and (ORT, nm) not in REF_OK:
             ref = ""
         if ref:
-            a, dist = area_of(el) if areas else (None, None)
-            by_ref.setdefault((ref, a), []).append((el, dist))
+            by_ref.setdefault(ref, []).append((el, area_of(el)[0] if areas else None))
     found, used, how = {}, set(), {}
     for n in names:
         m = re.match(r"(\w+)\s+(.*)", n)
@@ -290,13 +294,13 @@ def match_list(els, lift_els, names, osm_names):
         if hit:
             how[n] = "namn"
         else:
-            key = (nr, rest if rest in (areas or {}) else None)
-            if areas and rest not in areas:  # namngiven nedfart utan namnträff: numret i vilket område som helst? Nej.
+            if areas and rest not in areas:  # namngiven nedfart utan namnträff matchas inte på nummer
                 continue
-            cand = by_ref.get(key, [])
+            cand = by_ref.get(nr, [])
             if cand:
                 hit = [e for e, _ in cand]
-                how[n] = "nummer" + (f" (närmast {rest}, {max(d for _, d in cand):.0f} m från områdets liftar)" if areas else "")
+                near = sorted({a or "?" for _, a in cand})
+                how[n] = "nummer" + (f" (OSM-läget närmast {', '.join(near)})" if areas else "")
         if hit:
             for e in hit:
                 found.setdefault(n, []).extend(lines(e))
