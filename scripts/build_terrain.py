@@ -136,12 +136,20 @@ def overpass():
 out tags geom;"""
     mirrors = ("https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter",
                "https://maps.mail.ru/osm/tools/overpass/api/interpreter", "https://overpass.kumi.systems/api/interpreter")
+    # Speglarna kan ligga efter (5 dec 2026 saknade en spegel Trysils nedfart 24). Fråga tills två har
+    # svarat och använd svaret med flest element.
+    got = []
     for url in mirrors * 2:
+        if len(got) >= 2:
+            break
         try:
-            return json.loads(http(url, data=urllib.parse.urlencode({"data": q}).encode(), tries=2))["elements"]
+            got.append(json.loads(http(url, data=urllib.parse.urlencode({"data": q}).encode(), tries=2))["elements"])
+            print(f"Overpass {url}: {len(got[-1])} element")
         except Exception as e:  # noqa: BLE001
             print("Overpass misslyckades:", url, e, file=sys.stderr)
-    raise RuntimeError("Overpass svarar inte")
+    if not got:
+        raise RuntimeError("Overpass svarar inte")
+    return max(got, key=len)
 
 
 def lines(el):
@@ -287,7 +295,7 @@ def match_list(els, lift_els, names, osm_names):
         hit = by_name.get(norm(ALIAS.get(rest, rest))) if rest not in (areas or {}) else None
         if hit and areas:  # namnträff måste ligga i samma område som SkiStar anger
             own = AREA_OF.get(n)
-            bad = [area_of(e)[0] for e in hit if area_of(e)[0] != own]
+            bad = [area_of(e)[0] for e in hit if centroid(e) and area_of(e)[0] != own]  # utan geometri: hoppa över
             if bad:
                 print(f"  {n}: OSM-namnet finns men närmast {', '.join(sorted(set(b or '?' for b in bad)))}, inte {own}: matchas inte")
                 hit = None
