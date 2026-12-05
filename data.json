@@ -578,13 +578,13 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-05T20:25+01:00",
+ "fetched": "2026-12-05T21:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-05T20:25+01:00",
+ "forecastFetched": "2026-12-05T21:01+01:00",
  "hourly": {
   "time": [
    "2026-12-05T00:00",
@@ -1235,14 +1235,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T20:25+01:00",
+  "forecastFetched": "2026-12-05T21:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T20:25+01:00"
+  "fetched": "2026-12-05T21:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2267,7 +2267,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T20:25+01:00",
+  "forecastFetched": "2026-12-05T21:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2275,7 +2275,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T20:25+01:00"
+  "fetched": "2026-12-05T21:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2903,13 +2903,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-05T20:25+01:00",
+  "forecastFetched": "2026-12-05T21:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T20:25+01:00"
+  "fetched": "2026-12-05T21:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3556,12 +3556,12 @@
     0,
     0,
     0,
-    6,
+    8,
     0,
-    39,
-    64,
-    99,
-    100,
+    18,
+    48,
+    95,
+    95,
     100,
     83,
     5,
@@ -3636,14 +3636,14 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-05T20:25+01:00",
+  "forecastFetched": "2026-12-05T21:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-05T20:25+01:00",
+  "fetched": "2026-12-05T21:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3668,7 +3668,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-05 20:19"
+   "updated": "2026-12-05 20:49"
   },
   "history": [
    {
