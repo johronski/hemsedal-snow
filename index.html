@@ -42,7 +42,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Rubrikytan: säsong, rubrik, faktarutor och (på dator) snödjup i ord */
-.hero{background:var(--hero);border-bottom:1px solid var(--line)}
+.hero{background:var(--hero);border-bottom:1px solid var(--line);position:relative}
+/* "Installera som app": uppe till höger i rubrikytan, i höjd med säsongsetiketten */
+.install{position:absolute;top:clamp(14px,3vw,44px);right:max(5vw,16px);z-index:2;display:flex;flex-direction:column;align-items:flex-end}
+.instbtn{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--btn);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.instbtn:hover{filter:brightness(1.08)}
+@media (max-width:379px){.instlong{display:none}} /* annars krockar knappen med säsongsetiketten */
+.insthelp{margin:8px 0 0;width:min(300px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .hero .mut{color:var(--hero-mut)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
 .badge{display:inline-block;background:var(--badge-bg);color:var(--badge-ink);font-weight:600;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:12px}
@@ -151,8 +157,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .btns{display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--btn);color:#fff;font-weight:600;text-decoration:none}
 .btn:hover{filter:brightness(1.08)}
-button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
-.install{margin-bottom:28px}.install p{margin:10px 0 0;max-width:44em}
 footer ul{list-style:none;padding:0;margin:.4em 0}
 footer li a{display:inline-block;padding:10px 0;min-height:44px}
 </style>
@@ -168,7 +172,12 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
   <p class="sr" id="cd-sr"></p>
 </section>
 
-<header class="band hero" id="hero"><div class="wrap hgrid">
+<header class="band hero" id="hero">
+<div class="install" id="install">
+  <button class="instbtn" id="installbtn" type="button" aria-expanded="false" aria-controls="installhelp">Installera<span class="instlong"> som</span> app</button>
+  <p class="insthelp" id="installhelp" hidden></p>
+</div>
+<div class="wrap hgrid">
   <div>
     <span class="badge" id="badge">Säsong 4 dec 2026 – 2 maj 2027</span>
     <h1 id="h1">Hemsedal: 12&nbsp;cm snö</h1>
@@ -252,10 +261,6 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <div class="install" id="install">
-    <button class="btn" id="installbtn" type="button" aria-expanded="false" aria-controls="installhelp">Installera som app</button>
-    <p class="mut small" id="installhelp" hidden></p>
-  </div>
   <h2>Källor</h2>
   <p class="mut">Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras.</p>
   <ul>
