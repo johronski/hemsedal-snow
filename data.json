@@ -578,13 +578,13 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-06T15:01+01:00",
+ "fetched": "2026-12-06T16:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-06T15:01+01:00",
+ "forecastFetched": "2026-12-06T16:01+01:00",
  "hourly": {
   "time": [
    "2026-12-06T00:00",
@@ -724,10 +724,10 @@
    58,
    48,
    58,
-   37,
-   74,
-   74,
-   96,
+   39,
+   75,
+   76,
+   98,
    99,
    98,
    100,
@@ -1134,7 +1134,7 @@
     89,
     90,
     97,
-    98,
+    99,
     97,
     97,
     95,
@@ -1240,21 +1240,21 @@
     92
    ]
   },
-  "forecastFetched": "2026-12-06T15:01+01:00",
+  "forecastFetched": "2026-12-06T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-06T15:01+01:00"
+  "fetched": "2026-12-06T16:01+01:00"
  },
  "trysil": {
   "lifts": [
    {
     "n": "T7 Trysilgondolen",
     "t": "Gondol",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "T1 Liekspressen",
@@ -1880,7 +1880,7 @@
    "15 Turistsenteret": "Open",
    "23 Turistsenteret": "Closed",
    "77 Turistsenteret": "Closed",
-   "22 Turistsenteret": "Partially open",
+   "22 Turistsenteret": "Closed",
    "28 Turistsenteret": "Closed",
    "20 Fun Ride": "Closed",
    "79 Snowpark black, red and blue": "Closed",
@@ -1926,7 +1926,7 @@
    "12 Skihytta": "Closed",
    "1 Skihytta": "Closed",
    "7 Skihytta": "Closed",
-   "17 Høgegga": "Partially open",
+   "17 Høgegga": "Closed",
    "31 Høgegga": "Closed",
    "32 Høgegga": "Closed",
    "33 Høgegga": "Closed",
@@ -1944,13 +1944,11 @@
   },
   "notes": {
    "H2 Høgegga": "Closed due to competition/training",
-   "22 Turistsenteret": "Lower part open",
-   "17 Høgegga": "Open from Topstation Gondola",
    "63 Høgegga": "Closed due to competition/training"
   },
-  "liftsOpen": 3,
+  "liftsOpen": 2,
   "liftsTotal": 40,
-  "slopesOpen": 8,
+  "slopesOpen": 6,
   "slopesTotal": 81,
   "updated": "2026-12-06 07:37",
   "snow": {
@@ -2279,7 +2277,7 @@
     86
    ]
   },
-  "forecastFetched": "2026-12-06T15:01+01:00",
+  "forecastFetched": "2026-12-06T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2287,7 +2285,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-06T15:01+01:00"
+  "fetched": "2026-12-06T16:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2645,7 +2643,7 @@
     "date": "2026-12-07",
     "snow": 0.1,
     "tmax": -1,
-    "tmin": -5,
+    "tmin": -4,
     "wind": 5,
     "gust": 12
    },
@@ -2920,13 +2918,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-06T15:01+01:00",
+  "forecastFetched": "2026-12-06T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-06T15:01+01:00"
+  "fetched": "2026-12-06T16:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3377,8 +3375,8 @@
    {
     "date": "2026-12-07",
     "snow": 0,
-    "tmax": 0,
-    "tmin": -1,
+    "tmax": 1,
+    "tmin": -2,
     "wind": 1,
     "gust": 4
    },
@@ -3549,13 +3547,14 @@
     0,
     0,
     0,
-    5,
-    19,
-    42,
-    92,
-    80,
-    77,
+    7,
     27,
+    43,
+    89,
+    75,
+    91,
+    49,
+    15,
     0,
     0,
     0,
@@ -3569,11 +3568,10 @@
     0,
     0,
     0,
-    0,
-    0,
-    22,
-    24,
-    65,
+    25,
+    50,
+    31,
+    64,
     0,
     0,
     0,
@@ -3653,14 +3651,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-06T15:01+01:00",
+  "forecastFetched": "2026-12-06T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-06T15:01+01:00",
+  "fetched": "2026-12-06T16:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3685,7 +3683,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-06 14:49"
+   "updated": "2026-12-06 15:49"
   },
   "history": [
    {
