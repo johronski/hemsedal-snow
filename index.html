@@ -105,6 +105,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hrs th[scope=row]{text-align:left;font-weight:400;color:var(--mut);padding-left:4px}
 .hrs thead th{font-weight:600}
 .aval{margin:8px 0 0;font-size:14px}
+/* Timtabellen fälls ihop på mobil (valet sparas, hs-hrs); på dator syns den alltid */
+.hrs-tog{display:none;width:100%;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer;align-items:center;justify-content:space-between;gap:8px}
+.hrs-tog .chev::after{content:"Visa ▾";font-weight:500;color:var(--btn);white-space:nowrap}
+#hrsbox:not(.shut) .hrs-tog .chev::after{content:"Dölj ▴"}
+@media(max-width:760px){#hrs-t{display:none}.hrs-tog{display:flex}#hrsbox.shut #hrs-body{display:none}#hrsbox:not(.shut) .hrs-tog{margin-bottom:0}}
 .windhint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .depth .dv{font-size:clamp(28px,3.4vw,40px);font-weight:750;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
 /* Nivåstapel 0–150 cm: zonbredderna 30/30/40/50 motsvarar gränserna 30, 60 och 100 cm */
@@ -262,10 +267,13 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <p class="today-t" id="today-t"></p>
       <p id="today-s"></p>
     </div>
-    <div class="today" id="hrsbox" hidden>
+    <div class="today shut" id="hrsbox" hidden>
       <p class="today-t" id="hrs-t"></p>
-      <div class="hrsw"><table class="hrs" id="hrs"></table></div>
-      <p class="mut small" id="hrs-n" style="margin-top:6px"></p>
+      <button class="hrs-tog" id="hrs-tog" type="button" aria-expanded="false" aria-controls="hrs-body"><span id="hrs-t2"></span><span class="chev" aria-hidden="true"></span></button>
+      <div id="hrs-body">
+        <div class="hrsw"><table class="hrs" id="hrs"></table></div>
+        <p class="mut small" id="hrs-n" style="margin-top:6px"></p>
+      </div>
     </div>
     <p class="wxmore"><a href="#prognos">Prognos för kommande dagar&nbsp;<span aria-hidden="true">↓</span></a></p>
     <p class="aval" id="aval" hidden></p>
@@ -586,7 +594,7 @@ const liveAt={};     // när vi senast frågade Open-Meteo, per ort
 let lastLoad=0;      // när vi senast hämtade data.json
 let lastLive='';     // senaste text till skärmläsarnas aria-live-zon
 // Listornas filter. Svårighetsgrad och "Bara öppna" sparas i localStorage.
-let levelFilter='all', query='', onlyPref=null, sunSort=false, sunAll=false; // sunAll: solsammanfattningen räknar alla nedfarter
+let levelFilter='all', query='', onlyPref=null, sunSort=false, sunAll=false, hrsOpen=false; // sunAll: solsammanfattningen räknar alla nedfarter
 const showAll={li:false,sl:false}; // har besökaren fällt ut de stängda?
 
 try{const g=JSON.parse(localStorage.getItem('hs-gh')||'null');if(g){ghRun=g.v;ghAt=g.t}}catch(e){}
@@ -594,6 +602,7 @@ try{
   levelFilter=localStorage.getItem('hs-f')||'all';
   const o=localStorage.getItem('hs-only');onlyPref=o===null?null:o!=='0';
   sunAll=localStorage.getItem('hs-sunall')==='1';
+  hrsOpen=localStorage.getItem('hs-hrs')==='1';
 }catch(e){}
 if(levelFilter!=='all'&&!LEVEL[levelFilter])levelFilter='all';
 
@@ -960,8 +969,8 @@ const renderTop=()=>{
   let note=Number.isFinite(lu)||!O.st?`Status enligt ${O.src} ${rel(lu,now)}.`:`Status enligt ${O.src} (sidan anger ingen tid).`;
   if(checked)note+=` Senast kontrollerat ${rel(checked,now)}.`;
   if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
-  if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.`;
-  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
   setT($('statusnote'),note);
 
   updateSun(S,now,td);
@@ -1085,15 +1094,15 @@ const renderLists=()=>{
   // Solrad: lv = [klass, text] från sunLevel eller liftSun
   const sunRow=lv=>`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`;
   // Rad utan solprognos säger varför. Räknas ingen sol alls (ingen åkdag, ingen terrängdata) står det i sammanfattningen i stället.
-  const noSun=why=>SUN.slopes?`<span class="sun na">Ingen solprognos: ${why}</span>`:'';
+  const noSun=why=>SUN.slopes?`<span class="sun na">Ingen solprognos (${why})</span>`:'';
 
   fill(sortOpen(pool.filter(s=>(levelFilter==='all'||s.d===levelFilter)&&match(s))),'sl','slopes','sl-more','nedfarter',s=>{
     const z=SUN.slopes&&SUN.slopes[s.n];
-    const sun=z?sunRow(sunLevel(z)):noSun('saknas i OpenStreetMap');
+    const sun=z?sunRow(sunLevel(z)):noSun('saknar kartdata');
     return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${LEVEL[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sun}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
     l=>{const z=SUN.lifts&&SUN.lifts[l.n];
-      const sun=z?sunRow(liftSun(z)):noSun('saknas i OpenStreetMap');
+      const sun=z?sunRow(liftSun(z)):noSun('saknar kartdata');
       return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}<span class="sr">, öppnar pistkartan</span></a>${sun}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
 };
 
@@ -1109,6 +1118,8 @@ $('sunsum').addEventListener('click',e=>{
   if(!e.target.closest('#sunall'))return;
   sunAll=!sunAll;try{localStorage.setItem('hs-sunall',sunAll?'1':'0')}catch(e){}
   if(sunArgs)updateSun(...sunArgs);$('sunall')?.focus()});
+$('hrs-tog').addEventListener('click',()=>{hrsOpen=!hrsOpen;try{localStorage.setItem('hs-hrs',hrsOpen?'1':'0')}catch(e){}
+  $('hrsbox').classList.toggle('shut',!hrsOpen);$('hrs-tog').setAttribute('aria-expanded',hrsOpen)});
 $('sunsort').addEventListener('click',()=>{sunSort=!sunSort;$('sunsort').setAttribute('aria-pressed',sunSort);renderLists()});
 $('sl-more').addEventListener('click',()=>{showAll.sl=true;renderLists()});
 $('li-more').addEventListener('click',()=>{showAll.li=true;renderLists()});
@@ -1342,7 +1353,8 @@ const renderDay=(td,op,cl)=>{
   const cl0=xs('c'),cm=cl0.length?cl0.reduce((a,b)=>a+b,0)/cl0.length:null;
   const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
   const elev=new URL(O.meteo).searchParams.get('elevation');
-  setT($('today-t'),title);setT($('hrs-t'),`Timme för timme ${when}`); // klockslagen står i tabellen
+  setT($('today-t'),title);setT($('hrs-t'),`Timme för timme ${when}`);setT($('hrs-t2'),`Timme för timme ${when}`); // klockslagen står i tabellen
+  $('hrsbox').classList.toggle('shut',!hrsOpen);$('hrs-tog').setAttribute('aria-expanded',hrsOpen);
   const md=mainDir(hrs),wd=md==null?'':md<0?' i växlande riktning':` från ${DIRW[md]}`;
   const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+wd+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
   parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');

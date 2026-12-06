@@ -191,6 +191,11 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - Reserv (`#wxfb`): saknas timvärden visas dagsprognosen ur `D.forecast` för samma dag, märkt ”Gäller hela dygnet”, i stället för att väderblocket försvinner. Viktigt i appen utan täckning.
   - Femdagarsprognosen ligger kvar under listorna och heter ”Prognos vid toppen per dygn”.
   - Kontroll: DOM utanför rubrikytan identisk med förra grenversionen i 30 lägen (5 orter, 3 tider, 390/1280 px), inga skriptfel, scrollWidth = bredden. Provat: blåsigt i morgon, timanropet misslyckas.
+- **Förenklingar 6 dec kväll** (användarens val efter UX-granskning, punkt 2 och 3):
+  - Rader utan terrängdata: ”Ingen solprognos (saknar kartdata)” i stället för ”Ingen solprognos: saknas i OpenStreetMap”. Noten under listorna säger ”kartdatan från OpenStreetMap”.
+  - Timtabellen fälls ihop på mobil (under 761 px) bakom knappen ”Timme för timme … Visa ▾” (`#hrs-tog`, `aria-expanded`), förvald ihopfälld; valet sparas (`hs-hrs`). På dator syns tabellen alltid och knappen döljs. Ihopfälld är rutan 46 px hög i stället för ca 290.
+  - Användaren vill behålla en indikation på rader utan sol eller utan prognos (avvisade att dölja solraderna).
+  - Kontroll: DOM identisk med förra versionen i 30 lägen när de nya texterna normaliserades, inga skriptfel, scrollWidth 390; utfällning, sparat val efter omladdning och dator/mobil provade.
 - **Kontroll**: 160 lägen per version (5 orter, 8 tider, 390/1280 px, app/webbläsare), med och utan påhittade Open-Meteo-svar: DOM utanför `#today`/`#aval` identisk med main, inga skriptfel, scrollWidth = bredden. Scenarier provade: kallt och blåsigt, regn och sedan frost, vårväder, nysnö, regn i kväll inför morgondagen. På 390 px får 7 timmar plats; längre dagar rullar inom tabellen.
 
 ## Nedfartsnummer i Hemsedal och länk till pistkartan (5 dec 2026)
