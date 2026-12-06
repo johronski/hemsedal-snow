@@ -48,6 +48,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .instbtn{min-height:44px;padding:0 14px;border:0;border-radius:999px;background:var(--btn);color:#fff;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .instbtn:hover{filter:brightness(1.08)}
 @media (max-width:379px){.instlong{display:none}} /* annars krockar knappen med säsongsetiketten */
+/* "Dela": i appen i stället för installationsknappen (där finns ingen adressrad). I webbläsaren bara från 560 px,
+   på mobil finns inte plats bredvid säsongsetiketten och webbläsaren har egen delning. */
+.btnrow{display:flex;gap:8px}
+.sharebtn{display:none;align-items:center;gap:6px}
+.sharebtn svg{width:16px;height:16px;flex:none}
+@media (min-width:560px){.sharebtn{display:inline-flex}}
+.install.app .sharebtn{display:inline-flex}
 .insthelp{margin:8px 0 0;width:min(300px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
 .hero .mut{color:var(--hero-mut)}
 .hgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
@@ -208,8 +215,12 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
 
 <header class="band hero" id="hero">
 <div class="install" id="install">
-  <button class="instbtn" id="installbtn" type="button" aria-expanded="false" aria-controls="installhelp">Installera<span class="instlong"> som</span> app</button>
+  <div class="btnrow">
+    <button class="instbtn sharebtn" id="sharebtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Dela</button>
+    <button class="instbtn" id="installbtn" type="button" aria-expanded="false" aria-controls="installhelp">Installera<span class="instlong"> som</span> app</button>
+  </div>
   <p class="insthelp" id="installhelp" hidden></p>
+  <p class="insthelp" id="sharehelp" role="status" hidden></p>
 </div>
 <div class="wrap hgrid">
   <div>
@@ -1070,15 +1081,29 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
   const box=$('install'),btn=$('installbtn'),help=$('installhelp');let ask=null;
   const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
   const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  box.hidden=isApp();
+  const share=$('sharebtn'),shelp=$('sharehelp');
+  box.classList.toggle('app',!!isApp());btn.hidden=!!isApp();
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
-  addEventListener('appinstalled',()=>{box.hidden=true});
+  addEventListener('appinstalled',()=>{btn.hidden=true;help.hidden=true});
   btn.onclick=()=>{
-    if(ask){ask.prompt();ask.userChoice.then(c=>{if(c.outcome==='accepted')box.hidden=true});ask=null;return}
+    shelp.hidden=true;
+    if(ask){ask.prompt();ask.userChoice.then(c=>{if(c.outcome==='accepted'){btn.hidden=true;help.hidden=true}});ask=null;return}
     help.textContent=ios
       ?'Tryck på Dela (fyrkanten med en pil uppåt) och välj ”Lägg till på hemskärmen”. Appen visar senast hämtade läge även utan täckning.'
       :'Öppna webbläsarens meny och välj ”Installera app” eller ”Lägg till på startskärmen”. Finns det inte där kan webbläsaren inte installera sidor som app.';
     help.hidden=!help.hidden;btn.setAttribute('aria-expanded',String(!help.hidden));
+  };
+  // "Dela": länken till vald ort. Telefonens delningsmeny om den finns, annars kopieras länken.
+  share.onclick=async()=>{
+    help.hidden=true;btn.setAttribute('aria-expanded','false');shelp.hidden=true;
+    const url=location.origin+location.pathname+'?ort='+ORT;
+    const data={title:'Snö- och solläget: '+O.name,text:'Snö, öppna liftar och sol i '+O.name+' just nu',url};
+    if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
+      try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}
+    }
+    try{await navigator.clipboard.writeText(url);shelp.textContent='Länken är kopierad. Klistra in den i ett meddelande till dina vänner.'}
+    catch(e){shelp.textContent='Kopiera länken: '+url}
+    shelp.hidden=false;
   };
 }
 
@@ -1136,6 +1161,7 @@ const alt=(el,prop,v)=>{
 const setOrt=o=>{
   ORT=ORTS[o]?o:'hemsedal';O=ORTS[ORT];
   document.documentElement.dataset.ort=ORT;
+  $('sharehelp').hidden=true; // kopierad länk gällde förra orten
   document.querySelectorAll('#ort [data-o]').forEach(a=>{if(a.dataset.o===ORT)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   try{localStorage.setItem('hs-ort',ORT)}catch(e){}
   ORIG.forEach((v,[el,prop])=>{el[prop]=v});ORIG.clear();
