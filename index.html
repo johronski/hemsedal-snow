@@ -782,7 +782,8 @@ const sunSpan=z=>{
   return 'kl. '+w.map(([x,y])=>k(x)+'–'+k(y)).join(' och ')};
 // Varför det inte blir någon sol: solen är nere, skyms av fjällen (geo = andel sol utan moln, %), döljs av moln
 // (v = andel sol med moln, bara nedfarter) eller räcker bara en kort stund (under 5 minuter)
-const noSunWhy=z=>'Ingen sol: '+(!SUN.anyUp?'solen är under horisonten':z.geo<5?'skugga från fjällen':z.v!=null&&z.v>=5?'bara en kort stund':'molnigt');
+// Molnen pekas ut bara när de tar bort mer än hälften av solen (v under halva geo), annars är solen kort
+const noSunWhy=z=>'Ingen sol: '+(!SUN.anyUp?'solen är under horisonten':z.geo<5?'skugga från fjällen':z.v!=null&&z.v>=z.geo/2?'bara en kort stund':'molnigt');
 // Solrad för en lift (alla typer): 'Sol i ansiktet kl. 11–13', 'Sol kl. 10–14, i ansiktet kl. 11–13' eller 'Ingen sol: …'
 const liftSun=z=>{
   const all=sunSpan(z),f=sunSpan({win:z.face});
@@ -1033,8 +1034,9 @@ const updateSun=(S,now,td)=>{
   if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(slopeName(n))} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
   else{
     // Förklara varför det blir solfritt: solen är nere, skyms av fjällen eller döljs av moln
-    const geo=Math.max(0,...open.map(x=>x[1].geo));
-    txt=!SUN.anyUp?'solen går inte upp över horisonten under öppettiden.':geo<5?'solen står för lågt och skyms av fjällen.':'molnen väntas skymma solen.';
+    // Samma ordning som raderna (noSunWhy): sol en kort stund går före moln
+    const top=open.reduce((a,x)=>x[1].geo>(a?a[1].geo:-1)?x:a,null),geo=top?top[1].geo:0;
+    txt=!SUN.anyUp?'solen går inte upp över horisonten under öppettiden.':geo<5?'solen står för lågt och skyms av fjällen.':top[1].v>=geo/2?'solen når nedfarterna bara en kort stund.':'molnen väntas skymma solen.';
     txt='Ingen '+(useAll?'':'öppen ')+'nedfart väntas få sol: '+txt;
   }
   const scope=!O.full&&!O.st?` Tänndalen redovisar inte vilka nedfarter som är öppna, så alla ${all.length} med terrängdata räknas.`
