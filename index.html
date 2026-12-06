@@ -95,6 +95,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .facts .hl b{color:var(--ok)}
 .closed .facts .hl b{color:var(--ink)}
 .intro{margin:12px 0 0;font-size:15px}
+.today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.today p{margin:0}.today-t{font-weight:700}.today-f{margin-top:4px!important}
+/* Timtabellen får rulla i sidled på smal skärm; sidan blir inte bredare */
+.hrsw{overflow-x:auto;margin:8px -4px 0;padding-bottom:2px}
+.hrs{border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hrs th,.hrs td{padding:2px 5px;text-align:center;min-width:30px}
+.hrs th[scope=row]{text-align:left;font-weight:400;color:var(--mut);padding-left:4px}
+.hrs thead th{font-weight:600}
+.aval{margin:8px 0 0;font-size:14px}
 .windhint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .depth .dv{font-size:clamp(28px,3.4vw,40px);font-weight:750;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
 /* Nivåstapel 0–150 cm: zonbredderna 30/30/40/50 motsvarar gränserna 30, 60 och 100 cm */
@@ -238,6 +247,14 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <div><b id="f-fc">–</b><span>Ny snö 5 dagar</span></div>
     </div>
     <p class="windhint" id="windhint" hidden></p>
+    <div class="today" id="today" hidden>
+      <p class="today-t" id="today-t"></p>
+      <p id="today-s"></p>
+      <p class="today-f" id="today-f"></p>
+      <div class="hrsw"><table class="hrs" id="hrs"></table></div>
+      <p class="mut small" id="today-n" style="margin-top:6px"></p>
+    </div>
+    <p class="aval" id="aval" hidden></p>
     <p class="mut intro" id="intro"></p>
   </div>
   <div class="depth" id="depth">
@@ -940,6 +957,7 @@ const renderTop=()=>{
   setT($('statusnote'),note);
 
   updateSun(S,now,td);
+  renderDay(td,op,cl);
 
   // --- Snödjup i ord: nivå och trend (rubrikytan på dator och raden ovanför säsongsgrafen) ---
   const hs=(D.history||[]).filter(r=>r&&r.date).slice().sort((a,b)=>a.date<b.date?-1:1);
@@ -1201,6 +1219,7 @@ const all=()=>{
 const meteoDue=()=>Date.now()-(liveAt[ORT]||0)>METEO_MIN*6e4;
 const loadMeteo=(o=ORT)=>{
   liveAt[o]=Date.now();
+  loadHrs(o);
   fetch(ORTS[o].meteo).then(r=>r.ok?r.json():null).then(j=>{
     const d=j&&j.daily,h=j&&j.hourly;if(!d||!d.time)return;
     const R=(a,i)=>Math.round(num(a&&a[i]));
@@ -1209,6 +1228,83 @@ const loadMeteo=(o=ORT)=>{
       hourly:h&&h.time?{time:h.time,cloud:h.cloud_cover.map(v=>v==null?null:Math.round(v))}:null,
       at:new Date().toISOString()};
     if(o===ORT)all()}).catch(()=>{})};
+
+// ===== Väder på toppen och föret (beta 6 dec 2026) =====
+// Eget anrop till Open-Meteo: timvärden för de senaste tre dygnen (för föret) och de närmaste tre.
+// Bara i webbläsaren, inget i data.json. Misslyckas anropet visas inget kort.
+const HRS={};
+const dayUrl=o=>{const u=new URL(ORTS[o].meteo);u.searchParams.delete('daily');
+  u.searchParams.set('hourly','temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,cloud_cover,snowfall,rain');
+  u.searchParams.set('past_days','3');u.searchParams.set('forecast_days','3');return u.href};
+const loadHrs=o=>{
+  fetch(dayUrl(o)).then(r=>r.ok?r.json():null).then(j=>{
+    const h=j&&j.hourly;if(!h||!h.time)return;
+    const m={};
+    h.time.forEach((t,i)=>{const v=k=>{const x=h[k]&&h[k][i];return x==null?null:+x};
+      m[wallLocal(t)]={t:v('temperature_2m'),f:v('apparent_temperature'),w:v('wind_speed_10m'),g:v('wind_gusts_10m'),c:v('cloud_cover'),s:v('snowfall'),r:v('rain')}});
+    HRS[o]=m;if(o===ORT&&RAW)all()}).catch(()=>{})};
+// Lavinprognos för den som åker utanför pisterna. Kläppen och Trysil saknar regional prognos.
+// Les Contamines: Météo-Frances bulletin för Mont Blanc-massivet (att orten hör dit är inte bekräftat).
+const AVAL={hemsedal:['Varsom (region Hallingdal)','https://www.varsom.no/en/snoskred/varsling/'],
+  tanndalen:['Lavinprognoser (västra Härjedalsfjällen)','https://lavinprognoser.se/'],
+  contamines:['Météo-France (Mont Blanc-massivet)','https://en.chamonix.com/bulletin-avalanche']};
+// Vind i ord enligt SMHI:s skala (medelvind, m/s)
+const windWord=v=>v<4?'svag vind':v<8?'måttlig vind':v<14?'frisk vind':v<20?'hård vind':v<25?'mycket hård vind':'storm';
+const sky=c=>c==null?'':c<30?'☀️':c>70?'☁️':'⛅';
+const klo=w=>{const x=new Date(w),h=x.getUTCHours(),m=x.getUTCMinutes();return m?h+':'+String(m).padStart(2,'0'):String(h)};
+// Föret: egen tumregel från temperatur, regn och snöfall på toppen. hrs = timmarna i åkfönstret,
+// td = i dag (för 'i går' osv., räknat från dagen man läser, inte åkdagen).
+const foret=(m,w0,hrs,newSnow,td)=>{
+  const back=[];for(let t=w0-w0%H-72*H;t<w0;t+=H)if(m[t]&&m[t].t!=null)back.push([t,m[t]]);
+  if(back.length<48)return '';
+  const snow24=Math.max(newSnow,back.filter(([t])=>t>=w0-24*H).reduce((a,[,x])=>a+(x.s||0),0));
+  const warm=back.filter(([,x])=>x.t>=1||(x.r||0)>=0.2);
+  const last=warm.length?warm[warm.length-1][0]:null;
+  const rain=warm.some(([,x])=>(x.r||0)>=0.2);
+  const froze=last!=null&&back.some(([t,x])=>t>last&&x.t<=-1);
+  const tmax=Math.max(...hrs.map(([,x])=>x.t));
+  // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen
+  const t0=Math.min(hrs[0][1].t,...back.filter(([t])=>t>=hrs[0][0]-6*H).map(([,x])=>x.t));
+  const dd=last==null?0:(td-dayOf(last))/DAY;
+  const lh=new Date(last??0).getUTCHours(),now=wall(new Date());
+  const when=last>now?(dd===0?(lh>=18?'i kväll':'senare i dag'):'i natt'):dd===0?(lh<6?'i natt':'tidigare i dag'):dd===1?'i går':dd===2?'i förrgår':dd===3?'för tre dagar sedan':dm(last);
+  if(snow24>=5)return tmax<=-2?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.';
+  if(tmax>=1)return t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.';
+  if(last!=null&&froze)return `Troligen hårt och isigt: ${rain?'regn':'plusgrader'} ${when}, sedan frost.`;
+  if(last!=null)return `Mjukt eller fuktigt efter ${rain?'regn':'plusgrader'} ${when}.`;
+  if(tmax<=-12)return 'Kallt och torrt, snön kan kännas trög.';
+  return 'Vanligt vinterföre, inga plusgrader de senaste tre dygnen.'};
+const renderDay=(td,op,cl)=>{
+  const av=AVAL[ORT],ab=$('aval'),inSeason=td>=op&&td<=cl;
+  ab.hidden=!(av&&inSeason);
+  if(!ab.hidden)ab.innerHTML=`<span aria-hidden="true">⚠️ </span>Åker du utanför pisterna: kolla lavinfaran hos <a href="${av[1]}" target="_blank" rel="noopener">${esc(av[0])}</a>.`;
+  const box=$('today'),m=HRS[ORT],w=SUN.win;
+  const hrs=[];
+  if(m&&w)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(m[t]&&m[t].t!=null)hrs.push([t,m[t]]);
+  const need=w?Math.ceil((w[1]-(w[0]-w[0]%H))/H):1;
+  box.hidden=!hrs.length||hrs.length<need;
+  if(box.hidden)return;
+  const xs=k=>hrs.map(([,x])=>x[k]).filter(v=>v!=null);
+  const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
+  const fmin=Math.round(Math.min(...xs('f'))),wmax=Math.round(Math.max(...xs('w'))),gmax=Math.round(Math.max(...xs('g')));
+  const cl0=xs('c'),cm=cl0.length?cl0.reduce((a,b)=>a+b,0)/cl0.length:null;
+  const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
+  const elev=new URL(O.meteo).searchParams.get('elevation');
+  const rest=SUN.label==='fram till stängning';
+  setT($('today-t'),rest?`Väder på toppen resten av dagen (till kl. ${klo(w[1])})`:`Väder på toppen ${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`);
+  const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
+  parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
+  if(sn>=1)parts.push(`snöfall ca ${Math.round(sn)}${NB}cm`);else if(rn>=0.5)parts.push('regn');
+  setT($('today-s'),parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:''));
+  const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
+  const f=foret(m,w[0],hrs,nw,td);
+  $('today-f').hidden=!f;if(f)$('today-f').innerHTML=`<b>Föret:</b> ${esc(f)}`;
+  const row=(h,fn)=>`<tr><th scope="row">${h}</th>${hrs.map(([t,x])=>`<td>${fn(x,t)}</td>`).join('')}</tr>`;
+  $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
+    +row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))
+    +row('Himmel',x=>(x.s||0)>=0.2?'🌨️':(x.r||0)>=0.2?'🌧️':sky(x.c))+'</tbody>';
+  $('hrs').setAttribute('aria-label','Timme för timme på toppen: temperatur, vind och byar i m/s, och himmel');
+  setT($('today-n'),`Timvärden för toppen (${elev}${NB}m) från Open-Meteo, vind i m/s. Föret är vår egen uppskattning från vädret de senaste tre dygnen, inte ortens rapport, och säger inget om pistning.`)};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
 // data.json kan ändå vara nyss kontrollerad. Frågar bara när data.json är äldre än 70 minuter,
