@@ -1,8 +1,12 @@
 // Service worker för PWA:n. Nätet först för allt på den egna sidan, så att
 // index.html och data.json alltid är färska när det finns täckning. Utan nät
 // visas senast sparade versionen. Open-Meteo och GitHubs API går förbi (andra adresser).
+// /beta/ (testversionen) går helt förbi: den styrs inte och sparas inte här.
 // Byt CACHE om listan nedan ändras, så att gamla cachar rensas.
-const CACHE='hemsedal-v5';
+// v6 (6 dec 2026): förut sparades varje sida man navigerade till som './', även /beta/.
+const CACHE='hemsedal-v6';
+const ROOT=new URL('./',location).pathname;   // '/hemsedal-snow/'
+const BETA=ROOT+'beta/';
 const PRE=['./','index.html','data.json','terrain.json','terrain-tanndalen.json','terrain-klappen.json','terrain-trysil.json','terrain-contamines.json','manifest.webmanifest',
   'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
 
@@ -15,10 +19,12 @@ self.addEventListener('activate',e=>{
 });
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);
-  if(r.method!=='GET'||u.origin!==location.origin)return;
+  if(r.method!=='GET'||u.origin!==location.origin||u.pathname.startsWith(BETA))return;
+  // Startsidan (med eller utan index.html och ?ort=…) sparas som './', allt annat under sin egen sökväg
+  const key=u.pathname===ROOT||u.pathname===ROOT+'index.html'?'./':u.pathname;
   e.respondWith(fetch(r).then(res=>{
-    if(res.ok){const c=res.clone();caches.open(CACHE).then(k=>k.put(r.mode==='navigate'?'./':u.pathname,c))}
+    if(res.ok){const c=res.clone();caches.open(CACHE).then(k=>k.put(key,c))}
     return res;
-  }).catch(()=>caches.match(r.mode==='navigate'?'./':u.pathname,{ignoreSearch:true})
+  }).catch(()=>caches.match(key,{ignoreSearch:true})
     .then(m=>m||caches.match(r,{ignoreSearch:true}))));
 });
