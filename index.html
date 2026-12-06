@@ -97,7 +97,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .intro{margin:8px 0 0;font-size:15px}
 .wxmore{margin:2px 0 0;font-size:15px}.wxmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 .today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
-.today p{margin:0}.today-t{font-weight:700}
+.today p{margin:0}.today .fl{display:block}.today .fl+.fl{margin-top:4px}
+.today-t{font-weight:700}
 /* Timtabellen får rulla i sidled på smal skärm; sidan blir inte bredare */
 .hrsw{overflow-x:auto;margin:8px -4px 0;padding-bottom:2px}
 .hrs{border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1266,17 +1267,24 @@ const loadMeteo=(o=ORT)=>{
 // ===== Väder på toppen och föret (beta 6 dec 2026) =====
 // Eget anrop till Open-Meteo: timvärden för de senaste tre dygnen (för föret) och de närmaste tre.
 // Bara i webbläsaren, inget i data.json. Misslyckas anropet visas inget kort.
-const HRS={};
-const dayUrl=o=>{const u=new URL(ORTS[o].meteo);u.searchParams.delete('daily');
+const HRS={},HRSD={};
+// Föret även nere i backen (användarens önskemål 6 dec 2026): lägsta punkten på nedfarter och liftar i
+// terrängfilen, samma som 'dal' i väderloggen (wxlog.json). Egna koordinater, så att Open-Meteo väljer
+// en modellruta på rätt höjd. [lat, lon, höjd i m]
+const DAL={hemsedal:['60.8598','8.5475','634'],tanndalen:['62.5620','12.2470','760'],klappen:['61.0308','13.3403','359'],
+  trysil:['61.3101','12.2467','416'],contamines:['45.8173','6.7288','1161']};
+const dayUrl=(o,p)=>{const u=new URL(ORTS[o].meteo);u.searchParams.delete('daily');
+  if(p){u.searchParams.set('latitude',p[0]);u.searchParams.set('longitude',p[1]);u.searchParams.set('elevation',p[2])}
   u.searchParams.set('hourly','temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,snowfall,rain');
   u.searchParams.set('past_days','3');u.searchParams.set('forecast_days','3');return u.href};
-const loadHrs=o=>{
-  fetch(dayUrl(o)).then(r=>r.ok?r.json():null).then(j=>{
+const loadHrs=o=>{getHrs(o,null,HRS);if(DAL[o])getHrs(o,DAL[o],HRSD)};
+const getHrs=(o,p,into)=>{
+  fetch(dayUrl(o,p)).then(r=>r.ok?r.json():null).then(j=>{
     const h=j&&j.hourly;if(!h||!h.time)return;
     const m={};
     h.time.forEach((t,i)=>{const v=k=>{const x=h[k]&&h[k][i];return x==null?null:+x};
       m[wallLocal(t)]={t:v('temperature_2m'),f:v('apparent_temperature'),w:v('wind_speed_10m'),g:v('wind_gusts_10m'),d:v('wind_direction_10m'),c:v('cloud_cover'),s:v('snowfall'),r:v('rain')}});
-    HRS[o]=m;if(o===ORT&&RAW)all()}).catch(()=>{})};
+    into[o]=m;if(o===ORT&&RAW)all()}).catch(()=>{})};
 // Lavinprognos för den som åker utanför pisterna. Kläppen och Trysil saknar regional prognos.
 // Les Contamines: Météo-Frances bulletin för Mont Blanc-massivet (bekräftat 6 dec 2026: Météo-Frances sida för orten ger den bulletinen).
 const AVAL={hemsedal:['Varsom (region Hallingdal)','https://www.varsom.no/en/snoskred/varsling/'],
@@ -1367,7 +1375,14 @@ const renderDay=(td,op,cl)=>{
   const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
   const f=foret(m,w[0],hrs,nw,td);
   // Föret i egen ruta före vädret (användarens önskemål 6 dec 2026)
-  $('foret').hidden=!f;if(f){setT($('foret-t'),`Föret ${rest?'i dag':when} (vår uppskattning)`);setT($('foret-s'),f)}
+  // Samma regel nere i backen (DAL). Saknas dalens timvärden visas bara toppen, som förut.
+  const mL=HRSD[ORT],hrsD=[];if(mL)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(mL[t]&&mL[t].t!=null)hrsD.push([t,mL[t]]);
+  const fD=f&&hrsD.length>=need?foret(mL,w[0],hrsD,nw,td):'';
+  $('foret').hidden=!f;
+  if(f){setT($('foret-t'),`Föret ${rest?'i dag':when} (vår uppskattning)`);
+    const top=new URL(O.meteo).searchParams.get('elevation'),low=DAL[ORT]&&DAL[ORT][2],line=(n,v)=>`<span class="fl"><b>${n}</b> ${esc(v)}</span>`;
+    $('foret-s').innerHTML=!fD?esc(f):fD===f?line(`Toppen och dalen (${top} och ${low}${NB}m):`,f)
+      :line(`Toppen (${top}${NB}m):`,f)+line(`Dalen (${low}${NB}m):`,fD)}
   const row=(h,fn)=>`<tr><th scope="row">${h}</th>${hrs.map(([t,x])=>`<td>${fn(x,t)}</td>`).join('')}</tr>`;
   $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
     +row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
