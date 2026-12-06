@@ -97,7 +97,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .intro{margin:8px 0 0;font-size:15px}
 .wxmore{margin:2px 0 0;font-size:15px}.wxmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 .today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
-.today p{margin:0}.today-t{font-weight:700}.today-f{margin-top:4px!important}
+.today p{margin:0}.today-t{font-weight:700}
 /* Timtabellen får rulla i sidled på smal skärm; sidan blir inte bredare */
 .hrsw{overflow-x:auto;margin:8px -4px 0;padding-bottom:2px}
 .hrs{border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -253,11 +253,14 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <p class="today-t" id="wxfb-t"></p>
       <p id="wxfb-s"></p>
     </div>
+    <div class="today" id="foret" hidden>
+      <p class="today-t" id="foret-t"></p>
+      <p id="foret-s"></p>
+      <p class="mut small" style="margin-top:6px">Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.</p>
+    </div>
     <div class="today" id="today" hidden>
       <p class="today-t" id="today-t"></p>
       <p id="today-s"></p>
-      <p class="today-f" id="today-f"></p>
-      <p class="mut small" id="today-n" style="margin-top:6px"></p>
     </div>
     <div class="today" id="hrsbox" hidden>
       <p class="today-t" id="hrs-t"></p>
@@ -1314,7 +1317,7 @@ const renderDay=(td,op,cl)=>{
   const hrs=[];
   if(m&&w)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(m[t]&&m[t].t!=null)hrs.push([t,m[t]]);
   const need=w?Math.ceil((w[1]-(w[0]-w[0]%H))/H):1;
-  box.hidden=!hrs.length||hrs.length<need;$('hrsbox').hidden=box.hidden;
+  box.hidden=!hrs.length||hrs.length<need;$('hrsbox').hidden=box.hidden;if(box.hidden)$('foret').hidden=true;
   const xs=k=>hrs.map(([,x])=>x[k]).filter(v=>v!=null);
   // Samma tid överallt i väderblocket: åkfönstret (SUN.win), annars i dag
   const rest=SUN.label==='fram till stängning',when=w?(rest?'resten av dagen':SUN.label):'i dag';
@@ -1351,7 +1354,8 @@ const renderDay=(td,op,cl)=>{
   setT($('today-s'),(pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö. `:'')+parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:''));
   const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
   const f=foret(m,w[0],hrs,nw,td);
-  $('today-f').hidden=!f;if(f)$('today-f').innerHTML=`<b>Föret</b> (vår uppskattning): ${esc(f)}`;
+  // Föret i egen ruta före vädret (användarens önskemål 6 dec 2026)
+  $('foret').hidden=!f;if(f){setT($('foret-t'),`Föret ${rest?'i dag':when} (vår uppskattning)`);setT($('foret-s'),f)}
   const row=(h,fn)=>`<tr><th scope="row">${h}</th>${hrs.map(([t,x])=>`<td>${fn(x,t)}</td>`).join('')}</tr>`;
   $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
     +row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
@@ -1359,7 +1363,6 @@ const renderDay=(td,op,cl)=>{
     // Snö och regn per timme, bara när det faller något under åkfönstret
     +(hrs.some(([,x])=>(x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(hrs.some(([,x])=>(x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'')+'</tbody>';
   $('hrs').setAttribute('aria-label','Timme för timme på toppen: temperatur, vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller');
-  setT($('today-n'),f?'Föret räknas från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.':'');$('today-n').hidden=!f;
   setT($('hrs-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
