@@ -16,7 +16,6 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `terrain.json`, `terrain-tanndalen.json`, `terrain-klappen.json`, `terrain-trysil.json`, `terrain-contamines.json` | Statisk terrängdata per nedfart (en fil per ort): punkter med lutning (`s`), väderstreck nedför (`a`, 0 = norr) och horisontprofil (`h`, var 10:e grad, tiondels grader). Under `lifts` finns liftarna (alla typer sedan 5 dec 2026): färdriktning uppåt (`up`, 0 = norr) och punkter med horisont sedd från ögonhöjd (8 m i stol och kabin, 1,7 m stående). Byggs av `build_terrain.py`. |
 | `scripts/build_terrain.py` | Engångsskript (numpy + rasterio). Argument: `hemsedal` (standard), `tanndalen`, `trysil`, `klappen` eller `contamines`, inställningar i `ORTS`. Hämtar nedfarternas lägen från OpenStreetMap (Overpass) och höjdmodellen Copernicus GLO-90 från AWS. Namn som skiljer sig mellan OSM och SkiStar/pistkartan läggs i `ALIAS` (officiellt namn → OSM-namn). Tänndalens nedfartslista är `MAP_T`. |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (5 dec 2026). Service workern hämtar nätet först för allt på egna sidan och faller tillbaka på cachen utan täckning. Andra adresser (Open-Meteo, GitHub) går förbi. Byt `CACHE` i `sw.js` om listan över förhämtade filer ändras. |
-| `beta/index.html`, `scripts/beta.py` | Testversionen på `…/hemsedal-snow/beta/` (6 dec 2026, användarens val). Se avsnittet Betan. |
 | `scripts/make_icons.py` | Ritar ikonerna med Pillow (egen design: fjäll, sol och snö). Allt viktigt inom mittersta 80 % så att ikonen tål rund beskärning. |
 | `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt för vald ort (indata `ort`: hemsedal, tanndalen, trysil, klappen, contamines) och committar terrängfilen. Starta: `gh api repos/johronski/hemsedal-snow/actions/workflows/build-terrain.yml/dispatches -X POST -f ref=main -f 'inputs[ort]=tanndalen'` |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
@@ -155,7 +154,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 
 ## Arbetssätt för Claude-sessioner
 
-- Sessionen kan pusha till repot men kan inte skapa repon, slå på Pages, använda GraphQL eller ta bort grenar (403). Skapa därför inga tillfälliga grenar.
+- Sessionen kan pusha till repot men kan inte skapa repon, slå på Pages, använda GraphQL eller ta bort grenar (403). Skapa grenar bara när användaren ber om det (se Testversioner); användaren tar bort dem.
 - Starta workflowen via REST:
   `gh api repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/dispatches -X POST -f ref=main`
 - Se körningar: `gh api repos/johronski/hemsedal-snow/actions/runs --jq '.workflow_runs[:5][]|[.event,.status,.conclusion,.created_at]|@tsv'`
@@ -169,12 +168,11 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - **Vid städning eller omskrivning utan avsedd ändring**: spara först DOM-ögonblicksbilder (`document.body.innerHTML` utan script-taggar) för många tider (öppet, stängt, före säsongen, julafton, tidig åkning, non-stop, kvällsåkning, efter säsongen), båda bredderna och några klick (Bara öppna, sök, svårighetsgrad, Soligast först, Visa stängda). Servera en fast kopia av `data.json` och stoppa anropen till Open-Meteo och GitHub, så blir bilderna identiska mellan körningar. Jämför efteråt, och jämför skärmdumpar pixel för pixel mot den gamla versionen.
 - Workflowen committar `data.json` varje gång datan ändras. Hämta därför alltid (`git pull`) före ändringar.
 
-## Betan (6 dec 2026)
+## Testversioner (6 dec 2026)
 
-- **Syfte**: användaren vill prova nya funktioner på mobilen innan vännerna ser dem. Valet var en `/beta/`-mapp på main (en gren publiceras inte av Pages, och sessionen kan inte ta bort grenar).
-- **Arbetsgång**: `python3 scripts/beta.py make` skapar `beta/index.html` från den skarpa sidan. Bygg nya funktioner i `beta/index.html`. När användaren godkänner: `python3 scripts/beta.py promote`, sedan `embed_fallback.py`. Skillnaderna står i `PAIRS` i skriptet; det stoppar om någon inte stämmer. make följt av promote gav en identisk fil. Ändras den skarpa sidan medan betan pågår måste samma ändring göras i betan (eller `make` köras om och betans ändringar läggas in igen).
-- **Betan**: hämtar `../data.json` och terrängfilerna från roten, har inget manifest och ingen service worker, `noindex`, och en ockrafärgad remsa överst (”BETA: testversion …”, länk till vanliga sidan). Reservdatan i betan uppdateras inte av workflowen, men sidan hämtar `data.json` själv. Betan och den skarpa sidan delar localStorage (samma ursprung), så ortval och filter följer med mellan dem.
-- **sw.js v6**: förut sparades varje navigering som `'./'`, så ett besök på `/beta/` gjorde att betan visades utan täckning i den vanliga appen. Nu sparas bara startsidan (`/hemsedal-snow/`, `index.html`, med `?ort=`) som `'./'`, allt annat under sin sökväg, och allt under `/beta/` går förbi. Kontrollerat med riktig service worker under `/hemsedal-snow/`: gamla sw.js visade felet, efter uppdatering till v6 rensades v5, `/beta/` hamnade aldrig i cachen, och startsidan, `?ort=trysil` och `index.html` visade den skarpa sidan utan nät.
+- **Grenar**: nya funktioner som användaren vill se innan vännerna gör det byggs på en egen gren (användarens beslut 6 dec 2026, efter ett kort försök med en `/beta/`-mapp på main). Pages publicerar bara main, så grenen syns inte på nätet: visa skärmdumpar. Sessionen kan inte ta bort grenar (403), så användaren tar bort dem på GitHub efter sammanslagning. Grenar som finns: `morgonkoll` (väder på toppen, föret, lavinlänkar).
+- **Sammanslagning**: workflowen committar `index.html` (reservdatan) på main varje timme, så grenens `index.html` krockar på raden `<script … id="fallback">`. Ta mains version av den raden, eller kör `embed_fallback.py` efter sammanslagningen.
+- **sw.js v6**: förut sparades varje navigering som `'./'`, så en annan sida under `/hemsedal-snow/` (t.ex. en `/beta/`-mapp) kunde visas utan täckning i stället för startsidan. Nu sparas bara startsidan (`/hemsedal-snow/`, `index.html`, med `?ort=`) som `'./'`, allt annat under sin sökväg, och allt under `/beta/` går förbi (ligger kvar, ofarligt). Kontrollerat med riktig service worker under `/hemsedal-snow/`: gamla sw.js visade felet, efter uppdatering till v6 rensades v5, `/beta/` hamnade aldrig i cachen, och startsidan, `?ort=trysil` och `index.html` visade den skarpa sidan utan nät.
 
 ## Nedfartsnummer i Hemsedal och länk till pistkartan (5 dec 2026)
 
