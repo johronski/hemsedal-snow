@@ -619,13 +619,41 @@ WX_VARS = ("temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_gus
 WX_KEYS = ("t", "f", "w", "g", "d", "c", "s", "r")  # samma korta namn som sidan (HRS)
 WX_URLS = {"hemsedal": METEO_URL, "tanndalen": TD_METEO_URL, "klappen": KL_METEO_URL,
            "trysil": TR_METEO_URL, "contamines": CO_METEO_URL}
-WX_BACKFILL = 30  # dygn bakåt första gången en ort loggas (Open-Meteo tillåter upp till 92)
+WX_TERRAIN = {"hemsedal": "terrain.json", "tanndalen": "terrain-tanndalen.json", "klappen": "terrain-klappen.json",
+              "trysil": "terrain-trysil.json", "contamines": "terrain-contamines.json"}
+WX_BACKFILL = 30  # dygn bakåt första gången en höjd loggas (Open-Meteo tillåter upp till 92)
 
 
-def wx_url(url, past_days):
-    """Ortens prognosadress utan dygnsvärden, med timvärdena och dygn bakåt (som dayUrl i sidan)."""
+def wx_levels(ort, url):
+    """Höjderna som loggas per ort (användarens önskemål 6 dec 2026): "topp" = sidans prognospunkt,
+    "dal" = lägsta punkten på nedfarter och liftar i terrängfilen, "mitt" = punkten närmast mitt emellan.
+    Egna koordinater per höjd, så att Open-Meteo väljer en modellruta på rätt höjd (inte bara räknar om
+    temperaturen med en fast temperaturgradient från samma ruta)."""
+    q = dict(re.findall(r"(latitude|longitude|elevation)=([^&]+)", url))
+    top = float(q["elevation"])
+    levels = {"topp": (q["latitude"], q["longitude"], q["elevation"])}
+    try:
+        with open(os.path.join(ROOT, WX_TERRAIN[ort]), encoding="utf-8") as f:
+            ter = json.load(f)
+        pts = [p for s in ter["slopes"].values() for p in s] + [p for li in ter.get("lifts", {}).values() for p in li["pts"]]
+        lo = min(pts, key=lambda p: p["z"])
+        mid = min(pts, key=lambda p: abs(p["z"] - (lo["z"] + top) / 2))
+        for name, p in (("mitt", mid), ("dal", lo)):
+            levels[name] = (f"{p['lat']:.4f}", f"{p['lon']:.4f}", str(round(p["z"])))
+    except Exception as e:  # noqa: BLE001 - utan terrängfil loggas bara toppen
+        print(f"Väderloggen för {ort}: inga lägre höjder:", e, file=sys.stderr)
+    return levels
+
+
+def wx_url(url, past_days, lat=None, lon=None, elev=None):
+    """Ortens prognosadress utan dygnsvärden, med timvärdena och dygn bakåt (som dayUrl i sidan),
+    eventuellt för en annan punkt och höjd."""
     u = re.sub(r"&daily=[^&]*", "", url)
     u = re.sub(r"&hourly=[^&]*", "&hourly=" + ",".join(WX_VARS), u)
+    if lat:
+        u = re.sub(r"latitude=[^&]*", f"latitude={lat}", u)
+        u = re.sub(r"longitude=[^&]*", f"longitude={lon}", u)
+        u = re.sub(r"elevation=[^&]*", f"elevation={elev}", u)
     return re.sub(r"&forecast_days=\d+", f"&past_days={past_days}&forecast_days=1", u)
 
 
@@ -644,9 +672,9 @@ def wx_rows(raw):
 
 
 def update_wxlog():
-    """Lägger till de senaste timmarna per ort i wxlog.json. Timmar som redan finns skrivs över med
-    nyare värden (prognos blir efterhandsvärde). Morgonens prognos för dagen sparas en gång per dag
-    (första körningen kl. 07–10) under "morning", för att kunna jämföra prognos och utfall."""
+    """Lägger till de senaste timmarna per ort och höjd i wxlog.json. Timmar som redan finns skrivs
+    över med nyare värden (prognos blir efterhandsvärde). Morgonens prognos för dagen sparas en gång
+    per dag (första körningen kl. 07–10) under "morning", för att kunna jämföra prognos och utfall."""
     try:
         with open(WXLOG, encoding="utf-8") as f:
             log = json.load(f)
@@ -657,30 +685,40 @@ def update_wxlog():
     now = dt.datetime.now(TZ)
     today = now.strftime("%Y-%m-%d")
     for ort, url in WX_URLS.items():
-        o = orts.setdefault(ort, {"hours": {}, "morning": {}})
-        try:
-            rows = wx_rows(get(wx_url(url, 3 if o["hours"] else WX_BACKFILL)))
-        except Exception as e:  # noqa: BLE001
-            print(f"Väderloggen för {ort} misslyckades:", e, file=sys.stderr)
-            continue
-        o["hours"].update(rows)
-        o["hours"] = dict(sorted(o["hours"].items())[-24 * 400:])
-        if 7 <= now.hour < 10 and today not in o["morning"]:
-            o["morning"][today] = {"fetched": now.isoformat(timespec="minutes"),
-                                   "hours": {t: r for t, r in rows.items() if t.startswith(today)}}
+        o = orts.setdefault(ort, {})
+        if "hours" in o:  # första versionen (6 dec 2026) hade bara toppen direkt under orten
+            o = orts[ort] = {"topp": o}
+        for lvl, (lat, lon, elev) in wx_levels(ort, url).items():
+            L = o.setdefault(lvl, {})
+            L.update({"lat": lat, "lon": lon, "elev": int(float(elev))})
+            L.setdefault("hours", {})
+            L.setdefault("morning", {})
+            try:
+                rows = wx_rows(get(wx_url(url, 3 if L["hours"] else WX_BACKFILL, lat, lon, elev)))
+            except Exception as e:  # noqa: BLE001
+                print(f"Väderloggen för {ort} ({lvl}) misslyckades:", e, file=sys.stderr)
+                continue
+            L["hours"].update(rows)
+            L["hours"] = dict(sorted(L["hours"].items())[-24 * 400:])
+            if 7 <= now.hour < 10 and today not in L["morning"]:
+                L["morning"][today] = {"fetched": now.isoformat(timespec="minutes"),
+                                       "hours": {t: r for t, r in rows.items() if t.startswith(today)}}
     # En timme per rad, så att ändringarna syns tydligt i git
-    lines = ['{"keys": ' + json.dumps(log["keys"]) + ', "orts": {']
+    out = ['{"keys": ' + json.dumps(log["keys"]) + ', "orts": {']
     for j, (ort, o) in enumerate(orts.items()):
-        lines.append(f' "{ort}": {{"hours": {{')
-        hs = list(o["hours"].items())
-        lines += [f'  "{t}": {json.dumps(r)}' + ("," if i < len(hs) - 1 else "") for i, (t, r) in enumerate(hs)]
-        lines.append(' }, "morning": {')
-        ms = list(o["morning"].items())
-        lines += [f'  "{d}": {json.dumps(m, ensure_ascii=False)}' + ("," if i < len(ms) - 1 else "") for i, (d, m) in enumerate(ms)]
-        lines.append(" }}" + ("," if j < len(orts) - 1 else ""))
-    lines.append("}}")
+        out.append(f' "{ort}": {{')
+        for k, (lvl, L) in enumerate(o.items()):
+            out.append(f'  "{lvl}": {{"lat": "{L["lat"]}", "lon": "{L["lon"]}", "elev": {L["elev"]}, "hours": {{')
+            hs = list(L["hours"].items())
+            out += [f'   "{t}": {json.dumps(r)}' + ("," if i < len(hs) - 1 else "") for i, (t, r) in enumerate(hs)]
+            out.append('  }, "morning": {')
+            ms = list(L["morning"].items())
+            out += [f'   "{d}": {json.dumps(m, ensure_ascii=False)}' + ("," if i < len(ms) - 1 else "") for i, (d, m) in enumerate(ms)]
+            out.append("  }}" + ("," if k < len(o) - 1 else ""))
+        out.append(" }" + ("," if j < len(orts) - 1 else ""))
+    out.append("}}")
     with open(WXLOG, "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write("\n".join(out) + "\n")
 
 
 def main():
