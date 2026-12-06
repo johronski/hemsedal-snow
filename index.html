@@ -251,8 +251,12 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <p class="today-t" id="today-t"></p>
       <p id="today-s"></p>
       <p class="today-f" id="today-f"></p>
-      <div class="hrsw"><table class="hrs" id="hrs"></table></div>
       <p class="mut small" id="today-n" style="margin-top:6px"></p>
+    </div>
+    <div class="today" id="hrsbox" hidden>
+      <p class="today-t" id="hrs-t"></p>
+      <div class="hrsw"><table class="hrs" id="hrs"></table></div>
+      <p class="mut small" id="hrs-n" style="margin-top:6px"></p>
     </div>
     <p class="aval" id="aval" hidden></p>
     <p class="mut intro" id="intro"></p>
@@ -1287,7 +1291,7 @@ const renderDay=(td,op,cl)=>{
   const hrs=[];
   if(m&&w)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(m[t]&&m[t].t!=null)hrs.push([t,m[t]]);
   const need=w?Math.ceil((w[1]-(w[0]-w[0]%H))/H):1;
-  box.hidden=!hrs.length||hrs.length<need;
+  box.hidden=!hrs.length||hrs.length<need;$('hrsbox').hidden=box.hidden;
   if(box.hidden)return;
   const xs=k=>hrs.map(([,x])=>x[k]).filter(v=>v!=null);
   const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
@@ -1296,7 +1300,8 @@ const renderDay=(td,op,cl)=>{
   const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
   const elev=new URL(O.meteo).searchParams.get('elevation');
   const rest=SUN.label==='fram till stängning';
-  setT($('today-t'),rest?`Väder på toppen resten av dagen (till kl. ${klo(w[1])})`:`Väder på toppen ${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`);
+  const span=rest?`resten av dagen (till kl. ${klo(w[1])})`:`${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`;
+  setT($('today-t'),`Väder på toppen ${span}`);setT($('hrs-t'),`Timme för timme ${rest?'resten av dagen':SUN.label}`); // klockslagen står i tabellen
   const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
   parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
   // Mängder: snö i cm och regn i mm under åkfönstret ('ca 6 cm snö', 'under 1 cm snö', 'ca 3 mm regn')
@@ -1316,7 +1321,8 @@ const renderDay=(td,op,cl)=>{
     // Snö och regn per timme, bara när det faller något under åkfönstret
     +(hrs.some(([,x])=>(x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(hrs.some(([,x])=>(x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'')+'</tbody>';
   $('hrs').setAttribute('aria-label','Timme för timme på toppen: temperatur, vind och byar i m/s, himmel, och snö i cm och regn i mm när det faller');
-  setT($('today-n'),`Timvärden för toppen (${elev}${NB}m) från Open-Meteo, vind i m/s. Föret är vår egen uppskattning från vädret de senaste tre dygnen, inte ortens rapport, och säger inget om pistning.`)};
+  setT($('today-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo. Föret är vår egen uppskattning från vädret de senaste tre dygnen, inte ortens rapport, och säger inget om pistning.`);
+  setT($('hrs-n'),`Open-Meteo, toppen (${elev}${NB}m). Vind och byar i m/s.`)};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
 // data.json kan ändå vara nyss kontrollerad. Frågar bara när data.json är äldre än 70 minuter,
