@@ -27,13 +27,14 @@ jobs:
         run: python scripts/embed_fallback.py
       - name: Committa om något ändrats
         run: |
-          if git diff --quiet; then
+          git add data.json index.html
+          if [ -f wxlog.json ]; then git add wxlog.json; fi   # väderloggen, ny fil första gången
+          if git diff --cached --quiet; then
             echo "Ingen ändring."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json index.html
           git commit -m "Uppdatera snödata"
           git push
       - name: Markera körningen som misslyckad om SkiStar inte gick att läsa

@@ -609,7 +609,85 @@ def update_hemsedal_numbers(data):
         return False
 
 
+# ===== Väderlogg (6 dec 2026) =====
+# Open-Meteos timvärden på toppen sparas i wxlog.json, så att föret (och vädret) kan räknas om i
+# efterhand och jämföras med hur det var. Samma värden som sidans timanrop (dayUrl i index.html).
+# Sidan läser inte filen. Påverkar inte exit-koden eller data.json.
+WXLOG = os.path.join(ROOT, "wxlog.json")
+WX_VARS = ("temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_gusts_10m",
+           "wind_direction_10m", "cloud_cover", "snowfall", "rain")
+WX_KEYS = ("t", "f", "w", "g", "d", "c", "s", "r")  # samma korta namn som sidan (HRS)
+WX_URLS = {"hemsedal": METEO_URL, "tanndalen": TD_METEO_URL, "klappen": KL_METEO_URL,
+           "trysil": TR_METEO_URL, "contamines": CO_METEO_URL}
+WX_BACKFILL = 30  # dygn bakåt första gången en ort loggas (Open-Meteo tillåter upp till 92)
+
+
+def wx_url(url, past_days):
+    """Ortens prognosadress utan dygnsvärden, med timvärdena och dygn bakåt (som dayUrl i sidan)."""
+    u = re.sub(r"&daily=[^&]*", "", url)
+    u = re.sub(r"&hourly=[^&]*", "&hourly=" + ",".join(WX_VARS), u)
+    return re.sub(r"&forecast_days=\d+", f"&past_days={past_days}&forecast_days=1", u)
+
+
+def wx_rows(raw):
+    """{tid: [t, f, w, g, d, c, s, r]} ur Open-Meteos svar, en decimal (riktning och moln hela tal)."""
+    h = json.loads(raw)["hourly"]
+    out = {}
+    for i, t in enumerate(h["time"]):
+        row = []
+        for v, k in zip(WX_VARS, WX_KEYS):
+            x = (h.get(v) or [None] * (i + 1))[i]
+            row.append(None if x is None else (round(x) if k in "dc" else round(x, 1)))
+        if any(x is not None for x in row):
+            out[t] = row
+    return out
+
+
+def update_wxlog():
+    """Lägger till de senaste timmarna per ort i wxlog.json. Timmar som redan finns skrivs över med
+    nyare värden (prognos blir efterhandsvärde). Morgonens prognos för dagen sparas en gång per dag
+    (första körningen kl. 07–10) under "morning", för att kunna jämföra prognos och utfall."""
+    try:
+        with open(WXLOG, encoding="utf-8") as f:
+            log = json.load(f)
+    except (OSError, ValueError):
+        log = {}
+    log["keys"] = list(WX_KEYS)
+    orts = log.setdefault("orts", {})
+    now = dt.datetime.now(TZ)
+    today = now.strftime("%Y-%m-%d")
+    for ort, url in WX_URLS.items():
+        o = orts.setdefault(ort, {"hours": {}, "morning": {}})
+        try:
+            rows = wx_rows(get(wx_url(url, 3 if o["hours"] else WX_BACKFILL)))
+        except Exception as e:  # noqa: BLE001
+            print(f"Väderloggen för {ort} misslyckades:", e, file=sys.stderr)
+            continue
+        o["hours"].update(rows)
+        o["hours"] = dict(sorted(o["hours"].items())[-24 * 400:])
+        if 7 <= now.hour < 10 and today not in o["morning"]:
+            o["morning"][today] = {"fetched": now.isoformat(timespec="minutes"),
+                                   "hours": {t: r for t, r in rows.items() if t.startswith(today)}}
+    # En timme per rad, så att ändringarna syns tydligt i git
+    lines = ['{"keys": ' + json.dumps(log["keys"]) + ', "orts": {']
+    for j, (ort, o) in enumerate(orts.items()):
+        lines.append(f' "{ort}": {{"hours": {{')
+        hs = list(o["hours"].items())
+        lines += [f'  "{t}": {json.dumps(r)}' + ("," if i < len(hs) - 1 else "") for i, (t, r) in enumerate(hs)]
+        lines.append(' }, "morning": {')
+        ms = list(o["morning"].items())
+        lines += [f'  "{d}": {json.dumps(m, ensure_ascii=False)}' + ("," if i < len(ms) - 1 else "") for i, (d, m) in enumerate(ms)]
+        lines.append(" }}" + ("," if j < len(orts) - 1 else ""))
+    lines.append("}}")
+    with open(WXLOG, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+
 def main():
+    try:
+        update_wxlog()
+    except Exception as e:  # noqa: BLE001 - loggen får aldrig stoppa resten
+        print("Väderloggen misslyckades:", e, file=sys.stderr)
     try:
         with open(DATA, encoding="utf-8") as f:
             data = json.load(f)

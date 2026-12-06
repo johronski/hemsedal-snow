@@ -19,6 +19,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 | `scripts/make_icons.py` | Ritar ikonerna med Pillow (egen design: fjäll, sol och snö). Allt viktigt inom mittersta 80 % så att ikonen tål rund beskärning. |
 | `.github/workflows/build-terrain.yml` | Kör `build_terrain.py` manuellt för vald ort (indata `ort`: hemsedal, tanndalen, trysil, klappen, contamines) och committar terrängfilen. Starta: `gh api repos/johronski/hemsedal-snow/actions/workflows/build-terrain.yml/dispatches -X POST -f ref=main -f 'inputs[ort]=tanndalen'` |
 | `scripts/embed_fallback.py` | Lägger in `data.json` som reservdata i `index.html`. Kör efter varje ändring av sidan. |
+| `wxlog.json` | Väderlogg (6 dec 2026): Open-Meteos timvärden på toppen per ort, skrivs av `update_data.py`. Sidan läser den inte. Se ”Väderlogg”. |
 | `.github/workflows/update-data.yml` | Startas varje timme vid minut 7 av cron-job.org (`workflow_dispatch`), och kan också startas manuellt. GitHubs eget schema (`29 * * * *`) startar aldrig men ligger kvar som reserv. Committar `data.json` och `index.html` om något ändrats. |
 
 ## Datakällor
@@ -199,6 +200,14 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - Användaren vill behålla en indikation på rader utan sol eller utan prognos (avvisade att dölja solraderna).
   - Kontroll: DOM identisk med förra versionen i 30 lägen när de nya texterna normaliserades, inga skriptfel, scrollWidth 390; utfällning, sparat val efter omladdning och dator/mobil provade.
 - **Kontroll**: 160 lägen per version (5 orter, 8 tider, 390/1280 px, app/webbläsare), med och utan påhittade Open-Meteo-svar: DOM utanför `#today`/`#aval` identisk med main, inga skriptfel, scrollWidth = bredden. Scenarier provade: kallt och blåsigt, regn och sedan frost, vårväder, nysnö, regn i kväll inför morgondagen. På 390 px får 7 timmar plats; längre dagar rullar inom tabellen.
+
+## Väderlogg (6 dec 2026)
+
+- **Varför**: användaren ville validera föret mot hur det var i backen (fre–sön 4–6 dec ”stämde sådär”). Sidans timvärden hämtas bara i webbläsaren och sparades ingenstans, och sessionen når inte Open-Meteo.
+- **`update_wxlog()`** i `update_data.py` körs först i `main()`, i egen try, och påverkar varken `data.json` eller exit-koden. Per ort hämtas samma timvärden som sidans `dayUrl` (temperatur, upplevd temperatur, vind, byar, riktning, moln, snöfall, regn) med `past_days=3` (första gången `WX_BACKFILL` = 30 dygn) och `forecast_days=1`. Timmar som redan finns skrivs över, så att prognos blir efterhandsvärde (Open-Meteos `past_days`).
+- **`wxlog.json`**: `{"keys": [t,f,w,g,d,c,s,r], "orts": {ort: {"hours": {"2026-12-06T09:00": [...]}, "morning": {datum: {fetched, hours}}}}}`. Korta namn som `HRS` i sidan. En timme per rad. `morning` är dagens prognos från första körningen kl. 07–10, för att jämföra prognos och utfall. Högst 400 dygn. Ca 1,3 MB per säsong för fem orter.
+- **Räkna om föret i efterhand**: `foret()` ur `index.html` med `hours` som `m` (tid via `wallLocal`), åkfönstret som `hrs` och SkiStars `new24` ur `history`/git-historiken.
+- **Workflowen** lägger till `wxlog.json` och avgör ändring med `git diff --cached` (en ny fil syns inte i `git diff`).
 
 ## Nedfartsnummer i Hemsedal och länk till pistkartan (5 dec 2026)
 
