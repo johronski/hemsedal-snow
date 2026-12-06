@@ -858,7 +858,7 @@ const renderTop=()=>{
   const lo=num(k.liftsOpen),lt=num(k.liftsTotal)||D.lifts.length,so=num(k.slopesOpen),stt=num(k.slopesTotal)||D.slopes.length;
   const op=wallLocal(D.season.open),cl=wallLocal(D.season.close),td=dayOf(now),upd=wallLocal(k.updated);
   const lu=O.full?upd:wallLocal(D.liftsUpdated); // statusens tid: SkiStars rapport, eller Tänndalens liftlista
-  setT($('badge'),td<op?`Säsongen öppnar ${fd(op)}`:td>cl?'Säsongen är slut':`Säsong till ${fd(cl)}`);
+  setT($('badge'),td<op?`Säsongen öppnar ${dm(op)}`:td>cl?'Säsongen är slut':`Säsong till ${dm(cl)}`); // utan år: annars krockar etiketten med knappen uppe till höger på mobil
   setT($('h1'),k.slope2!=null?`${O.name}: ${sl} / ${num(k.slope2)}${NB}cm snö`:`${O.name}: ${sl}${NB}cm snö`); // Trysil: Turistsenteret / Fageråsen, Les Contamines: Signal / Aiguille
 
   // --- Öppet eller stängt ---
@@ -1053,7 +1053,7 @@ const renderLists=()=>{
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
     l=>{const z=SUN.lifts&&SUN.lifts[l.n];
       const sun=z?sunRow(liftSun(z)):noSun('saknas i OpenStreetMap');
-      return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span>${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}${sun}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
+      return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}<span class="sr">, öppnar pistkartan</span></a>${sun}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
 };
 
 const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch(e){}renderLists()};
