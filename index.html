@@ -995,14 +995,27 @@ const renderTop=()=>{
 let sunArgs=null; // senaste anropet, så att knappen i sammanfattningen kan rita om den
 const updateSun=(S,now,td)=>{
   sunArgs=[S,now,td];
-  let win=null,label='';
+  let win=null,label='',closed=''; // closed: nästa åkdag när fönstret gäller en stängd dag
   if(S.cur&&S.cur.k!=='ev'&&S.cur.k!=='ext'){win=[now,S.end];label='fram till stängning'}
   else{
     let nx=null;
     for(let i=0;i<=14&&!nx;i++)nx=sessions(td+i*DAY).find(x=>x.k==='day'&&x.a>now)||null;
-    if(nx){win=[nx.a,nx.b];const dd=(dayOf(nx.a)-td)/DAY;label=dd===0?'i dag':dd===1?'i morgon':WD[new Date(nx.a).getUTCDay()]+' '+dm(nx.a)}
+    // I dag eller i morgon, även när backen är stängd (användarens önskemål 6 dec 2026): dagens pass
+    // om det inte är slut, annars morgondagens. En stängd dag får nästa åkdags klockslag.
+    // Ingen åkdag inom 14 dagar (efter säsongen): inget fönster, som förut.
+    if(nx){
+      const shift=d=>[d+(nx.a-dayOf(nx.a)),d+(nx.b-dayOf(nx.b))],dayS=d=>sessions(d).find(x=>x.k==='day');
+      const t0=sessions(td).find(x=>x.k==='day'&&x.b>now);
+      let day,real;
+      if(t0){day=td;real=t0}
+      else if(!dayS(td)&&shift(td)[1]>now){day=td;real=null}
+      else{day=td+DAY;real=dayS(day)||null}
+      win=real?[real.a,real.b]:shift(day);win[0]=Math.max(win[0],now);
+      label=day===td?'i dag':'i morgon';
+      if(!real){const dd=(dayOf(nx.a)-td)/DAY;closed=dd===1?'i morgon':WD[new Date(nx.a).getUTCDay()]+' '+dm(nx.a)}
+    }
   }
-  SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;SUN.ms=win?win[1]-win[0]:0;SUN.win=win;
+  SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;SUN.ms=win?win[1]-win[0]:0;SUN.win=win;SUN.closed=closed;
   const ss=$('sunsum'),has=!!SUN.slopes;
   ss.hidden=!has;$('sunnote').hidden=!has;$('sunsort').hidden=!has;
   // Ingen åkdag att räkna på (efter säsongen eller långt uppehåll): säg det i stället för att tiga.
@@ -1027,7 +1040,8 @@ const updateSun=(S,now,td)=>{
   const scope=!O.full&&!O.st?` Tänndalen redovisar inte vilka nedfarter som är öppna, så alla ${all.length} med terrängdata räknas.`
     :!useAll&&CLOSED&&best.length?' Räknat på nedfarter som var öppna i senaste rapporten.':'';
   const btn=anyOpen?` <button class="linkbtn sunall" id="sunall" aria-pressed="${sunAll}">${sunAll?'Visa bara öppna':'Visa för alla nedfarter'}</button>`:'';
-  ss.innerHTML=`<span aria-hidden="true">☀ </span><b>${head}:</b> ${txt}${cloud}${scope}${btn}`};
+  const shut=closed?` Backen är stängd ${label}, nästa åkdag är ${closed}.`:'';
+  ss.innerHTML=`<span aria-hidden="true">☀ </span><b>${head}:</b> ${txt}${cloud}${shut}${scope}${btn}`};
 
 // ===== 10. Listorna över liftar och nedfarter =====
 
@@ -1308,7 +1322,7 @@ const renderDay=(td,op,cl)=>{
   const elev=new URL(O.meteo).searchParams.get('elevation');
   const rest=SUN.label==='fram till stängning';
   const span=rest?`resten av dagen (till kl. ${klo(w[1])})`:`${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`;
-  setT($('today-t'),`Väder på toppen ${span}`);setT($('hrs-t'),`Timme för timme ${rest?'resten av dagen':SUN.label}`); // klockslagen står i tabellen
+  setT($('today-t'),`Väder på toppen ${span}`+(SUN.closed?' (backen stängd)':''));setT($('hrs-t'),`Timme för timme ${rest?'resten av dagen':SUN.label}`); // klockslagen står i tabellen
   const md=mainDir(hrs),wd=md==null?'':md<0?' i växlande riktning':` från ${DIRW[md]}`;
   const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+wd+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
   parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
