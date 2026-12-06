@@ -88,13 +88,28 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hours{font-size:15px;color:var(--hero-mut)}
 .warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .warn b{flex:none}.warn a{font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .facts div{background:var(--card);padding:10px 14px}
 .facts b{display:block;font-size:24px;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .facts span{font-size:13px;color:var(--mut);display:block;line-height:1.3}
 .facts .hl b{color:var(--ok)}
 .closed .facts .hl b{color:var(--ink)}
-.intro{margin:12px 0 0;font-size:15px}
+.intro{margin:8px 0 0;font-size:15px}
+.wxmore{margin:2px 0 0;font-size:15px}.wxmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.today p{margin:0}.today-t{font-weight:700}
+/* Timtabellen får rulla i sidled på smal skärm; sidan blir inte bredare */
+.hrsw{overflow-x:auto;margin:8px -4px 0;padding-bottom:2px}
+.hrs{border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hrs th,.hrs td{padding:2px 5px;text-align:center;min-width:30px}
+.hrs th[scope=row]{text-align:left;font-weight:400;color:var(--mut);padding-left:4px}
+.hrs thead th{font-weight:600}
+.aval{margin:8px 0 0;font-size:14px}
+/* Timtabellen fälls ihop på mobil (valet sparas, hs-hrs); på dator syns den alltid */
+.hrs-tog{display:none;width:100%;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer;align-items:center;justify-content:space-between;gap:8px}
+.hrs-tog .chev::after{content:"Visa ▾";font-weight:500;color:var(--btn);white-space:nowrap}
+#hrsbox:not(.shut) .hrs-tog .chev::after{content:"Dölj ▴"}
+@media(max-width:760px){#hrs-t{display:none}.hrs-tog{display:flex}#hrsbox.shut #hrs-body{display:none}#hrsbox:not(.shut) .hrs-tog{margin-bottom:0}}
 .windhint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .depth .dv{font-size:clamp(28px,3.4vw,40px);font-weight:750;line-height:1.1;margin:0 0 4px;letter-spacing:-.01em}
 /* Nivåstapel 0–150 cm: zonbredderna 30/30/40/50 motsvarar gränserna 30, 60 och 100 cm */
@@ -106,6 +121,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .lvl-mk::after{content:"";position:absolute;left:50%;top:22px;width:3px;height:24px;margin-left:-1.5px;background:var(--ink);border-radius:1px}
 .dtrend{margin:12px 0 0;font-size:15px}
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.depth{display:none}}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.facts div{padding:8px 10px}.facts b{font-size:20px}.facts span{font-size:12px}}
 
 /* Listorna över liftar och nedfarter */
@@ -233,12 +249,34 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <div class="hl"><b id="f-lifts">–</b><span id="l-lifts">Öppna liftar</span></div>
       <div class="hl"><b id="f-slopes">–</b><span id="l-slopes">Öppna nedfarter</span></div>
       <div><b id="f-new">–</b><span>Nysnö 24/72&nbsp;h</span></div>
-      <div><b id="f-temp">–</b><span>Toppen i dag</span></div>
-      <div><b id="f-wind">–</b><span id="l-wind">Vind</span></div>
       <div><b id="f-fc">–</b><span>Ny snö 5 dagar</span></div>
     </div>
-    <p class="windhint" id="windhint" hidden></p>
     <p class="mut intro" id="intro"></p>
+    <!-- Vädret på toppen: allt gäller samma tid som solen (resten av dagen, i dag eller i morgon) -->
+    <p class="windhint" id="windhint" hidden></p>
+    <div class="today" id="wxfb" hidden>
+      <p class="today-t" id="wxfb-t"></p>
+      <p id="wxfb-s"></p>
+    </div>
+    <div class="today" id="foret" hidden>
+      <p class="today-t" id="foret-t"></p>
+      <p id="foret-s"></p>
+      <p class="mut small" style="margin-top:6px">Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.</p>
+    </div>
+    <div class="today" id="today" hidden>
+      <p class="today-t" id="today-t"></p>
+      <p id="today-s"></p>
+    </div>
+    <div class="today shut" id="hrsbox" hidden>
+      <p class="today-t" id="hrs-t"></p>
+      <button class="hrs-tog" id="hrs-tog" type="button" aria-expanded="false" aria-controls="hrs-body"><span id="hrs-t2"></span><span class="chev" aria-hidden="true"></span></button>
+      <div id="hrs-body">
+        <div class="hrsw"><table class="hrs" id="hrs"></table></div>
+        <p class="mut small" id="hrs-n" style="margin-top:6px"></p>
+      </div>
+    </div>
+    <p class="wxmore"><a href="#prognos">Prognos för kommande dagar&nbsp;<span aria-hidden="true">↓</span></a></p>
+    <p class="aval" id="aval" hidden></p>
   </div>
   <div class="depth" id="depth">
     <p class="dv" id="dv"></p>
@@ -281,7 +319,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
 
 <section class="band sec2"><div class="wrap cols2">
   <div>
-    <h2>Prognos vid toppen</h2>
+    <h2 id="prognos">Prognos vid toppen per dygn</h2>
     <table class="fc">
       <thead><tr><th scope="col">Dag</th><th scope="col">Väder</th><th scope="col">Snö</th><th scope="col">Max / min</th><th scope="col" id="fc-wh">Vind (byar), m/s</th></tr></thead>
       <tbody id="fc"></tbody>
@@ -556,7 +594,7 @@ const liveAt={};     // när vi senast frågade Open-Meteo, per ort
 let lastLoad=0;      // när vi senast hämtade data.json
 let lastLive='';     // senaste text till skärmläsarnas aria-live-zon
 // Listornas filter. Svårighetsgrad och "Bara öppna" sparas i localStorage.
-let levelFilter='all', query='', onlyPref=null, sunSort=false, sunAll=false; // sunAll: solsammanfattningen räknar alla nedfarter
+let levelFilter='all', query='', onlyPref=null, sunSort=false, sunAll=false, hrsOpen=false; // sunAll: solsammanfattningen räknar alla nedfarter
 const showAll={li:false,sl:false}; // har besökaren fällt ut de stängda?
 
 try{const g=JSON.parse(localStorage.getItem('hs-gh')||'null');if(g){ghRun=g.v;ghAt=g.t}}catch(e){}
@@ -564,6 +602,7 @@ try{
   levelFilter=localStorage.getItem('hs-f')||'all';
   const o=localStorage.getItem('hs-only');onlyPref=o===null?null:o!=='0';
   sunAll=localStorage.getItem('hs-sunall')==='1';
+  hrsOpen=localStorage.getItem('hs-hrs')==='1';
 }catch(e){}
 if(levelFilter!=='all'&&!LEVEL[levelFilter])levelFilter='all';
 
@@ -761,7 +800,8 @@ const sunSpan=z=>{
   return 'kl. '+w.map(([x,y])=>k(x)+'–'+k(y)).join(' och ')};
 // Varför det inte blir någon sol: solen är nere, skyms av fjällen (geo = andel sol utan moln, %), döljs av moln
 // (v = andel sol med moln, bara nedfarter) eller räcker bara en kort stund (under 5 minuter)
-const noSunWhy=z=>'Ingen sol: '+(!SUN.anyUp?'solen är under horisonten':z.geo<5?'skugga från fjällen':z.v!=null&&z.v>=5?'bara en kort stund':'molnigt');
+// Molnen pekas ut bara när de tar bort mer än hälften av solen (v under halva geo), annars är solen kort
+const noSunWhy=z=>'Ingen sol: '+(!SUN.anyUp?'solen är under horisonten':z.geo<5?'skugga från fjällen':z.v!=null&&z.v>=z.geo/2?'bara en kort stund':'molnigt');
 // Solrad för en lift (alla typer): 'Sol i ansiktet kl. 11–13', 'Sol kl. 10–14, i ansiktet kl. 11–13' eller 'Ingen sol: …'
 const liftSun=z=>{
   const all=sunSpan(z),f=sunSpan({win:z.face});
@@ -913,14 +953,8 @@ const renderTop=()=>{
   setT($('l-lifts'),CLOSED?'Liftar, senaste rapport':'Öppna liftar');
   setT($('l-slopes'),CLOSED?'Nedfarter, senaste rapport':'Öppna nedfarter');
   setT($('f-new'),O.full||O.n72?`${num(k.new24)} / ${num(k.new72)}${NB}cm`:`${num(k.new24)}${NB}cm`);
-  setT($('f-temp'),t0?`${deg(t0.tmax)} / ${deg(t0.tmin)}`:'–');
-  setT($('f-wind'),hasW?`${num(t0.wind)}${NB}m/s`:'–');
-  setT($('l-wind'),hasW?`Vind (byar ${num(t0.gust)})`:'Vind');
   setT($('f-fc'),fc.length?`${Math.round(fsum)}${NB}cm`:'–');
-  // Vind i ord, bara under säsongen
-  const gu=hasW?num(t0.gust):0,wh=$('windhint');
-  wh.hidden=!(td>=op&&td<=cl&&gu>=GUST_WINDY);
-  if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=GUST_HARD?'Hård vind på toppen':'Blåsigt på toppen'} i dag</b> (byar upp till ${gu}${NB}m/s). `+(gu>=GUST_HARD?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
+  // Temperatur, vind och vindvarningen står i väderblocket (renderDay), för samma tid som solen
   const ter=num(k.terrain);
   // Kläppen anger ingen mättid: då står när vi hämtade. Trysil: först snödjupet per område (D.snowPre).
   const mt=Number.isFinite(upd)?`Mätt av ${O.snow} ${rel(upd,now)}.`:`Enligt ${O.snow}, hämtat ${rel(checked,now)}.`;
@@ -935,11 +969,12 @@ const renderTop=()=>{
   let note=Number.isFinite(lu)||!O.st?`Status enligt ${O.src} ${rel(lu,now)}.`:`Status enligt ${O.src} (sidan anger ingen tid).`;
   if(checked)note+=` Senast kontrollerat ${rel(checked,now)}.`;
   if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
-  if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.`;
-  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
   setT($('statusnote'),note);
 
   updateSun(S,now,td);
+  renderDay(td,op,cl);
 
   // --- Snödjup i ord: nivå och trend (rubrikytan på dator och raden ovanför säsongsgrafen) ---
   const hs=(D.history||[]).filter(r=>r&&r.date).slice().sort((a,b)=>a.date<b.date?-1:1);
@@ -973,14 +1008,27 @@ const renderTop=()=>{
 let sunArgs=null; // senaste anropet, så att knappen i sammanfattningen kan rita om den
 const updateSun=(S,now,td)=>{
   sunArgs=[S,now,td];
-  let win=null,label='';
+  let win=null,label='',closed=''; // closed: nästa åkdag när fönstret gäller en stängd dag
   if(S.cur&&S.cur.k!=='ev'&&S.cur.k!=='ext'){win=[now,S.end];label='fram till stängning'}
   else{
     let nx=null;
     for(let i=0;i<=14&&!nx;i++)nx=sessions(td+i*DAY).find(x=>x.k==='day'&&x.a>now)||null;
-    if(nx){win=[nx.a,nx.b];const dd=(dayOf(nx.a)-td)/DAY;label=dd===0?'i dag':dd===1?'i morgon':WD[new Date(nx.a).getUTCDay()]+' '+dm(nx.a)}
+    // I dag eller i morgon, även när backen är stängd (användarens önskemål 6 dec 2026): dagens pass
+    // om det inte är slut, annars morgondagens. En stängd dag får nästa åkdags klockslag.
+    // Ingen åkdag inom 14 dagar (efter säsongen): inget fönster, som förut.
+    if(nx){
+      const shift=d=>[d+(nx.a-dayOf(nx.a)),d+(nx.b-dayOf(nx.b))],dayS=d=>sessions(d).find(x=>x.k==='day');
+      const t0=sessions(td).find(x=>x.k==='day'&&x.b>now);
+      let day,real;
+      if(t0){day=td;real=t0}
+      else if(!dayS(td)&&shift(td)[1]>now){day=td;real=null}
+      else{day=td+DAY;real=dayS(day)||null}
+      win=real?[real.a,real.b]:shift(day);win[0]=Math.max(win[0],now);
+      label=day===td?'i dag':'i morgon';
+      if(!real){const dd=(dayOf(nx.a)-td)/DAY;closed=dd===1?'i morgon':WD[new Date(nx.a).getUTCDay()]+' '+dm(nx.a)}
+    }
   }
-  SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;SUN.ms=win?win[1]-win[0]:0;SUN.win=win;
+  SUN=(win&&sunWindow(win[0],win[1]))||{};SUN.label=label;SUN.ms=win?win[1]-win[0]:0;SUN.win=win;SUN.closed=closed;
   const ss=$('sunsum'),has=!!SUN.slopes;
   ss.hidden=!has;$('sunnote').hidden=!has;$('sunsort').hidden=!has;
   // Ingen åkdag att räkna på (efter säsongen eller långt uppehåll): säg det i stället för att tiga.
@@ -998,14 +1046,16 @@ const updateSun=(S,now,td)=>{
   if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(slopeName(n))} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
   else{
     // Förklara varför det blir solfritt: solen är nere, skyms av fjällen eller döljs av moln
-    const geo=Math.max(0,...open.map(x=>x[1].geo));
-    txt=!SUN.anyUp?'solen går inte upp över horisonten under öppettiden.':geo<5?'solen står för lågt och skyms av fjällen.':'molnen väntas skymma solen.';
+    // Samma ordning som raderna (noSunWhy): sol en kort stund går före moln
+    const top=open.reduce((a,x)=>x[1].geo>(a?a[1].geo:-1)?x:a,null),geo=top?top[1].geo:0;
+    txt=!SUN.anyUp?'solen går inte upp över horisonten under öppettiden.':geo<5?'solen står för lågt och skyms av fjällen.':top[1].v>=geo/2?'solen når nedfarterna bara en kort stund.':'molnen väntas skymma solen.';
     txt='Ingen '+(useAll?'':'öppen ')+'nedfart väntas få sol: '+txt;
   }
   const scope=!O.full&&!O.st?` Tänndalen redovisar inte vilka nedfarter som är öppna, så alla ${all.length} med terrängdata räknas.`
     :!useAll&&CLOSED&&best.length?' Räknat på nedfarter som var öppna i senaste rapporten.':'';
   const btn=anyOpen?` <button class="linkbtn sunall" id="sunall" aria-pressed="${sunAll}">${sunAll?'Visa bara öppna':'Visa för alla nedfarter'}</button>`:'';
-  ss.innerHTML=`<span aria-hidden="true">☀ </span><b>${head}:</b> ${txt}${cloud}${scope}${btn}`};
+  const shut=closed?` Backen är stängd ${label}, nästa åkdag är ${closed}.`:'';
+  ss.innerHTML=`<span aria-hidden="true">☀ </span><b>${head}:</b> ${txt}${cloud}${shut}${scope}${btn}`};
 
 // ===== 10. Listorna över liftar och nedfarter =====
 
@@ -1044,15 +1094,15 @@ const renderLists=()=>{
   // Solrad: lv = [klass, text] från sunLevel eller liftSun
   const sunRow=lv=>`<span class="sun ${lv[0]}">${lv[0]==='none'?'':'<span aria-hidden="true">☀ </span>'}${lv[1]}<span class="sr"> ${esc(SUN.label)}</span></span>`;
   // Rad utan solprognos säger varför. Räknas ingen sol alls (ingen åkdag, ingen terrängdata) står det i sammanfattningen i stället.
-  const noSun=why=>SUN.slopes?`<span class="sun na">Ingen solprognos: ${why}</span>`:'';
+  const noSun=why=>SUN.slopes?`<span class="sun na">Ingen solprognos (${why})</span>`:'';
 
   fill(sortOpen(pool.filter(s=>(levelFilter==='all'||s.d===levelFilter)&&match(s))),'sl','slopes','sl-more','nedfarter',s=>{
     const z=SUN.slopes&&SUN.slopes[s.n];
-    const sun=z?sunRow(sunLevel(z)):noSun('saknas i OpenStreetMap');
+    const sun=z?sunRow(sunLevel(z)):noSun('saknar kartdata');
     return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${LEVEL[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sun}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
     l=>{const z=SUN.lifts&&SUN.lifts[l.n];
-      const sun=z?sunRow(liftSun(z)):noSun('saknas i OpenStreetMap');
+      const sun=z?sunRow(liftSun(z)):noSun('saknar kartdata');
       return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}<span class="sr">, öppnar pistkartan</span></a>${sun}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
 };
 
@@ -1068,6 +1118,8 @@ $('sunsum').addEventListener('click',e=>{
   if(!e.target.closest('#sunall'))return;
   sunAll=!sunAll;try{localStorage.setItem('hs-sunall',sunAll?'1':'0')}catch(e){}
   if(sunArgs)updateSun(...sunArgs);$('sunall')?.focus()});
+$('hrs-tog').addEventListener('click',()=>{hrsOpen=!hrsOpen;try{localStorage.setItem('hs-hrs',hrsOpen?'1':'0')}catch(e){}
+  $('hrsbox').classList.toggle('shut',!hrsOpen);$('hrs-tog').setAttribute('aria-expanded',hrsOpen)});
 $('sunsort').addEventListener('click',()=>{sunSort=!sunSort;$('sunsort').setAttribute('aria-pressed',sunSort);renderLists()});
 $('sl-more').addEventListener('click',()=>{showAll.sl=true;renderLists()});
 $('li-more').addEventListener('click',()=>{showAll.li=true;renderLists()});
@@ -1201,6 +1253,7 @@ const all=()=>{
 const meteoDue=()=>Date.now()-(liveAt[ORT]||0)>METEO_MIN*6e4;
 const loadMeteo=(o=ORT)=>{
   liveAt[o]=Date.now();
+  loadHrs(o);
   fetch(ORTS[o].meteo).then(r=>r.ok?r.json():null).then(j=>{
     const d=j&&j.daily,h=j&&j.hourly;if(!d||!d.time)return;
     const R=(a,i)=>Math.round(num(a&&a[i]));
@@ -1209,6 +1262,120 @@ const loadMeteo=(o=ORT)=>{
       hourly:h&&h.time?{time:h.time,cloud:h.cloud_cover.map(v=>v==null?null:Math.round(v))}:null,
       at:new Date().toISOString()};
     if(o===ORT)all()}).catch(()=>{})};
+
+// ===== Väder på toppen och föret (beta 6 dec 2026) =====
+// Eget anrop till Open-Meteo: timvärden för de senaste tre dygnen (för föret) och de närmaste tre.
+// Bara i webbläsaren, inget i data.json. Misslyckas anropet visas inget kort.
+const HRS={};
+const dayUrl=o=>{const u=new URL(ORTS[o].meteo);u.searchParams.delete('daily');
+  u.searchParams.set('hourly','temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,snowfall,rain');
+  u.searchParams.set('past_days','3');u.searchParams.set('forecast_days','3');return u.href};
+const loadHrs=o=>{
+  fetch(dayUrl(o)).then(r=>r.ok?r.json():null).then(j=>{
+    const h=j&&j.hourly;if(!h||!h.time)return;
+    const m={};
+    h.time.forEach((t,i)=>{const v=k=>{const x=h[k]&&h[k][i];return x==null?null:+x};
+      m[wallLocal(t)]={t:v('temperature_2m'),f:v('apparent_temperature'),w:v('wind_speed_10m'),g:v('wind_gusts_10m'),d:v('wind_direction_10m'),c:v('cloud_cover'),s:v('snowfall'),r:v('rain')}});
+    HRS[o]=m;if(o===ORT&&RAW)all()}).catch(()=>{})};
+// Lavinprognos för den som åker utanför pisterna. Kläppen och Trysil saknar regional prognos.
+// Les Contamines: Météo-Frances bulletin för Mont Blanc-massivet (bekräftat 6 dec 2026: Météo-Frances sida för orten ger den bulletinen).
+const AVAL={hemsedal:['Varsom (region Hallingdal)','https://www.varsom.no/en/snoskred/varsling/'],
+  tanndalen:['Lavinprognoser (västra Härjedalsfjällen)','https://lavinprognoser.se/'],
+  contamines:['Météo-France (Mont Blanc-massivet)','https://en.chamonix.com/bulletin-avalanche']};
+// Vind i ord enligt SMHI:s skala (medelvind, m/s)
+const windWord=v=>v<4?'svag vind':v<8?'måttlig vind':v<14?'frisk vind':v<20?'hård vind':v<25?'mycket hård vind':'storm';
+// Vindriktning: varifrån det blåser (meteorologisk konvention, 0 = från norr), åtta väderstreck
+const DIRS=['N','NO','O','SO','S','SV','V','NV'],DIRW=['norr','nordost','öster','sydost','söder','sydväst','väster','nordväst'];
+const dirIdx=a=>Math.round((((a%360)+360)%360)/45)%8;
+// Rådande riktning över timmarna: vindvektorer viktade med styrkan. Spretar de (summan under hälften
+// av den totala styrkan) blir det 'växlande'. null om det knappt blåser.
+const mainDir=hrs=>{let x=0,y=0,t=0;for(const[,h]of hrs)if(h.d!=null&&h.w!=null){x+=h.w*Math.sin(h.d*Math.PI/180);y+=h.w*Math.cos(h.d*Math.PI/180);t+=h.w}
+  if(t/hrs.length<2)return null;return Math.hypot(x,y)<t/2?-1:dirIdx(Math.atan2(x,y)*180/Math.PI)};
+const sky=c=>c==null?'':c<30?'☀️':c>70?'☁️':'⛅';
+const dec=v=>(v||0)<0.1?'–':(Math.round(v*10)/10).toFixed(1).replace('.',','); // 0,4
+const klo=w=>{const x=new Date(w),h=x.getUTCHours(),m=x.getUTCMinutes();return m?h+':'+String(m).padStart(2,'0'):String(h)};
+// Föret: egen tumregel från temperatur, regn och snöfall på toppen. hrs = timmarna i åkfönstret,
+// td = i dag (för 'i går' osv., räknat från dagen man läser, inte åkdagen).
+const foret=(m,w0,hrs,newSnow,td)=>{
+  const back=[];for(let t=w0-w0%H-72*H;t<w0;t+=H)if(m[t]&&m[t].t!=null)back.push([t,m[t]]);
+  if(back.length<48)return '';
+  const snow24=Math.max(newSnow,back.filter(([t])=>t>=w0-24*H).reduce((a,[,x])=>a+(x.s||0),0));
+  const warm=back.filter(([,x])=>x.t>=1||(x.r||0)>=0.2);
+  const last=warm.length?warm[warm.length-1][0]:null;
+  const rain=warm.some(([,x])=>(x.r||0)>=0.2);
+  const froze=last!=null&&back.some(([t,x])=>t>last&&x.t<=-1);
+  const tmax=Math.max(...hrs.map(([,x])=>x.t));
+  // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen
+  const t0=Math.min(hrs[0][1].t,...back.filter(([t])=>t>=hrs[0][0]-6*H).map(([,x])=>x.t));
+  const dd=last==null?0:(td-dayOf(last))/DAY;
+  const lh=new Date(last??0).getUTCHours(),now=wall(new Date());
+  const when=last>now?(dd===0?(lh>=18?'i kväll':'senare i dag'):'i natt'):dd===0?(lh<6?'i natt':'tidigare i dag'):dd===1?'i går':dd===2?'i förrgår':dd===3?'för tre dagar sedan':dm(last);
+  // Regn under själva åkdagen går före allt annat
+  const dayRain=hrs.reduce((a,[,x])=>a+(x.r||0),0);
+  if(dayRain>=0.5)return snow24>=5?'Nysnö, men blöt och tung när regnet kommer.':'Blött och tungt: regn eller blötsnö under dagen.';
+  if(snow24>=5)return tmax<=-2?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.';
+  // +0,5° visas avrundat som 1°, så samma gräns här
+  if(tmax>=0.5)return t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.';
+  if(last!=null&&froze)return `Troligen hårt och isigt: ${rain?'regn':'plusgrader'} ${when}, sedan frost.`;
+  if(last!=null)return `Mjukt eller fuktigt efter ${rain?'regn':'plusgrader'} ${when}.`;
+  if(tmax<=-12)return 'Kallt och torrt, snön kan kännas trög.';
+  return 'Vanligt vinterföre, inga plusgrader de senaste tre dygnen.'};
+const renderDay=(td,op,cl)=>{
+  const av=AVAL[ORT],ab=$('aval'),inSeason=td>=op&&td<=cl;
+  ab.hidden=!(av&&inSeason);
+  if(!ab.hidden)ab.innerHTML=`<span aria-hidden="true">⚠️ </span>Åker du utanför pisterna: kolla lavinfaran hos <a href="${av[1]}" target="_blank" rel="noopener">${esc(av[0])}</a>.`;
+  const box=$('today'),m=HRS[ORT],w=SUN.win;
+  const hrs=[];
+  if(m&&w)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(m[t]&&m[t].t!=null)hrs.push([t,m[t]]);
+  const need=w?Math.ceil((w[1]-(w[0]-w[0]%H))/H):1;
+  box.hidden=!hrs.length||hrs.length<need;$('hrsbox').hidden=box.hidden;if(box.hidden)$('foret').hidden=true;
+  const xs=k=>hrs.map(([,x])=>x[k]).filter(v=>v!=null);
+  // Samma tid överallt i väderblocket: åkfönstret (SUN.win), annars i dag
+  const rest=SUN.label==='fram till stängning',when=w?(rest?'resten av dagen':SUN.label):'i dag';
+  const span=!w?'i dag':rest?`resten av dagen (till kl. ${klo(w[1])})`:`${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`;
+  const title=`Väder på toppen ${span}`+(SUN.closed?' (backen stängd)':'');
+  const amt=(v,u)=>v>=1?`ca ${Math.round(v)}${NB}${u}`:`under 1${NB}${u}`;
+  // Reserv utan timvärden (Open-Meteo svarar inte, appen saknar täckning): dagsprognosen för samma dag
+  const dr=(D.forecast||[]).find(r=>r.date===iso(w?dayOf(w[0]):td)),fb=$('wxfb');
+  fb.hidden=!box.hidden||!dr;
+  if(!fb.hidden){
+    const ds=num(dr.snow),dw=dr.wind!=null;
+    setT($('wxfb-t'),title);
+    setT($('wxfb-s'),`${deg(dr.tmin)} till ${deg(dr.tmax)}`+(dw?`, vind upp till ${num(dr.wind)}${NB}m/s (byar ${num(dr.gust)}${NB}m/s)`:'')
+      +(ds>=0.5?`, ${amt(ds,'cm')} snö`:'')+'. Gäller hela dygnet: timprognosen gick inte att hämta.')}
+  // Vindvarning för samma tid: byarna under åkfönstret, annars dygnets. Inte en dag då backen är stängd.
+  const gu=!box.hidden?Math.round(Math.max(...xs('g'),0)):dr&&dr.gust!=null?num(dr.gust):0,wh=$('windhint');
+  wh.hidden=!(inSeason&&!SUN.closed&&gu>=GUST_WINDY);
+  if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=GUST_HARD?'Hård vind på toppen':'Blåsigt på toppen'} ${esc(when)}</b> (byar upp till ${gu}${NB}m/s). `+(gu>=GUST_HARD?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
+  if(box.hidden)return;
+  const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
+  const fmin=Math.round(Math.min(...xs('f'))),wmax=Math.round(Math.max(...xs('w'))),gmax=Math.round(Math.max(...xs('g')));
+  const cl0=xs('c'),cm=cl0.length?cl0.reduce((a,b)=>a+b,0)/cl0.length:null;
+  const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
+  const elev=new URL(O.meteo).searchParams.get('elevation');
+  setT($('today-t'),title);setT($('hrs-t'),`Timme för timme ${when}`);setT($('hrs-t2'),`Timme för timme ${when}`); // klockslagen står i tabellen
+  $('hrsbox').classList.toggle('shut',!hrsOpen);$('hrs-tog').setAttribute('aria-expanded',hrsOpen);
+  const md=mainDir(hrs),wd=md==null?'':md<0?' i växlande riktning':` från ${DIRW[md]}`;
+  const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+wd+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
+  parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
+  // Mängder: snö i cm och regn i mm under åkfönstret ('ca 6 cm snö', 'under 1 cm snö', 'ca 3 mm regn')
+  if(sn>=0.5)parts.push(`${amt(sn,'cm')} snö`);if(rn>=0.5)parts.push(`${amt(rn,'mm')} regn`);
+  // Före öppning: snö som väntas från nu (högst 18 h före första åktimmen) fram till den timmen
+  const now0=wall(new Date());let pre=0;
+  if(w[0]>now0)for(let t=Math.max(now0-now0%H,w[0]-w[0]%H-18*H);t<w[0]-w[0]%H;t+=H)pre+=(m[t]&&m[t].s)||0;
+  setT($('today-s'),(pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö. `:'')+parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:''));
+  const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
+  const f=foret(m,w[0],hrs,nw,td);
+  // Föret i egen ruta före vädret (användarens önskemål 6 dec 2026)
+  $('foret').hidden=!f;if(f){setT($('foret-t'),`Föret ${rest?'i dag':when} (vår uppskattning)`);setT($('foret-s'),f)}
+  const row=(h,fn)=>`<tr><th scope="row">${h}</th>${hrs.map(([t,x])=>`<td>${fn(x,t)}</td>`).join('')}</tr>`;
+  $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
+    +row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
+    +row('Himmel',x=>(x.s||0)>=0.2?'🌨️':(x.r||0)>=0.2?'🌧️':sky(x.c))
+    // Snö och regn per timme, bara när det faller något under åkfönstret
+    +(hrs.some(([,x])=>(x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(hrs.some(([,x])=>(x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'')+'</tbody>';
+  $('hrs').setAttribute('aria-label','Timme för timme på toppen: temperatur, vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller');
+  setT($('hrs-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
 // data.json kan ändå vara nyss kontrollerad. Frågar bara när data.json är äldre än 70 minuter,
