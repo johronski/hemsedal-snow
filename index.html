@@ -1268,8 +1268,12 @@ const foret=(m,w0,hrs,newSnow,td)=>{
   const dd=last==null?0:(td-dayOf(last))/DAY;
   const lh=new Date(last??0).getUTCHours(),now=wall(new Date());
   const when=last>now?(dd===0?(lh>=18?'i kväll':'senare i dag'):'i natt'):dd===0?(lh<6?'i natt':'tidigare i dag'):dd===1?'i går':dd===2?'i förrgår':dd===3?'för tre dagar sedan':dm(last);
+  // Regn under själva åkdagen går före allt annat
+  const dayRain=hrs.reduce((a,[,x])=>a+(x.r||0),0);
+  if(dayRain>=0.5)return snow24>=5?'Nysnö, men blöt och tung när regnet kommer.':'Blött och tungt: regn eller blötsnö under dagen.';
   if(snow24>=5)return tmax<=-2?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.';
-  if(tmax>=1)return t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.';
+  // +0,5° visas avrundat som 1°, så samma gräns här
+  if(tmax>=0.5)return t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.';
   if(last!=null&&froze)return `Troligen hårt och isigt: ${rain?'regn':'plusgrader'} ${when}, sedan frost.`;
   if(last!=null)return `Mjukt eller fuktigt efter ${rain?'regn':'plusgrader'} ${when}.`;
   if(tmax<=-12)return 'Kallt och torrt, snön kan kännas trög.';
@@ -1294,7 +1298,7 @@ const renderDay=(td,op,cl)=>{
   setT($('today-t'),rest?`Väder på toppen resten av dagen (till kl. ${klo(w[1])})`:`Väder på toppen ${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`);
   const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
   parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
-  if(sn>=1)parts.push(`snöfall ca ${Math.round(sn)}${NB}cm`);else if(rn>=0.5)parts.push('regn');
+  if(sn>=1)parts.push(`snöfall ca ${Math.round(sn)}${NB}cm`+(rn>=0.5?' och regn':''));else if(rn>=0.5)parts.push('regn');
   setT($('today-s'),parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:''));
   const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
   const f=foret(m,w[0],hrs,nw,td);
