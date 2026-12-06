@@ -88,13 +88,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hours{font-size:15px;color:var(--hero-mut)}
 .warn{display:flex;gap:10px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
 .warn b{flex:none}.warn a{font-weight:600}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .facts div{background:var(--card);padding:10px 14px}
 .facts b{display:block;font-size:24px;font-weight:700;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
 .facts span{font-size:13px;color:var(--mut);display:block;line-height:1.3}
 .facts .hl b{color:var(--ok)}
 .closed .facts .hl b{color:var(--ink)}
-.intro{margin:12px 0 0;font-size:15px}
+.intro{margin:8px 0 0;font-size:15px}
+.wxmore{margin:2px 0 0;font-size:15px}.wxmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 .today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .today p{margin:0}.today-t{font-weight:700}.today-f{margin-top:4px!important}
 /* Timtabellen får rulla i sidled på smal skärm; sidan blir inte bredare */
@@ -115,6 +116,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .lvl-mk::after{content:"";position:absolute;left:50%;top:22px;width:3px;height:24px;margin-left:-1.5px;background:var(--ink);border-radius:1px}
 .dtrend{margin:12px 0 0;font-size:15px}
 @media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.depth{display:none}}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.facts div{padding:8px 10px}.facts b{font-size:20px}.facts span{font-size:12px}}
 
 /* Listorna över liftar och nedfarter */
@@ -242,11 +244,15 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <div class="hl"><b id="f-lifts">–</b><span id="l-lifts">Öppna liftar</span></div>
       <div class="hl"><b id="f-slopes">–</b><span id="l-slopes">Öppna nedfarter</span></div>
       <div><b id="f-new">–</b><span>Nysnö 24/72&nbsp;h</span></div>
-      <div><b id="f-temp">–</b><span>Toppen i dag</span></div>
-      <div><b id="f-wind">–</b><span id="l-wind">Vind</span></div>
       <div><b id="f-fc">–</b><span>Ny snö 5 dagar</span></div>
     </div>
+    <p class="mut intro" id="intro"></p>
+    <!-- Vädret på toppen: allt gäller samma tid som solen (resten av dagen, i dag eller i morgon) -->
     <p class="windhint" id="windhint" hidden></p>
+    <div class="today" id="wxfb" hidden>
+      <p class="today-t" id="wxfb-t"></p>
+      <p id="wxfb-s"></p>
+    </div>
     <div class="today" id="today" hidden>
       <p class="today-t" id="today-t"></p>
       <p id="today-s"></p>
@@ -258,8 +264,8 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <div class="hrsw"><table class="hrs" id="hrs"></table></div>
       <p class="mut small" id="hrs-n" style="margin-top:6px"></p>
     </div>
+    <p class="wxmore"><a href="#prognos">Prognos för kommande dagar&nbsp;<span aria-hidden="true">↓</span></a></p>
     <p class="aval" id="aval" hidden></p>
-    <p class="mut intro" id="intro"></p>
   </div>
   <div class="depth" id="depth">
     <p class="dv" id="dv"></p>
@@ -302,7 +308,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
 
 <section class="band sec2"><div class="wrap cols2">
   <div>
-    <h2>Prognos vid toppen</h2>
+    <h2 id="prognos">Prognos vid toppen per dygn</h2>
     <table class="fc">
       <thead><tr><th scope="col">Dag</th><th scope="col">Väder</th><th scope="col">Snö</th><th scope="col">Max / min</th><th scope="col" id="fc-wh">Vind (byar), m/s</th></tr></thead>
       <tbody id="fc"></tbody>
@@ -935,14 +941,8 @@ const renderTop=()=>{
   setT($('l-lifts'),CLOSED?'Liftar, senaste rapport':'Öppna liftar');
   setT($('l-slopes'),CLOSED?'Nedfarter, senaste rapport':'Öppna nedfarter');
   setT($('f-new'),O.full||O.n72?`${num(k.new24)} / ${num(k.new72)}${NB}cm`:`${num(k.new24)}${NB}cm`);
-  setT($('f-temp'),t0?`${deg(t0.tmax)} / ${deg(t0.tmin)}`:'–');
-  setT($('f-wind'),hasW?`${num(t0.wind)}${NB}m/s`:'–');
-  setT($('l-wind'),hasW?`Vind (byar ${num(t0.gust)})`:'Vind');
   setT($('f-fc'),fc.length?`${Math.round(fsum)}${NB}cm`:'–');
-  // Vind i ord, bara under säsongen
-  const gu=hasW?num(t0.gust):0,wh=$('windhint');
-  wh.hidden=!(td>=op&&td<=cl&&gu>=GUST_WINDY);
-  if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=GUST_HARD?'Hård vind på toppen':'Blåsigt på toppen'} i dag</b> (byar upp till ${gu}${NB}m/s). `+(gu>=GUST_HARD?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
+  // Temperatur, vind och vindvarningen står i väderblocket (renderDay), för samma tid som solen
   const ter=num(k.terrain);
   // Kläppen anger ingen mättid: då står när vi hämtade. Trysil: först snödjupet per område (D.snowPre).
   const mt=Number.isFinite(upd)?`Mätt av ${O.snow} ${rel(upd,now)}.`:`Enligt ${O.snow}, hämtat ${rel(checked,now)}.`;
@@ -1315,21 +1315,35 @@ const renderDay=(td,op,cl)=>{
   if(m&&w)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(m[t]&&m[t].t!=null)hrs.push([t,m[t]]);
   const need=w?Math.ceil((w[1]-(w[0]-w[0]%H))/H):1;
   box.hidden=!hrs.length||hrs.length<need;$('hrsbox').hidden=box.hidden;
-  if(box.hidden)return;
   const xs=k=>hrs.map(([,x])=>x[k]).filter(v=>v!=null);
+  // Samma tid överallt i väderblocket: åkfönstret (SUN.win), annars i dag
+  const rest=SUN.label==='fram till stängning',when=w?(rest?'resten av dagen':SUN.label):'i dag';
+  const span=!w?'i dag':rest?`resten av dagen (till kl. ${klo(w[1])})`:`${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`;
+  const title=`Väder på toppen ${span}`+(SUN.closed?' (backen stängd)':'');
+  const amt=(v,u)=>v>=1?`ca ${Math.round(v)}${NB}${u}`:`under 1${NB}${u}`;
+  // Reserv utan timvärden (Open-Meteo svarar inte, appen saknar täckning): dagsprognosen för samma dag
+  const dr=(D.forecast||[]).find(r=>r.date===iso(w?dayOf(w[0]):td)),fb=$('wxfb');
+  fb.hidden=!box.hidden||!dr;
+  if(!fb.hidden){
+    const ds=num(dr.snow),dw=dr.wind!=null;
+    setT($('wxfb-t'),title);
+    setT($('wxfb-s'),`${deg(dr.tmin)} till ${deg(dr.tmax)}`+(dw?`, vind upp till ${num(dr.wind)}${NB}m/s (byar ${num(dr.gust)}${NB}m/s)`:'')
+      +(ds>=0.5?`, ${amt(ds,'cm')} snö`:'')+'. Gäller hela dygnet: timprognosen gick inte att hämta.')}
+  // Vindvarning för samma tid: byarna under åkfönstret, annars dygnets. Inte en dag då backen är stängd.
+  const gu=!box.hidden?Math.round(Math.max(...xs('g'),0)):dr&&dr.gust!=null?num(dr.gust):0,wh=$('windhint');
+  wh.hidden=!(inSeason&&!SUN.closed&&gu>=GUST_WINDY);
+  if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=GUST_HARD?'Hård vind på toppen':'Blåsigt på toppen'} ${esc(when)}</b> (byar upp till ${gu}${NB}m/s). `+(gu>=GUST_HARD?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
+  if(box.hidden)return;
   const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
   const fmin=Math.round(Math.min(...xs('f'))),wmax=Math.round(Math.max(...xs('w'))),gmax=Math.round(Math.max(...xs('g')));
   const cl0=xs('c'),cm=cl0.length?cl0.reduce((a,b)=>a+b,0)/cl0.length:null;
   const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
   const elev=new URL(O.meteo).searchParams.get('elevation');
-  const rest=SUN.label==='fram till stängning';
-  const span=rest?`resten av dagen (till kl. ${klo(w[1])})`:`${SUN.label}, kl. ${klo(w[0])}–${klo(w[1])}`;
-  setT($('today-t'),`Väder på toppen ${span}`+(SUN.closed?' (backen stängd)':''));setT($('hrs-t'),`Timme för timme ${rest?'resten av dagen':SUN.label}`); // klockslagen står i tabellen
+  setT($('today-t'),title);setT($('hrs-t'),`Timme för timme ${when}`); // klockslagen står i tabellen
   const md=mainDir(hrs),wd=md==null?'':md<0?' i växlande riktning':` från ${DIRW[md]}`;
   const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+wd+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
   parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
   // Mängder: snö i cm och regn i mm under åkfönstret ('ca 6 cm snö', 'under 1 cm snö', 'ca 3 mm regn')
-  const amt=(v,u)=>v>=1?`ca ${Math.round(v)}${NB}${u}`:`under 1${NB}${u}`;
   if(sn>=0.5)parts.push(`${amt(sn,'cm')} snö`);if(rn>=0.5)parts.push(`${amt(rn,'mm')} regn`);
   // Före öppning: snö som väntas från nu (högst 18 h före första åktimmen) fram till den timmen
   const now0=wall(new Date());let pre=0;
@@ -1337,7 +1351,7 @@ const renderDay=(td,op,cl)=>{
   setT($('today-s'),(pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö. `:'')+parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:''));
   const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
   const f=foret(m,w[0],hrs,nw,td);
-  $('today-f').hidden=!f;if(f)$('today-f').innerHTML=`<b>Föret:</b> ${esc(f)}`;
+  $('today-f').hidden=!f;if(f)$('today-f').innerHTML=`<b>Föret</b> (vår uppskattning): ${esc(f)}`;
   const row=(h,fn)=>`<tr><th scope="row">${h}</th>${hrs.map(([t,x])=>`<td>${fn(x,t)}</td>`).join('')}</tr>`;
   $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
     +row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
@@ -1345,8 +1359,8 @@ const renderDay=(td,op,cl)=>{
     // Snö och regn per timme, bara när det faller något under åkfönstret
     +(hrs.some(([,x])=>(x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(hrs.some(([,x])=>(x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'')+'</tbody>';
   $('hrs').setAttribute('aria-label','Timme för timme på toppen: temperatur, vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller');
-  setT($('today-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo. Föret är vår egen uppskattning från vädret de senaste tre dygnen, inte ortens rapport, och säger inget om pistning.`);
-  setT($('hrs-n'),`Open-Meteo, toppen (${elev}${NB}m). Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
+  setT($('today-n'),f?'Föret räknas från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.':'');$('today-n').hidden=!f;
+  setT($('hrs-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
 // data.json kan ändå vara nyss kontrollerad. Frågar bara när data.json är äldre än 70 minuter,
