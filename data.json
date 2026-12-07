@@ -583,13 +583,13 @@
    "terrain": 12
   }
  ],
- "fetched": "2026-12-07T12:01+01:00",
+ "fetched": "2026-12-07T13:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-07T12:01+01:00",
+ "forecastFetched": "2026-12-07T13:01+01:00",
  "hourly": {
   "time": [
    "2026-12-07T00:00",
@@ -726,10 +726,10 @@
    30,
    60,
    52,
-   37,
-   32,
-   20,
-   19,
+   49,
+   42,
+   27,
+   23,
    18,
    25,
    32,
@@ -969,7 +969,7 @@
    {
     "date": "2026-12-08",
     "snow": 2.0,
-    "tmax": -3,
+    "tmax": -4,
     "tmin": -10,
     "wind": 10,
     "gust": 23
@@ -1135,9 +1135,9 @@
     30,
     72,
     95,
-    99,
-    99,
-    99,
+    100,
+    100,
+    100,
     78,
     40,
     58,
@@ -1245,14 +1245,14 @@
     97
    ]
   },
-  "forecastFetched": "2026-12-07T12:01+01:00",
+  "forecastFetched": "2026-12-07T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-07T12:01+01:00"
+  "fetched": "2026-12-07T13:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2289,7 +2289,7 @@
     44
    ]
   },
-  "forecastFetched": "2026-12-07T12:01+01:00",
+  "forecastFetched": "2026-12-07T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2297,7 +2297,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-07T12:01+01:00"
+  "fetched": "2026-12-07T13:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2935,7 +2935,7 @@
     18
    ]
   },
-  "forecastFetched": "2026-12-07T12:01+01:00",
+  "forecastFetched": "2026-12-07T13:01+01:00",
   "failing": true,
   "sourcesOk": [
    "open-meteo"
@@ -3572,14 +3572,14 @@
     0,
     1,
     0,
-    6,
-    0,
+    1,
+    12,
+    79,
+    81,
     86,
-    73,
-    89,
-    56,
-    27,
-    0,
+    86,
+    54,
+    64,
     0,
     0,
     0,
@@ -3591,14 +3591,14 @@
     0,
     0,
     37,
-    59,
-    76,
-    74,
-    86,
+    55,
+    77,
+    79,
+    88,
+    67,
+    65,
+    57,
     54,
-    36,
-    48,
-    45,
     66,
     83,
     70,
@@ -3681,14 +3681,14 @@
     80
    ]
   },
-  "forecastFetched": "2026-12-07T12:01+01:00",
+  "forecastFetched": "2026-12-07T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-07T12:01+01:00",
+  "fetched": "2026-12-07T13:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3713,7 +3713,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-07 11:49"
+   "updated": "2026-12-07 12:49"
   },
   "history": [
    {
