@@ -1360,7 +1360,7 @@ const renderDay=(td,op,cl)=>{
   // Dalens timvärden för samma fönster (DAL, användarens önskemål 8 dec 2026). Saknas de visas bara toppen, som förut.
   const mL=HRSD[ORT],hrsD=[];if(mL)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(mL[t]&&mL[t].t!=null)hrsD.push([t,mL[t]]);
   const low=DAL[ORT]&&DAL[ORT][2],hasD=hrsD.length>=need,line=(n,v)=>`<span class="fl"><b>${n}</b> ${esc(v)}</span>`;
-  // Vädret i ord för en höjd: temperatur, vind, himmel, snö och regn under åkfönstret
+  // Vädret i ord: temperatur, vind, himmel, snö och regn under åkfönstret
   const words=hs=>{const xs=k=>hs.map(([,x])=>x[k]).filter(v=>v!=null);
     const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
     const fmin=Math.round(Math.min(...xs('f'))),wmax=Math.round(Math.max(...xs('w'))),gmax=Math.round(Math.max(...xs('g')));
@@ -1372,14 +1372,13 @@ const renderDay=(td,op,cl)=>{
     // Mängder: snö i cm och regn i mm under åkfönstret ('ca 6 cm snö', 'under 1 cm snö', 'ca 3 mm regn')
     if(sn>=0.5)parts.push(`${amt(sn,'cm')} snö`);if(rn>=0.5)parts.push(`${amt(rn,'mm')} regn`);
     return parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:'')};
-  setT($('today-t'),hasD?title.replace('Väder på toppen','Väder på toppen och i dalen'):title);setT($('hrs-t'),`Timme för timme ${when}`);setT($('hrs-t2'),`Timme för timme ${when}`); // klockslagen står i tabellen
+  setT($('today-t'),title);setT($('hrs-t'),`Timme för timme ${when}`);setT($('hrs-t2'),`Timme för timme ${when}`); // klockslagen står i tabellen
   $('hrsbox').classList.toggle('shut',!hrsOpen);$('hrs-tog').setAttribute('aria-expanded',hrsOpen);
   // Före öppning: snö som väntas från nu (högst 18 h före första åktimmen) fram till den timmen
   const now0=wall(new Date());let pre=0;
   if(w[0]>now0)for(let t=Math.max(now0-now0%H,w[0]-w[0]%H-18*H);t<w[0]-w[0]%H;t+=H)pre+=(m[t]&&m[t].s)||0;
-  const preT=pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö på toppen. `:'';
-  if(hasD)$('today-s').innerHTML=(preT?`<span class="fl">${esc(preT.trim())}</span>`:'')+line(`Toppen (${elev}${NB}m):`,words(hrs))+line(`Dalen (${low}${NB}m):`,words(hrsD));
-  else setT($('today-s'),preT.replace(' på toppen','')+words(hrs));
+  // Texten gäller toppen; dalen syns i föret och i timtabellen (användarens val 8 dec 2026)
+  setT($('today-s'),(pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö. `:'')+words(hrs));
   const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
   const f=foret(m,w[0],hrs,nw,td);
   // Föret i egen ruta före vädret (användarens önskemål 6 dec 2026)
