@@ -604,6 +604,7 @@ NI_ICONS = {"circle": "Open", "close": "Closed", "triangle": "On hold"}
 # Svårighetsgrad: japansk standard (grön, röd, svart)
 NI_DIFF = {"beginner": "g", "intermediate": "r", "advanced": "k", "expert": "k"}
 NI_LIFT = re.compile(r"(gondola|lift|chair|express|monkey)", re.I)
+NI_NOTE = re.compile(r"(schedul|tbd|southbound|night|wind|weather|operat|open|clos|suspend|only|until|start|begin|\d{1,2}:\d{2})", re.I)
 
 
 class Tokens(HTMLParser):
@@ -702,10 +703,9 @@ def parse_niseko(page):
                 cur = {"n": name, "a": area, "s": None, "txt": False, "h": None, "notes": []}
                 lifts.append(cur)
                 continue
-            # En not är en mening eller har siffror (”Opening date TBD”, ”8:30-14:45, southbound 15:45”).
-            # Korta rubriker efter listan (”Live Cameras”, ”Slopes”) är inga noter.
-            if cur is not None and v not in ("～", "~", "-") and len(v) < 120 and len(cur["notes"]) < 2 \
-                    and (len(v) >= 15 or re.search(r"\d", v)):
+            # En not handlar om drift eller tider (”Opening date TBD”, ”8:30-14:45, southbound 15:45”). Text efter
+            # listan (”Live Cameras”, ”Things to Love about Hirafu”, adressen) är inga noter.
+            if cur is not None and len(v) < 120 and len(cur["notes"]) < 2 and NI_NOTE.search(v):
                 v = re.sub(r"^\d{1,2}:\d{2}\s*[-–～~]\s*\d{1,2}:\d{2},?\s*", "", v)  # tiden står redan i hours
                 if v:
                     cur["notes"].append(v)
