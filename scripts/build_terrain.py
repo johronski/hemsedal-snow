@@ -50,8 +50,8 @@ ORTS = {
                "lift_alias": {"Ace Family Quad Lift": "Ace Family Quad #1", "Ace Pair Lift #4": "Ace Pair #4",
                               "King Single Lift #4": "King Lift #4", "King Holiday Pair Lift": "King Holiday Pair #1",
                               "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
-                              "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "1 Jumbo Quad Lift #1",
-                              "Jumbo Pair Lift #3": "3 Jumbo Pair #3", "Jumbo Pair Lift #4": "4 Jumbo Pair #4"}},
+                              "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "Jumbo Quad Lift #1",
+                              "Jumbo Pair Lift #3": "Jumbo Pair #3", "Jumbo Pair Lift #4": "Jumbo Pair #4"}},
 }
 # Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
 # på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
