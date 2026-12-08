@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       ort:
-        description: "Ort (hemsedal, tanndalen, trysil, klappen eller contamines)"
+        description: "Ort (hemsedal, tanndalen, trysil, klappen, contamines eller niseko)"
         default: hemsedal
         type: choice
-        options: [hemsedal, tanndalen, trysil, klappen, contamines]
+        options: [hemsedal, tanndalen, trysil, klappen, contamines, niseko]
 
 permissions:
   contents: write
