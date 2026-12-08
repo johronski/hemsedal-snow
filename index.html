@@ -1356,41 +1356,49 @@ const renderDay=(td,op,cl)=>{
   wh.hidden=!(inSeason&&!SUN.closed&&gu>=GUST_WINDY);
   if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=GUST_HARD?'Hård vind på toppen':'Blåsigt på toppen'} ${esc(when)}</b> (byar upp till ${gu}${NB}m/s). `+(gu>=GUST_HARD?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
   if(box.hidden)return;
-  const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
-  const fmin=Math.round(Math.min(...xs('f'))),wmax=Math.round(Math.max(...xs('w'))),gmax=Math.round(Math.max(...xs('g')));
-  const cl0=xs('c'),cm=cl0.length?cl0.reduce((a,b)=>a+b,0)/cl0.length:null;
-  const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
   const elev=new URL(O.meteo).searchParams.get('elevation');
-  setT($('today-t'),title);setT($('hrs-t'),`Timme för timme ${when}`);setT($('hrs-t2'),`Timme för timme ${when}`); // klockslagen står i tabellen
+  // Dalens timvärden för samma fönster (DAL, användarens önskemål 8 dec 2026). Saknas de visas bara toppen, som förut.
+  const mL=HRSD[ORT],hrsD=[];if(mL)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(mL[t]&&mL[t].t!=null)hrsD.push([t,mL[t]]);
+  const low=DAL[ORT]&&DAL[ORT][2],hasD=hrsD.length>=need,line=(n,v)=>`<span class="fl"><b>${n}</b> ${esc(v)}</span>`;
+  // Vädret i ord för en höjd: temperatur, vind, himmel, snö och regn under åkfönstret
+  const words=hs=>{const xs=k=>hs.map(([,x])=>x[k]).filter(v=>v!=null);
+    const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
+    const fmin=Math.round(Math.min(...xs('f'))),wmax=Math.round(Math.max(...xs('w'))),gmax=Math.round(Math.max(...xs('g')));
+    const cl0=xs('c'),cm=cl0.length?cl0.reduce((a,b)=>a+b,0)/cl0.length:null;
+    const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
+    const md=mainDir(hs),wd=md==null?'':md<0?' i växlande riktning':` från ${DIRW[md]}`;
+    const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+wd+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
+    parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
+    // Mängder: snö i cm och regn i mm under åkfönstret ('ca 6 cm snö', 'under 1 cm snö', 'ca 3 mm regn')
+    if(sn>=0.5)parts.push(`${amt(sn,'cm')} snö`);if(rn>=0.5)parts.push(`${amt(rn,'mm')} regn`);
+    return parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:'')};
+  setT($('today-t'),hasD?title.replace('Väder på toppen','Väder på toppen och i dalen'):title);setT($('hrs-t'),`Timme för timme ${when}`);setT($('hrs-t2'),`Timme för timme ${when}`); // klockslagen står i tabellen
   $('hrsbox').classList.toggle('shut',!hrsOpen);$('hrs-tog').setAttribute('aria-expanded',hrsOpen);
-  const md=mainDir(hrs),wd=md==null?'':md<0?' i växlande riktning':` från ${DIRW[md]}`;
-  const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+wd+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
-  parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
-  // Mängder: snö i cm och regn i mm under åkfönstret ('ca 6 cm snö', 'under 1 cm snö', 'ca 3 mm regn')
-  if(sn>=0.5)parts.push(`${amt(sn,'cm')} snö`);if(rn>=0.5)parts.push(`${amt(rn,'mm')} regn`);
   // Före öppning: snö som väntas från nu (högst 18 h före första åktimmen) fram till den timmen
   const now0=wall(new Date());let pre=0;
   if(w[0]>now0)for(let t=Math.max(now0-now0%H,w[0]-w[0]%H-18*H);t<w[0]-w[0]%H;t+=H)pre+=(m[t]&&m[t].s)||0;
-  setT($('today-s'),(pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö. `:'')+parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:''));
+  const preT=pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö på toppen. `:'';
+  if(hasD)$('today-s').innerHTML=(preT?`<span class="fl">${esc(preT.trim())}</span>`:'')+line(`Toppen (${elev}${NB}m):`,words(hrs))+line(`Dalen (${low}${NB}m):`,words(hrsD));
+  else setT($('today-s'),preT.replace(' på toppen','')+words(hrs));
   const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
   const f=foret(m,w[0],hrs,nw,td);
   // Föret i egen ruta före vädret (användarens önskemål 6 dec 2026)
   // Samma regel nere i backen (DAL). Saknas dalens timvärden visas bara toppen, som förut.
-  const mL=HRSD[ORT],hrsD=[];if(mL)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(mL[t]&&mL[t].t!=null)hrsD.push([t,mL[t]]);
-  const fD=f&&hrsD.length>=need?foret(mL,w[0],hrsD,nw,td):'';
+  const fD=f&&hasD?foret(mL,w[0],hrsD,nw,td):'';
   $('foret').hidden=!f;
   if(f){setT($('foret-t'),`Föret ${rest?'i dag':when} (vår uppskattning)`);
-    const top=new URL(O.meteo).searchParams.get('elevation'),low=DAL[ORT]&&DAL[ORT][2],line=(n,v)=>`<span class="fl"><b>${n}</b> ${esc(v)}</span>`;
+    const top=elev;
     $('foret-s').innerHTML=!fD?esc(f):fD===f?line(`Toppen och dalen (${top} och ${low}${NB}m):`,f)
       :line(`Toppen (${top}${NB}m):`,f)+line(`Dalen (${low}${NB}m):`,fD)}
   const row=(h,fn)=>`<tr><th scope="row">${h}</th>${hrs.map(([t,x])=>`<td>${fn(x,t)}</td>`).join('')}</tr>`;
   $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
-    +row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
+    // Med dalens värden: temperaturen på båda höjderna, resten gäller toppen
+    +(hasD?row('Topp',x=>deg(x.t))+row('Dal',(x,t)=>mL[t]&&mL[t].t!=null?deg(mL[t].t):'–'):row('Temp',x=>deg(x.t)))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
     +row('Himmel',x=>(x.s||0)>=0.2?'🌨️':(x.r||0)>=0.2?'🌧️':sky(x.c))
     // Snö och regn per timme, bara när det faller något under åkfönstret
     +(hrs.some(([,x])=>(x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(hrs.some(([,x])=>(x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'')+'</tbody>';
-  $('hrs').setAttribute('aria-label','Timme för timme på toppen: temperatur, vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller');
-  setT($('hrs-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
+  $('hrs').setAttribute('aria-label',(hasD?'Timme för timme: temperatur på toppen och i dalen, och på toppen':'Timme för timme på toppen: temperatur,')+' vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller');
+  setT($('hrs-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo`+(hasD?`, raden Dal för dalen (${low}${NB}m)`:'')+`. Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
 // data.json kan ändå vara nyss kontrollerad. Frågar bara när data.json är äldre än 70 minuter,
