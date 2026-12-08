@@ -794,7 +794,7 @@ def update_niseko(data):
         ni["slopesTotal"] = len(slopes)
         ok.append("niseko")
         if snow.get("slope") is None or not snow.get("updated"):
-            raise ValueError(f"snödjupet saknas ({snow})")
+            raise ValueError(f"snödjupet saknas, liftar och nedfarter är uppdaterade ({snow})")
         ni["snow"] = snow  # statussidan anger ingen tid för liftstatusen, bara för snömätningen
         add_history(ni, snow["updated"][:10], {"slope": snow["slope"], "slope2": snow["slope2"]})
         ok.append("niseko-snow")
