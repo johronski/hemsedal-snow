@@ -503,7 +503,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-08 21:30';
+const VERSION='2026-12-08 20:45';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -699,6 +699,7 @@ const wallInstant=s=>{if(!s)return NaN;const d=new Date(s);return isNaN(d)?NaN:w
 // Telefonens tid (användarens önskemål 8 dec 2026): när vi senast hämtade visas i besökarens egen tid,
 // också för Niseko. Ett riktigt ögonblick i ms → väggtid i telefonens tidszon.
 const devWall=ms=>{const d=new Date(ms);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours(),d.getMinutes())};
+const relDev=ms=>rel(devWall(ms),devWall(Date.now())); // 'i dag kl. 19:07' i telefonens tid
 // ' japansk tid' efter klockslag i ortens tid (Niseko), annars inget
 const tzs=()=>O.tzTxt?' '+O.tzTxt:'';
 
@@ -731,7 +732,7 @@ const sessions=day=>{
     else out.push({k:r.kind,a:r.a,b:r.b,x:r.x}); // eget pass (x: räknas inte in i stängningen, Niseko)
   });
   if(has)out.push({k:'day',a,b});
-  return out.map(s=>({k:s.k,a:day+toMin(s.a)*6e4,b:day+toMin(s.b)*6e4,...(s.x?{x:true}:{})})).sort((x,y)=>x.a-y.a)};
+  return out.map(s=>({k:s.k,a:day+toMin(s.a)*6e4,b:day+toMin(s.b)*6e4,x:s.x})).sort((x,y)=>x.a-y.a)};
 
 // Läget vid tiden now:
 //  today: dagens pass   cur: passet som pågår (eller undefined)   end: när det stänger,
@@ -992,11 +993,11 @@ const renderTop=()=>{
   // --- Varning för gammal data ---
   // Räknas från senaste lyckade kontroll mot SkiStar (data.json eller GitHubs körning), inte från SkiStars mättid.
   // Tänndalen: en lyckad körning räknas bara när Tänndalens liftlista inte fallerar (failing).
-  const checked=Math.max(wallInstant(D.fetched)||0,D.failing?0:wallInstant(ghRun)||0);
-  // Samma kontrolltid som text i telefonens tid (användarens önskemål 8 dec 2026). Klockslag i ortens tid
-  // (stängning, mättid) får tzs(), så att Nisekos två sorters tider går att skilja åt.
-  const chkMs=Math.max(Date.parse(D.fetched)||0,D.failing?0:Date.parse(ghRun)||0);
-  const relC=()=>rel(devWall(chkMs),devWall(Date.now())),relO=(w,n)=>rel(w,n)+tzs();
+  // chkMs: riktig tid, checked: samma i ortens väggtid. Som text visas kontrolltiden i telefonens tid
+  // (relC, användarens önskemål 8 dec 2026); klockslag i ortens tid (stängning, mättid) får tzs() (relO),
+  // så att Nisekos två sorters tider går att skilja åt.
+  const chkMs=Math.max(Date.parse(D.fetched)||0,D.failing?0:Date.parse(ghRun)||0),checked=chkMs?wall(new Date(chkMs)):0;
+  const relC=()=>relDev(chkMs),relO=(w,n)=>rel(w,n)+tzs();
   let stale=null;
   if(!O.full&&!checked)stale=null; // ort utan data ännu (gammal reservdata): ingen varning
   else if(S.cur&&now-checked>STALE_H*H)
@@ -1068,7 +1069,7 @@ const renderTop=()=>{
   setT($('fcnote'),`Vid toppen (${O.elev}${NB}m) enligt ${D.forecastSource||'Open-Meteo'}`
     +(hasW?`. Vind är dagens högsta medelvind i m/s med byar inom parentes, 💨 betyder byar på minst ${GUST_WINDY}${NB}m/s`:'')
     +(D.hourly&&D.hourly.time?`. Väder är molnigheten under öppettiden: ☀️ sol (under 30${NB}%), ⛅ växlande, ☁️ mulet (över 70${NB}%)`:'')
-    +(D.forecastFetched?`. Hämtat ${rel(wallInstant(D.forecastFetched),now)}.`:'.'));
+    +(D.forecastFetched?`. Hämtat ${relDev(Date.parse(D.forecastFetched))}.`:'.'));
 
   // --- Snödjup över säsongen (bara Hemsedals fulla vy) ---
   if(!O.full)return;
@@ -1287,7 +1288,7 @@ const viewS=r=>{
     notes={};const hr=t.hours||{},src=t.notes||{};
     for(const x of [...lifts,...slopes]){
       const p=[];if(hr[x.n]&&status[x.n]!=='Closed')p.push(`Går ${hr[x.n]}`);
-      if(src[x.n])p.push(...src[x.n].split(' / ').map(niNote));
+      if(src[x.n])p.push(...[].concat(src[x.n]).map(niNote)); // en lista (äldre data: en text)
       if(p.length)notes[x.n]=p.join('. ')}
   }
   return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,

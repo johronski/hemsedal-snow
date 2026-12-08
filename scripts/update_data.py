@@ -595,12 +595,12 @@ NI_URL = "https://en.grand-hirafu.jp/snow/status/"
 NI_METEO_URL = meteo_url("42.872", "140.672", "1150", "Asia/Tokyo")
 # Områdenas rubriker på sidan → namnet vi visar
 NI_AREAS = {"grand hirafu": "Grand Hirafu", "hanazono": "Hanazono", "niseko village": "Niseko Village", "annupuri": "Annupuri"}
-# Statusord på sidan → SkiStars statusord (som sidan översätter) och eventuell not
-NI_STATUS = [("operation slowed", "Open", "Operation slowed"), ("operating slowed", "Open", "Operation slowed"),
-             ("temporarily suspended", "On hold", "Temporarily suspended"), ("standby", "On hold", None),
-             ("on hold", "On hold", None), ("in operation", "Open", None), ("operating", "Open", None),
-             ("suspended", "Closed", None), ("closed", "Closed", None)]
-NI_ICONS = {"circle": "Open", "close": "Closed", "triangle": "On hold"}
+# Statusord på sidan → SkiStars statusord (som sidan översätter) och eventuell not. Första träffen gäller:
+# ”Operation slowed”, ”Operation temporarily suspended”, ”Standby”, ”Suspended/Closed”, ”In operation”.
+NI_STATUS = [("slowed", "Open", "Operation slowed"), ("temporarily", "On hold", "Temporarily suspended"),
+             ("standby", "On hold", None), ("suspended", "Closed", None), ("closed", "Closed", None),
+             ("operat", "Open", None)]
+NI_ICONS = {"circle": "Open", "close": "Closed"}
 # Svårighetsgrad: japansk standard (grön, röd, svart)
 NI_DIFF = {"beginner": "g", "intermediate": "r", "advanced": "k", "expert": "k"}
 NI_LIFT = re.compile(r"(gondola|lift|chair|express|monkey)", re.I)
@@ -633,13 +633,9 @@ class Tokens(HTMLParser):
 
 
 def ni_status(text):
+    """(status, not) för en kort statustext, annars None."""
     low = text.lower()
-    if len(low) > 40:
-        return None
-    for k, s, note in NI_STATUS:
-        if k in low:
-            return s, note
-    return None
+    return next(((st, note) for k, st, note in NI_STATUS if k in low), None) if len(low) <= 40 else None
 
 
 def ni_hours(text):
@@ -667,87 +663,66 @@ def parse_niseko(page):
     p = Tokens()
     p.feed(page)
     toks = p.out
-    lifts, slopes, sec, area, pend = [], [], None, None, None
-    cur = None
+    lifts, slopes, sec, area, cur = [], [], None, None, None
     for kind, v in toks:
-        low = v.lower() if kind == "t" else ""
+        low = v.lower()
         if kind == "t" and re.search(r"(gondola|lift)\s*/\s*(gondola|lift)\s+status", low):
             sec, cur = "lift", None
-            continue
-        if kind == "t" and re.fullmatch(r"(trail|course)\s+(status|information)", low):
+        elif kind == "t" and re.fullmatch(r"(trail|course)\s+(status|information)", low):
             sec, cur = "trail", None
-            continue
-        if sec == "lift":
+        elif sec == "lift":
+            # Liftrad: namn, statusikon, statustext, öppettid (ibland två gånger) och ibland en not
+            hrs = ni_hours(v) if kind == "t" else None
             if kind == "t" and low in NI_AREAS:
                 area, cur = NI_AREAS[low], None
-                continue
-            if kind == "i":
-                if cur is not None and cur["s"] is None:
-                    if v in NI_ICONS:
-                        cur["s"] = NI_ICONS[v]
-                    else:
+            elif kind == "i":
+                if cur and cur["s"] is None:
+                    cur["s"] = NI_ICONS.get(v)
+                    if not cur["s"]:
                         print("Niseko: okänd statusikon", repr(v), "för", cur["n"], file=sys.stderr)
-                continue
-            st = ni_status(v)
-            if cur is not None and st and not cur["txt"]:
-                cur["s"], cur["txt"] = st[0], True
-                if st[1]:
-                    cur["notes"].append(st[1])
-                continue
-            hrs = ni_hours(v)
-            if cur is not None and hrs and (not cur["h"] or hrs == cur["h"]):
-                cur["h"] = hrs  # tiden står ibland två gånger
-                continue
-            if area and NI_LIFT.search(v) and len(v) < 50 and not hrs:
-                name = re.sub(r"\s*\(\d+-seater\)", "", v, flags=re.I).strip()
-                cur = {"n": name, "a": area, "s": None, "txt": False, "h": None, "notes": []}
+            elif cur and not cur["txt"] and ni_status(v):
+                cur["s"], note = ni_status(v)
+                cur["txt"] = True  # texten går före ikonen; senare statusord är noter
+                if note:
+                    cur["notes"].append(note)
+            elif cur and hrs and cur["h"] in (None, hrs):
+                cur["h"] = hrs
+            elif area and NI_LIFT.search(v) and len(v) < 50 and not hrs:
+                cur = {"n": re.sub(r"\s*\(\d+-seater\)", "", v, flags=re.I).strip(), "a": area,
+                       "s": None, "txt": False, "h": None, "notes": []}
                 lifts.append(cur)
-                continue
             # En not handlar om drift eller tider (”Opening date TBD”, ”8:30-14:45, southbound 15:45”). Text efter
             # listan (”Live Cameras”, ”Things to Love about Hirafu”, adressen) är inga noter.
-            if cur is not None and len(v) < 120 and len(cur["notes"]) < 2 and NI_NOTE.search(v):
+            elif cur and len(v) < 120 and len(cur["notes"]) < 2 and NI_NOTE.search(v):
                 v = re.sub(r"^\d{1,2}:\d{2}\s*[-–～~]\s*\d{1,2}:\d{2},?\s*", "", v)  # tiden står redan i hours
                 if v:
                     cur["notes"].append(v)
-            elif cur is None and lifts and len(v) > 2 and v.isupper():
-                sec = None  # en ny rubrik efter listan
-        elif sec == "trail":
-            # Numret står ibland som egen text (”15.” och sedan ”Dai 2 no Kabe Course”)
-            if kind == "t" and re.fullmatch(r"\d{1,2}\.", v):
-                pend = int(v[:-1])
-                continue
-            m = re.fullmatch(r"(\d{1,2})\.\s*(.+)", v) if kind == "t" else None
-            if not m and kind == "t" and pend is not None:
-                m = (pend, v)
-            elif m:
-                m = (int(m.group(1)), m.group(2).strip())
-            elif (kind == "t" and cur is not None and cur["s"] and cur["d"] and len(v) < 50
-                  and re.search(r"\b(course|pass|access)$", v, re.I)):
-                # Namn utan nummer direkt efter en färdig rad: listan är numrerad i ordning (1–22)
-                m = (int(cur["n"].split()[0]) + 1, v)
-                print("Niseko: nedfart utan nummer, får", m[0], v, file=sys.stderr)
-            pend = None
-            if m:
-                cur = {"n": f"{m[0]} {m[1]}", "s": None, "d": None, "notes": [], "extra": 0}
+        elif sec == "trail" and kind == "t":
+            # Nedfartsrad: ”1. Family Course”, ”open”/”Closed”, svårighetsgrad och ibland en not.
+            # Ett namn utan nummer direkt efter en färdig rad får nästa nummer (listan är numrerad 1–22;
+            # 8 dec 2026 saknade ”Dai 2 no Kabe Course” numret).
+            m = re.fullmatch(r"(\d{1,2})\.\s*(.+)", v)
+            nr = (int(m.group(1)), m.group(2).strip()) if m else None
+            if (not nr and cur and cur["s"] and cur["d"] and len(v) < 50
+                    and re.search(r"\b(course|pass|access)$", v, re.I)):
+                nr = (int(cur["n"].split()[0]) + 1, v)
+                print("Niseko: nedfart utan nummer, får", nr[0], v, file=sys.stderr)
+            if nr:
+                cur = {"n": f"{nr[0]} {nr[1]}", "s": None, "d": None, "notes": []}
                 slopes.append(cur)
-                continue
-            if cur is None or kind != "t":
-                continue
-            if low in ("open", "closed", "partially open"):
-                cur["s"] = low.capitalize() if low != "partially open" else "Partially open"
+            elif not cur:
+                continue  # tabellens rubriker
+            elif low in ("open", "closed"):
+                cur["s"] = low.capitalize()
             elif low in NI_DIFF:
                 cur["d"] = NI_DIFF[low]
-            elif low in ("open/", "open / closed", "difficulty", "notes", "trail name"):
-                continue
-            else:
+            elif cur["notes"] or len(v) > 120:
                 # Högst en not per nedfart. En andra rad betyder att listan är slut (sidans text efter
                 # tabellen), och då är även den första troligen inte en not.
-                cur["extra"] += 1
-                if cur["extra"] > 1 or len(v) > 120:
-                    cur["notes"] = []
-                    sec, cur = None, None
-                else:
-                    cur["notes"].append(v)
+                cur["notes"] = []
+                sec, cur = None, None
+            else:
+                cur["notes"].append(v)
     text = "\n".join(v for k, v in toks if k == "t")
     snow = {}
     m = re.search(r"(\d{4})\.(\d{1,2})\.(\d{1,2})\s*(\d{1,2}):(\d{2})\s*([AP]M)?", text, re.I)
@@ -786,7 +761,7 @@ def update_niseko(data):
         ni["slopes"] = [{"n": x["n"], "d": x["d"] or "o"} for x in slopes]
         ni["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
         # Källans noter (engelska, sidan översätter kända) och liftarnas öppettid i dag (japansk tid)
-        ni["notes"] = {x["n"]: " / ".join(x["notes"]) for x in lifts + slopes if x["notes"]}
+        ni["notes"] = {x["n"]: x["notes"] for x in lifts + slopes if x["notes"]}
         ni["hours"] = {x["n"]: x["h"] for x in lifts if x["h"]}
         ni["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
         ni["liftsTotal"] = len(lifts)
