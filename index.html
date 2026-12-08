@@ -105,6 +105,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hrs th,.hrs td{padding:2px 5px;text-align:center;min-width:30px}
 .hrs th[scope=row]{text-align:left;font-weight:400;color:var(--mut);padding-left:4px}
 .hrs thead th{font-weight:600}
+.hrs th.hgrp{text-align:left;font-weight:600;color:var(--ink);padding:8px 4px 2px}
 .aval{margin:8px 0 0;font-size:14px}
 /* Timtabellen fälls ihop på mobil (valet sparas, hs-hrs); på dator syns den alltid */
 .hrs-tog{display:none;width:100%;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer;align-items:center;justify-content:space-between;gap:8px}
@@ -1390,14 +1391,17 @@ const renderDay=(td,op,cl)=>{
     $('foret-s').innerHTML=!fD?esc(f):fD===f?line(`Toppen och dalen (${top} och ${low}${NB}m):`,f)
       :line(`Toppen (${top}${NB}m):`,f)+line(`Dalen (${low}${NB}m):`,fD)}
   const row=(h,fn)=>`<tr><th scope="row">${h}</th>${hrs.map(([t,x])=>`<td>${fn(x,t)}</td>`).join('')}</tr>`;
-  $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
-    // Med dalens värden: temperaturen på båda höjderna, resten gäller toppen
-    +(hasD?row('Topp',x=>deg(x.t))+row('Dal',(x,t)=>mL[t]&&mL[t].t!=null?deg(mL[t].t):'–'):row('Temp',x=>deg(x.t)))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
+  // Med dalens värden: två grupper med rubrik, Toppen (allt) och Dalen (temperatur), så att det syns vad som gäller var
+  const grp=n=>`<tr><th class="hgrp" scope="rowgroup" colspan="${hrs.length+1}">${n}</th></tr>`;
+  const topRows=row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
     +row('Himmel',x=>(x.s||0)>=0.2?'🌨️':(x.r||0)>=0.2?'🌧️':sky(x.c))
     // Snö och regn per timme, bara när det faller något under åkfönstret
-    +(hrs.some(([,x])=>(x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(hrs.some(([,x])=>(x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'')+'</tbody>';
-  $('hrs').setAttribute('aria-label',(hasD?'Timme för timme: temperatur på toppen och i dalen, och på toppen':'Timme för timme på toppen: temperatur,')+' vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller');
-  setT($('hrs-n'),`Prognos för toppen (${elev}${NB}m) från Open-Meteo`+(hasD?`, raden Dal för dalen (${low}${NB}m)`:'')+`. Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
+    +(hrs.some(([,x])=>(x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(hrs.some(([,x])=>(x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'');
+  $('hrs').innerHTML=`<thead><tr><th scope="row">Kl.</th>${hrs.map(([t])=>`<th scope="col">${new Date(t).getUTCHours()}</th>`).join('')}</tr></thead>`
+    +(hasD?`<tbody>${grp(`Toppen (${elev}${NB}m)`)}${topRows}</tbody><tbody>${grp(`Dalen (${low}${NB}m)`)}${row('Temp',(x,t)=>mL[t]&&mL[t].t!=null?deg(mL[t].t):'–')}</tbody>`
+      :`<tbody>${topRows}</tbody>`);
+  $('hrs').setAttribute('aria-label',(hasD?'Timme för timme på toppen: temperatur,':'Timme för timme på toppen: temperatur,')+' vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller'+(hasD?'. Därefter temperaturen i dalen.':''));
+  setT($('hrs-n'),(hasD?'Prognos från Open-Meteo':`Prognos för toppen (${elev}${NB}m) från Open-Meteo`)+`. Vind och byar i m/s. ”Från” är varifrån det blåser.`)};
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
 // data.json kan ändå vara nyss kontrollerad. Frågar bara när data.json är äldre än 70 minuter,
