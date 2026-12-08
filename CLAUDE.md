@@ -167,7 +167,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
   - mobil 390 px och dator, ljust och mörkt läge;
   - simulera tider med `page.clock.set_fixed_time(...)`: öppet, stängt, före säsongen, julafton, tidig åkning och non-stop;
   - kontrollera att `scrollWidth` är 390 på mobil och att det inte finns några skriptfel.
-- Efter ändring i `index.html`: kör `python3 scripts/embed_fallback.py` innan commit.
+- Efter ändring i `index.html`: kör `python3 scripts/embed_fallback.py` innan commit, och sätt `VERSION` (”ÅÅÅÅ-MM-DD hh:mm”, tid för ändringen) högst upp i skriptet. Sidfoten visar ”Sidans version: 8 dec 2026 kl. 19:30 · main” (`#ver`); på en testlänk via raw.githack står ”gren <namn>” i stället, och raden överst (`#fetchbar`) får ”· Testversion: <gren>” (`BRANCH` läses ur adressen). Användarens önskemål 8 dec 2026: lätt att se om det är sidan som laggar (cache) eller koden. Reservdatan som workflowen lägger in ändrar inte versionen.
 - **Vid städning eller omskrivning utan avsedd ändring**: spara först DOM-ögonblicksbilder (`document.body.innerHTML` utan script-taggar) för många tider (öppet, stängt, före säsongen, julafton, tidig åkning, non-stop, kvällsåkning, efter säsongen), båda bredderna och några klick (Bara öppna, sök, svårighetsgrad, Soligast först, Visa stängda). Servera en fast kopia av `data.json` och stoppa anropen till Open-Meteo och GitHub, så blir bilderna identiska mellan körningar. Jämför efteråt, och jämför skärmdumpar pixel för pixel mot den gamla versionen.
 - Workflowen committar `data.json` varje gång datan ändras. Hämta därför alltid (`git pull`) före ändringar.
 
