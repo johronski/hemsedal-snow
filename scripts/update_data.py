@@ -666,7 +666,7 @@ def parse_niseko(page):
     p = Tokens()
     p.feed(page)
     toks = p.out
-    lifts, slopes, sec, area = [], [], None, None
+    lifts, slopes, sec, area, pend = [], [], None, None, None
     cur = None
     for kind, v in toks:
         low = v.lower() if kind == "t" else ""
@@ -694,22 +694,41 @@ def parse_niseko(page):
                     cur["notes"].append(st[1])
                 continue
             hrs = ni_hours(v)
-            if cur is not None and hrs and not cur["h"]:
-                cur["h"] = hrs
+            if cur is not None and hrs and (not cur["h"] or hrs == cur["h"]):
+                cur["h"] = hrs  # tiden står ibland två gånger
                 continue
             if area and NI_LIFT.search(v) and len(v) < 50 and not hrs:
                 name = re.sub(r"\s*\(\d+-seater\)", "", v, flags=re.I).strip()
                 cur = {"n": name, "a": area, "s": None, "txt": False, "h": None, "notes": []}
                 lifts.append(cur)
                 continue
-            if cur is not None and v not in ("～", "~", "-") and len(v) < 120 and len(cur["notes"]) < 2:
-                cur["notes"].append(v)
+            # En not är en mening eller har siffror (”Opening date TBD”, ”8:30-14:45, southbound 15:45”).
+            # Korta rubriker efter listan (”Live Cameras”, ”Slopes”) är inga noter.
+            if cur is not None and v not in ("～", "~", "-") and len(v) < 120 and len(cur["notes"]) < 2 \
+                    and (len(v) >= 15 or re.search(r"\d", v)):
+                v = re.sub(r"^\d{1,2}:\d{2}\s*[-–～~]\s*\d{1,2}:\d{2},?\s*", "", v)  # tiden står redan i hours
+                if v:
+                    cur["notes"].append(v)
             elif cur is None and lifts and len(v) > 2 and v.isupper():
                 sec = None  # en ny rubrik efter listan
         elif sec == "trail":
+            # Numret står ibland som egen text (”15.” och sedan ”Dai 2 no Kabe Course”)
+            if kind == "t" and re.fullmatch(r"\d{1,2}\.", v):
+                pend = int(v[:-1])
+                continue
             m = re.fullmatch(r"(\d{1,2})\.\s*(.+)", v) if kind == "t" else None
+            if not m and kind == "t" and pend is not None:
+                m = (pend, v)
+            elif m:
+                m = (int(m.group(1)), m.group(2).strip())
+            elif (kind == "t" and cur is not None and cur["s"] and cur["d"] and len(v) < 50
+                  and re.search(r"\b(course|pass|access)$", v, re.I)):
+                # Namn utan nummer direkt efter en färdig rad: listan är numrerad i ordning (1–22)
+                m = (int(cur["n"].split()[0]) + 1, v)
+                print("Niseko: nedfart utan nummer, får", m[0], v, file=sys.stderr)
+            pend = None
             if m:
-                cur = {"n": f"{int(m.group(1))} {m.group(2).strip()}", "s": None, "d": None, "notes": [], "extra": 0}
+                cur = {"n": f"{m[0]} {m[1]}", "s": None, "d": None, "notes": [], "extra": 0}
                 slopes.append(cur)
                 continue
             if cur is None or kind != "t":

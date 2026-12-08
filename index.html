@@ -503,7 +503,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-08 20:30';
+const VERSION='2026-12-08 20:50';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -594,9 +594,16 @@ const NOTE_TXT={'Lower part open':'Nedre delen öppen','Upper part open':'Övre 
   'For advanced users only':'Bara för vana åkare'};
 // Not från Grand Hirafu på svenska: kända ord (NOTE_TXT) och ”Night game scheduled to start on December 12th (Sat).”
 const EN_MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
+// ”Scheduled to begin operation on Dec. 19 (Sat.), depending on snow …” och ”southbound 15:45” (sista åket ner med liften).
+const monIdx=s=>EN_MON.findIndex(x=>x.slice(0,3)===String(s).slice(0,3).toLowerCase());
 const niNote=v=>{if(NOTE_TXT[v])return NOTE_TXT[v];
-  const m=v.match(/^Night (?:game|skiing|session)s? (?:is )?scheduled to (?:start|begin) (?:on|from) ([A-Za-z]+) (\d{1,2})/i),i=m?EN_MON.indexOf(m[1].toLowerCase()):-1;
-  return i>=0?`Kvällsåkning väntas börja ${+m[2]} ${MON[i]}`:v};
+  let m=v.match(/^Night (?:game|skiing|session)s? (?:is |are )?scheduled to (?:start|begin) (?:on|from) (?:[A-Za-z]+,? )?([A-Za-z]+)\.? (\d{1,2})/i);
+  if(m&&monIdx(m[1])>=0)return `Kvällsåkning väntas börja ${+m[2]} ${MON[monIdx(m[1])]}`;
+  m=v.match(/^Scheduled to (?:begin|start) (?:operation|operating)? ?(?:on|from) ([A-Za-z]+)\.? (\d{1,2})\b(.*)/i);
+  if(m&&monIdx(m[1])>=0)return `Väntas öppna ${+m[2]} ${MON[monIdx(m[1])]}`+(/snow/i.test(m[3])?' om snön räcker':'');
+  m=v.match(/^southbound (\d{1,2}:\d{2})$/i);
+  if(m)return `Sista åket ner med liften ${m[1]}`;
+  return v};
 // Snöns kvalitet enligt Grand Hirafu (Niseko), okända visas som de är
 const SNOW_Q={'powder snow':'pudersnö','powder':'pudersnö','wet snow':'blötsnö','compacted snow':'packad snö','packed snow':'packad snö',
   'granular snow':'kornsnö','crust':'skare','spring snow':'vårsnö','hard pack':'hårdpackad snö','ice burn':'isig'};
