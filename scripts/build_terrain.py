@@ -43,7 +43,15 @@ ORTS = {
     # OSM:s name är ofta japanskt, så name:en prövas först (en) och ”Course” räknas inte i namnet.
     # Yotei (1898 m) ligger ca 15–20 km österut, så horisonten räknas till 25 km (margin). En höjdruta.
     "niseko": {"center": (42.862, 140.685), "search": 6000, "tiles": ["N42_00_E140_00"],
-               "out": "terrain-niseko.json", "names": "list", "en": True, "margin": 25000},
+               "out": "terrain-niseko.json", "names": "list", "en": True, "margin": 25000, "inside": "hirafu",
+               # Statussidans liftnamn → OSM:s (8 dec 2026). Inte med: Ace Quad Lift #3 (ny 2026/27, OSM har gamla
+               # Ace Pair #3), King Sixpack Lift #3 (OSM: King Hooded Lift #3, oklart om samma linje), Shinmori Gondola
+               # (ny, ersätter Mori-no Chair).
+               "lift_alias": {"Ace Family Quad Lift": "Ace Family Quad #1", "Ace Pair Lift #4": "Ace Pair #4",
+                              "King Single Lift #4": "King Lift #4", "King Holiday Pair Lift": "King Holiday Pair #1",
+                              "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
+                              "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "1 Jumbo Quad Lift #1",
+                              "Jumbo Pair Lift #3": "3 Jumbo Pair #3", "Jumbo Pair Lift #4": "4 Jumbo Pair #4"}},
 }
 # Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
 # på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
@@ -76,7 +84,9 @@ R_EARTH = 6371000.0
 ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen": "Sentrumssvingen",
          "TP Express": "Tännporten Express",
          # Tänndalen: kartans namn → OSM:s stavning
-         "Skrållan": "Srållan", "Svanlöpan": "Svanslöparen", "Santa Cruz": "Santa Crus"}
+         "Skrållan": "Srållan", "Svanlöpan": "Svanslöparen", "Santa Cruz": "Santa Crus",
+         # Niseko (Grand Hirafu): statussidans namn → OSM:s (Dai 2 no Kabe = andra väggen, ”Ni-kabe”)
+         "King/Ace Access Pass": "King Area Access Pass", "Dai 2 no Kabe Course": "Ni-kabe"}
 DIFF = {"novice": "g", "easy": "g", "intermediate": "b", "advanced": "r", "expert": "k", "freeride": "k", "extreme": "k"}
 # Liftarna (alla typer, 5 dec 2026; förut bara stolliftar). Typen i data.json måste stämma med OSM:s
 # aerialway, annars kan t.ex. en stollift och en gondol med samma namn förväxlas.
@@ -281,6 +291,17 @@ def centroid(el):
     return (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)) if pts else None
 
 
+def in_hirafu(c):
+    """Grovt område för Grand Hirafus nedfarter (Niseko). Samma namn finns i Annupuri och Niseko Village
+    (Family, Shirakaba, Dynamic): de ligger väster om 140.662 eller söder om 42.865 väster om 140.685.
+    Hanazono ligger norr om 42.878."""
+    lat, lon = c
+    return 42.857 <= lat <= 42.878 and lon >= 140.662 and not (lat < 42.865 and lon < 140.685)
+
+
+INSIDE = {"hirafu": in_hirafu}
+
+
 REF_OK = {("trysil", "Fun Ride"), ("trysil", "Self timer")}  # Self timer (ref 60): kartans 60 vid tidtagningen
 AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil), fylls i main()
 
@@ -311,9 +332,12 @@ def match_list(els, lift_els, names, osm_names):
         d = sorted((math.dist(to_xy(*c), to_xy(*v)), a) for a, v in acen.items())
         return d[0][1], d[0][0]
     by_name, by_ref = {}, {}
+    inside = INSIDE.get(CFG.get("inside"))
     for el in els:
         t = el.get("tags", {})
         nm = osm_name(t)
+        if inside and not (centroid(el) and inside(centroid(el))):
+            continue  # Niseko: bara Grand Hirafus nedfarter
         osm_names.add(nm)
         if nm:
             by_name.setdefault(nkey(nm), []).append(el)
