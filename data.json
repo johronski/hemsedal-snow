@@ -583,13 +583,13 @@
    "terrain": 0
   }
  ],
- "fetched": "2026-12-08T20:15+01:00",
+ "fetched": "2026-12-08T20:18+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-08T20:15+01:00",
+ "forecastFetched": "2026-12-08T20:17+01:00",
  "hourly": {
   "time": [
    "2026-12-08T00:00",
@@ -1259,10 +1259,9 @@
   "failing": false,
   "sourcesOk": [
    "tanndalen",
-   "slao",
-   "open-meteo"
+   "slao"
   ],
-  "fetched": "2026-12-08T20:15+01:00"
+  "fetched": "2026-12-08T20:18+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2306,7 +2305,7 @@
     31
    ]
   },
-  "forecastFetched": "2026-12-08T20:15+01:00",
+  "forecastFetched": "2026-12-08T20:18+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2314,7 +2313,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-08T20:15+01:00"
+  "fetched": "2026-12-08T20:18+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2952,7 +2951,7 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-08T20:15+01:00",
+  "forecastFetched": "2026-12-08T20:18+01:00",
   "failing": true,
   "sourcesOk": [
    "open-meteo"
@@ -3684,14 +3683,14 @@
     8
    ]
   },
-  "forecastFetched": "2026-12-08T20:15+01:00",
+  "forecastFetched": "2026-12-08T20:18+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-08T20:15+01:00",
+  "fetched": "2026-12-08T20:18+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4022,6 +4021,10 @@
    },
    {
     "n": "14 Boyo Course",
+    "d": "g"
+   },
+   {
+    "n": "15 Dai 2 no Kabe Course",
     "d": "k"
    },
    {
@@ -4068,6 +4071,7 @@
    "12 Large Course": "Closed",
    "13 Kogen Course": "Closed",
    "14 Boyo Course": "Closed",
+   "15 Dai 2 no Kabe Course": "Closed",
    "16 Kokutai Course": "Closed",
    "17 Konayuki Course": "Closed",
    "18 Holiday Course": "Closed",
@@ -4083,13 +4087,9 @@
    "Ace Pair Lift #4": "Scheduled to begin operation on Dec. 19 (Sat.), depending on snow and trail conditions",
    "King Single Lift #4": "Scheduled to begin operation on Dec. 12 (Sat.), depending on snow and trail conditions",
    "King Holiday Pair Lift": "Night game scheduled to start on Saturday, December 12th.",
-   "Hanazono Symphony Gondola": "8:30 AM – 4:00 PM",
-   "Hanazono Hooded Lift #1": "8:30-14:45, southbound 15:45",
-   "Hanazono Quad Lift #2": "8:40～15:15",
-   "Hanazono Hooded Quad Lift #3": "8:40～15:15",
-   "Jumbo Pair Lift #4": "Live Cameras / Slopes",
-   "10 Shirakaba Course": "For advanced users only",
-   "14 Boyo Course": "Dai 2 no Kabe Course"
+   "Hanazono Hooded Lift #1": "southbound 15:45",
+   "Jumbo Pair Lift #4": "Things to Love about Hirafu / 9-1, Niseko Hirafu 1-jo 2-chome, Kutchan-cho,",
+   "10 Shirakaba Course": "For advanced users only"
   },
   "hours": {
    "Ace Gondola": "08:30–16:30",
@@ -4116,7 +4116,7 @@
   "liftsOpen": 0,
   "liftsTotal": 27,
   "slopesOpen": 1,
-  "slopesTotal": 21,
+  "slopesTotal": 22,
   "snow": {
    "updated": "2026-12-08 08:00",
    "new24": 10,
@@ -4419,13 +4419,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-08T20:15+01:00",
+  "forecastFetched": "2026-12-08T20:18+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-08T20:15+01:00"
+  "fetched": "2026-12-08T20:18+01:00"
  }
 }
