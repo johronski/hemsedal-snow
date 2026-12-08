@@ -503,7 +503,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-08 20:50';
+const VERSION='2026-12-08 21:30';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1113,7 +1113,7 @@ const updateSun=(S,now,td)=>{
   const all=Object.entries(SUN.slopes),anyOpen=all.some(([n])=>isOpen(n)),useAll=sunAll||!anyOpen;
   const open=all.filter(([n])=>useAll||isOpen(n)).sort((a,b)=>b[1].v-a[1].v);
   const best=open.filter(x=>sunTime(x[1])).slice(0,3);
-  const head=S.cur&&S.cur.k!=='ev'&&S.cur.k!=='ext'?`Sol i backarna resten av dagen (till kl. ${hm(S.end)})`:`Sol i backarna ${label} (kl. ${hm(win[0])}–${hm(win[1])})`;
+  const head=S.cur&&S.cur.k!=='ev'&&S.cur.k!=='ext'?`Sol i backarna resten av dagen (till kl. ${hm(S.end)}${tzs()})`:`Sol i backarna ${label} (kl. ${hm(win[0])}–${hm(win[1])}${tzs()})`;
   const cloud=SUN.meanCloud==null?'':` Molnighet i snitt ${Math.round(SUN.meanCloud*100)}${NB}%.`;
   let txt;
   if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(slopeName(n))} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
@@ -1363,7 +1363,7 @@ const HRS={},HRSD={};
 // en modellruta på rätt höjd. [lat, lon, höjd i m]
 const DAL={hemsedal:['60.8598','8.5475','634'],tanndalen:['62.5620','12.2470','760'],klappen:['61.0308','13.3403','359'],
   trysil:['61.3101','12.2467','416'],contamines:['45.8173','6.7288','1161'],
-  niseko:['42.8580','140.7060','280']}; // Niseko preliminärt (Grand Hirafus dalstation), sätts från terrängfilen när den finns
+  niseko:['42.8588','140.7015','275']};
 const dayUrl=(o,p)=>{const u=new URL(ORTS[o].meteo);u.searchParams.delete('daily');
   if(p){u.searchParams.set('latitude',p[0]);u.searchParams.set('longitude',p[1]);u.searchParams.set('elevation',p[2])}
   u.searchParams.set('hourly','temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,snowfall,rain');
