@@ -583,12 +583,13 @@
    "terrain": 0
   }
  ],
- "fetched": "2026-12-08T20:20+01:00",
+ "fetched": "2026-12-08T20:29+01:00",
  "sourcesOk": [
   "skistar",
-  "skistar-numbers"
+  "skistar-numbers",
+  "open-meteo"
  ],
- "forecastFetched": "2026-12-08T20:17+01:00",
+ "forecastFetched": "2026-12-08T20:29+01:00",
  "hourly": {
   "time": [
    "2026-12-08T00:00",
@@ -1258,10 +1259,9 @@
   "failing": false,
   "sourcesOk": [
    "tanndalen",
-   "slao",
-   "open-meteo"
+   "slao"
   ],
-  "fetched": "2026-12-08T20:20+01:00"
+  "fetched": "2026-12-08T20:29+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2305,14 +2305,15 @@
     31
    ]
   },
-  "forecastFetched": "2026-12-08T20:18+01:00",
+  "forecastFetched": "2026-12-08T20:29+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
    "skistar-page",
-   "skistar-snow"
+   "skistar-snow",
+   "open-meteo"
   ],
-  "fetched": "2026-12-08T20:20+01:00"
+  "fetched": "2026-12-08T20:29+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2950,7 +2951,7 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-08T20:20+01:00",
+  "forecastFetched": "2026-12-08T20:29+01:00",
   "failing": true,
   "sourcesOk": [
    "open-meteo"
@@ -3682,14 +3683,14 @@
     8
    ]
   },
-  "forecastFetched": "2026-12-08T20:20+01:00",
+  "forecastFetched": "2026-12-08T20:29+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-08T20:20+01:00",
+  "fetched": "2026-12-08T20:29+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3714,7 +3715,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-08 20:09"
+   "updated": "2026-12-08 20:19"
   },
   "history": [
    {
@@ -4417,13 +4418,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-08T20:20+01:00",
+  "forecastFetched": "2026-12-08T20:29+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-08T20:20+01:00"
+  "fetched": "2026-12-08T20:29+01:00"
  }
 }
