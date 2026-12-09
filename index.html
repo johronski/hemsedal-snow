@@ -151,9 +151,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .list li>.st{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
 .list li>.st.on{color:var(--ok);font-weight:650}
 .list li.empty{display:block;color:var(--mut)}
-.list li.grp{grid-column:1/-1;display:block;background:none;border:0;padding:8px 2px 0;font-weight:650;font-size:15px}
+.list li.grp{grid-column:1/-1;display:block;background:none;border:0;padding:4px 0 0}
 .list li.grp:first-child{padding-top:0}
-.list li.grp span{font-weight:400;font-size:13px;color:var(--mut)}
+.grpbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-height:44px;cursor:pointer;font-weight:650;font-size:15px;color:var(--ink)}
+.grpbtn:focus-visible{outline:2px solid var(--btn);outline-offset:2px;border-radius:6px}
+.grpbtn .chev{width:1em;text-align:center;color:var(--mut)}
+.grpbtn .grpn{font-weight:400;font-size:13px;color:var(--mut)}
 .linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--btn);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;width:100%}
 .sun{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:1px}
@@ -509,7 +512,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-09 20:50';
+const VERSION='2026-12-09 20:55';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -657,6 +660,7 @@ let lastLive='';     // senaste text till skärmläsarnas aria-live-zon
 // Listornas filter. Svårighetsgrad och "Bara öppna" sparas i localStorage.
 let levelFilter='all', query='', onlyPref=null, sunSort=false, sunAll=false, hrsOpen=false; // sunAll: solsammanfattningen räknar alla nedfarter
 const showAll={li:false,sl:false}; // har besökaren fällt ut de stängda?
+let grpShut=new Set(); // infällda områden, 'ort|li|område' (sparas i hs-grp)
 
 try{const g=JSON.parse(localStorage.getItem('hs-gh')||'null');if(g){ghRun=g.v;ghAt=g.t}}catch(e){}
 try{
@@ -664,6 +668,7 @@ try{
   const o=localStorage.getItem('hs-only');onlyPref=o===null?null:o!=='0';
   sunAll=localStorage.getItem('hs-sunall')==='1';
   hrsOpen=localStorage.getItem('hs-hrs')==='1';
+  grpShut=new Set(JSON.parse(localStorage.getItem('hs-grp')||'[]'));
 }catch(e){}
 if(levelFilter!=='all'&&!LEVEL[levelFilter])levelFilter='all';
 
@@ -1178,9 +1183,11 @@ const renderLists=()=>{
     const all=key==='sl'?D.slopes:D.lifts,area=x=>x.a||'Övrigt',ord=x=>{const i=O.areas.indexOf(x.a);return i<0?O.areas.length:i};
     const out=[];let last=null;
     for(const x of [...vis].sort((p,q)=>ord(p)-ord(q))){ // sort är stabil: ordningen inom området behålls
+      const id=`${ORT}|${key}|${area(x)}`,shut=grpShut.has(id)&&!query; // vid sökning visas alla träffar
       if(area(x)!==last){last=area(x);const t=all.filter(y=>area(y)===last);
-        out.push(`<li class="grp">${esc(last)} <span>· ${t.filter(y=>isOpen(y.n)).length} av ${t.length} öppna</span></li>`)}
-      out.push(item(x))}
+        // Rubriken är en knapp som fäller in och ut området (användarens önskemål 9 dec 2026); valet sparas
+        out.push(`<li class="grp"><button type="button" class="grpbtn" data-grp="${esc(id)}" aria-expanded="${!shut}"><span class="chev" aria-hidden="true">${shut?'▸':'▾'}</span>${esc(last)} <span class="grpn">· ${t.filter(y=>isOpen(y.n)).length} av ${t.length} öppna</span></button></li>`)}
+      if(!shut)out.push(item(x))}
     return out};
   // Ritar en lista. På mobil fälls stängda ihop bakom en knapp när de är fler än fyra.
   // nost: listan saknar status (Tänndalens nedfarter). Då visas de tio första på mobil och resten fälls ihop.
@@ -1213,6 +1220,12 @@ const renderLists=()=>{
 const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch(e){}renderLists()};
 $('only').addEventListener('click',()=>setOnly(!only()));
 $('lists').addEventListener('click',e=>{if(e.target.closest('[data-act=all]'))setOnly(false)}); // "Visa alla" i tom lista
+// Fäll in eller ut ett område. Fokus stannar på samma rubrik efter omritningen.
+$('lists').addEventListener('click',e=>{
+  const b=e.target.closest('.grpbtn');if(!b)return;
+  const id=b.dataset.grp;grpShut.has(id)?grpShut.delete(id):grpShut.add(id);
+  try{localStorage.setItem('hs-grp',JSON.stringify([...grpShut]))}catch(e){}
+  renderLists();[...document.querySelectorAll('.grpbtn')].find(x=>x.dataset.grp===id)?.focus()});
 $('chips').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   levelFilter=b.dataset.f;try{localStorage.setItem('hs-f',levelFilter)}catch(e){}
