@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Hämtar snödjup och status från SkiStar (Hemsedal, Trysil), tanndalen.com/SLAO (Tänndalen),
-klappen.se (Kläppen) och lescontamines.net (Les Contamines), samt prognos från Open-Meteo för alla fem, till data.json.
+klappen.se (Kläppen), lescontamines.net (Les Contamines) och Grand Hirafu (Niseko), samt prognos från Open-Meteo
+för alla sex, till data.json.
 
 Körs varje timme av workflowen update-data.yml. Bara standardbiblioteket.
 
@@ -20,11 +21,12 @@ from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
 
-def meteo_url(lat, lon, elev):
-    """Open-Meteo: femdagarsprognos per dag och molnighet per timme, i Oslo-tid. Sidan använder samma adress."""
+def meteo_url(lat, lon, elev, tz="Europe/Oslo"):
+    """Open-Meteo: femdagarsprognos per dag och molnighet per timme, i ortens tid (Oslo-tid utom Niseko).
+    Sidan använder samma adress."""
     return (f"https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&elevation={elev}"
             "&daily=snowfall_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max"
-            "&hourly=cloud_cover&wind_speed_unit=ms&timezone=Europe%2FOslo&forecast_days=5")
+            f"&hourly=cloud_cover&wind_speed_unit=ms&timezone={tz.replace('/', '%2F')}&forecast_days=5")
 
 
 SKISTAR_URL = "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/"
@@ -45,7 +47,7 @@ STATUSES = {"open", "closed", "on hold", "opening soon", "preparing", "partially
 # Svårighetsgrad: färgen hos källan → g/b/r/k som sidan använder (o = park och övrigt)
 DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
 # Orterna utöver Hemsedal, var och en i en egen del av data.json
-ORTER = ("tanndalen", "trysil", "klappen", "contamines")
+ORTER = ("tanndalen", "trysil", "klappen", "contamines", "niseko")
 
 
 def get(url, timeout=30):
@@ -146,9 +148,9 @@ def parse_skistar(page, known_names):
 
 # ===== Gemensamt: historik och prognos =====
 
-def today():
-    """Dagens datum i Oslo-tid, '2026-12-05'."""
-    return dt.datetime.now(TZ).strftime("%Y-%m-%d")
+def today(tz=None):
+    """Dagens datum i Oslo-tid (eller i tidszonen tz), '2026-12-05'."""
+    return dt.datetime.now(tz or TZ).strftime("%Y-%m-%d")
 
 
 def add_history(d, day, row):
@@ -583,6 +585,201 @@ def update_contamines(data):
     return ok
 
 
+# ===== Niseko (Hokkaido, Japan; 8 dec 2026) =====
+# Grand Hirafus statussida (engelsk version, ren HTML; robots.txt finns inte, 404) listar alla 27 liftar i
+# Niseko Uniteds fyra områden (Grand Hirafu, Hanazono, Niseko Village, Annupuri) med status och öppettid,
+# och Hirafus 22 numrerade nedfarter med status och svårighetsgrad. Snödjup topp/dal och nysnö 24 h på samma
+# sida (mäts kl. 08 japansk tid). Övriga områden redovisar inte status per nedfart. Tider i japansk tid.
+NI_TZ = ZoneInfo("Asia/Tokyo")
+NI_URL = "https://en.grand-hirafu.jp/snow/status/"
+NI_METEO_URL = meteo_url("42.872", "140.672", "1150", "Asia/Tokyo")
+# Områdenas rubriker på sidan → namnet vi visar
+NI_AREAS = {"grand hirafu": "Grand Hirafu", "hanazono": "Hanazono", "niseko village": "Niseko Village", "annupuri": "Annupuri"}
+# Statusord på sidan → SkiStars statusord (som sidan översätter) och eventuell not. Första träffen gäller:
+# ”Operation slowed”, ”Operation temporarily suspended”, ”Standby”, ”Suspended/Closed”, ”In operation”.
+NI_STATUS = [("slowed", "Open", "Operation slowed"), ("temporarily", "On hold", "Temporarily suspended"),
+             ("standby", "On hold", None), ("suspended", "Closed", None), ("closed", "Closed", None),
+             ("operat", "Open", None)]
+NI_ICONS = {"circle": "Open", "close": "Closed"}
+# Svårighetsgrad: japansk standard (grön, röd, svart)
+NI_DIFF = {"beginner": "g", "intermediate": "r", "advanced": "k", "expert": "k"}
+NI_LIFT = re.compile(r"(gondola|lift|chair|express|monkey)", re.I)
+NI_NOTE = re.compile(r"(schedul|tbd|southbound|night|wind|weather|operat|open|clos|suspend|only|until|start|begin|\d{1,2}:\d{2})", re.I)
+
+
+class Tokens(HTMLParser):
+    """HTML → lista av ("t", text) och ("i", bildens filnamn utan ändelse), hoppar över script/style."""
+    def __init__(self):
+        super().__init__()
+        self.out, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "noscript", "svg"):
+            self.skip += 1
+        elif tag == "img" and not self.skip:
+            src = dict(attrs).get("src") or ""
+            if "/icons/" in src:  # statusikonerna i listan; kartans bilder (lift_img/…) hoppas över
+                self.out.append(("i", os.path.splitext(src.rsplit("/", 1)[-1])[0].lower()))
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript", "svg") and self.skip:
+            self.skip -= 1
+
+    def handle_data(self, data):
+        if not self.skip:
+            t = " ".join(html.unescape(data).split())
+            if t:
+                self.out.append(("t", t))
+
+
+def ni_status(text):
+    """(status, not) för en kort statustext, annars None."""
+    low = text.lower()
+    return next(((st, note) for k, st, note in NI_STATUS if k in low), None) if len(low) <= 40 else None
+
+
+def ni_hours(text):
+    """'8:30 AM – 4:30 PM' eller '8:30 ～ 15:30' → '08:30–16:30', annars None."""
+    tm = re.findall(r"(\d{1,2}):(\d{2})\s*([AP]M)?", text, re.I)
+    if len(tm) != 2:
+        return None
+    out = []
+    for h, m, ap in tm:
+        h = int(h)
+        if ap and ap.upper() == "PM" and h < 12:
+            h += 12
+        if ap and ap.upper() == "AM" and h == 12:
+            h = 0
+        out.append(f"{h:02d}:{m}")
+    return "–".join(out)
+
+
+def ni_type(name):
+    return "Gondol" if "gondola" in name.lower() else "Stollift"
+
+
+def parse_niseko(page):
+    """Liftar (alla fyra områdena) och Hirafus nedfarter, plus snödjup. Se kommentaren ovan."""
+    p = Tokens()
+    p.feed(page)
+    toks = p.out
+    lifts, slopes, sec, area, cur = [], [], None, None, None
+    for kind, v in toks:
+        low = v.lower()
+        if kind == "t" and re.search(r"(gondola|lift)\s*/\s*(gondola|lift)\s+status", low):
+            sec, cur = "lift", None
+        elif kind == "t" and re.fullmatch(r"(trail|course)\s+(status|information)", low):
+            sec, cur = "trail", None
+        elif sec == "lift":
+            # Liftrad: namn, statusikon, statustext, öppettid (ibland två gånger) och ibland en not
+            hrs = ni_hours(v) if kind == "t" else None
+            if kind == "t" and low in NI_AREAS:
+                area, cur = NI_AREAS[low], None
+            elif kind == "i":
+                if cur and cur["s"] is None:
+                    cur["s"] = NI_ICONS.get(v)
+                    if not cur["s"]:
+                        print("Niseko: okänd statusikon", repr(v), "för", cur["n"], file=sys.stderr)
+            elif cur and not cur["txt"] and ni_status(v):
+                cur["s"], note = ni_status(v)
+                cur["txt"] = True  # texten går före ikonen; senare statusord är noter
+                if note:
+                    cur["notes"].append(note)
+            elif cur and hrs and cur["h"] in (None, hrs):
+                cur["h"] = hrs
+            elif area and NI_LIFT.search(v) and len(v) < 50 and not hrs:
+                cur = {"n": re.sub(r"\s*\(\d+-seater\)", "", v, flags=re.I).strip(), "a": area,
+                       "s": None, "txt": False, "h": None, "notes": []}
+                lifts.append(cur)
+            # En not handlar om drift eller tider (”Opening date TBD”, ”8:30-14:45, southbound 15:45”). Text efter
+            # listan (”Live Cameras”, ”Things to Love about Hirafu”, adressen) är inga noter.
+            elif cur and len(v) < 120 and len(cur["notes"]) < 2 and NI_NOTE.search(v):
+                v = re.sub(r"^\d{1,2}:\d{2}\s*[-–～~]\s*\d{1,2}:\d{2},?\s*", "", v)  # tiden står redan i hours
+                if v:
+                    cur["notes"].append(v)
+        elif sec == "trail" and kind == "t":
+            # Nedfartsrad: ”1. Family Course”, ”open”/”Closed”, svårighetsgrad och ibland en not.
+            # Ett namn utan nummer direkt efter en färdig rad får nästa nummer (listan är numrerad 1–22;
+            # 8 dec 2026 saknade ”Dai 2 no Kabe Course” numret).
+            m = re.fullmatch(r"(\d{1,2})\.\s*(.+)", v)
+            nr = (int(m.group(1)), m.group(2).strip()) if m else None
+            if (not nr and cur and cur["s"] and cur["d"] and len(v) < 50
+                    and re.search(r"\b(course|pass|access)$", v, re.I)):
+                nr = (int(cur["n"].split()[0]) + 1, v)
+                print("Niseko: nedfart utan nummer, får", nr[0], v, file=sys.stderr)
+            if nr:
+                cur = {"n": f"{nr[0]} {nr[1]}", "s": None, "d": None, "notes": []}
+                slopes.append(cur)
+            elif not cur:
+                continue  # tabellens rubriker
+            elif low in ("open", "closed"):
+                cur["s"] = low.capitalize()
+            elif low in NI_DIFF:
+                cur["d"] = NI_DIFF[low]
+            elif cur["notes"] or len(v) > 120:
+                # Högst en not per nedfart. En andra rad betyder att listan är slut (sidans text efter
+                # tabellen), och då är även den första troligen inte en not.
+                cur["notes"] = []
+                sec, cur = None, None
+            else:
+                cur["notes"].append(v)
+    text = "\n".join(v for k, v in toks if k == "t")
+    snow = {}
+    m = re.search(r"(\d{4})\.(\d{1,2})\.(\d{1,2})\s*(\d{1,2}):(\d{2})\s*([AP]M)?", text, re.I)
+    if m:
+        h = int(m.group(4)) + (12 if m.group(6) and m.group(6).upper() == "PM" and int(m.group(4)) < 12 else 0)
+        snow["updated"] = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d} {h:02d}:{m.group(5)}"
+    for key, pat in (("new24", r"24\s*H(?:ours?)?\s*Snowfall\s*(\d+)\s*cm"), ("slope", r"Summit\s*(\d+)\s*cm"),
+                     ("slope2", r"\bBase\s*(\d+)\s*cm")):
+        m = re.search(pat, text, re.I)
+        snow[key] = int(m.group(1)) if m else None
+    m = re.search(r"Snow quality\s*\n?\s*([A-Za-z][A-Za-z ]{2,30})", text)
+    snow["quality"] = m.group(1).strip() if m else None
+    return lifts, slopes, snow
+
+
+def update_niseko(data):
+    ni = data.setdefault("niseko", {})
+    ok = []
+    try:
+        page = get(NI_URL)
+        lifts, slopes, snow = parse_niseko(page)
+        if len(lifts) < 15 or len(slopes) < 15:
+            raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
+        # En rad utan status är troligen inte en lift (t.ex. en rubrik som innehåller ”Lift”): tas inte med
+        bad = [x["n"] for x in lifts + slopes if x["s"] is None]
+        if bad:
+            print("Niseko: status saknas, tas inte med:", ", ".join(bad), file=sys.stderr)
+        lifts = [x for x in lifts if x["s"]]
+        slopes = [x for x in slopes if x["s"]]
+        # Kontroll i loggen (sidan är maskinöversatt och kan ändras)
+        for x in lifts:
+            print(f"  Niseko lift: {x['a']} | {x['n']} | {x['s']} | {x['h']} | {' / '.join(x['notes'])}")
+        for x in slopes:
+            print(f"  Niseko nedfart: {x['n']} | {x['s']} | {x['d']} | {' / '.join(x['notes'])}")
+        ni["lifts"] = [{"n": x["n"], "t": ni_type(x["n"]), "s": x["s"], "a": x["a"]} for x in lifts]
+        ni["slopes"] = [{"n": x["n"], "d": x["d"] or "o"} for x in slopes]
+        ni["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
+        # Källans noter (engelska, sidan översätter kända) och liftarnas öppettid i dag (japansk tid)
+        ni["notes"] = {x["n"]: x["notes"] for x in lifts + slopes if x["notes"]}
+        ni["hours"] = {x["n"]: x["h"] for x in lifts if x["h"]}
+        ni["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
+        ni["liftsTotal"] = len(lifts)
+        ni["slopesOpen"] = sum(1 for x in slopes if x["s"] in ("Open", "Partially open"))
+        ni["slopesTotal"] = len(slopes)
+        ok.append("niseko")
+        if snow.get("slope") is None or not snow.get("updated"):
+            raise ValueError(f"snödjupet saknas, liftar och nedfarter är uppdaterade ({snow})")
+        ni["snow"] = snow  # statussidan anger ingen tid för liftstatusen, bara för snömätningen
+        add_history(ni, snow["updated"][:10], {"slope": snow["slope"], "slope2": snow["slope2"]})
+        ok.append("niseko-snow")
+    except Exception as e:  # noqa: BLE001
+        print("Niseko misslyckades:", e, file=sys.stderr)
+    meteo_into(ni, NI_METEO_URL, ok, "Niseko")
+    ni["failing"] = "niseko" not in ok
+    return ok
+
+
 HE_LPV = "https://www.skistar.com/Lpv/PistMap?lang=en&area=hemsedal"
 
 
@@ -618,9 +815,10 @@ WX_VARS = ("temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_gus
            "wind_direction_10m", "cloud_cover", "snowfall", "rain")
 WX_KEYS = ("t", "f", "w", "g", "d", "c", "s", "r")  # samma korta namn som sidan (HRS)
 WX_URLS = {"hemsedal": METEO_URL, "tanndalen": TD_METEO_URL, "klappen": KL_METEO_URL,
-           "trysil": TR_METEO_URL, "contamines": CO_METEO_URL}
+           "trysil": TR_METEO_URL, "contamines": CO_METEO_URL, "niseko": NI_METEO_URL}
 WX_TERRAIN = {"hemsedal": "terrain.json", "tanndalen": "terrain-tanndalen.json", "klappen": "terrain-klappen.json",
-              "trysil": "terrain-trysil.json", "contamines": "terrain-contamines.json"}
+              "trysil": "terrain-trysil.json", "contamines": "terrain-contamines.json", "niseko": "terrain-niseko.json"}
+WX_TZ = {"niseko": NI_TZ}  # ortens tid för morgonprognosen (07–10); övriga Oslo-tid
 WX_BACKFILL = 30  # dygn bakåt första gången en höjd loggas (Open-Meteo tillåter upp till 92)
 
 
@@ -682,9 +880,9 @@ def update_wxlog():
         log = {}
     log["keys"] = list(WX_KEYS)
     orts = log.setdefault("orts", {})
-    now = dt.datetime.now(TZ)
-    today = now.strftime("%Y-%m-%d")
     for ort, url in WX_URLS.items():
+        now = dt.datetime.now(WX_TZ.get(ort, TZ))
+        today = now.strftime("%Y-%m-%d")
         o = orts.setdefault(ort, {})
         if "hours" in o:  # första versionen (6 dec 2026) hade bara toppen direkt under orten
             o = orts[ort] = {"topp": o}
@@ -769,7 +967,8 @@ def main():
     # 4. Övriga orter, var och en i en egen del. Påverkar inte exit-koden.
     #    oks[ort] = (källor som gick att läsa, källan som avgör om orten räknas som kontrollerad)
     oks = {"tanndalen": (update_tanndalen(data), "tanndalen"), "trysil": (update_trysil(data), "skistar-lists"),
-           "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines")}
+           "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines"),
+           "niseko": (update_niseko(data), "niseko")}
 
     # 5. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
@@ -794,7 +993,8 @@ def main():
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    names = {"tanndalen": "Tänndalen", "trysil": "Trysil", "klappen": "Kläppen", "contamines": "Les Contamines"}
+    names = {"tanndalen": "Tänndalen", "trysil": "Trysil", "klappen": "Kläppen", "contamines": "Les Contamines",
+             "niseko": "Niseko"}
     print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)",
           *(f"| {names[o]}: {', '.join(o_ok) or 'inget'}" for o, (o_ok, _) in oks.items()))
     return 2 if skistar_failed else 0
