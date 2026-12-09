@@ -46,9 +46,12 @@ ORTS = {
                "out": "terrain-niseko.json", "names": "list", "en": True, "margin": 25000, "inside": "hirafu",
                # Statussidans liftnamn → OSM:s (8 dec 2026). Ace Quad Lift #3 och King Sixpack Lift #3 är nya 2026/27
                # och går enligt pistkartan 2026/27 där OSM:s Ace Pair #3 och King Hooded Lift #3 går (9 dec 2026,
-               # kontrollerat mot grannliftarnas stationer i loggen). Inte med: Shinmori Gondola (ny, troligen
-               # där Mori-no Chair gick, inte bekräftat).
-               "lift_alias": {"Ace Quad Lift #3": "Ace Pair #3", "King Sixpack Lift #3": "King Hooded Lift #3",
+               # kontrollerat mot grannliftarnas stationer i loggen). Shinmori Gondola (”Shin Mori-no Gondola”, ny
+               # 2026/27) ersätter Mori-no Chair på samma linje; första etappen går från dalen till en mellanstation
+               # på 670 m (andra etappen till 970 m i dec 2027). OSM:s Mori-no Chair går 341–675 m (9 dec 2026).
+               # OSM har den fortfarande som stollift, därav lift_osm_type.
+               "lift_osm_type": {"Shinmori Gondola": {"chair_lift"}},
+               "lift_alias": {"Shinmori Gondola": "Mori-no Chair", "Ace Quad Lift #3": "Ace Pair #3", "King Sixpack Lift #3": "King Hooded Lift #3",
                               "Ace Family Quad Lift": "Ace Family Quad #1", "Ace Pair Lift #4": "Ace Pair #4",
                               "King Single Lift #4": "King Lift #4", "King Holiday Pair Lift": "King Holiday Pair #1",
                               "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
@@ -538,7 +541,7 @@ def main():
         key = norm(nm)
         cands = want_lift.get(key) or prefix_match(want_lift, key) or []
         aw = el["tags"]["aerialway"]
-        target = next((n for n in cands if n not in lifts and aw in OSM_TYPES.get(lift_type[n], ALL_OSM)), None)
+        target = next((n for n in cands if n not in lifts and aw in OSM_TYPES.get(lift_type[n], ALL_OSM) | CFG.get("lift_osm_type", {}).get(n, set())), None)
         if not target:
             if cands:
                 print(f"  OSM-liften {nm} ({aw}): typen stämmer inte med {', '.join(f'{n} ({lift_type[n]})' for n in cands)}, eller redan matchad")
