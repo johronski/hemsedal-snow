@@ -355,11 +355,11 @@
   "close": "2027-05-02"
  },
  "skistar": {
-  "updated": "2026-12-07 11:28",
-  "terrain": 0,
+  "updated": "2026-12-09 09:25",
+  "terrain": 3,
   "slope": 70,
-  "new24": 0,
-  "new72": 0,
+  "new24": 2,
+  "new72": 2,
   "liftsOpen": 5,
   "liftsTotal": 22,
   "slopesOpen": 11,
@@ -440,7 +440,7 @@
   {
    "date": "2026-12-09",
    "snow": 1.9,
-   "tmax": -4,
+   "tmax": -5,
    "tmin": -9,
    "wind": 8,
    "gust": 13
@@ -581,15 +581,20 @@
    "date": "2026-12-07",
    "slope": 70,
    "terrain": 0
+  },
+  {
+   "date": "2026-12-09",
+   "slope": 70,
+   "terrain": 3
   }
  ],
- "fetched": "2026-12-09T09:01+01:00",
+ "fetched": "2026-12-09T10:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-09T09:01+01:00",
+ "forecastFetched": "2026-12-09T10:01+01:00",
  "hourly": {
   "time": [
    "2026-12-09T00:00",
@@ -971,7 +976,7 @@
    {
     "date": "2026-12-09",
     "snow": 1.1,
-    "tmax": -3,
+    "tmax": -4,
     "tmin": -9,
     "wind": 8,
     "gust": 16
@@ -1255,14 +1260,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-09T09:01+01:00",
+  "forecastFetched": "2026-12-09T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T09:01+01:00"
+  "fetched": "2026-12-09T10:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2313,7 +2318,7 @@
     89
    ]
   },
-  "forecastFetched": "2026-12-09T09:01+01:00",
+  "forecastFetched": "2026-12-09T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2321,7 +2326,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T09:01+01:00"
+  "fetched": "2026-12-09T10:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2696,8 +2701,8 @@
    {
     "date": "2026-12-11",
     "snow": 0.3,
-    "tmax": -5,
-    "tmin": -11,
+    "tmax": -4,
+    "tmin": -10,
     "wind": 5,
     "gust": 11
    },
@@ -2964,13 +2969,13 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-09T09:01+01:00",
+  "forecastFetched": "2026-12-09T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T09:01+01:00"
+  "fetched": "2026-12-09T10:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3416,7 +3421,34 @@
    "TSD de Nant Rouge": "OUVERTURE 12 DECEMBRE",
    "TS de Jonction": "OUVERTURE 12 DECEMBRE",
    "TC de la Ruelle": "OUVERTURE 12 DECEMBRE",
-   "TSD du Col": "OUVERTURE 12 DECEMBRE"
+   "TSD du Col": "OUVERTURE 12 DECEMBRE",
+   "TK de la Ruelle": "OUVERTURE 12 DECEMBRE",
+   "Écureuils": "Prévision d'ouverture",
+   "Jonction": "Prévision d'ouverture",
+   "La Montjoie": "Prévision d'ouverture",
+   "La Variante": "Prévision d'ouverture",
+   "Village": "Prévision d'ouverture",
+   "Signal": "Prévision d'ouverture",
+   "Boulevard": "Prévision d'ouverture",
+   "Col": "Prévision d'ouverture",
+   "Frédzé": "Prévision d'ouverture",
+   "Gentianes": "Prévision d'ouverture",
+   "La Bretelle": "Prévision d'ouverture",
+   "La Bûche": "Prévision d'ouverture",
+   "Les Chamois": "Prévision d'ouverture",
+   "Olympique": "Prévision d'ouverture",
+   "Tobogan": "Prévision d'ouverture",
+   "Col Signal": "Prévision d'ouverture",
+   "Les Coins Bas": "Prévision d'ouverture",
+   "Les Coins Haut": "Prévision d'ouverture",
+   "Bartavelle": "Prévision d'ouverture",
+   "Les Besoens": "Prévision d'ouverture",
+   "Nant Rouge": "Prévision d'ouverture",
+   "La Ruelle": "Prévision d'ouverture",
+   "Route Col Ruelle": "Prévision d'ouverture",
+   "La Croix": "Prévision d'ouverture",
+   "Les Choucas": "Prévision d'ouverture",
+   "Les Plans": "Prévision d'ouverture"
   },
   "liftsOpen": 0,
   "liftsTotal": 25,
@@ -3425,7 +3457,7 @@
   "forecast": [
    {
     "date": "2026-12-09",
-    "snow": 2.7,
+    "snow": 2.5,
     "tmax": -2,
     "tmin": -6,
     "wind": 1,
@@ -3433,7 +3465,7 @@
    },
    {
     "date": "2026-12-10",
-    "snow": 14.1,
+    "snow": 13.8,
     "tmax": -1,
     "tmin": -3,
     "wind": 4,
@@ -3710,14 +3742,14 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-09T09:01+01:00",
+  "forecastFetched": "2026-12-09T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T09:01+01:00",
+  "fetched": "2026-12-09T10:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3742,7 +3774,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-09 08:49"
+   "updated": "2026-12-09 09:59"
   },
   "history": [
    {
@@ -4469,13 +4501,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-09T09:01+01:00",
+  "forecastFetched": "2026-12-09T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T09:01+01:00"
+  "fetched": "2026-12-09T10:01+01:00"
  }
 }
