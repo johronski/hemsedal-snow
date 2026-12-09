@@ -44,10 +44,12 @@ ORTS = {
     # Yotei (1898 m) ligger ca 15–20 km österut, så horisonten räknas till 25 km (margin). En höjdruta.
     "niseko": {"center": (42.862, 140.685), "search": 6000, "tiles": ["N42_00_E140_00"],
                "out": "terrain-niseko.json", "names": "list", "en": True, "margin": 25000, "inside": "hirafu",
-               # Statussidans liftnamn → OSM:s (8 dec 2026). Inte med: Ace Quad Lift #3 (ny 2026/27, OSM har gamla
-               # Ace Pair #3), King Sixpack Lift #3 (OSM: King Hooded Lift #3, oklart om samma linje), Shinmori Gondola
-               # (ny, ersätter Mori-no Chair).
-               "lift_alias": {"Ace Family Quad Lift": "Ace Family Quad #1", "Ace Pair Lift #4": "Ace Pair #4",
+               # Statussidans liftnamn → OSM:s (8 dec 2026). Ace Quad Lift #3 och King Sixpack Lift #3 är nya 2026/27
+               # och går enligt pistkartan 2026/27 där OSM:s Ace Pair #3 och King Hooded Lift #3 går (9 dec 2026,
+               # kontrollerat mot grannliftarnas stationer i loggen). Inte med: Shinmori Gondola (ny, troligen
+               # där Mori-no Chair gick, inte bekräftat).
+               "lift_alias": {"Ace Quad Lift #3": "Ace Pair #3", "King Sixpack Lift #3": "King Hooded Lift #3",
+                              "Ace Family Quad Lift": "Ace Family Quad #1", "Ace Pair Lift #4": "Ace Pair #4",
                               "King Single Lift #4": "King Lift #4", "King Holiday Pair Lift": "King Holiday Pair #1",
                               "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
                               "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "Jumbo Quad Lift #1",

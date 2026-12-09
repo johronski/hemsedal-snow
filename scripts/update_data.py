@@ -618,6 +618,10 @@ NI_STATUS = [("slowed", "Open", "Operation slowed"), ("temporarily", "On hold", 
 NI_ICONS = {"circle": "Open", "close": "Closed"}
 # Svårighetsgrad: japansk standard (grön, röd, svart)
 NI_DIFF = {"beginner": "g", "intermediate": "r", "advanced": "k", "expert": "k"}
+# Svårighetsgrad enligt Niseko Uniteds pistkarta 2026/27 där statussidan säger annat (namn utan nummer).
+# Konayuki: statussidan Beginner, men kartan visar svart och opistad (prickad) och OSM har advanced
+# (användarens beslut 9 dec 2026). Loggas när statussidan ändrar sig, så att listan kan rensas.
+NI_DIFF_FIX = {"Konayuki Course": "k"}
 NI_LIFT = re.compile(r"(gondola|lift|chair|express|monkey)", re.I)
 NI_NOTE = re.compile(r"(schedul|tbd|southbound|night|wind|weather|operat|open|clos|suspend|only|until|start|begin|\d{1,2}:\d{2})", re.I)
 
@@ -773,6 +777,13 @@ def update_niseko(data):
         for x in slopes:
             print(f"  Niseko nedfart: {x['n']} | {x['s']} | {x['d']} | {' / '.join(x['notes'])}")
         ni["lifts"] = [{"n": x["n"], "t": ni_type(x["n"]), "s": x["s"], "a": x["a"]} for x in lifts]
+        for x in slopes:
+            fix = NI_DIFF_FIX.get(x["n"].split(" ", 1)[-1])
+            if fix:
+                if x["d"] == fix:
+                    print(f"Niseko: {x['n']} har nu samma svårighetsgrad som kartan ({fix}), NI_DIFF_FIX behövs inte",
+                          file=sys.stderr)
+                x["d"] = fix
         ni["slopes"] = [{"n": x["n"], "d": x["d"] or "o"} for x in slopes]
         ni["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
         # Källans noter (engelska, sidan översätter kända) och liftarnas öppettid i dag (japansk tid)
