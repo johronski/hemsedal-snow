@@ -448,7 +448,7 @@
   {
    "date": "2026-12-10",
    "snow": 0.8,
-   "tmax": -6,
+   "tmax": -7,
    "tmin": -10,
    "wind": 10,
    "gust": 16
@@ -588,13 +588,13 @@
    "terrain": 3
   }
  ],
- "fetched": "2026-12-09T20:01+01:00",
+ "fetched": "2026-12-09T20:41+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-09T20:01+01:00",
+ "forecastFetched": "2026-12-09T20:40+01:00",
  "hourly": {
   "time": [
    "2026-12-09T00:00",
@@ -1265,216 +1265,256 @@
     97
    ]
   },
-  "forecastFetched": "2026-12-09T20:01+01:00",
+  "forecastFetched": "2026-12-09T20:41+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T20:01+01:00"
+  "fetched": "2026-12-09T20:41+01:00"
  },
  "trysil": {
   "lifts": [
    {
     "n": "T7 Trysilgondolen",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T1 Liekspressen",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T2 Fjellekspressen",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Open",
+    "a": "Turistsenteret"
    },
    {
     "n": "T11 Oddtrekket",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T3 Hygglo",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T3 Hygglo 2",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T4 Fryvil",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T5 Tussi",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T6 Eventyr",
     "t": "Knapplift",
-    "s": "Open"
+    "s": "Open",
+    "a": "Turistsenteret"
    },
    {
     "n": "T6 Eventyr 2",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "T10 Hesten",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "TR1 Rullebånd Eventyr",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "TR2 Rullebånd Skiskole",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "TR3 Tunnelbåndet Eventyr",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Turistsenteret"
    },
    {
     "n": "F2 Toppekspressen",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F1 Brynbekken",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F7 Stormyra 2",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F7 Stormyra",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F12 Familietrekket",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F3 Kanken",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F5 Skarven",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F6 Hytteheis",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F9 Stjerna",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F10 Smotten",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F11 Isiz",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "F13 Myrsnipa",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "FR4 Rullebånd Skistar Lodge",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "FR5 Rullebånd Hytteheis 2",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "FR6 Rullebånd Skiskole",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "FR7 Rullebånd Barneområdet",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Fageråsen"
    },
    {
     "n": "S1 Skihytta Ekspress",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "S4 Tolver´n",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "S6 Oletrekket",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "S3 Valleheisen",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "S7 Håvitrekket",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "SR3 Rullebånd Skihytta Ekspress",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "SR4 Håvi 1",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "SR5 Håvi 2",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Skihytta"
    },
    {
     "n": "H1 Høgekspressen",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Høgegga"
    },
    {
     "n": "H2 Høgegga",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Closed",
+    "a": "Høgegga"
    }
   ],
   "slopes": [
@@ -2323,7 +2363,7 @@
     96
    ]
   },
-  "forecastFetched": "2026-12-09T20:01+01:00",
+  "forecastFetched": "2026-12-09T20:41+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2331,7 +2371,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T20:01+01:00"
+  "fetched": "2026-12-09T20:41+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2690,7 +2730,7 @@
    {
     "date": "2026-12-09",
     "snow": 1.6,
-    "tmax": -2,
+    "tmax": -3,
     "tmin": -11,
     "wind": 4,
     "gust": 10
@@ -2974,13 +3014,13 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-09T20:01+01:00",
+  "forecastFetched": "2026-12-09T20:41+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T20:01+01:00"
+  "fetched": "2026-12-09T20:41+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3462,7 +3502,7 @@
   "forecast": [
    {
     "date": "2026-12-09",
-    "snow": 0.6,
+    "snow": 0.4,
     "tmax": -2,
     "tmin": -6,
     "wind": 2,
@@ -3470,7 +3510,7 @@
    },
    {
     "date": "2026-12-10",
-    "snow": 10.9,
+    "snow": 10.5,
     "tmax": -1,
     "tmin": -3,
     "wind": 4,
@@ -3478,25 +3518,25 @@
    },
    {
     "date": "2026-12-11",
-    "snow": 9.5,
-    "tmax": -3,
-    "tmin": -5,
+    "snow": 10.4,
+    "tmax": -2,
+    "tmin": -6,
     "wind": 4,
-    "gust": 12
+    "gust": 11
    },
    {
     "date": "2026-12-12",
     "snow": 0,
     "tmax": -4,
-    "tmin": -8,
+    "tmin": -9,
     "wind": 2,
     "gust": 9
    },
    {
     "date": "2026-12-13",
-    "snow": 1.7,
+    "snow": 2.7,
     "tmax": -2,
-    "tmin": -6,
+    "tmin": -5,
     "wind": 2,
     "gust": 8
    }
@@ -3644,39 +3684,96 @@
     99,
     100,
     100,
+    97,
+    100,
+    100,
+    97,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    95,
+    94,
+    100,
+    98,
+    97,
+    100,
+    100,
     99,
     100,
     100,
     100,
+    99,
     100,
+    93,
     100,
+    90,
+    98,
+    84,
+    82,
+    75,
+    72,
+    50,
+    53,
+    50,
+    50,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    22,
+    43,
+    65,
+    69,
+    73,
+    77,
+    81,
+    84,
+    88,
+    92,
+    96,
     100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
+    84,
+    69,
+    53,
+    69,
+    84,
     100,
     100,
     100,
@@ -3685,76 +3782,19 @@
     100,
     100,
     97,
-    100,
+    94,
     91,
-    76,
-    46,
-    69,
-    49,
-    69,
-    39,
-    78,
-    94,
-    83,
-    81,
-    70,
-    68,
-    28,
-    7,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    9,
-    18,
-    27,
-    51,
-    74,
-    98,
-    93,
-    89,
-    84,
-    89,
-    95,
-    100,
-    100,
-    100,
-    100,
-    98,
-    96,
-    94,
-    94,
-    95,
-    95,
-    92,
-    90,
-    87,
-    77
+    84
    ]
   },
-  "forecastFetched": "2026-12-09T20:01+01:00",
+  "forecastFetched": "2026-12-09T20:41+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T20:01+01:00",
+  "fetched": "2026-12-09T20:41+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3779,7 +3819,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-09 19:49"
+   "updated": "2026-12-09 20:29"
   },
   "history": [
    {
@@ -4506,13 +4546,13 @@
     55
    ]
   },
-  "forecastFetched": "2026-12-09T20:01+01:00",
+  "forecastFetched": "2026-12-09T20:41+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-09T20:01+01:00"
+  "fetched": "2026-12-09T20:41+01:00"
  }
 }
