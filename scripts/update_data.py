@@ -416,8 +416,11 @@ KL_TYPES = {"Gondol Sälen": "Gondol", "Gladan": "Stollift", "Beckasin Norr": "A
 
 def parse_klappen(page):
     slopes, lifts, seen = [], [], set()
-    for m in re.finditer(r'<img[^>]*src="/images/icons/([a-z-]+)\.svg"[^>]*/>\s*<div class="piste-marking-container">\s*'
-                         r'<div class="piste-marking ([a-z]+)\s*">\s*<span class="marking-text">([^<]*)</span>\s*</div>\s*</div>\s*'
+    # 7 dec 2026 bytte sidan div mot span i pistmarkeringen och lade namnet i <div class="facility-text">;
+    # båda formerna godtas. Typen kan ha versaler (skiTransportRoute = skidväg, tas inte med).
+    for m in re.finditer(r'<img[^>]*src="/images/icons/([a-z-]+)\.svg"[^>]*>\s*<(?:div|span) class="piste-marking-container">\s*'
+                         r'<(?:div|span) class="piste-marking ([A-Za-z]+)\s*">\s*<span class="marking-text">([^<]*)</span>\s*'
+                         r'</(?:div|span)>\s*</(?:div|span)>\s*(?:<div class="facility-text">\s*)?'
                          r'<p[^>]*>([^<]+)</p>', page):
         icon, kind, mark, name = m.group(1), m.group(2), html.unescape(m.group(3)).strip(), " ".join(html.unescape(m.group(4)).split())
         status = KL_ICONS.get(icon)
