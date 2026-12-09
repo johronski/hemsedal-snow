@@ -151,6 +151,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .list li>.st{flex:none;font-size:13px;color:var(--mut);white-space:nowrap}
 .list li>.st.on{color:var(--ok);font-weight:650}
 .list li.empty{display:block;color:var(--mut)}
+.list li.grp{grid-column:1/-1;display:block;background:none;border:0;padding:8px 2px 0;font-weight:650;font-size:15px}
+.list li.grp:first-child{padding-top:0}
+.list li.grp span{font-weight:400;font-size:13px;color:var(--mut)}
 .linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--btn);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;width:100%}
 .sun{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:1px}
@@ -506,7 +509,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-09 20:05';
+const VERSION='2026-12-09 20:50';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -552,7 +555,7 @@ const ORTS={
       ['https://www.klappen.se/klappen-idag/','Kläppen idag','officiell status per lift och nedfart, snödjup'],
       ['https://www.klappen.se/om-klappen/oppettider/liftarnas/','Kläppen: liftarnas öppettider']],
       'nedfarternas lägen och lifttyper')},
-  trysil:{name:'Trysil',src:'SkiStar',srcs:'SkiStars',snow:'SkiStar',url:'https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/',
+  trysil:{name:'Trysil',areas:['Turistsenteret','Fageråsen','Skihytta','Høgegga'],src:'SkiStar',srcs:'SkiStars',snow:'SkiStar',url:'https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/',
     hoursUrl:'https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/opening-hours-lifts/',hours:HOURS_TR,
     season:{open:'2026-11-27',close:'2027-04-18'},elev:'1100',
     meteo:meteoUrl('61.31','12.20','1100'),full:false,st:true,n72:true,
@@ -576,7 +579,7 @@ const ORTS={
       'nedfarternas lägen')},
   // Niseko (8 dec 2026): Grand Hirafus statussida ger alla fyra områdenas liftar men bara Hirafus nedfarter.
   // tz: ortens tidszon (övriga orter Oslo-tid). tzTxt skrivs ut efter klockslag i ortens tid.
-  niseko:{name:'Niseko',src:'Grand Hirafu',srcs:'Grand Hirafus',snow:'Grand Hirafu',url:'https://en.grand-hirafu.jp/snow/status/',
+  niseko:{name:'Niseko',areas:['Grand Hirafu','Hanazono','Niseko Village','Annupuri'],src:'Grand Hirafu',srcs:'Grand Hirafus',snow:'Grand Hirafu',url:'https://en.grand-hirafu.jp/snow/status/',
     hoursUrl:'https://www.niseko.ne.jp/en/lift',hours:HOURS_N,season:{open:'2026-11-28',close:'2027-05-05'},elev:'1150',
     tz:'Asia/Tokyo',tzTxt:'japansk tid',
     meteo:meteoUrl('42.872','140.672','1150','Asia/Tokyo'),full:false,st:true,
@@ -1167,12 +1170,24 @@ const renderLists=()=>{
     .filter(([k,,n])=>k==='all'||n>0||k===levelFilter)
     .map(([k,v,n])=>`<button class="chip" data-f="${k}" aria-pressed="${k===levelFilter}">${k==='all'?'':`<i class="dot" style="background:${COLOR[k]}" aria-hidden="true"></i>`}${v} (${n})</button>`).join('');
 
+  // Områden (9 dec 2026, användarens önskemål): orter med O.areas (Trysil, Niseko) visar listan under en rubrik per
+  // område, i O.areas ordning, med öppna först inom området som förut. Rubriken räknar öppna i hela området.
+  // Inte för nedfarterna med ”Soligast först” (då gäller rangordningen över hela orten), och bara när raderna har område.
+  const groups=(vis,key,item)=>{
+    if(!O.areas||(sunSort&&key==='sl')||!vis.some(x=>x.a))return vis.map(item);
+    const all=key==='sl'?D.slopes:D.lifts,area=x=>x.a||'Övrigt',ord=x=>{const i=O.areas.indexOf(x.a);return i<0?O.areas.length:i};
+    const out=[];let last=null;
+    for(const x of [...vis].sort((p,q)=>ord(p)-ord(q))){ // sort är stabil: ordningen inom området behålls
+      if(area(x)!==last){last=area(x);const t=all.filter(y=>area(y)===last);
+        out.push(`<li class="grp">${esc(last)} <span>· ${t.filter(y=>isOpen(y.n)).length} av ${t.length} öppna</span></li>`)}
+      out.push(item(x))}
+    return out};
   // Ritar en lista. På mobil fälls stängda ihop bakom en knapp när de är fler än fyra.
   // nost: listan saknar status (Tänndalens nedfarter). Då visas de tio första på mobil och resten fälls ihop.
   const fill=(arr,key,ul,btn,label,item,nost)=>{
     const open=nost?arr.slice(0,10):arr.filter(s=>isOpen(s.n)),rest=nost?arr.slice(10):arr.filter(s=>!isOpen(s.n));
     const cut=!query&&!showAll[key]&&small()&&rest.length>4,vis=cut?open:arr;
-    $(ul).innerHTML=vis.map(item).join('')||`<li class="empty">${cut?`Inga öppna ${label} just nu.`:onlyOpen&&!query&&!nost?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`;
+    $(ul).innerHTML=groups(vis,key,item).join('')||`<li class="empty">${cut?`Inga öppna ${label} just nu.`:onlyOpen&&!query&&!nost?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`;
     $(btn).hidden=!cut;
     if(cut)$(btn).textContent=nost?`Visa alla ${arr.length} ${label}`:`Visa ${rest.length} stängda ${label}`};
   const cls=n=>isOpen(n)&&!CLOSED?'open':'';
@@ -1256,7 +1271,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 // ('Open'/'Closed') läggs i skistar.status. Antalet öppna liftar räknas i listan (sidans egen räknare
 // utelämnar stormliftarna S1–S3).
 // Det som är lika för alla orter utom Hemsedal. t är ortens del av data.json.
-const viewBase=t=>({season:O.season,lifts:(t.lifts||[]).map(l=>({n:l.n,t:l.t})),forecast:t.forecast||[],hourly:t.hourly,
+const viewBase=t=>({season:O.season,lifts:(t.lifts||[]).map(l=>({n:l.n,t:l.t,...(O.areas&&l.a?{a:l.a}:{})})),forecast:t.forecast||[],hourly:t.hourly,
   forecastSource:'Open-Meteo',forecastFetched:t.forecastFetched,fetched:t.fetched,failing:!!t.failing});
 // Liftarnas status (l.s) läggs till i status
 const liftStatus=(lifts,status)=>{lifts.forEach(l=>{if(l.s)status[l.n]=l.s});return status};
@@ -1301,15 +1316,15 @@ const viewS=r=>{
   }else snow={slope:sn.slope,terrain:sn.terrain,new24:sn.new24};
   let notes=t.notes,vlifts=null;
   if(ORT==='niseko'){
-    // Liftens område efter typen (”Gondol · Hanazono”), och dagens öppettid först i noten (”Går 08:30–16:30”)
-    vlifts=lifts.map(l=>({n:l.n,t:[l.t,l.a].filter(Boolean).join(' · ')}));
+    // Liftarna grupperas per område (O.areas), och dagens öppettid står först i noten (”Går 08:30–16:30”)
+    vlifts=lifts.map(l=>({n:l.n,t:l.t,a:l.a}));
     notes={};const hr=t.hours||{},src=t.notes||{};
     for(const x of [...lifts,...slopes]){
       const p=[];if(hr[x.n]&&status[x.n]!=='Closed')p.push(`Går ${hr[x.n]}`);
       if(src[x.n])p.push(...[].concat(src[x.n]).map(niNote)); // en lista (äldre data: en text)
       if(p.length)notes[x.n]=p.join('. ')}
   }
-  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,
+  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&x.a?{a:x.a}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,
     skistar:{...snow,updated:ORT==='contamines'||ORT==='niseko'?sn.updated:t.updated,status,liftsOpen:lifts.filter(l=>op(l.n)).length,liftsTotal:lifts.length,
       slopesOpen:slopes.filter(x=>op(x.n)).length,slopesTotal:slopes.length}}};
 

@@ -338,7 +338,7 @@ def parse_lpv(page, area):
             elif status == "Closed" and text.lower() != "closed":
                 note = text  # t.ex. ”Closed due to competition/training”
             if "lift-icon" in icon.group(1):
-                lifts.append({"n": f"{code} {name}", "t": LPV_TYPES.get(head, head), "s": status, "note": note})
+                lifts.append({"n": f"{code} {name}", "t": LPV_TYPES.get(head, head), "a": area, "s": status, "note": note})
             else:
                 col = re.search(r'slope-icon--([a-z]+)(-park)?\b', icon.group(1))
                 d = "o" if (col and col.group(2)) else DIFF.get(col.group(1) if col else "", "o")
@@ -376,7 +376,7 @@ def update_trysil(data):
             slopes += [x for x in sl if x["n"] not in seen]
         if len(lifts) < 20 or len(slopes) < 40:
             raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
-        tr["lifts"] = [{"n": x["n"], "t": x["t"], "s": x["s"]} for x in lifts]
+        tr["lifts"] = [{"n": x["n"], "t": x["t"], "s": x["s"], "a": x["a"]} for x in lifts]  # a: område (9 dec 2026)
         tr["slopes"] = [{"n": x["n"], "d": x["d"], "a": x["a"]} for x in slopes]
         tr["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
         tr["notes"] = {x["n"]: x["note"] for x in lifts + slopes if x["note"]}
