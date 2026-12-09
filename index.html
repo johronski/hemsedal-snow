@@ -157,6 +157,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .grpbtn:focus-visible{outline:2px solid var(--btn);outline-offset:2px;border-radius:6px}
 .grpbtn .chev{width:1em;text-align:center;color:var(--mut)}
 .grpbtn .grpn{font-weight:400;font-size:13px;color:var(--mut)}
+.grpbtn .gsun{color:light-dark(#7A5A12,#E5C46A);white-space:nowrap}
 .linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--btn);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;width:100%}
 .sun{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:1px}
@@ -512,7 +513,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-09 20:55';
+const VERSION='2026-12-09 21:30';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1139,8 +1140,16 @@ const updateSun=(S,now,td)=>{
   const best=open.filter(x=>sunTime(x[1])).slice(0,3);
   const head=S.cur&&S.cur.k!=='ev'&&S.cur.k!=='ext'?`Sol i backarna resten av dagen (till kl. ${hm(S.end)}${tzs()})`:`Sol i backarna ${label} (kl. ${hm(win[0])}–${hm(win[1])}${tzs()})`;
   const cloud=SUN.meanCloud==null?'':` Molnighet i snitt ${Math.round(SUN.meanCloud*100)}${NB}%.`;
+  // Orter med flera områden på nedfarterna (Trysil): rutan nämner bara det soligaste området (användarens önskemål
+  // 9 dec 2026), bland områden med öppna nedfarter (eller alla, med knappen). Rangordnas på snittet av solen för
+  // områdets nedfarter. Finns bara ett område att välja mellan visas de soligaste nedfarterna som förut.
+  const cand=O.areas&&D.slopes.some(x=>x.a)?O.areas.map(a=>[a,D.slopes.filter(x=>x.a===a&&SUN.slopes[x.n]&&(useAll||isOpen(x.n))).map(x=>SUN.slopes[x.n])])
+    .filter(x=>x[1].length):[];
+  const ar=cand.length>1?cand.map(([a,zs])=>[a,zs,zs.reduce((p,z)=>p+z.v,0)/zs.length]).sort((p,q)=>q[2]-p[2])[0]:null;
+  const arSun=ar?ar[1].filter(z=>sunTime(z)):[];
   let txt;
-  if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(slopeName(n))} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
+  if(arSun.length)txt=`soligast ${useAll?'':'bland de öppna '}är ${esc(ar[0])}, med sol i ${arSun.length} av ${ar[1].length} ${useAll?'':'öppna '}nedfarter (mest ${sunTime({v:Math.max(...arSun.map(z=>z.v))})}).`;
+  else if(best.length)txt=`mest sol ${useAll?'':'av de öppna '}i ${best.map(([n,z])=>`${esc(slopeName(n))} (${sunSpan(z)||sunTime(z)})`).join(', ')}.`;
   else{
     // Förklara varför det blir solfritt: solen är nere, skyms av fjällen eller döljs av moln
     // Samma ordning som raderna (noSunWhy): sol en kort stund går före moln
@@ -1149,7 +1158,7 @@ const updateSun=(S,now,td)=>{
     txt='Ingen '+(useAll?'':'öppen ')+'nedfart väntas få sol: '+txt;
   }
   const scope=!O.full&&!O.st?` Tänndalen redovisar inte vilka nedfarter som är öppna, så alla ${all.length} med terrängdata räknas.`
-    :!useAll&&CLOSED&&best.length?' Räknat på nedfarter som var öppna i senaste rapporten.':'';
+    :!useAll&&CLOSED&&(arSun.length||best.length)?' Räknat på nedfarter som var öppna i senaste rapporten.':'';
   const btn=anyOpen?` <button class="linkbtn sunall" id="sunall" aria-pressed="${sunAll}">${sunAll?'Visa bara öppna':'Visa för alla nedfarter'}</button>`:'';
   const shut=closed?` Backen är stängd ${label}, nästa åkdag är ${closed}.`:'';
   ss.innerHTML=`<span aria-hidden="true">☀ </span><b>${head}:</b> ${txt}${cloud}${shut}${scope}${btn}`};
@@ -1179,22 +1188,37 @@ const renderLists=()=>{
   // område, i O.areas ordning, med öppna först inom området som förut. Rubriken räknar öppna i hela området.
   // Inte för nedfarterna med ”Soligast först” (då gäller rangordningen över hela orten), och bara när raderna har område.
   const groups=(vis,key,item)=>{
-    if(!O.areas||(sunSort&&key==='sl')||!vis.some(x=>x.a))return vis.map(item);
-    const all=key==='sl'?D.slopes:D.lifts,area=x=>x.a||'Övrigt',ord=x=>{const i=O.areas.indexOf(x.a);return i<0?O.areas.length:i};
-    const out=[];let last=null;
-    for(const x of [...vis].sort((p,q)=>ord(p)-ord(q))){ // sort är stabil: ordningen inom området behålls
-      const id=`${ORT}|${key}|${area(x)}`,shut=grpShut.has(id)&&!query; // vid sökning visas alla träffar
-      if(area(x)!==last){last=area(x);const t=all.filter(y=>area(y)===last);
-        // Rubriken är en knapp som fäller in och ut området (användarens önskemål 9 dec 2026); valet sparas
-        out.push(`<li class="grp"><button type="button" class="grpbtn" data-grp="${esc(id)}" aria-expanded="${!shut}"><span class="chev" aria-hidden="true">${shut?'▸':'▾'}</span>${esc(last)} <span class="grpn">· ${t.filter(y=>isOpen(y.n)).length} av ${t.length} öppna</span></button></li>`)}
-      if(!shut)out.push(item(x))}
+    const all=key==='sl'?D.slopes:D.lifts;
+    if(!O.areas||(sunSort&&key==='sl')||!all.some(x=>x.a))return vis.map(item);
+    const area=x=>x.a||'Övrigt',ord=a=>{const i=O.areas.indexOf(a);return i<0?O.areas.length:i};
+    // Alla områden visas, även utan öppna eller synliga rader (användarens önskemål 9 dec 2026), utom vid sökning
+    const names=[...new Set((query?vis:all).map(area))].sort((p,q)=>ord(p)-ord(q));
+    const out=[];
+    for(const a of names){
+      const id=`${ORT}|${key}|${a}`,shut=grpShut.has(id)&&!query; // vid sökning visas alla träffar
+      const t=all.filter(y=>area(y)===a),sun=areaSun(t,key);
+      // Rubriken är en knapp som fäller in och ut området (användarens önskemål 9 dec 2026); valet sparas
+      out.push(`<li class="grp"><button type="button" class="grpbtn" data-grp="${esc(id)}" aria-expanded="${!shut}"><span class="chev" aria-hidden="true">${shut?'▸':'▾'}</span><span>${esc(a)} <span class="grpn">· ${t.filter(y=>isOpen(y.n)).length} av ${t.length} öppna${sun}</span></span></button></li>`);
+      if(!shut)out.push(...vis.filter(x=>area(x)===a).map(item))}
     return out};
+  // Sol för hela området (användarens önskemål 9 dec 2026): hur många av områdets nedfarter (eller liftar) med kartdata
+  // som får sol, oavsett status, och den längsta tiden: ”☀ sol i 4 av 26, mest ca 1 h”. Ett snitt dolde att
+  // några nedfarter får sol (Fageråsen 10 dec: 4 av 26, snittet under 5 min blev ”ingen sol”).
+  // Liftarnas sol är tiden med sol utan moln (win), omräknad till andel av fönstret som för nedfarterna.
+  // Total tid i perioderna. Kvartarnas perioder överlappar (±12,5 min runt varje kvart), så de slås ihop först.
+  const spanLen=w=>{let n=0,e=-Infinity;for(const[p,q]of [...w].sort((x,y)=>x[0]-y[0])){if(q>e){n+=q-Math.max(p,e);e=q}}return n};
+  const areaSun=(t,key)=>{
+    const vs=t.map(y=>{const z=(key==='sl'?SUN.slopes:SUN.lifts)?.[y.n];if(!z)return null;
+      return key==='sl'?z.v:SUN.ms?100*spanLen(z.win)/SUN.ms:0}).filter(v=>v!=null);
+    if(!vs.length)return '';
+    const sun=vs.filter(v=>sunTime({v}));
+    return sun.length?` · <span class="gsun">☀ sol i ${sun.length} av ${vs.length}, mest ${sunTime({v:Math.max(...sun)})}</span>`:' · ingen sol'};
   // Ritar en lista. På mobil fälls stängda ihop bakom en knapp när de är fler än fyra.
   // nost: listan saknar status (Tänndalens nedfarter). Då visas de tio första på mobil och resten fälls ihop.
   const fill=(arr,key,ul,btn,label,item,nost)=>{
     const open=nost?arr.slice(0,10):arr.filter(s=>isOpen(s.n)),rest=nost?arr.slice(10):arr.filter(s=>!isOpen(s.n));
     const cut=!query&&!showAll[key]&&small()&&rest.length>4,vis=cut?open:arr;
-    $(ul).innerHTML=groups(vis,key,item).join('')||`<li class="empty">${cut?`Inga öppna ${label} just nu.`:onlyOpen&&!query&&!nost?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`;
+    $(ul).innerHTML=(vis.length?'':`<li class="empty">${cut?`Inga öppna ${label} just nu.`:onlyOpen&&!query&&!nost?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`)+groups(vis,key,item).join('');
     $(btn).hidden=!cut;
     if(cut)$(btn).textContent=nost?`Visa alla ${arr.length} ${label}`:`Visa ${rest.length} stängda ${label}`};
   const cls=n=>isOpen(n)&&!CLOSED?'open':'';
