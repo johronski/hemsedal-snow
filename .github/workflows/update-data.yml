@@ -36,6 +36,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Uppdatera snödata"
+          # En körning som väntat i kön har checkat ut en äldre main: lägg vår commit ovanpå den senaste.
+          # Vid krock i samma rader vinner vår egen, nyare data ("theirs" = den egna committen i en rebase).
+          git pull --rebase -X theirs
           git push
       - name: Markera körningen som misslyckad om SkiStar inte gick att läsa
         if: env.SKISTAR_FAIL == '1'
