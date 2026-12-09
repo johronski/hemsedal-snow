@@ -16,6 +16,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
@@ -53,8 +55,18 @@ ORTER = ("tanndalen", "trysil", "klappen", "contamines", "niseko")
 def get(url, timeout=30):
     req = urllib.request.Request(url, headers={"User-Agent": "hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)",
                                                "Accept-Language": "en"})
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "replace")
+    # Open-Meteo: TLS-handskakningen tar ibland stopp från GitHubs maskiner (sedan minst 8 dec 2026, någon av
+    # 20–25 anrop per körning; annars 0,2 s). Tre försök à 10 s i stället för ett à 30 s, samma längsta tid.
+    tries = 3 if "api.open-meteo.com" in url else 1
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=10 if tries > 1 else timeout) as r:
+                return r.read().decode("utf-8", "replace")
+        except (urllib.error.URLError, TimeoutError) as e:
+            if i == tries - 1 or isinstance(e, urllib.error.HTTPError):
+                raise
+            print(f"Omförsök {i + 2}/{tries} ({url.split('?')[0]}):", getattr(e, "reason", e), file=sys.stderr)
+            time.sleep(2)
 
 
 class Text(HTMLParser):
