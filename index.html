@@ -13,7 +13,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Snö- och solläget">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Snö- och solläget: Hemsedal</title>
+<!-- Neutral titel och förhandsvisning (10 dec 2026): WhatsApp m.fl. läser bara den fasta HTML:en och kör inte skriptet,
+     så en delad ?ort=niseko visade ”Hemsedal”. Skriptet sätter ”Snö- och solläget: <Ort>” i fliken. -->
+<title>Snö- och solläget</title>
+<meta name="description" content="Öppna liftar och nedfarter, snödjup, sol i backarna och väder på toppen i Hemsedal, Tänndalen, Kläppen, Trysil, Les Contamines och Niseko.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Snö- och solläget">
+<meta property="og:title" content="Snö- och solläget">
+<meta property="og:description" content="Öppna liftar och nedfarter, snödjup, sol i backarna och väder på toppen i Hemsedal, Tänndalen, Kläppen, Trysil, Les Contamines och Niseko.">
+<meta property="og:image" content="https://johronski.github.io/hemsedal-snow/icons/icon-512.png">
+<meta property="og:locale" content="sv_SE">
 <style>
 /* Ljus skandinavisk palett: snövitt, fjällhimmel, skiffer, fjordblått och grangrönt.
    Varje färg anges som light-dark(ljust läge, mörkt läge) och är kontrollerad mot WCAG AA.
@@ -96,6 +105,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .facts .hl b{color:var(--ok)}
 .closed .facts .hl b{color:var(--ink)}
 .intro{margin:8px 0 0;font-size:15px}
+/* Raden under rubriken: var snön är mätt (10 dec 2026) */
+.snowsub{margin:-.2em 0 .6em;font-size:16px;line-height:1.35}
+.snowsub .nw{white-space:nowrap}
 .wxmore{margin:2px 0 0;font-size:15px}.wxmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 .today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .today p{margin:0}.today .fl{display:block}.today .fl+.fl{margin-top:4px}
@@ -261,6 +273,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
   <div>
     <span class="badge" id="badge">Säsong 4 dec 2026 – 2 maj 2027</span>
     <h1 id="h1">Hemsedal: 12&nbsp;cm snö</h1>
+    <p class="snowsub" id="snowsub" hidden></p>
     <span class="sr" aria-live="polite" id="live"></span>
     <div class="nowline"><span class="pill" id="pill">Laddar…</span><span class="hours" id="hours"></span></div>
     <div class="warn" id="warn" role="status" hidden></div>
@@ -518,7 +531,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-10 06:00';
+const VERSION='2026-12-10 08:50';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -989,7 +1002,22 @@ const renderTop=()=>{
   const op=wallLocal(D.season.open),cl=wallLocal(D.season.close),td=dayOf(now),upd=wallLocal(k.updated);
   const lu=O.full?upd:wallLocal(D.liftsUpdated); // statusens tid: SkiStars rapport, eller Tänndalens liftlista
   setT($('badge'),td<op?`Säsongen öppnar ${dm(op)}`:td>cl?'Säsongen är slut':`Säsong till ${dm(cl)}`); // utan år: annars krockar etiketten med knappen uppe till höger på mobil
-  setT($('h1'),k.slope2!=null?`${O.name}: ${sl} / ${num(k.slope2)}${NB}cm snö`:`${O.name}: ${sl}${NB}cm snö`); // Trysil: Turistsenteret / Fageråsen, Les Contamines: Signal / Aiguille
+  // Snöläget i rubriken (10 dec 2026, användarens önskemål): säg var snön är mätt. Orter med pist och terräng
+  // (Hemsedal, Tänndalen, Kläppen): ”70 cm i pisterna” och raden under ”Utanför pisterna: 3 cm – nästan ingen snö”.
+  // Orter med flera mätpunkter (Trysil, Les Contamines, Niseko): spannet i rubriken och platserna på raden under
+  // (D.snowSites). Förut ”70 cm snö” med terrängen sist i ”Mätt av …”, och snedstreck utan förklaring (”14 / 8”).
+  const ter=k.terrain==null?null:num(k.terrain),sites=D.snowSites;
+  let sub='';
+  if(sites&&sites.length){
+    const v=sites.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v);
+    setT($('h1'),`${O.name}: ${lo===hi?lo:`${lo}–${hi}`}${NB}cm snö`);
+    // Varje mätställe hålls ihop på en rad (namnet skiljs inte från sitt värde)
+    sub=[...(D.snowShow?D.snowShow.map(i=>sites[i]):sites).map(([n,d])=>`${n}: ${d}${NB}cm`),...(D.snowSub?[D.snowSub]:[])].map(t=>`<span class="nw">${esc(t)}</span>`).join(' · ');
+  }else{
+    setT($('h1'),`${O.name}: ${sl}${NB}cm i pisterna`);
+    if(ter!=null)sub=esc(`Utanför pisterna: ${ter}${NB}cm – ${ter<10?'nästan ingen snö':ZONES[depthZone(ter)].toLowerCase()}`);
+  }
+  $('snowsub').innerHTML=sub;$('snowsub').hidden=!sub;
 
   // --- Öppet eller stängt ---
   const S=state(now),pill=$('pill');
@@ -1057,10 +1085,9 @@ const renderTop=()=>{
   setT($('f-new'),O.full||O.n72?`${num(k.new24)} / ${num(k.new72)}${NB}cm`:`${num(k.new24)}${NB}cm`);
   setT($('f-fc'),fc.length?`${fsum>=0.5?'ca ':''}${Math.round(fsum)}${NB}cm`:'–');
   // Temperatur, vind och vindvarningen står i väderblocket (renderDay), för samma tid som solen
-  const ter=num(k.terrain);
   // Kläppen anger ingen mättid: då står när vi hämtade. Trysil: först snödjupet per område (D.snowPre).
   const mt=Number.isFinite(upd)?`Mätt av ${O.snow} ${relO(upd,now)}.`:`Enligt ${O.snow}, hämtat ${relC()}.`;
-  setT($('intro'),(D.snowPre||'')+mt+(ter&&ter!==sl?` I terrängen ${ter}${NB}cm.`:''));
+  setT($('intro'),(D.snowPre||'')+mt); // terrängens snödjup står på raden under rubriken (10 dec 2026)
 
   // --- Rubriker och noter vid listorna ---
   setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
@@ -1082,7 +1109,7 @@ const renderTop=()=>{
   // --- Snödjup i ord: nivå och trend (rubrikytan på dator och raden ovanför säsongsgrafen) ---
   const hs=(D.history||[]).filter(r=>r&&r.date).slice().sort((a,b)=>a.date<b.date?-1:1);
   const zi=depthZone(sl),tr=depthTrend(hs,sl);
-  setT($('dv'),ZONES[zi]);
+  setT($('dv'),ZONES[zi]+(D.snowSites?'':' i pisterna'));
   setT($('lvl-mk'),`${sl}${NB}cm`);$('lvl-mk').style.left=(Math.min(sl,150)/150*100)+'%'; // stapeln går 0–150 cm
   [...$('lvl-z').children].forEach((e,i)=>e.classList.toggle('on',i===zi));
   setT($('dtrend'),tr);
@@ -1102,7 +1129,7 @@ const renderTop=()=>{
 
   // --- Snödjup över säsongen (bara Hemsedals fulla vy) ---
   if(!O.full)return;
-  $('sverdict').innerHTML=`<b>${ZONES[zi]}, ${sl}${NB}cm.</b> ${esc(tr)}`;
+  $('sverdict').innerHTML=`<b>${ZONES[zi]} i pisterna, ${sl}${NB}cm.</b> ${esc(tr)}`;
   seasonChart(hs,sl,td);
 };
 
@@ -1353,27 +1380,36 @@ const NI_SKIP=/Access Pass$/;
 const viewS=r=>{
   const t=r[ORT]||{},lifts=t.lifts||[],slopes=(t.slopes||[]).filter(x=>!(ORT==='niseko'&&NI_SKIP.test(x.n))),status=liftStatus(lifts,Object.fromEntries(Object.entries(t.status||{}).filter(([n])=>!(ORT==='niseko'&&NI_SKIP.test(n))))),sn=t.snow||{};
   const op=n=>status[n]==='Open'||status[n]==='Partially open';
-  let snow,hist=t.history||[],pre='';
+  let snow,hist=t.history||[],pre='',sites=null,ssub='',snowShow=null;
   if(ORT==='trysil'){
     const a=sn.Turistsenteret||{},b=sn['Fageråsen']||{};
     snow={slope:a.depth,slope2:b.depth,new24:a.new24,new72:a.new72};
     hist=hist.map(h=>({date:h.date,slope:h.Turistsenteret}));
-    const rest=['Skihytta','Høgegga'].filter(x=>sn[x]).map(x=>`${x} ${num(sn[x].depth)}${NB}cm`);
-    pre=`Turistsenteret ${num(a.depth)}${NB}cm, Fageråsen ${num(b.depth)}${NB}cm`+(rest.length?` (${rest.join(', ')})`:'')+'. Nysnö vid Turistsenteret. ';
+    // Alla fyra områdena står på raden under rubriken (D.snowSites)
+    sites=(O.areas||[]).filter(x=>sn[x]&&sn[x].depth!=null).map(x=>[x,num(sn[x].depth)]);
+    pre='Nysnö vid Turistsenteret. ';
   }else if(ORT==='contamines'){
     // Snödjup per mätställe: rubriken Signal / Aiguille, trend och nivå vid Signal. Tiden gäller den
     // automatiska mätningen vid Signal; statusen har ingen tid (liftsUpdated saknas).
     const st=sn.sites||{},d=x=>st[x]?st[x].depth:undefined;
     snow={slope:d('Signal'),slope2:d('Aiguille'),new24:sn.new24};
     hist=hist.map(h=>({date:h.date,slope:h.Signal}));
-    const sites=['Village','Étape','Ruelle','Signal','Aiguille'].filter(x=>st[x]).map(x=>`${x} ${num(st[x].depth)}${NB}cm`);
-    pre=(sites.length?sites.join(', ')+'. ':'')+'Nysnö vid Signal. ';
+    // Rubriken: spannet på fjället (Étape–toppen). Raden under: högsta och lägsta mätstället på fjället och byn
+    // (nedfarten hem, räknas inte in i spannet); övriga mätställen i ”Mätt av …”. Fem på raden blev fem rader på mobil.
+    const mtn=['Aiguille','Signal','Ruelle','Étape'].filter(x=>st[x]&&st[x].depth!=null);
+    const lab=x=>`${x==='Aiguille'?'Toppen':x} (${num(st[x].alt)}${NB}m)`;
+    sites=mtn.map(x=>[lab(x),num(st[x].depth)]);
+    if(st.Village&&st.Village.depth!=null)ssub=`Nere i byn: ${num(st.Village.depth)}${NB}cm`;
+    snowShow=mtn.length>2?[0,mtn.length-1]:null; // bara högsta och lägsta på raden
+    const mid=mtn.slice(1,-1).map(x=>`${x} ${num(st[x].depth)}${NB}cm`);
+    pre=(mid.length&&snowShow?`Även ${mid.join(', ')}. `:'')+'Nysnö vid Signal. ';
   }else if(ORT==='niseko'){
     // Snödjup på toppen och i dalen i Grand Hirafu (rubriken visar båda). Statusen har ingen tid, bara mätningen.
     snow={slope:sn.slope,slope2:sn.slope2,new24:sn.new24};
     hist=hist.map(h=>({date:h.date,slope:h.slope}));
     const q=sn.quality&&(SNOW_Q[sn.quality.toLowerCase()]||sn.quality);
-    pre=`Grand Hirafu: toppen ${num(sn.slope)}${NB}cm, dalen ${num(sn.slope2)}${NB}cm.`+(q?` Snön: ${q}.`:'')+' ';
+    sites=[['Toppen',num(sn.slope)],['Dalen',num(sn.slope2)]].filter(x=>Number.isFinite(x[1]));
+    pre=q?`Snön: ${q}. `:'';
   }else snow={slope:sn.slope,terrain:sn.terrain,new24:sn.new24};
   let notes=t.notes,vlifts=null;
   if(ORT==='niseko'){
@@ -1385,7 +1421,7 @@ const viewS=r=>{
       if(src[x.n])p.push(...[].concat(src[x.n]).map(niNote)); // en lista (äldre data: en text)
       if(p.length)notes[x.n]=p.join('. ')}
   }
-  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,
+  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,snowSites:sites,snowSub:ssub,snowShow,
     skistar:{...snow,updated:ORT==='contamines'||ORT==='niseko'?sn.updated:t.updated,status,liftsOpen:lifts.filter(l=>op(l.n)).length,liftsTotal:lifts.length,
       slopesOpen:slopes.filter(x=>op(x.n)).length,slopesTotal:slopes.length}}};
 
@@ -1403,8 +1439,8 @@ const setOrt=o=>{
   document.querySelectorAll('#ort [data-o]').forEach(a=>{if(a.dataset.o===ORT)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   try{localStorage.setItem('hs-ort',ORT)}catch(e){}
   ORIG.forEach((v,[el,prop])=>{el[prop]=v});ORIG.clear();
+  document.title=`Snö- och solläget: ${O.name}`; // appens namn (5 dec 2026); den fasta titeln är neutral (10 dec 2026)
   if(!O.full){
-    alt(document,'title',`Snö- och solläget: ${O.name}`); // appens namn (5 dec 2026)
     if(ORT==='niseko')alt(document.querySelector('.legend span'),'innerHTML','<i class="dot" style="background:var(--g)"></i>Nybörjare');
     if(!O.n72)alt($('f-new').nextElementSibling,'innerHTML','Nysnö senaste 24&nbsp;h');
     alt(document.querySelector('#depth .small'),'textContent',O.depthTxt||'Snödjup i nedfarterna enligt Tänndalen (SLAO).');
