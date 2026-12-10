@@ -61,7 +61,11 @@ ORTS = {
     # kartans bokstav först (”A Furano Ropeway”, lift_prefix tar bort den). Ashibetsu-dake (1726 m) ligger ca 15 km
     # söderut, så horisonten räknas till 25 km. En höjdruta.
     "furano": {"center": (43.325, 142.345), "search": 6000, "tiles": ["N43_00_E142_00"],
-               "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+"},
+               "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+",
+               # Prince Hotels namn → OSM:s (10 dec 2026). Rullbanden saknar namn i OSM och matchas inte.
+               "lift_alias": {"Furano Downhill Swift Lift No.1": "Furano Downhill Swift No. 1",
+                              "Downhill Romance Lift No.2": "Downhill Romance No. 2", "Downhill Romance Lift No.3": "Downhill Romance No. 3",
+                              "Kitanomine Swift Lift No.1": "Kitanomine Swift No. 1", "Kitanomine Romance Lift No.2": "Kitanomine Romance No. 2"}},
 }
 # Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
 # på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
