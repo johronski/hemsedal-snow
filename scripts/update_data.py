@@ -821,7 +821,9 @@ def update_niseko(data):
 FU_TZ = NI_TZ
 FU_JSON = "https://furapuri.com/ski/data.json"
 FU_PAGE = "https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift"
-FU_METEO_URL = meteo_url("43.3166", "142.3355", "1050", "Asia/Tokyo")
+# Prognospunkten: toppen av Downhill Romance Lift No.3 (E), högsta liftpunkten i terrain-furano.json (1053 m;
+# Prince Hotels anger 1 074 m för toppen)
+FU_METEO_URL = meteo_url("43.3245", "142.3197", "1050", "Asia/Tokyo")
 FU_ZONES = {"富良野": "Furano Zone", "北の峰": "Kitanomine Zone"}
 # Liftarna: kartans bokstav (id hos båda källorna) → engelskt namn (Prince Hotels engelska sida) och typ.
 # Furapuris name_en kallar B ”Furano Downhill Romance No.1”, men den är en fyrstols kurlift (第1高速リフト).
