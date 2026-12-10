@@ -549,7 +549,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-10 18:05';
+const VERSION='2026-12-10 17:45';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -566,7 +566,7 @@ const MAPS={hemsedal:'https://www.skistar.com/en/ski-destinations/hemsedal/winte
   furano:'https://www.princehotels.com/en/ski/furano/index.html#mountainmap'};
 
 // Innehåll i de delade t-only-delarna (pistkartekortet och källorna) för Kläppen, Trysil och Les Contamines
-// Furano har ingen webbkamera hos Prince Hotels (10 dec 2026): utan cams bara kartan.
+// Utan cams bara kartan (byggt för Furano 10 dec 2026, som sedan fick Panomax-kameran).
 const mapCard=(who,map,cams)=>`<div><h2 style="margin-bottom:.2em">Pistkarta${cams?' och webbkameror':''}</h2><p class="mut">Hos ${who}: kartan visar var liftar och nedfarter ligger${cams?', och kamerorna visar hur det ser ut just nu':''}.</p></div>`
   +`<div class="btns"><a class="btn" href="${map}" target="_blank" rel="noopener">Pistkarta ↗</a>`
   +(cams?` <a class="btn" href="${cams}" target="_blank" rel="noopener">Webbkameror ↗</a>`:'')+'</div>';
@@ -641,11 +641,14 @@ const ORTS={
     tz:'Asia/Tokyo',tzTxt:'japansk tid',jp:true,
     meteo:meteoUrl('43.3245','142.3197','1050','Asia/Tokyo'),full:false,st:true,
     terrain:'terrain-furano.json',lat:43.333,lon:142.34,depthTxt:'Snödjup på toppen enligt Prince Hotels.',
-    map:mapCard('Prince Hotels',MAPS.furano),
+    // Webbkamera: Panomax vid Shin Furano (användarens tips 10 dec 2026)
+    map:mapCard('Prince Hotels och Panomax',MAPS.furano,'https://furano.panomax.com/?cu=en-GB'),
     srcs2:sources('Sidan hämtar ny data från Prince Hotels och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Liftarna och nedfarternas status kommer från Prince Hotels löpande Snow Report (Furapuri), nedfarternas namn och svårighetsgrad från Prince Hotels sida om backarna. Öppettiderna är planerade och kan ändras: 08:30–16:00 eller till solnedgången, vårskidåkning 23 mars–5 maj 09:00–16:00 (bara Furano Zone). Kitanomine Zone öppnar i slutet av december och stänger 22 mars. Kvällsåkning i Prince Romance Lift och Kitanomine Swift Lift No.1 från mitten av december till 21 mars: vardagar till 18:00, helger, helgdagar och 26 december–3 januari till 19:30. Klockslagen är japansk tid, 8 timmar före svensk vintertid.',[
       ['https://furapuri.com/ski/','Prince Hotels: Furano Snow Report (Furapuri)','status per lift och nedfart, snödjup'],
       ['https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift','Prince Hotels: ゲレンデ・コース','nedfarternas namn och svårighetsgrad'],
-      ['https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/','Prince Hotels: säsong och öppettider 2026/27']],
+      ['https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/','Prince Hotels: säsong och öppettider 2026/27'],
+      ['https://www.princehotels.com/en/ski/furano/','Prince Hotels: Furano Ski Resort (engelska)','pistkarta, liftar och biljetter'],
+      ['https://furano.panomax.com/?cu=en-GB','Panomax: webbkamera vid Shin Furano']],
       'nedfarternas lägen')}};
 // Noter från källan på svenska (Trysil: SkiStar, Les Contamines: ikonen P). Okända visas som de är.
 const NOTE_TXT={'Lower part open':'Nedre delen öppen','Upper part open':'Övre delen öppen','Open from Topstation Gondola':'Öppen från gondolens toppstation',
