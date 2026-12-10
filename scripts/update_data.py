@@ -971,9 +971,12 @@ def update_furano(data):
         print("Furano (Furapuri) misslyckades:", e, file=sys.stderr)
     # 2. Prince Hotels: nedfarternas namn, svårighetsgrad och zon (status kl. 07:30 där Furapuri saknar delen)
     try:
-        slopes, plifts, extra = parse_furano_page(get(FU_PAGE))
+        page = get(FU_PAGE)
+        slopes, plifts, extra = parse_furano_page(page)
         if len(slopes) < 20:
-            raise ValueError(f"för få nedfarter ({len(slopes)})")
+            # Robotskyddet (Imperva) kan svara med en kontrollsida i stället för innehållet
+            raise ValueError(f"för få nedfarter ({len(slopes)}); sidan {len(page)} tecken, open-popup {page.count('open-popup')}, "
+                             f"D1コース {page.count('D1コース')}, incapsula {page.lower().count('incapsula')}, början: {page[:300]!r}")
         status, notes = {}, {}
         for x in slopes:
             seg = live.get(x["n"])
