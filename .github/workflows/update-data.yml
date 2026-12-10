@@ -1,21 +1,24 @@
 name: Uppdatera snödata
-
-# GREN probe-furano (10 dec 2026): tillfällig sond. Kör bara scripts/probe_furano.py,
-# som skriver ut vad Furanos statuskällor svarar. Committar ingenting. Grenen tas bort efteråt.
+# GREN probe-furano: tillfällig, sparar Furanos källor som artefakt. Committar inget. Återställs direkt.
 on:
   workflow_dispatch: {}
-
 permissions:
   contents: read
-
 jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Hämta källorna
+        run: |
+          mkdir out; UA='hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)'
+          curl -sSL -A "$UA" -o out/furapuri.html https://furapuri.com/ski/
+          curl -sSL -A "$UA" -o out/furapuri.json https://furapuri.com/ski/data.json
+          curl -sSL -A "$UA" -o out/map.svg 'https://furapuri.com/ski/map.svg?c=1614124676'
+          curl -sSL -A "$UA" -o out/prince.html 'https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift'
+          curl -sSL -A "$UA" -o out/prince-en.html 'https://www.princehotels.com/en/ski/furano/'
+          ls -la out
+      - uses: actions/upload-artifact@v4
         with:
-          python-version: "3.12"
-      - name: Sond för Furano
-        run: python scripts/probe_furano.py 3
+          name: furano
+          path: out
