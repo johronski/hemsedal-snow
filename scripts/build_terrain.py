@@ -512,7 +512,7 @@ def main():
     pts = {n: sample(p, SAMPLES) for n, p in found.items()}
     pts = {n: p for n, p in pts.items() if p}
     allxy = [q for p in pts.values() for q in p]
-    if not allxy:
+    if not allxy and not lift_els:  # Furano (10 dec 2026): inga nedfarter matchade, men liftarna räcker
         raise SystemExit("Inga punkter, avbryter")
 
     dem = Dems(DEM_URLS)
