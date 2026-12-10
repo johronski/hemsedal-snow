@@ -213,6 +213,7 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet och hur mycket snö det är
 - Efter ändring i `index.html`: kör `python3 scripts/embed_fallback.py` innan commit, och sätt `VERSION` (”ÅÅÅÅ-MM-DD hh:mm”, tid för ändringen) högst upp i skriptet. Sidfoten visar ”Sidans version: 8 dec 2026 kl. 19:30 · main” (`#ver`); på en testlänk via raw.githack står ”gren <namn>” i stället, och raden överst (`#fetchbar`) får ”· Testversion: <gren>” (`BRANCH` läses ur adressen). Användarens önskemål 8 dec 2026: lätt att se om det är sidan som laggar (cache) eller koden. Reservdatan som workflowen lägger in ändrar inte versionen.
 - **Vid städning eller omskrivning utan avsedd ändring**: spara först DOM-ögonblicksbilder (`document.body.innerHTML` utan script-taggar) för många tider (öppet, stängt, före säsongen, julafton, tidig åkning, non-stop, kvällsåkning, efter säsongen), båda bredderna och några klick (Bara öppna, sök, svårighetsgrad, Soligast först, Visa stängda). Servera en fast kopia av `data.json` och stoppa anropen till Open-Meteo och GitHub, så blir bilderna identiska mellan körningar. Jämför efteråt, och jämför skärmdumpar pixel för pixel mot den gamla versionen.
 - Workflowen committar `data.json` varje gång datan ändras. Hämta därför alltid (`git pull`) före ändringar.
+- **Klonen hämtar bara main** (sett 10 dec 2026): `git fetch origin` uppdaterar inte grenarna, så `origin/<gren>` kan saknas. Hämta grenen uttryckligen: `git fetch origin <gren>:refs/remotes/origin/<gren>`. Slå ihop med `git merge --no-ff --no-commit origin/<gren>`, behåll mains `data.json`/`wxlog.json`, kör `embed_fallback.py`, och använd `git pull --no-rebase` före push (en rebase plattade en gång ut en sammanslagning).
 - **Två körningar efter varandra krockar** (sett 9 dec 2026): `concurrency: update-data` gör att den andra väntar, men `actions/checkout` hämtar den commit som gällde när körningen startades, så den andra pushar ovanpå gammal `main` och får ”rejected (fetch first)”. Därför `git pull --rebase -X theirs` före `git push` (användarens beslut 9 dec 2026, under pausen på uttrycklig begäran) (vid krock i samma rader vinner körningens egna, nyare värden; i en rebase är ”theirs” den egna committen). GitHubs eget schema (`29 * * * *`) startade 9 dec 02:57 svensk tid, första gången sett, så dubbla körningar per timme kan bli vanligare.
 
 ## Testversioner (6 dec 2026)
@@ -322,6 +323,8 @@ Tänndalens terrängdata (`terrain-tanndalen.json`) beskrivs under Tänndalen ov
 
 - Gruppera öppna nedfarter efter område eller lift. Det kräver en egen tabell från nedfart till område, eftersom SkiStars statussida inte grupperar dem.
 
+- Snödjupet i Trysil: fråga SkiStar om SnowGraph per område visar pistmaskinens snitt eller terrängsensorn. Gäller det pisterna kan rubriken säga ”i pisterna” (se Snöläget i rubriken).
+- Niseko: pistkartan visar vilka nedfarter som är upplysta för kvällsåkning (idé, se Niseko).
 - Förnya GitHub-nyckeln för cron-job.org innan den går ut (1 år).
 - Uppdatera `HOURS` och `season` inför 2027/28, och `HOURS_T`/`HOURS_K`/`HOURS_TR`/`HOURS_C` och `ORTS.<ort>.season` för Tänndalen, Kläppen, Trysil och Les Contamines.
 - Tänndalen: säsongsgraf (bara SLAO:s historik från 4 dec 2026). Fler nedfarter med sol kräver att de ritas in i OpenStreetMap.
