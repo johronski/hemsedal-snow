@@ -18,4 +18,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Sond för Furano
-        run: python scripts/probe_furano.py 2
+        run: python scripts/probe_furano.py 3

@@ -117,6 +117,30 @@ def round2():
             print("  Adress i Prince-sidan:", m.group(1))
 
 
+def round3():
+    """Tredje körningen: robots.txt, Prince Hotels rader (råa HTML:en kring en nedfart och en lift) och alla namn."""
+    for u in ("https://furapuri.com/robots.txt", "https://www.princehotels.co.jp/robots.txt"):
+        b = fetch(u)
+        if b:
+            print(b[:1500])
+    jp = fetch("https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift") or ""
+    for key in ("D1コース", "富良野ロープウェー", "コース\n5", "滑走可否"):
+        i = jp.find(key.split("\n")[0])
+        print(f"\n--- Rå HTML kring '{key}' ({i}):\n" + jp[max(0, i - 1500):i + 1500])
+    txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", jp, flags=re.S | re.I)
+    for m in re.finditer(r"<img[^>]+(?:alt|src)=[\"'][^\"']*[\"'][^>]*>", txt):
+        s = m.group(0)
+        if any(k in s for k in ("滑走", "運行", "status", "icon", "open", "close", "maru", "batsu")):
+            print("  img:", s[:200])
+    names = re.findall(r">\s*([A-Z]{1,2}\d?(?:-\d)?コース|[^<>]{2,30}(?:リフト|ゴンドラ|ロープウェー|エスカレーター))\s*<", jp)
+    print("\n--- Namn:", *dict.fromkeys(names), sep="\n  ")
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "3":
+    round3()
+    sys.exit(0)
+
+
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "2":
     round2()
     sys.exit(0)
