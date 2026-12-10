@@ -810,6 +810,9 @@ const sessions=day=>{
     else out.push({k:r.kind,a:r.a,b:r.b,x:r.x}); // eget pass (x: räknas inte in i stängningen, Niseko)
   });
   if(has)out.push({k:'day',a,b});
+  // Furano: kvällspass enligt dagens liftider hos Furapuri (D.liveNight för dagen D.liveDay), om reglerna inte
+  // redan har ett. Startdagen för kvällsåkningen är inte angiven (”mitten av december”).
+  if(D.liveNight&&D.liveDay===d&&has&&!out.some(s=>s.k==='ev'))out.push({k:'ev',a:D.liveNight[0],b:D.liveNight[1],x:true});
   return out.map(s=>({k:s.k,a:day+toMin(s.a)*6e4,b:day+toMin(s.b)*6e4,x:s.x})).sort((x,y)=>x.a-y.a)};
 
 // Läget vid tiden now:
@@ -1459,13 +1462,28 @@ const viewS=r=>{
   if(ORT==='niseko'||ORT==='furano'){
     // Liftarna grupperas per område (O.areas), och dagens öppettid står först i noten (”Går 08:30–16:30”)
     vlifts=lifts.map(l=>({n:l.n,t:l.t,a:l.a}));
-    notes={};const hr=t.hours||{},src=t.notes||{};
+    notes={};const hr=t.hours||{},src=t.notes||{},done=new Set();
+    // Furano (10 dec 2026): Furapuri behåller status 0 (i drift) efter att liften stängt för dagen; deras egen sida
+    // räknar då liften som stoppad. Under åkdagen (från första liftens start till sista liftens stopp, i ortens tid)
+    // räknas en lift vars sista pass är slut som stängd för dagen. Utanför åkdagen visas senaste rapporten.
+    if(ORT==='furano'){
+      const rs=n=>(hr[n]||'').split(', ').filter(Boolean).map(r=>r.split('–').map(toMin)).filter(r=>r.length===2&&r.every(Number.isFinite));
+      const all=Object.keys(hr).flatMap(rs),m=Math.round((wall(new Date())%DAY)/6e4);
+      if(all.length&&m>=Math.min(...all.map(r=>r[0]))&&m<Math.max(...all.map(r=>r[1])))
+        for(const l of lifts){const r=rs(l.n);if(status[l.n]==='Open'&&r.length&&m>=Math.max(...r.map(x=>x[1]))){status[l.n]='Closed';done.add(l.n)}}
+    }
     for(const x of [...lifts,...slopes]){
-      const p=[];if(hr[x.n]&&status[x.n]!=='Closed')p.push(`Går ${hr[x.n]}`);
+      const p=[];if(hr[x.n]&&done.has(x.n))p.push(`Stängd för dagen (gick ${hr[x.n]})`);else if(hr[x.n]&&status[x.n]!=='Closed')p.push(`Går ${hr[x.n]}`);
       if(src[x.n])p.push(...[].concat(src[x.n]).map(niNote)); // en lista (äldre data: en text)
       if(p.length)notes[x.n]=p.join('. ')}
   }
-  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,snowSites:sites,snowSub:ssub,snowShow,
+  // Furano: liftpass som börjar 16:00 eller senare i dagens tider är kvällsåkning (sessions())
+  let liveNight=null,liveDay=null;
+  if(ORT==='furano'&&sn.updated){
+    const ev=Object.values(t.hours||{}).flatMap(v=>v.split(', ')).map(r=>r.split('–')).filter(r=>r.length===2&&toMin(r[0])>=960);
+    if(ev.length){liveDay=sn.updated.slice(0,10);liveNight=[ev.map(r=>r[0]).sort()[0],ev.map(r=>r[1]).sort().pop()]}
+  }
+  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),liveNight,liveDay,slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,snowSites:sites,snowSub:ssub,snowShow,
     skistar:{...snow,updated:ORT==='contamines'||ORT==='niseko'||ORT==='furano'?sn.updated:t.updated,status,liftsOpen:lifts.filter(l=>op(l.n)).length,liftsTotal:lifts.length,
       slopesOpen:slopes.filter(x=>op(x.n)).length,slopesTotal:slopes.length}}};
 

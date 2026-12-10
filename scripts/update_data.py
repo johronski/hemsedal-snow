@@ -947,9 +947,10 @@ def update_furano(data):
             if not n:
                 print("Furano: okänd lift", x, file=sys.stderr)
                 continue
-            if x.get("status") not in (0, 1):
+            st = str(x.get("status")).strip()  # tal i JSON, men tål text
+            if st not in ("0", "1"):
                 print("Furano: okänd liftstatus", x.get("status"), "för", n, file=sys.stderr)
-            s = "Open" if x.get("status") == 0 else "Closed"
+            s = "Open" if st == "0" else "Closed"
             lifts.append({"n": n, "t": FU_LIFTS[str(x["id"])][1], "s": s, "a": FU_ZONES.get(x.get("zone"))})
             if fu_hours(x.get("operating_hours")):
                 hours[n] = fu_hours(x.get("operating_hours"))
@@ -962,7 +963,8 @@ def update_furano(data):
         fu["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
         fu["liftsTotal"] = len(lifts)
         for c in j.get("courses") or []:
-            live.setdefault(fu_seg_code(c["id"]), []).append(c.get("status"))
+            v = c.get("status")
+            live.setdefault(fu_seg_code(str(c["id"])), []).append(int(v) if str(v).strip().lstrip("-").isdigit() else v)
         w = {x.get("name_en"): x for x in j.get("weathers") or []}
         top, bot = w.get("Top") or {}, w.get("Bottom") or {}
         info = (j.get("info") or {}).get("data") or ""

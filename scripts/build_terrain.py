@@ -62,6 +62,35 @@ ORTS = {
     # söderut, så horisonten räknas till 25 km. En höjdruta.
     "furano": {"center": (43.325, 142.345), "search": 6000, "tiles": ["N43_00_E142_00"],
                "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+", "log_ends": True,
+               # Prince Hotels koder → OSM:s äldre namn (10 dec 2026). Jämfört Prince Hotels start- och målhöjd, längd,
+               # svårighet och beskrivning per kod med OSM-vägarnas (loggen ”OSM-vägar”, höjd från GLO-90). Ett namn kan
+               # bestå av flera vägar som hör till olika koder; då väljs vägarna med svårighet (diff) eller läge (östlig
+               # längd för vägens mittpunkt, lon). Osäkra (A1, B2, C2, K3, F7) är inte med: se CLAUDE.md.
+               # (OSM-namn, svårighet i OSM eller None, (lon från, lon till) eller None)
+               "osm_map": {
+                   "E1": [("Panorama", None, None)],            # 1064→925 / 1062→930, 430/513 m
+                   "E2": [("Technical", None, None)],           # 1064→883 / 1062→890, 620/606 m
+                   "D1": [("Sailer", "easy", None)],            # 899→723 / 890→718, 795/751 m (övre delen)
+                   "A2": [("Sailer", "intermediate", None)],    # 705→323 / 718→325, 1750/1780 m (nedre delen)
+                   "D3": [("Romance", None, None)],             # 851→725 / 834→718, 530/570 m
+                   "D2": [("Shirakaba", None, None)],           # 855→760 / 881→743, 510/700 m (medel)
+                   "A3": [("Challenge", None, None)],           # 792→335 / 795→356, 1770/1694 m, puckel
+                   "A4": [("Kumagera", None, None)],            # 812→665 / 822→664, 500/547 m
+                   "B1": [("Spies", None, (142.332, 142.36))],  # 757→450 / 745→447, 1410/1272 m, övre delen medel (medel)
+                   "C1": [("Prince", None, None)],              # 450→335 / 452→330, 700/780 m, vid C-liften (medel)
+                   "H1": [("Link Run", None, None)],            # 830→525 / 840→530, 1500/1569 m, Furano → Kitanomine
+                   "K1": [("Ladies Downhill", None, None)],     # 942→662 / 938→662, 1320/991 m
+                   "Premium Zone": [("Premium Zone", None, None)],  # 930→605 / 938→616, 830/871 m
+                   "K2": [("Furikozawa", None, None)],          # 745→612 / 755→609, 280/322 m, 34° (brantast)
+                   "K4": [("Ura Kokabe", None, None)],          # 657→574 / 656→570, 360/320 m
+                   "G1": [("Kokabe", None, None), ("Wide G", None, None)],  # 665→435 / 656→418, 1080/1122 m
+                   "G2": [("Dynamic", None, None)],             # 569→435 / 570→434, 410/487 m
+                   "G3": [("Giant", None, None)],               # 645→433 / 655→434, 660/702 m
+                   "F1": [("Rinkan", None, None)],              # 660→318 / 662→322, 1900/1808 m, 林間 (skog)
+                   "F2": [("Training B", None, None)],          # 555→350 / 577→336, 880/1080 m, träning
+                   "F4": [("Azeria", None, None)],              # 370→252 / 378→251, 890/1031 m
+                   "F5": [("Family G", None, None)],            # 435→250 / 425→249, 1020/1022 m
+                   "F6": [("Junior G", None, None)]},           # 434→250 / 431→250, 1170/1192 m
                # Prince Hotels namn → OSM:s (10 dec 2026). Rullbanden saknar namn i OSM och matchas inte.
                "lift_alias": {"Furano Downhill Swift Lift No.1": "Furano Downhill Swift No. 1",
                               "Downhill Romance Lift No.2": "Downhill Romance No. 2", "Downhill Romance Lift No.3": "Downhill Romance No. 3",
@@ -371,6 +400,17 @@ def match_list(els, lift_els, names, osm_names):
         m = re.match(r"(\w+)\s+(.*)", n)
         nr, rest = (m.group(1), m.group(2)) if m else ("", n)
         hit = by_name.get(nkey(ALIAS.get(rest, rest))) if rest not in (areas or {}) else None
+        if CFG.get("osm_map") is not None:  # Furano: bara kopplingarna i osm_map, med svårighet och läge
+            hit = []
+            for nm_, d_, lon_ in CFG["osm_map"].get(n, []):
+                for e in by_name.get(nkey(nm_), []):
+                    c = centroid(e)
+                    if d_ and e.get("tags", {}).get("piste:difficulty") != d_:
+                        continue
+                    if lon_ and not (c and lon_[0] <= c[1] < lon_[1]):
+                        continue
+                    hit.append(e)
+            hit = hit or None
         if hit and areas:  # namnträff måste ligga i samma område som SkiStar anger
             own = AREA_OF.get(n)
             bad = [area_of(e)[0] for e in hit if centroid(e) and area_of(e)[0] != own]  # utan geometri: hoppa över
