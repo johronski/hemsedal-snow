@@ -97,5 +97,30 @@ def main():
     return 0
 
 
+def round2():
+    """Andra körningen: datafilen som Furapuri läser, resten av sidans skript och Prince Hotels liftdel."""
+    html = fetch("https://furapuri.com/ski/") or ""
+    inline = re.findall(r"<script(?![^>]*src)[^>]*>(.*?)</script>", html, re.I | re.S)
+    if len(inline) > 1:
+        print("\n--- Inline-skript 1, resten:\n" + inline[1][1500:4000])
+    body = fetch("https://furapuri.com/ski/data.json")
+    if body:
+        print("\n--- data.json, hela (högst 20000 tecken):\n" + body[:20000])
+    jp = fetch("https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift")
+    if jp:
+        txt = re.sub(r"<script.*?</script>|<style.*?</style>", " ", jp, flags=re.S | re.I)
+        txt = re.sub(r"<[^>]+>", "\n", txt)
+        txt = "\n".join(l.strip() for l in txt.splitlines() if l.strip())
+        i = txt.find("積雪")
+        print("\n--- Prince Hotels som text, från första 積雪 (6000 tecken):\n" + txt[max(0, i - 300):i + 6000])
+        for m in re.finditer(r"(?:src|href)=[\"']([^\"']*(?:json|api|ajax|status|lift)[^\"']*)", jp, re.I):
+            print("  Adress i Prince-sidan:", m.group(1))
+
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "2":
+    round2()
+    sys.exit(0)
+
+
 if __name__ == "__main__":
     sys.exit(main())
