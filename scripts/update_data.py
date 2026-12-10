@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Hämtar snödjup och status från SkiStar (Hemsedal, Trysil), tanndalen.com/SLAO (Tänndalen),
-klappen.se (Kläppen), lescontamines.net (Les Contamines) och Grand Hirafu (Niseko), samt prognos från Open-Meteo
-för alla sex, till data.json.
+klappen.se (Kläppen), lescontamines.net (Les Contamines), Grand Hirafu (Niseko) och Prince Hotels/Furapuri (Furano), samt prognos
+från Open-Meteo för alla sju, till data.json.
 
 Körs varje timme av workflowen update-data.yml. Bara standardbiblioteket.
 
@@ -49,7 +49,7 @@ STATUSES = {"open", "closed", "on hold", "opening soon", "preparing", "partially
 # Svårighetsgrad: färgen hos källan → g/b/r/k som sidan använder (o = park och övrigt)
 DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
 # Orterna utöver Hemsedal, var och en i en egen del av data.json
-ORTER = ("tanndalen", "trysil", "klappen", "contamines", "niseko")
+ORTER = ("tanndalen", "trysil", "klappen", "contamines", "niseko", "furano")
 
 
 def get(url, timeout=30):
@@ -806,6 +806,254 @@ def update_niseko(data):
     return ok
 
 
+# ===== Furano (Hokkaido, Japan; 10 dec 2026) =====
+# Två källor, båda Prince Hotels:
+# 1. Furapuri (furapuri.com/ski/data.json): JSON som Prince Hotels ”Snow Report” läser var 15:e sekund. Liftarna
+#    med id (kartans bokstav), japanskt och engelskt namn, zon, status (0 = i drift, annars stoppad) och dagens
+#    tider; snödjup, nysnö och väder på toppen och i dalen; nedfarterna bara som kartdelar (”A1-1”) med status
+#    0 = öppen, 1 = opistad, 2 = kvällsåkning, 3 = stängd (sidans teckenförklaring och skript). robots.txt saknas (404).
+# 2. Prince Hotels sida om backar och liftar (japanska, ren HTML): 28 nedfarter med namn (”D1コース”), zon,
+#    svårighetsgrad (初級/中級/上級) och status (bild ski_status_open/part/close), liftarna med status. Sidan
+#    säger själv att den visar planen kl. 07:30 och hänvisar till Furapuri för läget under dagen.
+#    robots.txt stänger bara en golf-PDF. Robotskyddet (Imperva) släppte igenom GitHub tre gånger 10 dec 2026
+#    och stoppade sedan (kontrollsida), så sidan är valfri: namnen ligger i FU_COURSES.
+# Statusen per nedfart tas från Furapuri när kartdelarna finns där, annars från Prince Hotels sida.
+FU_TZ = NI_TZ
+FU_JSON = "https://furapuri.com/ski/data.json"
+FU_PAGE = "https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift"
+# Prognospunkten: toppen av Downhill Romance Lift No.3 (E), högsta liftpunkten i terrain-furano.json (1053 m;
+# Prince Hotels anger 1 074 m för toppen)
+FU_METEO_URL = meteo_url("43.3245", "142.3197", "1050", "Asia/Tokyo")
+FU_ZONES = {"富良野": "Furano Zone", "北の峰": "Kitanomine Zone"}
+# Liftarna: kartans bokstav (id hos båda källorna) → engelskt namn (Prince Hotels engelska sida) och typ.
+# Furapuris name_en kallar B ”Furano Downhill Romance No.1”, men den är en fyrstols kurlift (第1高速リフト).
+FU_LIFTS = {"A": ("Furano Ropeway", "Gondol"), "B": ("Furano Downhill Swift Lift No.1", "Stollift"),
+            "C": ("Prince Romance Lift", "Stollift"), "D": ("Downhill Romance Lift No.2", "Stollift"),
+            "E": ("Downhill Romance Lift No.3", "Stollift"), "1": ("Snow Escalator Furano Zone", "Rullband"),
+            "K": ("Kitanomine Gondola", "Gondol"), "F": ("Kitanomine Swift Lift No.1", "Stollift"),
+            "G": ("Kitanomine Romance Lift No.2", "Stollift"), "H": ("Link Lift", "Stollift"),
+            "2": ("Snow Escalator Kitanomine Zone", "Rullband")}
+FU_DIFF = {"初級": "g", "中級": "r", "上級": "k"}  # japansk standard, som Niseko
+FU_PIMG = {"open": "Open", "part": "Partially open", "close": "Closed"}
+FU_NAMES = {"プレミアムゾーン": "Premium Zone"}
+FU_SEG_NOTE = {1: "Ungroomed", 2: "Night course"}
+# Nedfarterna enligt Prince Hotels sida 10 dec 2026: kartans kod (som Furapuris kartdelar, ”A1-2” → A1;
+# ”PZ” = Premium Zone), svårighetsgrad (初級 g, 中級 r, 上級 k) och zon (F = Furano Zone, K = Kitanomine Zone),
+# i sidans ordning. Furapuri har dessutom F3 (inte hos Prince Hotels) men inte K4 (status bara från sidan).
+FU_COURSES = [("D1", "g", "F"), ("D2", "g", "F"), ("B1", "g", "F"), ("B2", "g", "F"), ("C1", "g", "F"), ("E2", "r", "F"),
+              ("D3", "r", "F"), ("A2", "r", "F"), ("A1", "r", "F"), ("C2", "r", "F"), ("H1", "r", "F"), ("E1", "k", "F"),
+              ("A4", "k", "F"), ("A3", "k", "F"),
+              ("G1", "g", "K"), ("F1", "g", "K"), ("F4", "g", "K"), ("F5", "g", "K"), ("F6", "g", "K"), ("F7", "g", "K"),
+              ("G2", "r", "K"), ("F2", "r", "K"), ("K1", "r", "K"), ("G3", "r", "K"), ("K2", "k", "K"), ("K4", "k", "K"),
+              ("K3", "k", "K"), ("Premium Zone", "k", "K")]
+FU_ZONE_OF = {"F": "Furano Zone", "K": "Kitanomine Zone"}
+FU_QUALITY = {"圧雪": "packed snow", "パウダー": "powder snow", "新雪": "powder snow", "粉雪": "powder snow",
+              "湿雪": "wet snow", "ザラメ": "granular snow", "アイスバーン": "ice burn", "春雪": "spring snow"}
+
+
+def fu_lift_name(i):
+    n, _ = FU_LIFTS.get(i, (None, None))
+    return (f"{i} {n}" if i.isalpha() else n) if n else None
+
+
+def fu_hours(s):
+    """'8:30-15:00' eller '9:00-12:00<br />\n13:00-15:30' → '08:30–15:00' resp. '09:00–12:00, 13:00–15:30'."""
+    out = [f"{int(h1):02d}:{m1}–{int(h2):02d}:{m2}"
+           for h1, m1, h2, m2 in re.findall(r"(\d{1,2}):(\d{2})\s*[-–～~]\s*(\d{1,2}):(\d{2})", s or "")]
+    return ", ".join(out) or None
+
+
+class FuPage(HTMLParser):
+    """Prince Hotels sida: rader i fliken nedfarter (tab-body01) och liftar (tab-body02). Varje rad är en länk
+    (class open-popup) med nummer (span.num), namn (p.name), svårighetsgrad (p.diff span) och statusbild."""
+    def __init__(self):
+        super().__init__()
+        self.rows, self.sec, self.zone, self.cur, self.where, self.h3 = [], None, None, None, None, False
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cl = (a.get("class") or "").split()
+        if (a.get("id") or "").startswith("tab-body0"):
+            self.sec = a["id"]
+        if tag == "h3" and self.sec:
+            self.h3, self.zone = True, ""
+        if tag == "a" and "open-popup" in cl and self.sec in ("tab-body01", "tab-body02"):
+            self.cur, self.where = {"sec": self.sec, "zone": self.zone, "num": "", "name": "", "diff": "", "img": None}, None
+        if self.cur is None:
+            return
+        if tag == "span" and "num" in cl:
+            self.where = "num"
+        elif tag == "p" and "name" in cl:
+            self.where = "name"
+        elif tag == "p" and "diff" in cl:
+            self.where = "diff"
+        elif tag == "img" and "ski_status_" in (a.get("src") or ""):
+            self.cur["img"] = re.sub(r"(_\d+)?\.png$", "", a["src"].rsplit("ski_status_", 1)[-1])
+
+    def handle_endtag(self, tag):
+        if tag == "h3":
+            self.h3 = False
+        elif tag == "span" and self.where == "num":
+            self.where = "name"
+        elif tag == "p":
+            self.where = None
+        elif tag == "a" and self.cur is not None:
+            self.rows.append(self.cur)
+            self.cur = None
+
+    def handle_data(self, data):
+        if self.h3:
+            self.zone += data.strip()
+        if self.cur is not None and self.where:
+            self.cur[self.where] += data.strip()
+
+
+def parse_furano_page(page):
+    """(nedfarter, liftar, snö) ur Prince Hotels sida. Nedfarter [{n, d, s, a}], liftar {id: status}."""
+    import unicodedata
+    p = FuPage()
+    p.feed(page)
+    slopes, lifts = [], {}
+    for r in p.rows:
+        st = FU_PIMG.get(r["img"])
+        zone = next((v for k, v in FU_ZONES.items() if (r["zone"] or "").startswith(k)), None)
+        if r["sec"] == "tab-body01":
+            raw = unicodedata.normalize("NFKC", r["name"])
+            n = FU_NAMES.get(raw) or re.sub(r"\s*コース$", "", raw).strip()
+            slopes.append({"n": n, "d": FU_DIFF.get(r["diff"].strip(), "o"), "s": st, "a": zone})
+        else:
+            lifts[unicodedata.normalize("NFKC", r["num"]).strip()] = st
+    text = "\n".join(x.strip() for x in re.sub(r"<[^>]+>", "\n", re.sub(r"<script.*?</script>", " ", page, flags=re.S)).splitlines() if x.strip())
+    m = re.search(r"雪質\s*\n\s*([^\n]{1,15})", text)
+    return slopes, lifts, {"quality": m.group(1).strip() if m else None}
+
+
+def fu_seg_code(i):
+    """Kartdelens id → nedfartens namn: 'A1-2' → 'A1', 'PZ-1' → 'Premium Zone'."""
+    c = i.split("-")[0]
+    return "Premium Zone" if c == "PZ" else c
+
+
+def update_furano(data):
+    fu = data.setdefault("furano", {})
+    ok = []
+    live, info = {}, None
+    # 1. Furapuri: liftar, snö och nedfarternas kartdelar (läget just nu)
+    try:
+        j = json.loads(get(FU_JSON))
+        lifts, hours = [], {}
+        for x in j["lgrs"]:
+            n = fu_lift_name(str(x["id"]))
+            if not n:
+                print("Furano: okänd lift", x, file=sys.stderr)
+                continue
+            st = str(x.get("status")).strip()  # tal i JSON, men tål text
+            if st not in ("0", "1"):
+                print("Furano: okänd liftstatus", x.get("status"), "för", n, file=sys.stderr)
+            s = "Open" if st == "0" else "Closed"
+            lifts.append({"n": n, "t": FU_LIFTS[str(x["id"])][1], "s": s, "a": FU_ZONES.get(x.get("zone"))})
+            if fu_hours(x.get("operating_hours")):
+                hours[n] = fu_hours(x.get("operating_hours"))
+        if len(lifts) < 8:
+            raise ValueError(f"för få liftar ({len(lifts)})")
+        for x in lifts:
+            print(f"  Furano lift: {x['a']} | {x['n']} | {x['s']} | {hours.get(x['n'])}")
+        fu["lifts"] = lifts
+        fu["hours"] = hours
+        fu["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
+        fu["liftsTotal"] = len(lifts)
+        for c in j.get("courses") or []:
+            v = c.get("status")
+            live.setdefault(fu_seg_code(str(c["id"])), []).append(int(v) if str(v).strip().lstrip("-").isdigit() else v)
+        w = {x.get("name_en"): x for x in j.get("weathers") or []}
+        top, bot = w.get("Top") or {}, w.get("Bottom") or {}
+        info = (j.get("info") or {}).get("data") or ""
+        m = re.search(r"(\d{4})年(\d{1,2})月(\d{1,2})日", info)
+        day = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else today(FU_TZ)
+        intn = lambda v: int(v) if str(v).strip().lstrip("-").isdigit() else None
+        snow = {"slope": intn(top.get("snowbase")), "slope2": intn(bot.get("snowbase")),
+                "new24": intn(top.get("last_snowfall")), "new24b": intn(bot.get("last_snowfall")),
+                "quality": (fu.get("snow") or {}).get("quality"),
+                # Prince Hotels: uppgifterna gäller kl. 07:30 (Furapuri anger bara datum)
+                "updated": f"{day} 07:30"}
+        ok.append("furano")
+        if snow["slope"] is None:
+            raise ValueError(f"snödjupet saknas ({top})")
+        fu["snow"] = snow
+        add_history(fu, day, {"slope": snow["slope"], "slope2": snow["slope2"]})
+        ok.append("furano-snow")
+    except Exception as e:  # noqa: BLE001
+        print("Furano (Furapuri) misslyckades:", e, file=sys.stderr)
+    # 2. Prince Hotels sida: status kl. 07:30, reserv för nedfarter som Furapuri saknar (K4) och kontroll.
+    #    Robotskyddet (Imperva) släpper ibland inte igenom GitHub (sett 10 dec 2026 efter några anrop),
+    #    så nedfarternas namn, zon och svårighetsgrad ligger i FU_COURSES och sidan behövs inte.
+    pstat, plifts = {}, {}
+    try:
+        page = get(FU_PAGE)
+        pslopes, plifts, extra = parse_furano_page(page)
+        if len(pslopes) < 20:
+            raise ValueError(f"för få nedfarter ({len(pslopes)}); sidan {len(page)} tecken, open-popup {page.count('open-popup')}, "
+                             f"incapsula {page.lower().count('incapsula')}")
+        pstat = {x["n"]: x["s"] for x in pslopes if x["s"]}
+        mine = {n: (d, FU_ZONE_OF[z]) for n, d, z in FU_COURSES}
+        for x in pslopes:
+            if mine.get(x["n"]) != (x["d"], x["a"]):
+                print(f"Furano: {x['n']} hos Prince Hotels ({x['d']}, {x['a']}) skiljer sig från FU_COURSES ({mine.get(x['n'])})",
+                      file=sys.stderr)
+        if extra.get("quality") and fu.get("snow"):
+            fu["snow"]["quality"] = FU_QUALITY.get(extra["quality"], extra["quality"])
+        ok.append("furano-page")
+    except Exception as e:  # noqa: BLE001
+        print("Furano (Prince Hotels sida, valfri) gick inte att läsa:", e, file=sys.stderr)
+    # 3. Nedfarterna: status från Furapuris kartdelar, annars Prince Hotels sida, annars förra värdet
+    if live or pstat:
+        old = fu.get("status") or {}
+        status, notes = {}, {}
+        for n, d, z in FU_COURSES:
+            seg = live.get(n)
+            if seg:
+                odd = [v for v in seg if v not in (0, 1, 2, 3)]
+                if odd:  # okänt värde: räknas inte som öppet
+                    print(f"Furano: okänd status {odd} för {n} hos Furapuri", file=sys.stderr)
+                    seg = [3 if v not in (0, 1, 2, 3) else v for v in seg]
+                closed = sum(1 for v in seg if v == 3)
+                st = "Closed" if closed == len(seg) else "Open" if closed == 0 else "Partially open"
+                ex = sorted({FU_SEG_NOTE[v] for v in seg if v in FU_SEG_NOTE})
+                if ex and st != "Closed":
+                    notes[n] = ex
+            else:
+                st = pstat.get(n) or old.get(n)
+            if seg and pstat.get(n) and st != pstat[n]:
+                print(f"Furano: {n} är {st} enligt Furapuri men {pstat[n]} enligt Prince Hotels (07:30)", file=sys.stderr)
+            if st:
+                status[n] = st
+            print(f"  Furano nedfart: {FU_ZONE_OF[z]} | {n} | {d} | {st} | Furapuri {seg} | Prince {pstat.get(n)}")
+        miss = sorted(set(live) - {n for n, _, _ in FU_COURSES})
+        if miss:
+            print("Furano: kartdelar hos Furapuri utan nedfart i FU_COURSES:", ", ".join(miss), file=sys.stderr)
+        if "furano" in ok:
+            for i, st in plifts.items():
+                n = fu_lift_name(i)
+                mine = next((x["s"] for x in fu.get("lifts", []) if x["n"] == n), None)
+                if n and mine and st and mine != st:
+                    print(f"Furano: liften {n} är {mine} enligt Furapuri men {st} enligt Prince Hotels (07:30)", file=sys.stderr)
+        elif plifts:  # Furapuri gick inte att läsa: liftarnas status från Prince Hotels
+            by_name = {fu_lift_name(i): st for i, st in plifts.items()}
+            for x in fu.get("lifts", []):
+                if by_name.get(x["n"]):
+                    x["s"] = by_name[x["n"]]
+            fu["liftsOpen"] = sum(1 for x in fu.get("lifts", []) if x["s"] == "Open")
+        fu["slopes"] = [{"n": n, "d": d, "a": FU_ZONE_OF[z]} for n, d, z in FU_COURSES]
+        fu["status"] = status
+        fu["notes"] = notes
+        fu["slopesOpen"] = sum(1 for v in status.values() if v in ("Open", "Partially open"))
+        fu["slopesTotal"] = len(FU_COURSES)
+        ok.append("furano-slopes")
+    meteo_into(fu, FU_METEO_URL, ok, "Furano")
+    fu["failing"] = "furano" not in ok
+    return ok
+
+
 HE_LPV = "https://www.skistar.com/Lpv/PistMap?lang=en&area=hemsedal"
 
 
@@ -841,10 +1089,12 @@ WX_VARS = ("temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_gus
            "wind_direction_10m", "cloud_cover", "snowfall", "rain")
 WX_KEYS = ("t", "f", "w", "g", "d", "c", "s", "r")  # samma korta namn som sidan (HRS)
 WX_URLS = {"hemsedal": METEO_URL, "tanndalen": TD_METEO_URL, "klappen": KL_METEO_URL,
-           "trysil": TR_METEO_URL, "contamines": CO_METEO_URL, "niseko": NI_METEO_URL}
+           "trysil": TR_METEO_URL, "contamines": CO_METEO_URL, "niseko": NI_METEO_URL,
+           "furano": FU_METEO_URL}
 WX_TERRAIN = {"hemsedal": "terrain.json", "tanndalen": "terrain-tanndalen.json", "klappen": "terrain-klappen.json",
-              "trysil": "terrain-trysil.json", "contamines": "terrain-contamines.json", "niseko": "terrain-niseko.json"}
-WX_TZ = {"niseko": NI_TZ}  # ortens tid för morgonprognosen (07–10); övriga Oslo-tid
+              "trysil": "terrain-trysil.json", "contamines": "terrain-contamines.json", "niseko": "terrain-niseko.json",
+              "furano": "terrain-furano.json"}
+WX_TZ = {"niseko": NI_TZ, "furano": FU_TZ}  # ortens tid för morgonprognosen (07–10); övriga Oslo-tid
 WX_BACKFILL = 30  # dygn bakåt första gången en höjd loggas (Open-Meteo tillåter upp till 92)
 
 
@@ -994,7 +1244,7 @@ def main():
     #    oks[ort] = (källor som gick att läsa, källan som avgör om orten räknas som kontrollerad)
     oks = {"tanndalen": (update_tanndalen(data), "tanndalen"), "trysil": (update_trysil(data), "skistar-lists"),
            "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines"),
-           "niseko": (update_niseko(data), "niseko")}
+           "niseko": (update_niseko(data), "niseko"), "furano": (update_furano(data), "furano")}
 
     # 5. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
@@ -1020,7 +1270,7 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
     names = {"tanndalen": "Tänndalen", "trysil": "Trysil", "klappen": "Kläppen", "contamines": "Les Contamines",
-             "niseko": "Niseko"}
+             "niseko": "Niseko", "furano": "Furano"}
     print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)",
           *(f"| {names[o]}: {', '.join(o_ok) or 'inget'}" for o, (o_ok, _) in oks.items()))
     return 2 if skistar_failed else 0

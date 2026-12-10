@@ -57,6 +57,44 @@ ORTS = {
                               "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
                               "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "Jumbo Quad Lift #1",
                               "Jumbo Pair Lift #3": "Jumbo Pair #3", "Jumbo Pair Lift #4": "Jumbo Pair #4"}},
+    # Furano (10 dec 2026): Prince Hotels 28 nedfarter med kartans koder (”D1”, ”Premium Zone”) och 11 liftar med
+    # kartans bokstav först (”A Furano Ropeway”, lift_prefix tar bort den). Ashibetsu-dake (1726 m) ligger ca 15 km
+    # söderut, så horisonten räknas till 25 km. En höjdruta.
+    "furano": {"center": (43.325, 142.345), "search": 6000, "tiles": ["N43_00_E142_00"],
+               "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+", "log_ends": True,
+               # Prince Hotels koder → OSM:s äldre namn (10 dec 2026). Jämfört Prince Hotels start- och målhöjd, längd,
+               # svårighet och beskrivning per kod med OSM-vägarnas (loggen ”OSM-vägar”, höjd från GLO-90). Ett namn kan
+               # bestå av flera vägar som hör till olika koder; då väljs vägarna med svårighet (diff) eller läge (östlig
+               # längd för vägens mittpunkt, lon). Osäkra (A1, B2, C2, K3, F7) är inte med: se CLAUDE.md.
+               # (OSM-namn, svårighet i OSM eller None, (lon från, lon till) eller None)
+               "osm_map": {
+                   "E1": [("Panorama", None, None)],            # 1064→925 / 1062→930, 430/513 m
+                   "E2": [("Technical", None, None)],           # 1064→883 / 1062→890, 620/606 m
+                   "D1": [("Sailer", "easy", None)],            # 899→723 / 890→718, 795/751 m (övre delen)
+                   "A2": [("Sailer", "intermediate", None)],    # 705→323 / 718→325, 1750/1780 m (nedre delen)
+                   "D3": [("Romance", None, None)],             # 851→725 / 834→718, 530/570 m
+                   "D2": [("Shirakaba", None, None)],           # 855→760 / 881→743, 510/700 m (medel)
+                   "A3": [("Challenge", None, None)],           # 792→335 / 795→356, 1770/1694 m, puckel
+                   "A4": [("Kumagera", None, None)],            # 812→665 / 822→664, 500/547 m
+                   "B1": [("Spies", None, (142.332, 142.36))],  # 757→450 / 745→447, 1410/1272 m, övre delen medel (medel)
+                   "C1": [("Prince", None, None)],              # 450→335 / 452→330, 700/780 m, vid C-liften (medel)
+                   "H1": [("Link Run", None, None)],            # 830→525 / 840→530, 1500/1569 m, Furano → Kitanomine
+                   "K1": [("Ladies Downhill", None, None)],     # 942→662 / 938→662, 1320/991 m
+                   "Premium Zone": [("Premium Zone", None, None)],  # 930→605 / 938→616, 830/871 m
+                   "K2": [("Furikozawa", None, None)],          # 745→612 / 755→609, 280/322 m, 34° (brantast)
+                   "K4": [("Ura Kokabe", None, None)],          # 657→574 / 656→570, 360/320 m
+                   "G1": [("Kokabe", None, None), ("Wide G", None, None)],  # 665→435 / 656→418, 1080/1122 m
+                   "G2": [("Dynamic", None, None)],             # 569→435 / 570→434, 410/487 m
+                   "G3": [("Giant", None, None)],               # 645→433 / 655→434, 660/702 m
+                   "F1": [("Rinkan", None, None)],              # 660→318 / 662→322, 1900/1808 m, 林間 (skog)
+                   "F2": [("Training B", None, None)],          # 555→350 / 577→336, 880/1080 m, träning
+                   "F4": [("Azeria", None, None)],              # 370→252 / 378→251, 890/1031 m
+                   "F5": [("Family G", None, None)],            # 435→250 / 425→249, 1020/1022 m
+                   "F6": [("Junior G", None, None)]},           # 434→250 / 431→250, 1170/1192 m
+               # Prince Hotels namn → OSM:s (10 dec 2026). Rullbanden saknar namn i OSM och matchas inte.
+               "lift_alias": {"Furano Downhill Swift Lift No.1": "Furano Downhill Swift No. 1",
+                              "Downhill Romance Lift No.2": "Downhill Romance No. 2", "Downhill Romance Lift No.3": "Downhill Romance No. 3",
+                              "Kitanomine Swift Lift No.1": "Kitanomine Swift No. 1", "Kitanomine Romance Lift No.2": "Kitanomine Romance No. 2"}},
 }
 # Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
 # på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
@@ -362,6 +400,17 @@ def match_list(els, lift_els, names, osm_names):
         m = re.match(r"(\w+)\s+(.*)", n)
         nr, rest = (m.group(1), m.group(2)) if m else ("", n)
         hit = by_name.get(nkey(ALIAS.get(rest, rest))) if rest not in (areas or {}) else None
+        if CFG.get("osm_map") is not None:  # Furano: bara kopplingarna i osm_map, med svårighet och läge
+            hit = []
+            for nm_, d_, lon_ in CFG["osm_map"].get(n, []):
+                for e in by_name.get(nkey(nm_), []):
+                    c = centroid(e)
+                    if d_ and e.get("tags", {}).get("piste:difficulty") != d_:
+                        continue
+                    if lon_ and not (c and lon_[0] <= c[1] < lon_[1]):
+                        continue
+                    hit.append(e)
+            hit = hit or None
         if hit and areas:  # namnträff måste ligga i samma område som SkiStar anger
             own = AREA_OF.get(n)
             bad = [area_of(e)[0] for e in hit if centroid(e) and area_of(e)[0] != own]  # utan geometri: hoppa över
@@ -448,6 +497,8 @@ def main():
     lift_names = list(lift_type)
     # Tänndalen: "L2 TP Express" -> "TP Express" -> alias "Tännporten Express"
     bare = lambda n: re.sub(r"^[A-Z]{1,2}\d+\.?\s+", "", n) if ORT != "hemsedal" else n
+    if CFG.get("lift_prefix"):  # Furano: ”A Furano Ropeway” → ”Furano Ropeway”
+        bare = lambda n: re.sub(CFG["lift_prefix"], "", n)
     if CFG["names"] == "plain":  # ”TSD de Nant Rouge” → ”Nant Rouge”, ”TSD du Col” → alias ”Col du Joly”
         bare = lambda n: re.sub(r"^(TC|TSD|TS|TK|TLC)\s+((de la|de l'|des|du|de|d')\s*)?", "", n)
     lalias = {**ALIAS, **CFG.get("lift_alias", {})}
@@ -505,11 +556,28 @@ def main():
     pts = {n: sample(p, SAMPLES) for n, p in found.items()}
     pts = {n: p for n, p in pts.items() if p}
     allxy = [q for p in pts.values() for q in p]
-    if not allxy:
+    if not allxy and not lift_els:  # Furano (10 dec 2026): inga nedfarter matchade, men liftarna räcker
         raise SystemExit("Inga punkter, avbryter")
 
     dem = Dems(DEM_URLS)
     h = lambda x, y: dem(*to_ll(x, y))
+    if CFG.get("log_ends"):
+        # Furano (10 dec 2026): OSM har nedfarterna under äldre namn. Logga varje OSM-väg med start och mål
+        # (höjd och läge), längd och svårighet, för att kunna jämföra med Prince Hotels start- och målhöjder per kod.
+        print("OSM-vägar (namn | svårighet | längd | topp z lat,lon | botten z lat,lon):")
+        for el in els:
+            t = el.get("tags", {})
+            for poly in lines(el):
+                if len(poly) < 2:
+                    continue
+                xy = [to_xy(*q) for q in poly]
+                zs = [h(*q) for q in (xy[0], xy[-1])]
+                if None in zs:
+                    continue
+                ln = sum(math.dist(a_, b_) for a_, b_ in zip(xy, xy[1:]))
+                top, bot = (0, -1) if zs[0] >= zs[1] else (-1, 0)
+                print(f"  {osm_name(t) or '(utan namn)'} | {t.get('piste:difficulty', '-')} | {ln:.0f} m | "
+                      f"{max(zs):.0f} {poly[top][0]:.4f},{poly[top][1]:.4f} | {min(zs):.0f} {poly[bot][0]:.4f},{poly[bot][1]:.4f}")
     D = 90.0  # halva baslinjen för lutning (en pixel)
 
     out = {}
