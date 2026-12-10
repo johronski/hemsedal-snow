@@ -1012,6 +1012,10 @@ def update_furano(data):
         for n, d, z in FU_COURSES:
             seg = live.get(n)
             if seg:
+                odd = [v for v in seg if v not in (0, 1, 2, 3)]
+                if odd:  # okänt värde: räknas inte som öppet
+                    print(f"Furano: okänd status {odd} för {n} hos Furapuri", file=sys.stderr)
+                    seg = [3 if v not in (0, 1, 2, 3) else v for v in seg]
                 closed = sum(1 for v in seg if v == 3)
                 st = "Closed" if closed == len(seg) else "Open" if closed == 0 else "Partially open"
                 ex = sorted({FU_SEG_NOTE[v] for v in seg if v in FU_SEG_NOTE})

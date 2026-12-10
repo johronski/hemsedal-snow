@@ -549,7 +549,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-10 17:10';
+const VERSION='2026-12-10 18:05';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -813,6 +813,9 @@ const sessions=day=>{
   // Furano: kvällspass enligt dagens liftider hos Furapuri (D.liveNight för dagen D.liveDay), om reglerna inte
   // redan har ett. Startdagen för kvällsåkningen är inte angiven (”mitten av december”).
   if(D.liveNight&&D.liveDay===d&&has&&!out.some(s=>s.k==='ev'))out.push({k:'ev',a:D.liveNight[0],b:D.liveNight[1],x:true});
+  // Furano: dagpasset slutar när de liftar som går i dag slutar (D.liveClose, t.ex. 15:00 i december), om det är tidigare
+  const dayS=out.find(s=>s.k==='day');
+  if(dayS&&D.liveClose&&D.liveDay===d&&toMin(D.liveClose)<toMin(dayS.b)&&toMin(D.liveClose)>toMin(dayS.a))dayS.b=D.liveClose;
   return out.map(s=>({k:s.k,a:day+toMin(s.a)*6e4,b:day+toMin(s.b)*6e4,x:s.x})).sort((x,y)=>x.a-y.a)};
 
 // Läget vid tiden now:
@@ -1478,12 +1481,16 @@ const viewS=r=>{
       if(p.length)notes[x.n]=p.join('. ')}
   }
   // Furano: liftpass som börjar 16:00 eller senare i dagens tider är kvällsåkning (sessions())
-  let liveNight=null,liveDay=null;
+  let liveNight=null,liveDay=null,liveClose=null;
   if(ORT==='furano'&&sn.updated){
     const ev=Object.values(t.hours||{}).flatMap(v=>v.split(', ')).map(r=>r.split('–')).filter(r=>r.length===2&&toMin(r[0])>=960);
     if(ev.length){liveDay=sn.updated.slice(0,10);liveNight=[ev.map(r=>r[0]).sort()[0],ev.map(r=>r[1]).sort().pop()]}
+    // Senaste slut före 16:00 bland liftar i drift enligt Furapuri (före justeringen för stängda för dagen)
+    const dayEnd=lifts.filter(l=>l.s==='Open').flatMap(l=>(t.hours||{})[l.n]?t.hours[l.n].split(', '):[]).map(r=>r.split('–'))
+      .filter(r=>r.length===2&&toMin(r[0])<960).map(r=>r[1]).sort().pop();
+    if(dayEnd){liveDay=sn.updated.slice(0,10);liveClose=dayEnd}
   }
-  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),liveNight,liveDay,slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,snowSites:sites,snowSub:ssub,snowShow,
+  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),liveNight,liveDay,liveClose,slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,snowSites:sites,snowSub:ssub,snowShow,
     skistar:{...snow,updated:ORT==='contamines'||ORT==='niseko'||ORT==='furano'?sn.updated:t.updated,status,liftsOpen:lifts.filter(l=>op(l.n)).length,liftsTotal:lifts.length,
       slopesOpen:slopes.filter(x=>op(x.n)).length,slopesTotal:slopes.length}}};
 
