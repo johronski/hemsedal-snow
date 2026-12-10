@@ -57,6 +57,11 @@ ORTS = {
                               "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
                               "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "Jumbo Quad Lift #1",
                               "Jumbo Pair Lift #3": "Jumbo Pair #3", "Jumbo Pair Lift #4": "Jumbo Pair #4"}},
+    # Furano (10 dec 2026): Prince Hotels 28 nedfarter med kartans koder (”D1”, ”Premium Zone”) och 11 liftar med
+    # kartans bokstav först (”A Furano Ropeway”, lift_prefix tar bort den). Ashibetsu-dake (1726 m) ligger ca 15 km
+    # söderut, så horisonten räknas till 25 km. En höjdruta.
+    "furano": {"center": (43.325, 142.345), "search": 6000, "tiles": ["N43_00_E142_00"],
+               "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+"},
 }
 # Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
 # på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
@@ -448,6 +453,8 @@ def main():
     lift_names = list(lift_type)
     # Tänndalen: "L2 TP Express" -> "TP Express" -> alias "Tännporten Express"
     bare = lambda n: re.sub(r"^[A-Z]{1,2}\d+\.?\s+", "", n) if ORT != "hemsedal" else n
+    if CFG.get("lift_prefix"):  # Furano: ”A Furano Ropeway” → ”Furano Ropeway”
+        bare = lambda n: re.sub(CFG["lift_prefix"], "", n)
     if CFG["names"] == "plain":  # ”TSD de Nant Rouge” → ”Nant Rouge”, ”TSD du Col” → alias ”Col du Joly”
         bare = lambda n: re.sub(r"^(TC|TSD|TS|TK|TLC)\s+((de la|de l'|des|du|de|d')\s*)?", "", n)
     lalias = {**ALIAS, **CFG.get("lift_alias", {})}
