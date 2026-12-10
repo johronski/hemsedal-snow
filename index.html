@@ -549,7 +549,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-10 17:45';
+const VERSION='2026-12-10 20:20';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1580,13 +1580,19 @@ const getHrs=(o,p,into)=>{
     h.time.forEach((t,i)=>{const v=k=>{const x=h[k]&&h[k][i];return x==null?null:+x};
       m[wallLocal(t)]={t:v('temperature_2m'),f:v('apparent_temperature'),w:v('wind_speed_10m'),g:v('wind_gusts_10m'),d:v('wind_direction_10m'),c:v('cloud_cover'),s:v('snowfall'),r:v('rain')}});
     into[o]=m;if(o===ORT&&RAW)all()}).catch(()=>{})};
-// Lavinprognos för den som åker utanför pisterna. Kläppen och Trysil saknar regional prognos.
+// Lavinprognos för den som åker utanför pisterna: [namn, adress, ev. not]. Orter utan prognos får en förklaring i AVAL_NO.
 // Les Contamines: Météo-Frances bulletin för Mont Blanc-massivet (bekräftat 6 dec 2026: Météo-Frances sida för orten ger den bulletinen).
 const AVAL={hemsedal:['Varsom (region Hallingdal)','https://www.varsom.no/en/snoskred/varsling/'],
   tanndalen:['Lavinprognoser (västra Härjedalsfjällen)','https://lavinprognoser.se/'],
   contamines:['Météo-France (Mont Blanc-massivet)','https://en.chamonix.com/bulletin-avalanche'],
   // Niseko: Niseko Avalanche Information (dagligen december–mars, japanska och engelska; även öppna grindar)
-  niseko:['Niseko Avalanche Information','https://niseko.nadare.info/']};
+  niseko:['Niseko Avalanche Information','https://niseko.nadare.info/'],
+  // Furano: Japan Avalanche Networks prognos för Central Hokkaido (startade dec 2025; omfattar Furano Resort och Tokachi-kedjan).
+  // Kommer tis, tors och lör; vintern 2025/26 från 20 jan till 15 mar (bekräftat 10 dec 2026: ingen bulletin än i vinter).
+  furano:['Japan Avalanche Network (Central Hokkaido)','https://data.nadare.jp/avalanche_informations?area_id=7&locale=en','Prognosen kommer tisdag, torsdag och lördag, i fjol från slutet av januari.']};
+// Kläppen: lavinprognoser.se täcker inte Dalarna (Naturvårdsverket, SVT). Trysil: Varsoms regioner i södra Norge är bara västra högfjällen.
+const AVAL_NO={klappen:'Det finns ingen lavinprognos för Kläppen: Naturvårdsverkets lavinprognoser täcker inte Dalafjällen.',
+  trysil:'Det finns ingen lavinprognos för Trysil: Varsom gör inga prognoser för området.'};
 // Vind i ord enligt SMHI:s skala (medelvind, m/s)
 const windWord=v=>v<4?'svag vind':v<8?'måttlig vind':v<14?'frisk vind':v<20?'hård vind':v<25?'mycket hård vind':'storm';
 // Vindriktning: varifrån det blåser (meteorologisk konvention, 0 = från norr), åtta väderstreck
@@ -1626,9 +1632,10 @@ const foret=(m,w0,hrs,newSnow,td)=>{
   if(tmax<=-12)return 'Kallt och torrt, snön kan kännas trög.';
   return 'Vanligt vinterföre, inga plusgrader de senaste tre dygnen.'};
 const renderDay=(td,op,cl)=>{
-  const av=AVAL[ORT],ab=$('aval'),inSeason=td>=op&&td<=cl;
-  ab.hidden=!(av&&inSeason);
-  if(!ab.hidden)ab.innerHTML=`<span aria-hidden="true">⚠️ </span>Åker du utanför pisterna: kolla lavinfaran hos <a href="${av[1]}" target="_blank" rel="noopener">${esc(av[0])}</a>.`;
+  const av=AVAL[ORT],no=AVAL_NO[ORT],ab=$('aval'),inSeason=td>=op&&td<=cl;
+  ab.hidden=!((av||no)&&inSeason);
+  if(!ab.hidden)ab.innerHTML=av?`<span aria-hidden="true">⚠️ </span>Åker du utanför pisterna: kolla lavinfaran hos <a href="${av[1]}" target="_blank" rel="noopener">${esc(av[0])}</a>.${av[2]?' '+esc(av[2]):''}`
+    :`<span aria-hidden="true">⚠️ </span>${esc(no)}`;
   // Under kvällsåkning (eller Kläppens förlängda åkning) gäller vädret resten av kvällen, inte nästa dag
   // som solen (9 dec 2026, efter UX-granskning)
   const now1=wall(new Date()),S1=state(now1),evn=S1.cur&&(S1.cur.k==='ev'||S1.cur.k==='ext')?[now1,S1.end]:null;
