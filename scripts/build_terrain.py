@@ -61,7 +61,7 @@ ORTS = {
     # kartans bokstav först (”A Furano Ropeway”, lift_prefix tar bort den). Ashibetsu-dake (1726 m) ligger ca 15 km
     # söderut, så horisonten räknas till 25 km. En höjdruta.
     "furano": {"center": (43.325, 142.345), "search": 6000, "tiles": ["N43_00_E142_00"],
-               "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+",
+               "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+", "log_ends": True,
                # Prince Hotels namn → OSM:s (10 dec 2026). Rullbanden saknar namn i OSM och matchas inte.
                "lift_alias": {"Furano Downhill Swift Lift No.1": "Furano Downhill Swift No. 1",
                               "Downhill Romance Lift No.2": "Downhill Romance No. 2", "Downhill Romance Lift No.3": "Downhill Romance No. 3",
@@ -521,6 +521,23 @@ def main():
 
     dem = Dems(DEM_URLS)
     h = lambda x, y: dem(*to_ll(x, y))
+    if CFG.get("log_ends"):
+        # Furano (10 dec 2026): OSM har nedfarterna under äldre namn. Logga varje OSM-väg med start och mål
+        # (höjd och läge), längd och svårighet, för att kunna jämföra med Prince Hotels start- och målhöjder per kod.
+        print("OSM-vägar (namn | svårighet | längd | topp z lat,lon | botten z lat,lon):")
+        for el in els:
+            t = el.get("tags", {})
+            for poly in lines(el):
+                if len(poly) < 2:
+                    continue
+                xy = [to_xy(*q) for q in poly]
+                zs = [h(*q) for q in (xy[0], xy[-1])]
+                if None in zs:
+                    continue
+                ln = sum(math.dist(a_, b_) for a_, b_ in zip(xy, xy[1:]))
+                top, bot = (0, -1) if zs[0] >= zs[1] else (-1, 0)
+                print(f"  {osm_name(t) or '(utan namn)'} | {t.get('piste:difficulty', '-')} | {ln:.0f} m | "
+                      f"{max(zs):.0f} {poly[top][0]:.4f},{poly[top][1]:.4f} | {min(zs):.0f} {poly[bot][0]:.4f},{poly[bot][1]:.4f}")
     D = 90.0  # halva baslinjen för lutning (en pixel)
 
     out = {}
