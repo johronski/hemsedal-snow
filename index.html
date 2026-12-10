@@ -152,6 +152,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .list li>.st.on{color:var(--ok);font-weight:650}
 .list li.empty{display:block;color:var(--mut)}
 .list li.grp{grid-column:1/-1;display:block;background:none;border:0;padding:4px 0 0}
+.list li.grp-none{padding:10px 0 2px 22px;color:var(--mut)}
+.list li.grp-none .gname{display:block;font-weight:650;font-size:15px}
+.list li.grp-none .grpn{display:block;font-size:13px}
+.list li.sep{grid-column:1/-1;display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 2px 0;min-height:0;font-size:12px;color:var(--mut)}
+.list li.sep::after{content:"";flex:1;border-top:1px solid var(--line)}
 .list li.grp:first-child{padding-top:0}
 .grpbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-height:44px;cursor:pointer;font-weight:650;font-size:15px;color:var(--ink)}
 .grpbtn:focus-visible{outline:2px solid var(--btn);outline-offset:2px;border-radius:6px}
@@ -513,7 +518,7 @@ const HOURS_URL=SKISTAR+'opening-hours/';
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-09 21:30';
+const VERSION='2026-12-10 06:00';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -583,7 +588,7 @@ const ORTS={
       'nedfarternas lägen')},
   // Niseko (8 dec 2026): Grand Hirafus statussida ger alla fyra områdenas liftar men bara Hirafus nedfarter.
   // tz: ortens tidszon (övriga orter Oslo-tid). tzTxt skrivs ut efter klockslag i ortens tid.
-  niseko:{name:'Niseko',areas:['Grand Hirafu','Hanazono','Niseko Village','Annupuri'],src:'Grand Hirafu',srcs:'Grand Hirafus',snow:'Grand Hirafu',url:'https://en.grand-hirafu.jp/snow/status/',
+  niseko:{name:'Niseko',areas:['Grand Hirafu','Hanazono','Niseko Village','Annupuri'],slopeArea:'Grand Hirafu',noData:{sl:'källan visar bara Grand Hirafu'},src:'Grand Hirafu',srcs:'Grand Hirafus',snow:'Grand Hirafu',url:'https://en.grand-hirafu.jp/snow/status/',
     hoursUrl:'https://www.niseko.ne.jp/en/lift',hours:HOURS_N,season:{open:'2026-11-28',close:'2027-05-05'},elev:'1150',
     tz:'Asia/Tokyo',tzTxt:'japansk tid',
     meteo:meteoUrl('42.872','140.672','1150','Asia/Tokyo'),full:false,st:true,
@@ -1171,7 +1176,11 @@ const small=()=>matchMedia('(max-width:600px)').matches;
 // Öppna först. Med "Soligast först" sorteras efter sol, och status avgör vid lika.
 const rank=x=>STATUS_RANK[statusOf(x.n)]??9;
 const sunOf=x=>SUN.slopes[x.n]?.v??-1;
-const sortOpen=a=>[...a].sort((x,y)=>sunSort&&SUN.slopes?(sunOf(y)-sunOf(x))||(rank(x)-rank(y)):rank(x)-rank(y));
+// Inom samma status: nummerordning när båda namnen börjar med ett nummer (”7 Beginners Access” före ”10 Shirakaba”),
+// annars källans ordning (sort är stabil)
+const numOf=n=>{const m=/^(\d+)\s/.exec(n);return m?+m[1]:null};
+const numCmp=(x,y)=>{const p=numOf(x.n),q=numOf(y.n);return p!=null&&q!=null?p-q:0};
+const sortOpen=a=>[...a].sort((x,y)=>sunSort&&SUN.slopes?(sunOf(y)-sunOf(x))||(rank(x)-rank(y)):(rank(x)-rank(y))||numCmp(x,y));
 
 const renderLists=()=>{
   const onlyOpen=only(),match=s=>slopeName(s.n).toLowerCase().includes(query);
@@ -1189,17 +1198,32 @@ const renderLists=()=>{
   // Inte för nedfarterna med ”Soligast först” (då gäller rangordningen över hela orten), och bara när raderna har område.
   const groups=(vis,key,item)=>{
     const all=key==='sl'?D.slopes:D.lifts;
-    if(!O.areas||(sunSort&&key==='sl')||!all.some(x=>x.a))return vis.map(item);
+    if(!O.areas||(sunSort&&key==='sl')||!all.some(x=>x.a))return withSep(vis,key,item);
     const area=x=>x.a||'Övrigt',ord=a=>{const i=O.areas.indexOf(a);return i<0?O.areas.length:i};
     // Alla områden visas, även utan öppna eller synliga rader (användarens önskemål 9 dec 2026), utom vid sökning
-    const names=[...new Set((query?vis:all).map(area))].sort((p,q)=>ord(p)-ord(q));
+    // Områden helt utan rader i källan (Nisekos nedfarter utanför Grand Hirafu) visas också, med förklaring
+    // (användarens önskemål 10 dec 2026), men inte vid sökning
+    const names=[...new Set([...(query?vis:all).map(area),...(query?[]:O.areas)])].sort((p,q)=>ord(p)-ord(q));
     const out=[];
     for(const a of names){
       const id=`${ORT}|${key}|${a}`,shut=grpShut.has(id)&&!query; // vid sökning visas alla träffar
       const t=all.filter(y=>area(y)===a),sun=areaSun(t,key);
+      if(!t.length){const why=O.noData?.[key];
+        out.push(`<li class="grp grp-none"><span class="gname">${esc(a)}</span><span class="grpn">Ingen uppgift om ${key==='sl'?'nedfarterna':'liftarna'}${why?` – ${esc(why)}`:''}. <a href="${MAPS[ORT]}" target="_blank" rel="noopener">Se pistkartan</a></span></li>`);
+        continue}
       // Rubriken är en knapp som fäller in och ut området (användarens önskemål 9 dec 2026); valet sparas
       out.push(`<li class="grp"><button type="button" class="grpbtn" data-grp="${esc(id)}" aria-expanded="${!shut}"><span class="chev" aria-hidden="true">${shut?'▸':'▾'}</span><span>${esc(a)} <span class="grpn">· ${t.filter(y=>isOpen(y.n)).length} av ${t.length} öppna${sun}</span></span></button></li>`);
-      if(!shut)out.push(...vis.filter(x=>area(x)===a).map(item))}
+      if(!shut)out.push(...withSep(vis.filter(x=>area(x)===a),key,item))}
+    return out};
+  // ”Stängda” som tunn avdelare mellan öppna och stängda rader (användarens val 10 dec 2026, alternativ B), så att
+  // ordningen inte ser slumpvis ut (Niseko: 7, 10, 11 … och sedan 1, 2, 3 …). Bara när öppna står före stängda,
+  // alltså inte med ”Soligast först” och inte i listor utan status (Tänndalens nedfarter).
+  const withSep=(list,key,item)=>{
+    const out=[];let open=false,done=false;
+    for(const x of list){
+      if(isOpen(x.n))open=true;
+      else if(open&&!done&&!(sunSort&&key==='sl')){out.push('<li class="sep" aria-hidden="true"><span>Stängda</span></li>');done=true}
+      out.push(item(x))}
     return out};
   // Sol för hela området (användarens önskemål 9 dec 2026): hur många av områdets nedfarter (eller liftar) med kartdata
   // som får sol, oavsett status, och den längsta tiden: ”☀ sol i 4 av 26, mest ca 1 h”. Ett snitt dolde att
@@ -1361,7 +1385,7 @@ const viewS=r=>{
       if(src[x.n])p.push(...[].concat(src[x.n]).map(niNote)); // en lista (äldre data: en text)
       if(p.length)notes[x.n]=p.join('. ')}
   }
-  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&x.a?{a:x.a}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,
+  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,
     skistar:{...snow,updated:ORT==='contamines'||ORT==='niseko'?sn.updated:t.updated,status,liftsOpen:lifts.filter(l=>op(l.n)).length,liftsTotal:lifts.length,
       slopesOpen:slopes.filter(x=>op(x.n)).length,slopesTotal:slopes.length}}};
 
