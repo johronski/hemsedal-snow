@@ -815,8 +815,9 @@ def update_niseko(data):
 # 2. Prince Hotels sida om backar och liftar (japanska, ren HTML): 28 nedfarter med namn (”D1コース”), zon,
 #    svårighetsgrad (初級/中級/上級) och status (bild ski_status_open/part/close), liftarna med status. Sidan
 #    säger själv att den visar planen kl. 07:30 och hänvisar till Furapuri för läget under dagen.
-#    robots.txt stänger bara en golf-PDF. Robotskyddet (Imperva) släppte igenom GitHub 10 dec 2026.
-# Statusen per nedfart tas därför från Furapuri när kartdelarna finns där, annars från Prince Hotels.
+#    robots.txt stänger bara en golf-PDF. Robotskyddet (Imperva) släppte igenom GitHub tre gånger 10 dec 2026
+#    och stoppade sedan (kontrollsida), så sidan är valfri: namnen ligger i FU_COURSES.
+# Statusen per nedfart tas från Furapuri när kartdelarna finns där, annars från Prince Hotels sida.
 FU_TZ = NI_TZ
 FU_JSON = "https://furapuri.com/ski/data.json"
 FU_PAGE = "https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift"
@@ -834,6 +835,16 @@ FU_DIFF = {"初級": "g", "中級": "r", "上級": "k"}  # japansk standard, som
 FU_PIMG = {"open": "Open", "part": "Partially open", "close": "Closed"}
 FU_NAMES = {"プレミアムゾーン": "Premium Zone"}
 FU_SEG_NOTE = {1: "Ungroomed", 2: "Night course"}
+# Nedfarterna enligt Prince Hotels sida 10 dec 2026: kartans kod (som Furapuris kartdelar, ”A1-2” → A1;
+# ”PZ” = Premium Zone), svårighetsgrad (初級 g, 中級 r, 上級 k) och zon (F = Furano Zone, K = Kitanomine Zone),
+# i sidans ordning. Furapuri har dessutom F3 (inte hos Prince Hotels) men inte K4 (status bara från sidan).
+FU_COURSES = [("D1", "g", "F"), ("D2", "g", "F"), ("B1", "g", "F"), ("B2", "g", "F"), ("C1", "g", "F"), ("E2", "r", "F"),
+              ("D3", "r", "F"), ("A2", "r", "F"), ("A1", "r", "F"), ("C2", "r", "F"), ("H1", "r", "F"), ("E1", "k", "F"),
+              ("A4", "k", "F"), ("A3", "k", "F"),
+              ("G1", "g", "K"), ("F1", "g", "K"), ("F4", "g", "K"), ("F5", "g", "K"), ("F6", "g", "K"), ("F7", "g", "K"),
+              ("G2", "r", "K"), ("F2", "r", "K"), ("K1", "r", "K"), ("G3", "r", "K"), ("K2", "k", "K"), ("K4", "k", "K"),
+              ("K3", "k", "K"), ("Premium Zone", "k", "K")]
+FU_ZONE_OF = {"F": "Furano Zone", "K": "Kitanomine Zone"}
 FU_QUALITY = {"圧雪": "packed snow", "パウダー": "powder snow", "新雪": "powder snow", "粉雪": "powder snow",
               "湿雪": "wet snow", "ザラメ": "granular snow", "アイスバーン": "ice burn", "春雪": "spring snow"}
 
@@ -969,53 +980,67 @@ def update_furano(data):
         ok.append("furano-snow")
     except Exception as e:  # noqa: BLE001
         print("Furano (Furapuri) misslyckades:", e, file=sys.stderr)
-    # 2. Prince Hotels: nedfarternas namn, svårighetsgrad och zon (status kl. 07:30 där Furapuri saknar delen)
+    # 2. Prince Hotels sida: status kl. 07:30, reserv för nedfarter som Furapuri saknar (K4) och kontroll.
+    #    Robotskyddet (Imperva) släpper ibland inte igenom GitHub (sett 10 dec 2026 efter några anrop),
+    #    så nedfarternas namn, zon och svårighetsgrad ligger i FU_COURSES och sidan behövs inte.
+    pstat, plifts = {}, {}
     try:
         page = get(FU_PAGE)
-        slopes, plifts, extra = parse_furano_page(page)
-        if len(slopes) < 20:
-            # Robotskyddet (Imperva) kan svara med en kontrollsida i stället för innehållet
-            raise ValueError(f"för få nedfarter ({len(slopes)}); sidan {len(page)} tecken, open-popup {page.count('open-popup')}, "
-                             f"D1コース {page.count('D1コース')}, incapsula {page.lower().count('incapsula')}, början: {page[:300]!r}")
+        pslopes, plifts, extra = parse_furano_page(page)
+        if len(pslopes) < 20:
+            raise ValueError(f"för få nedfarter ({len(pslopes)}); sidan {len(page)} tecken, open-popup {page.count('open-popup')}, "
+                             f"incapsula {page.lower().count('incapsula')}")
+        pstat = {x["n"]: x["s"] for x in pslopes if x["s"]}
+        mine = {n: (d, FU_ZONE_OF[z]) for n, d, z in FU_COURSES}
+        for x in pslopes:
+            if mine.get(x["n"]) != (x["d"], x["a"]):
+                print(f"Furano: {x['n']} hos Prince Hotels ({x['d']}, {x['a']}) skiljer sig från FU_COURSES ({mine.get(x['n'])})",
+                      file=sys.stderr)
+        if extra.get("quality") and fu.get("snow"):
+            fu["snow"]["quality"] = FU_QUALITY.get(extra["quality"], extra["quality"])
+        ok.append("furano-page")
+    except Exception as e:  # noqa: BLE001
+        print("Furano (Prince Hotels sida, valfri) gick inte att läsa:", e, file=sys.stderr)
+    # 3. Nedfarterna: status från Furapuris kartdelar, annars Prince Hotels sida, annars förra värdet
+    if live or pstat:
+        old = fu.get("status") or {}
         status, notes = {}, {}
-        for x in slopes:
-            seg = live.get(x["n"])
+        for n, d, z in FU_COURSES:
+            seg = live.get(n)
             if seg:
-                closed = sum(1 for s in seg if s == 3)
+                closed = sum(1 for v in seg if v == 3)
                 st = "Closed" if closed == len(seg) else "Open" if closed == 0 else "Partially open"
-                ex = sorted({FU_SEG_NOTE[s] for s in seg if s in FU_SEG_NOTE})
+                ex = sorted({FU_SEG_NOTE[v] for v in seg if v in FU_SEG_NOTE})
                 if ex and st != "Closed":
-                    notes[x["n"]] = ex
+                    notes[n] = ex
             else:
-                st = x["s"]
-            if seg and x["s"] and st != x["s"]:
-                print(f"Furano: {x['n']} är {st} enligt Furapuri men {x['s']} enligt Prince Hotels (07:30)", file=sys.stderr)
-            status[x["n"]] = st
-            print(f"  Furano nedfart: {x['a']} | {x['n']} | {x['d']} | {st} | Furapuri {seg} | Prince {x['s']}")
-        miss = sorted(set(live) - {x["n"] for x in slopes})
+                st = pstat.get(n) or old.get(n)
+            if seg and pstat.get(n) and st != pstat[n]:
+                print(f"Furano: {n} är {st} enligt Furapuri men {pstat[n]} enligt Prince Hotels (07:30)", file=sys.stderr)
+            if st:
+                status[n] = st
+            print(f"  Furano nedfart: {FU_ZONE_OF[z]} | {n} | {d} | {st} | Furapuri {seg} | Prince {pstat.get(n)}")
+        miss = sorted(set(live) - {n for n, _, _ in FU_COURSES})
         if miss:
-            print("Furano: kartdelar utan nedfart hos Prince Hotels:", ", ".join(miss), file=sys.stderr)
-        for i, st in plifts.items():
-            n = fu_lift_name(i)
-            mine = next((x["s"] for x in fu.get("lifts", []) if x["n"] == n), None)
-            if n and mine and st and mine != st and "furano" in ok:
-                print(f"Furano: liften {n} är {mine} enligt Furapuri men {st} enligt Prince Hotels (07:30)", file=sys.stderr)
-        if "furano" not in ok and plifts:  # Furapuri gick inte att läsa: liftarnas status från Prince Hotels
+            print("Furano: kartdelar hos Furapuri utan nedfart i FU_COURSES:", ", ".join(miss), file=sys.stderr)
+        if "furano" in ok:
+            for i, st in plifts.items():
+                n = fu_lift_name(i)
+                mine = next((x["s"] for x in fu.get("lifts", []) if x["n"] == n), None)
+                if n and mine and st and mine != st:
+                    print(f"Furano: liften {n} är {mine} enligt Furapuri men {st} enligt Prince Hotels (07:30)", file=sys.stderr)
+        elif plifts:  # Furapuri gick inte att läsa: liftarnas status från Prince Hotels
             by_name = {fu_lift_name(i): st for i, st in plifts.items()}
             for x in fu.get("lifts", []):
                 if by_name.get(x["n"]):
                     x["s"] = by_name[x["n"]]
             fu["liftsOpen"] = sum(1 for x in fu.get("lifts", []) if x["s"] == "Open")
-        fu["slopes"] = [{"n": x["n"], "d": x["d"], "a": x["a"]} for x in slopes]
+        fu["slopes"] = [{"n": n, "d": d, "a": FU_ZONE_OF[z]} for n, d, z in FU_COURSES]
         fu["status"] = status
         fu["notes"] = notes
-        fu["slopesOpen"] = sum(1 for s in status.values() if s in ("Open", "Partially open"))
-        fu["slopesTotal"] = len(slopes)
-        if extra.get("quality") and fu.get("snow"):
-            fu["snow"]["quality"] = FU_QUALITY.get(extra["quality"], extra["quality"])
+        fu["slopesOpen"] = sum(1 for v in status.values() if v in ("Open", "Partially open"))
+        fu["slopesTotal"] = len(FU_COURSES)
         ok.append("furano-slopes")
-    except Exception as e:  # noqa: BLE001
-        print("Furano (Prince Hotels) misslyckades:", e, file=sys.stderr)
     meteo_into(fu, FU_METEO_URL, ok, "Furano")
     fu["failing"] = "furano" not in ok
     return ok
