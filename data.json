@@ -465,7 +465,7 @@
    "date": "2026-12-13",
    "snow": 2.3,
    "tmax": -13,
-   "tmin": -18,
+   "tmin": -17,
    "wind": 3,
    "gust": 5
   },
@@ -593,13 +593,13 @@
    "terrain": 3
   }
  ],
- "fetched": "2026-12-10T21:01+01:00",
+ "fetched": "2026-12-10T22:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-10T21:01+01:00",
+ "forecastFetched": "2026-12-10T22:01+01:00",
  "hourly": {
   "time": [
    "2026-12-10T00:00",
@@ -992,23 +992,23 @@
     "date": "2026-12-10",
     "snow": 1.1,
     "tmax": -5,
-    "tmin": -8,
+    "tmin": -10,
     "wind": 9,
     "gust": 17
    },
    {
     "date": "2026-12-11",
     "snow": 0.1,
-    "tmax": -8,
-    "tmin": -13,
+    "tmax": -9,
+    "tmin": -14,
     "wind": 4,
     "gust": 7
    },
    {
     "date": "2026-12-12",
     "snow": 0,
-    "tmax": -13,
-    "tmin": -19,
+    "tmax": -14,
+    "tmin": -20,
     "wind": 1,
     "gust": 3
    },
@@ -1016,7 +1016,7 @@
     "date": "2026-12-13",
     "snow": 0,
     "tmax": -13,
-    "tmin": -19,
+    "tmin": -20,
     "wind": 2,
     "gust": 5
    },
@@ -1275,14 +1275,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-10T21:01+01:00",
+  "forecastFetched": "2026-12-10T22:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T21:01+01:00"
+  "fetched": "2026-12-10T22:02+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2381,7 +2381,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-10T21:01+01:00",
+  "forecastFetched": "2026-12-10T22:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2389,7 +2389,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T21:01+01:00"
+  "fetched": "2026-12-10T22:02+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2754,7 +2754,7 @@
     "date": "2026-12-10",
     "snow": 0.2,
     "tmax": -3,
-    "tmin": -13,
+    "tmin": -14,
     "wind": 5,
     "gust": 11
    },
@@ -2769,7 +2769,7 @@
    {
     "date": "2026-12-12",
     "snow": 0,
-    "tmax": -11,
+    "tmax": -10,
     "tmin": -12,
     "wind": 4,
     "gust": 10
@@ -3037,13 +3037,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-10T21:01+01:00",
+  "forecastFetched": "2026-12-10T22:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T21:01+01:00"
+  "fetched": "2026-12-10T22:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3525,7 +3525,7 @@
   "forecast": [
    {
     "date": "2026-12-10",
-    "snow": 11.3,
+    "snow": 11.4,
     "tmax": 0,
     "tmin": -3,
     "wind": 4,
@@ -3533,7 +3533,7 @@
    },
    {
     "date": "2026-12-11",
-    "snow": 8.6,
+    "snow": 9.2,
     "tmax": -3,
     "tmin": -6,
     "wind": 5,
@@ -3717,25 +3717,25 @@
     100,
     100,
     100,
-    100,
-    98,
-    100,
-    98,
+    99,
     100,
     100,
     100,
-    97,
+    100,
+    100,
     100,
     90,
     100,
+    89,
     100,
+    100,
+    92,
+    83,
+    77,
     97,
-    100,
-    90,
-    86,
-    85,
-    79,
-    88,
+    94,
+    82,
+    82,
     89,
     66,
     64,
@@ -3810,14 +3810,14 @@
     71
    ]
   },
-  "forecastFetched": "2026-12-10T21:01+01:00",
+  "forecastFetched": "2026-12-10T22:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T21:01+01:00",
+  "fetched": "2026-12-10T22:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4583,14 +4583,14 @@
     80
    ]
   },
-  "forecastFetched": "2026-12-10T21:01+01:00",
+  "forecastFetched": "2026-12-10T22:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T21:01+01:00"
+  "fetched": "2026-12-10T22:02+01:00"
  },
  "furano": {
   "lifts": [
@@ -5154,7 +5154,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-10T21:01+01:00",
+  "forecastFetched": "2026-12-10T22:02+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5163,6 +5163,6 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T21:01+01:00"
+  "fetched": "2026-12-10T22:02+01:00"
  }
 }
