@@ -593,13 +593,13 @@
    "terrain": 3
   }
  ],
- "fetched": "2026-12-10T16:47+01:00",
+ "fetched": "2026-12-10T16:54+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-10T16:46+01:00",
+ "forecastFetched": "2026-12-10T16:53+01:00",
  "hourly": {
   "time": [
    "2026-12-10T00:00",
@@ -1275,14 +1275,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-10T16:46+01:00",
+  "forecastFetched": "2026-12-10T16:53+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T16:47+01:00"
+  "fetched": "2026-12-10T16:54+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2381,7 +2381,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-10T16:47+01:00",
+  "forecastFetched": "2026-12-10T16:54+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2389,7 +2389,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T16:47+01:00"
+  "fetched": "2026-12-10T16:54+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3037,13 +3037,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-10T16:47+01:00",
+  "forecastFetched": "2026-12-10T16:54+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T16:47+01:00"
+  "fetched": "2026-12-10T16:54+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3810,14 +3810,14 @@
     82
    ]
   },
-  "forecastFetched": "2026-12-10T16:47+01:00",
+  "forecastFetched": "2026-12-10T16:54+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T16:47+01:00",
+  "fetched": "2026-12-10T16:54+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4583,14 +4583,14 @@
     82
    ]
   },
-  "forecastFetched": "2026-12-10T16:47+01:00",
+  "forecastFetched": "2026-12-10T16:54+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T16:47+01:00"
+  "fetched": "2026-12-10T16:54+01:00"
  },
  "furano": {
   "lifts": [
@@ -4681,7 +4681,7 @@
    "slope2": 40,
    "new24": 10,
    "new24b": 5,
-   "quality": null,
+   "quality": "packed snow",
    "updated": "2026-12-10 07:30"
   },
   "history": [
@@ -4979,13 +4979,190 @@
     82
    ]
   },
-  "forecastFetched": "2026-12-10T16:47+01:00",
+  "forecastFetched": "2026-12-10T16:54+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
+   "furano-page",
+   "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-10T16:47+01:00"
+  "fetched": "2026-12-10T16:54+01:00",
+  "slopes": [
+   {
+    "n": "D1",
+    "d": "g",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "D2",
+    "d": "g",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "B1",
+    "d": "g",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "B2",
+    "d": "g",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "C1",
+    "d": "g",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "E2",
+    "d": "r",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "D3",
+    "d": "r",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "A2",
+    "d": "r",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "A1",
+    "d": "r",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "C2",
+    "d": "r",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "H1",
+    "d": "r",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "E1",
+    "d": "k",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "A4",
+    "d": "k",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "A3",
+    "d": "k",
+    "a": "Furano Zone"
+   },
+   {
+    "n": "G1",
+    "d": "g",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "F1",
+    "d": "g",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "F4",
+    "d": "g",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "F5",
+    "d": "g",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "F6",
+    "d": "g",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "F7",
+    "d": "g",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "G2",
+    "d": "r",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "F2",
+    "d": "r",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "K1",
+    "d": "r",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "G3",
+    "d": "r",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "K2",
+    "d": "k",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "K4",
+    "d": "k",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "K3",
+    "d": "k",
+    "a": "Kitanomine Zone"
+   },
+   {
+    "n": "Premium Zone",
+    "d": "k",
+    "a": "Kitanomine Zone"
+   }
+  ],
+  "status": {
+   "D1": "Open",
+   "D2": "Open",
+   "B1": "Partially open",
+   "B2": "Closed",
+   "C1": "Open",
+   "E2": "Closed",
+   "D3": "Closed",
+   "A2": "Open",
+   "A1": "Partially open",
+   "C2": "Closed",
+   "H1": "Closed",
+   "E1": "Closed",
+   "A4": "Closed",
+   "A3": "Closed",
+   "G1": "Closed",
+   "F1": "Closed",
+   "F4": "Closed",
+   "F5": "Closed",
+   "F6": "Closed",
+   "F7": "Closed",
+   "G2": "Closed",
+   "F2": "Closed",
+   "K1": "Closed",
+   "G3": "Closed",
+   "K2": "Closed",
+   "K4": "Closed",
+   "K3": "Closed",
+   "Premium Zone": "Closed"
+  },
+  "notes": {},
+  "slopesOpen": 6,
+  "slopesTotal": 28
  }
 }
