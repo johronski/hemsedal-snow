@@ -593,13 +593,13 @@
    "terrain": 3
   }
  ],
- "fetched": "2026-12-11T00:02+01:00",
+ "fetched": "2026-12-11T01:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-11T00:01+01:00",
+ "forecastFetched": "2026-12-11T01:01+01:00",
  "hourly": {
   "time": [
    "2026-12-11T00:00",
@@ -1000,7 +1000,7 @@
     "date": "2026-12-12",
     "snow": 0.1,
     "tmax": -13,
-    "tmin": -20,
+    "tmin": -19,
     "wind": 2,
     "gust": 3
    },
@@ -1008,7 +1008,7 @@
     "date": "2026-12-13",
     "snow": 0,
     "tmax": -13,
-    "tmin": -20,
+    "tmin": -19,
     "wind": 2,
     "gust": 5
    },
@@ -1275,14 +1275,14 @@
     74
    ]
   },
-  "forecastFetched": "2026-12-11T00:01+01:00",
+  "forecastFetched": "2026-12-11T01:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T00:02+01:00"
+  "fetched": "2026-12-11T01:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2030,7 +2030,7 @@
   "snow": {
    "Turistsenteret": {
     "depth": 23,
-    "new24": 9,
+    "new24": 0,
     "new72": 9
    },
    "Fageråsen": {
@@ -2040,12 +2040,12 @@
    },
    "Skihytta": {
     "depth": 17,
-    "new24": 9,
+    "new24": 0,
     "new72": 9
    },
    "Høgegga": {
     "depth": 23,
-    "new24": 9,
+    "new24": 0,
     "new72": 9
    }
   },
@@ -2098,14 +2098,14 @@
     "date": "2026-12-11",
     "snow": 0,
     "tmax": -8,
-    "tmin": -12,
+    "tmin": -11,
     "wind": 7,
     "gust": 12
    },
    {
     "date": "2026-12-12",
     "snow": 0,
-    "tmax": -11,
+    "tmax": -10,
     "tmin": -15,
     "wind": 6,
     "gust": 10
@@ -2381,7 +2381,7 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-11T00:01+01:00",
+  "forecastFetched": "2026-12-11T01:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2389,7 +2389,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T00:02+01:00"
+  "fetched": "2026-12-11T01:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2759,7 +2759,7 @@
     "date": "2026-12-11",
     "snow": 0.3,
     "tmax": -6,
-    "tmin": -11,
+    "tmin": -12,
     "wind": 5,
     "gust": 11
    },
@@ -3042,13 +3042,13 @@
     96
    ]
   },
-  "forecastFetched": "2026-12-11T00:02+01:00",
+  "forecastFetched": "2026-12-11T01:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T00:02+01:00"
+  "fetched": "2026-12-11T01:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3530,11 +3530,11 @@
   "forecast": [
    {
     "date": "2026-12-11",
-    "snow": 11.0,
+    "snow": 10.1,
     "tmax": -3,
-    "tmin": -7,
+    "tmin": -6,
     "wind": 5,
-    "gust": 13
+    "gust": 12
    },
    {
     "date": "2026-12-12",
@@ -3697,30 +3697,30 @@
     100,
     100,
     100,
-    100,
-    98,
-    100,
-    100,
-    100,
-    96,
-    100,
-    100,
-    100,
+    99,
     93,
     100,
     100,
     100,
     100,
-    93,
-    86,
-    60,
-    44,
-    53,
-    38,
-    22,
-    42,
+    100,
+    100,
+    100,
+    100,
+    100,
+    92,
+    100,
+    100,
+    100,
+    100,
+    88,
+    84,
+    64,
     46,
-    60,
+    21,
+    19,
+    31,
+    45,
     0,
     0,
     0,
@@ -3815,14 +3815,14 @@
     1
    ]
   },
-  "forecastFetched": "2026-12-11T00:02+01:00",
+  "forecastFetched": "2026-12-11T01:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T00:02+01:00",
+  "fetched": "2026-12-11T01:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3960,9 +3960,27 @@
  "niseko": {
   "lifts": [
    {
+    "n": "Ace Gondola",
+    "t": "Gondol",
+    "s": "Open",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "King Gondola",
+    "t": "Gondol",
+    "s": "Open",
+    "a": "Grand Hirafu"
+   },
+   {
     "n": "Ace Family Quad Lift",
     "t": "Stollift",
     "s": "Closed",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "Ace Quad Lift #3",
+    "t": "Stollift",
+    "s": "Open",
     "a": "Grand Hirafu"
    },
    {
@@ -3972,10 +3990,82 @@
     "a": "Grand Hirafu"
    },
    {
+    "n": "King Sixpack Lift #3",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Grand Hirafu"
+   },
+   {
     "n": "King Single Lift #4",
     "t": "Stollift",
     "s": "Closed",
     "a": "Grand Hirafu"
+   },
+   {
+    "n": "King Holiday Pair Lift",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "Swinging Monkey Lift",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "Hanazono Symphony Gondola",
+    "t": "Gondol",
+    "s": "Open",
+    "a": "Hanazono"
+   },
+   {
+    "n": "Hanazono Hooded Lift #1",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Hanazono"
+   },
+   {
+    "n": "Hanazono Quad Lift #2",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Hanazono"
+   },
+   {
+    "n": "Hanazono Hooded Quad Lift #3",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Hanazono"
+   },
+   {
+    "n": "Niseko Gondola",
+    "t": "Gondol",
+    "s": "Open",
+    "a": "Niseko Village"
+   },
+   {
+    "n": "Upper Village Gondola",
+    "t": "Gondol",
+    "s": "Open",
+    "a": "Niseko Village"
+   },
+   {
+    "n": "Village Express",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Niseko Village"
+   },
+   {
+    "n": "Community Chair",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Niseko Village"
+   },
+   {
+    "n": "Banzai Chair",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Niseko Village"
    },
    {
     "n": "Shinmori Gondola",
@@ -3994,6 +4084,24 @@
     "t": "Stollift",
     "s": "Closed",
     "a": "Niseko Village"
+   },
+   {
+    "n": "Annupuri Gondola",
+    "t": "Gondol",
+    "s": "Open",
+    "a": "Annupuri"
+   },
+   {
+    "n": "Dream Quad Lift #1",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Annupuri"
+   },
+   {
+    "n": "Jumbo Hooded Quad Lift #1",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Annupuri"
    },
    {
     "n": "Jumbo Pair Lift #2",
@@ -4111,24 +4219,30 @@
    "4 King/Ace Access Pass": "Open",
    "5 Onsenzawa Course": "Closed",
    "6 Super Course": "Closed",
-   "7 Beginners Access": "Closed",
+   "7 Beginners Access": "Open",
    "8 Green Course": "Closed",
    "9 Furiko Course": "Closed",
-   "10 Shirakaba Course": "Closed",
-   "11 Center Course": "Closed",
+   "10 Shirakaba Course": "Open",
+   "11 Center Course": "Open",
    "12 Large Course": "Closed",
-   "13 Kogen Course": "Closed",
-   "14 Boyo Course": "Closed",
-   "15 Dai 2 no Kabe Course": "Closed",
-   "16 Kokutai Course": "Closed",
+   "13 Kogen Course": "Open",
+   "14 Boyo Course": "Open",
+   "15 Dai 2 no Kabe Course": "Open",
+   "16 Kokutai Course": "Open",
    "17 Konayuki Course": "Closed",
-   "18 Holiday Course": "Closed",
+   "18 Holiday Course": "Open",
    "19 Miharashi Course": "Closed",
-   "20 Rinkan Course": "Closed",
-   "21 Jumbo Course": "Closed",
+   "20 Rinkan Course": "Open",
+   "21 Jumbo Course": "Open",
    "22 Dynamic Course": "Closed"
   },
   "notes": {
+   "Ace Gondola": [
+    "Night game scheduled to start on December 12th (Sat)."
+   ],
+   "King Gondola": [
+    "Night game scheduled to start on December 12th (Sat)."
+   ],
    "Ace Family Quad Lift": [
     "Scheduled to begin operation on December 15th (Tuesday)."
    ],
@@ -4138,18 +4252,42 @@
    "King Single Lift #4": [
     "Scheduled to begin operation on Dec. 12 (Sat.), depending on snow and trail conditions"
    ],
+   "King Holiday Pair Lift": [
+    "Night game scheduled to start on Saturday, December 12th."
+   ],
+   "Hanazono Hooded Lift #1": [
+    "southbound 15:45"
+   ],
    "10 Shirakaba Course": [
     "For advanced users only"
    ]
   },
   "hours": {
+   "Ace Gondola": "08:30–16:30",
+   "King Gondola": "08:30–16:30",
    "Ace Family Quad Lift": "08:30–16:30",
+   "Ace Quad Lift #3": "08:40–15:30",
    "Ace Pair Lift #4": "09:00–15:00",
-   "King Single Lift #4": "08:50–15:00"
+   "King Sixpack Lift #3": "08:30–15:30",
+   "King Single Lift #4": "08:50–15:00",
+   "King Holiday Pair Lift": "08:30–16:30",
+   "Swinging Monkey Lift": "08:40–15:30",
+   "Hanazono Symphony Gondola": "08:30–16:00",
+   "Hanazono Hooded Lift #1": "08:30–14:45",
+   "Hanazono Quad Lift #2": "08:40–15:15",
+   "Hanazono Hooded Quad Lift #3": "08:40–15:15",
+   "Niseko Gondola": "08:30–15:00",
+   "Upper Village Gondola": "08:30–16:00",
+   "Village Express": "08:45–16:00",
+   "Community Chair": "08:30–16:00",
+   "Banzai Chair": "08:30–16:00",
+   "Annupuri Gondola": "08:30–15:00",
+   "Dream Quad Lift #1": "08:30–16:00",
+   "Jumbo Hooded Quad Lift #1": "08:30–16:00"
   },
-  "liftsOpen": 0,
-  "liftsTotal": 9,
-  "slopesOpen": 1,
+  "liftsOpen": 18,
+  "liftsTotal": 27,
+  "slopesOpen": 11,
   "slopesTotal": 22,
   "snow": {
    "updated": "2026-12-11 07:50",
@@ -4463,14 +4601,14 @@
     80
    ]
   },
-  "forecastFetched": "2026-12-11T00:02+01:00",
+  "forecastFetched": "2026-12-11T01:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T00:02+01:00"
+  "fetched": "2026-12-11T01:01+01:00"
  },
  "furano": {
   "lifts": [
@@ -5039,14 +5177,15 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-11T00:02+01:00",
+  "forecastFetched": "2026-12-11T01:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
+   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T00:02+01:00"
+  "fetched": "2026-12-11T01:01+01:00"
  }
 }
