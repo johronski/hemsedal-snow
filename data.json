@@ -457,7 +457,7 @@
    "date": "2026-12-13",
    "snow": 1.4,
    "tmax": -12,
-   "tmin": -16,
+   "tmin": -17,
    "wind": 4,
    "gust": 6
   },
@@ -593,13 +593,13 @@
    "terrain": 3
   }
  ],
- "fetched": "2026-12-11T06:01+01:00",
+ "fetched": "2026-12-11T07:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-11T06:01+01:00",
+ "forecastFetched": "2026-12-11T07:01+01:00",
  "hourly": {
   "time": [
    "2026-12-11T00:00",
@@ -1275,14 +1275,14 @@
     51
    ]
   },
-  "forecastFetched": "2026-12-11T06:01+01:00",
+  "forecastFetched": "2026-12-11T07:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T06:01+01:00"
+  "fetched": "2026-12-11T07:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2106,14 +2106,14 @@
     "date": "2026-12-12",
     "snow": 0,
     "tmax": -11,
-    "tmin": -16,
+    "tmin": -15,
     "wind": 5,
     "gust": 9
    },
    {
     "date": "2026-12-13",
     "snow": 0,
-    "tmax": -16,
+    "tmax": -15,
     "tmin": -21,
     "wind": 4,
     "gust": 6
@@ -2381,7 +2381,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-11T06:01+01:00",
+  "forecastFetched": "2026-12-11T07:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2389,7 +2389,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T06:01+01:00"
+  "fetched": "2026-12-11T07:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2401,17 +2401,17 @@
    {
     "n": "Gladan",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Lommen",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Beckasin Norr",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Beckasin Syd",
@@ -2426,17 +2426,17 @@
    {
     "n": "Ripan Syd",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Sparven",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Duvan",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Ugglan",
@@ -2446,7 +2446,7 @@
    {
     "n": "Höken",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Uven",
@@ -2456,12 +2456,12 @@
    {
     "n": "Falken Norr",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Falken Syd",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Orren",
@@ -2486,22 +2486,22 @@
    {
     "n": "Blåmesen",
     "t": "Rullband",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Tjädern",
     "t": "Knapplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Gondol Sälen",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "Ärlan",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Open"
    }
   ],
   "slopes": [
@@ -2671,36 +2671,36 @@
    }
   ],
   "status": {
-   "1 Skidskolebacken": "Closed",
-   "2 Barnbacken": "Closed",
+   "1 Skidskolebacken": "Open",
+   "2 Barnbacken": "Open",
    "3 Harlyckan": "Closed",
-   "4 Björnidet": "Closed",
+   "4 Björnidet": "Open",
    "5 Trollriket nord": "Closed",
    "6 Trollriket syd": "Closed",
    "7 Junior Snowpark": "Closed",
    "8 Trollslope": "Closed",
-   "9 Skogsmusslingan": "Closed",
+   "9 Skogsmusslingan": "Open",
    "10 Skogssnigeln": "Closed",
-   "11 Rådjursstigen": "Closed",
-   "12 Lämmeltåget": "Closed",
+   "11 Rådjursstigen": "Open",
+   "12 Lämmeltåget": "Open",
    "13 Hermelinsvängen": "Closed",
    "14 Hjorthornet": "Closed",
    "15 Mullvadsgången": "Closed",
-   "16 Myrstigen": "Closed",
+   "16 Myrstigen": "Open",
    "17 Grävlingsgrytet": "Closed",
    "18 Järvlunken": "Closed",
-   "19 Utterleken": "Closed",
-   "20 Humlan": "Closed",
-   "21 Bäverdalen": "Closed",
+   "19 Utterleken": "Open",
+   "20 Humlan": "Open",
+   "21 Bäverdalen": "Open",
    "22 Fjällräven": "Closed",
-   "23 Illern": "Closed",
-   "24 Skogsmården": "Closed",
-   "25 Ekorrsvansen": "Closed",
-   "26 Renfållan": "Closed",
-   "27 Familjebacken": "Closed",
-   "28 Älgstråket": "Closed",
+   "23 Illern": "Open",
+   "24 Skogsmården": "Open",
+   "25 Ekorrsvansen": "Open",
+   "26 Renfållan": "Open",
+   "27 Familjebacken": "Open",
+   "28 Älgstråket": "Open",
    "29 Kläppen Race Arena": "Closed",
-   "30 Minkspåret": "Closed",
+   "30 Minkspåret": "Open",
    "31 Lostupet": "Closed",
    "32 Snövesslan": "Closed",
    "33 Trollfallet": "Closed",
@@ -2710,12 +2710,12 @@
    "37 Kläppen Snowpark black line": "Closed",
    "38 Kläppen Snowpark railgarden": "Closed",
    "39 Kläppen Snowpark halfpipe": "Closed",
-   "40 Blåvingen": "Closed",
-   "41 Kläppen Blue Line": "Closed"
+   "40 Blåvingen": "Open",
+   "41 Kläppen Blue Line": "Open"
   },
-  "liftsOpen": 0,
+  "liftsOpen": 13,
   "liftsTotal": 22,
-  "slopesOpen": 0,
+  "slopesOpen": 19,
   "slopesTotal": 41,
   "snow": {
    "slope": 50,
@@ -3042,13 +3042,13 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-11T06:01+01:00",
+  "forecastFetched": "2026-12-11T07:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T06:01+01:00"
+  "fetched": "2026-12-11T07:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3530,11 +3530,11 @@
   "forecast": [
    {
     "date": "2026-12-11",
-    "snow": 8.5,
+    "snow": 8.1,
     "tmax": -3,
     "tmin": -6,
-    "wind": 4,
-    "gust": 10
+    "wind": 5,
+    "gust": 11
    },
    {
     "date": "2026-12-12",
@@ -3542,7 +3542,7 @@
     "tmax": -4,
     "tmin": -6,
     "wind": 1,
-    "gust": 6
+    "gust": 7
    },
    {
     "date": "2026-12-13",
@@ -3702,6 +3702,7 @@
     100,
     100,
     100,
+    97,
     100,
     100,
     100,
@@ -3710,17 +3711,16 @@
     100,
     100,
     100,
+    99,
+    89,
+    85,
     100,
-    100,
-    83,
-    82,
-    93,
-    70,
-    75,
-    90,
-    44,
-    14,
-    18,
+    92,
+    71,
+    54,
+    61,
+    66,
+    0,
     0,
     0,
     0,
@@ -3815,14 +3815,14 @@
     27
    ]
   },
-  "forecastFetched": "2026-12-11T06:01+01:00",
+  "forecastFetched": "2026-12-11T07:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T06:01+01:00",
+  "fetched": "2026-12-11T07:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4022,7 +4022,7 @@
    {
     "n": "Hanazono Hooded Lift #1",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Hanazono"
    },
    {
@@ -4285,7 +4285,7 @@
    "Dream Quad Lift #1": "08:30–16:00",
    "Jumbo Hooded Quad Lift #1": "08:30–16:00"
   },
-  "liftsOpen": 18,
+  "liftsOpen": 17,
   "liftsTotal": 27,
   "slopesOpen": 11,
   "slopesTotal": 22,
@@ -4601,14 +4601,14 @@
     74
    ]
   },
-  "forecastFetched": "2026-12-11T06:01+01:00",
+  "forecastFetched": "2026-12-11T07:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T06:01+01:00"
+  "fetched": "2026-12-11T07:01+01:00"
  },
  "furano": {
   "lifts": [
@@ -5177,7 +5177,7 @@
     85
    ]
   },
-  "forecastFetched": "2026-12-11T06:01+01:00",
+  "forecastFetched": "2026-12-11T07:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5185,6 +5185,6 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-11T06:01+01:00"
+  "fetched": "2026-12-11T07:01+01:00"
  }
 }
