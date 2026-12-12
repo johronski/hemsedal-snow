@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Hämtar snödjup och status från SkiStar (Hemsedal, Trysil), tanndalen.com/SLAO (Tänndalen),
+"""Hämtar snödjup och status från SkiStar (Hemsedal, Trysil, Åre), tanndalen.com/SLAO (Tänndalen),
 klappen.se (Kläppen), lescontamines.net (Les Contamines), Grand Hirafu (Niseko) och Prince Hotels/Furapuri (Furano), samt prognos
-från Open-Meteo för alla sju, till data.json.
+från Open-Meteo för alla åtta, till data.json.
 
 Körs varje timme av workflowen update-data.yml. Bara standardbiblioteket.
 
@@ -49,7 +49,7 @@ STATUSES = {"open", "closed", "on hold", "opening soon", "preparing", "partially
 # Svårighetsgrad: färgen hos källan → g/b/r/k som sidan använder (o = park och övrigt)
 DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
 # Orterna utöver Hemsedal, var och en i en egen del av data.json
-ORTER = ("tanndalen", "trysil", "klappen", "contamines", "niseko", "furano")
+ORTER = ("tanndalen", "trysil", "klappen", "contamines", "niseko", "furano", "are")
 
 
 def get(url, timeout=30):
@@ -300,7 +300,9 @@ TR_AREAS = [("turistsenteret", "Turistsenteret"), ("hoyfjellssenteret", "Fagerå
             ("skihytta", "Skihytta"), ("hogegga", "Høgegga")]
 TR_METEO_URL = meteo_url("61.31", "12.20", "1100")
 LPV_TYPES = {"Gondolas": "Gondol", "Chairlifts": "Stollift", "T-bars": "Ankarlift",
-             "Button lifts": "Knapplift", "Conveyor belts": "Rullband"}
+             "Button lifts": "Knapplift", "Conveyor belts": "Rullband",
+             # Åre (12 dec 2026): Kabinbanan (Å29) och Bergbanan (Å33, rälsbana i tunnel)
+             "Cable cars": "Kabinbana", "Funiculars": "Bergbana"}
 
 
 def parse_lpv(page, area):
@@ -348,10 +350,14 @@ def parse_lpv(page, area):
     return lifts, slopes
 
 
-def parse_trysil_snow(page):
-    """Snödjup per område ur SnowGraph: {"Turistsenteret": {"depth", "new24", "new72"}, …}."""
+TR_SNOW = {"Turistsenteret": "Turistsenteret", "Høyfjellssenteret": "Fageråsen", "Skihytta": "Skihytta", "Høgegga": "Høgegga"}
+
+
+def parse_trysil_snow(page, names=TR_SNOW):
+    """Snödjup per område ur SnowGraph: {"Turistsenteret": {"depth", "new24", "new72"}, …}.
+    names: SnowGraphs namn → vårt (Trysil, Åre)."""
     L = [html.unescape(x) for x in text_lines(page)]
-    out, names = {}, {"Turistsenteret": "Turistsenteret", "Høyfjellssenteret": "Fageråsen", "Skihytta": "Skihytta", "Høgegga": "Høgegga"}
+    out = {}
     for i, l in enumerate(L):
         if l in names and names[l] not in out and i + 8 < len(L) and L[i + 2] == "cm" and L[i + 1].isdigit():
             n24 = re.match(r"(\d+)\s*cm", L[i + 6]); n72 = re.match(r"(\d+)\s*cm", L[i + 8])
@@ -406,6 +412,68 @@ def update_trysil(data):
         print("Trysils snödjup misslyckades:", e, file=sys.stderr)
     meteo_into(tr, TR_METEO_URL, ok, "Trysil")
     tr["failing"] = "skistar-lists" not in ok
+    return ok
+
+
+# ===== Åre (SkiStar, 12 dec 2026) =====
+# Samma pistkartmodul som Trysil, en lista per område. Sonden 12 dec 2026: areby 16, hogzon 7, bjornen 13 och
+# duved 12 liftar = 48, samma antal som väder-sidan. Tegefjäll har ingen egen lista (area=tegefjall ger HTTP 500)
+# utan ingår i Duveds (Tegeliften D9, Mini Tege D8, DR2 Rullband - Tegefjäll). Hela listan (area=are, 54 liftar)
+# tas inte med, som i Trysil. SnowGraph har fyra mätpunkter: Åre By, Högzon, Duved och Björnen.
+ARE_PAGE = "https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/"
+ARE_AREAS = [("areby", "Åre by"), ("hogzon", "Högzon"), ("bjornen", "Björnen"), ("duved", "Duved/Tegefjäll")]
+ARE_SNOW = {"Åre By": "Åre by", "Högzon": "Högzon", "Björnen": "Björnen", "Duved": "Duved"}
+ARE_METEO_URL = meteo_url("63.4255", "13.0790", "1250")
+
+
+def update_are(data):
+    """Fyller data['are'] som Trysil. Varje källa för sig; påverkar inte exit-koden."""
+    ar = data.setdefault("are", {})
+    ok = []
+    try:
+        lifts, slopes = [], []
+        for slug, area in ARE_AREAS:
+            li, sl = parse_lpv(get(TR_LPV.format(kind="PistMap", area=slug)), area)
+            if not li and not sl:
+                raise ValueError(f"tom lista för {area}")
+            for x in li + sl:  # rader utan nummer (”Garden (belyst parkområde)”, ”DR1 Rullband - Duved”) börjar med mellanslag
+                x["n"] = x["n"].strip()
+            seen = {x["n"] for x in lifts}
+            lifts += [x for x in li if x["n"] not in seen]
+            seen = {x["n"] for x in slopes}
+            slopes += [x for x in sl if x["n"] not in seen]
+        if len(lifts) < 30 or len(slopes) < 60:
+            raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
+        ar["lifts"] = [{"n": x["n"], "t": x["t"], "s": x["s"], "a": x["a"]} for x in lifts]
+        ar["slopes"] = [{"n": x["n"], "d": x["d"], "a": x["a"]} for x in slopes]
+        ar["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
+        ar["notes"] = {x["n"]: x["note"] for x in lifts + slopes if x["note"]}
+        ar["liftsOpen"] = sum(1 for x in lifts if x["s"] in ("Open", "Partially open"))
+        ar["liftsTotal"] = len(lifts)
+        ar["slopesOpen"] = sum(1 for x in slopes if x["s"] in ("Open", "Partially open"))
+        ar["slopesTotal"] = len(slopes)
+        ok.append("skistar-lists")
+    except Exception as e:  # noqa: BLE001
+        print("Åres listor misslyckades:", e, file=sys.stderr)
+    try:
+        upd = parse_updated("\n".join(html.unescape(x) for x in text_lines(get(ARE_PAGE))))
+        if not upd:
+            raise ValueError("ingen ”Updated:”")
+        ar["updated"] = upd
+        ok.append("skistar-page")
+    except Exception as e:  # noqa: BLE001
+        print("Åres sida misslyckades:", e, file=sys.stderr)
+    try:
+        sn = parse_trysil_snow(get(TR_LPV.format(kind="SnowGraph", area="are")), ARE_SNOW)
+        if "Åre by" not in sn:
+            raise ValueError(f"snödjup saknas ({sorted(sn)})")
+        ar["snow"] = sn
+        add_history(ar, (ar.get("updated") or today())[:10], {k: v["depth"] for k, v in sn.items()})
+        ok.append("skistar-snow")
+    except Exception as e:  # noqa: BLE001
+        print("Åres snödjup misslyckades:", e, file=sys.stderr)
+    meteo_into(ar, ARE_METEO_URL, ok, "Åre")
+    ar["failing"] = "skistar-lists" not in ok
     return ok
 
 
@@ -1090,10 +1158,10 @@ WX_VARS = ("temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_gus
 WX_KEYS = ("t", "f", "w", "g", "d", "c", "s", "r")  # samma korta namn som sidan (HRS)
 WX_URLS = {"hemsedal": METEO_URL, "tanndalen": TD_METEO_URL, "klappen": KL_METEO_URL,
            "trysil": TR_METEO_URL, "contamines": CO_METEO_URL, "niseko": NI_METEO_URL,
-           "furano": FU_METEO_URL}
+           "furano": FU_METEO_URL, "are": ARE_METEO_URL}
 WX_TERRAIN = {"hemsedal": "terrain.json", "tanndalen": "terrain-tanndalen.json", "klappen": "terrain-klappen.json",
               "trysil": "terrain-trysil.json", "contamines": "terrain-contamines.json", "niseko": "terrain-niseko.json",
-              "furano": "terrain-furano.json"}
+              "furano": "terrain-furano.json", "are": "terrain-are.json"}
 WX_TZ = {"niseko": NI_TZ, "furano": FU_TZ}  # ortens tid för morgonprognosen (07–10); övriga Oslo-tid
 WX_BACKFILL = 30  # dygn bakåt första gången en höjd loggas (Open-Meteo tillåter upp till 92)
 
@@ -1244,7 +1312,8 @@ def main():
     #    oks[ort] = (källor som gick att läsa, källan som avgör om orten räknas som kontrollerad)
     oks = {"tanndalen": (update_tanndalen(data), "tanndalen"), "trysil": (update_trysil(data), "skistar-lists"),
            "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines"),
-           "niseko": (update_niseko(data), "niseko"), "furano": (update_furano(data), "furano")}
+           "niseko": (update_niseko(data), "niseko"), "furano": (update_furano(data), "furano"),
+           "are": (update_are(data), "skistar-lists")}
 
     # 5. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
@@ -1270,7 +1339,7 @@ def main():
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
     names = {"tanndalen": "Tänndalen", "trysil": "Trysil", "klappen": "Kläppen", "contamines": "Les Contamines",
-             "niseko": "Niseko", "furano": "Furano"}
+             "niseko": "Niseko", "furano": "Furano", "are": "Åre"}
     print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)",
           *(f"| {names[o]}: {', '.join(o_ok) or 'inget'}" for o, (o_ok, _) in oks.items()))
     return 2 if skistar_failed else 0

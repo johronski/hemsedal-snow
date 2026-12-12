@@ -29,6 +29,14 @@ ORTS = {
                # Områdenas namn i listan → liftnummerns bokstav (T7, F2, S1, H1). Områdets läge räknas
                # fram ur OSM-liftarna med de bokstäverna, och numrerade nedfarter matchas mot närmaste område.
                "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}},
+    # Åre (12 dec 2026): SkiStars fyra listor som i Trysil, liftarna med bokstaven Å, H, B eller D först. Duved och
+    # Tegefjäll är en lista. Högzon ligger ovanför Åre by (Kabinbanan Å29 står i Högzons lista), så de två räknas
+    # som samma område när en namnträff kontrolleras (area_group); Duved och Björnen ligger 6–10 km bort.
+    # Området sträcker sig från Tegefjäll (ca 12.85) till Björnen (ca 13.17): två höjdrutor.
+    "are": {"center": (63.40, 13.02), "search": 10000, "tiles": ["N63_00_E013_00", "N63_00_E012_00"],
+            "out": "terrain-are.json", "names": "list",
+            "areas": {"Åre by": "Å", "Högzon": "H", "Björnen": "B", "Duved/Tegefjäll": "D"},
+            "area_group": {"Högzon": "Åre by"}},
     "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
                 "out": "terrain-klappen.json", "names": "list"},
     # Les Contamines (5 dec 2026): nedfarterna har inga nummer, se match_plain(). Mont Blanc ligger 11–12 km bort
@@ -135,8 +143,11 @@ DIFF = {"novice": "g", "easy": "g", "intermediate": "b", "advanced": "r", "exper
 # aerialway, annars kan t.ex. en stollift och en gondol med samma namn förväxlas.
 DRAG = {"drag_lift", "t-bar", "j-bar", "platter", "rope_tow"}
 OSM_TYPES = {"Stollift": {"chair_lift", "mixed_lift"}, "Gondol": {"gondola", "mixed_lift", "cable_car"},
-             "Ankarlift": DRAG, "Knapplift": DRAG, "Släplift": DRAG, "Replift": DRAG, "Rullband": {"magic_carpet"}}
+             "Ankarlift": DRAG, "Knapplift": DRAG, "Släplift": DRAG, "Replift": DRAG, "Rullband": {"magic_carpet"},
+             # Åre: Kabinbanan är en linbana (cable_car); Bergbanan går på räls i tunnel och matchas inte
+             "Kabinbana": {"cable_car"}, "Bergbana": set()}
 ALL_OSM = set().union(*OSM_TYPES.values())
+LIFT_CODE = r"^[A-ZÅÄÖ]{1,2}\d+\.?\s+"  # liftens nummer först: ”T7 ”, ”L2. ”, ”Å22 ” (Åre), ”ÅR1 ”
 # Ungefärlig ögonhöjd över marken: i stol eller kabin ca 8 m, stående i släplift eller på rullband ca 1,7 m
 LIFT_EYE = {"chair_lift": 8.0, "mixed_lift": 8.0, "gondola": 8.0, "cable_car": 8.0}
 LIFT_EYE_GROUND = 1.7
@@ -413,7 +424,8 @@ def match_list(els, lift_els, names, osm_names):
             hit = hit or None
         if hit and areas:  # namnträff måste ligga i samma område som SkiStar anger
             own = AREA_OF.get(n)
-            bad = [area_of(e)[0] for e in hit if centroid(e) and area_of(e)[0] != own]  # utan geometri: hoppa över
+            grp = lambda a: CFG.get("area_group", {}).get(a, a)  # Åre: Högzon och Åre by räknas som ett område här
+            bad = [area_of(e)[0] for e in hit if centroid(e) and grp(area_of(e)[0]) != grp(own)]  # utan geometri: hoppa över
             if bad:
                 print(f"  {n}: OSM-namnet finns men närmast {', '.join(sorted(set(b or '?' for b in bad)))}, inte {own}: matchas inte")
                 hit = None
@@ -496,7 +508,7 @@ def main():
     lift_type = {l["n"]: l.get("t") for l in src["lifts"]}
     lift_names = list(lift_type)
     # Tänndalen: "L2 TP Express" -> "TP Express" -> alias "Tännporten Express"
-    bare = lambda n: re.sub(r"^[A-Z]{1,2}\d+\.?\s+", "", n) if ORT != "hemsedal" else n
+    bare = lambda n: re.sub(LIFT_CODE, "", n) if ORT != "hemsedal" else n
     if CFG.get("lift_prefix"):  # Furano: ”A Furano Ropeway” → ”Furano Ropeway”
         bare = lambda n: re.sub(CFG["lift_prefix"], "", n)
     if CFG["names"] == "plain":  # ”TSD de Nant Rouge” → ”Nant Rouge”, ”TSD du Col” → alias ”Col du Joly”
@@ -604,7 +616,7 @@ def main():
     # (från dalstationen mot toppstationen, 0 = norr). Lutning och väderstreck spelar ingen roll.
     lifts, lift_osm = {}, set()
     for el in lift_els:
-        nm = re.sub(r"^[A-Z]{1,2}\d*\s+", "", osm_name(el["tags"]) if CFG.get("en") else el["tags"].get("name") or "")  # ”F2 Toppekspressen” → ”Toppekspressen”
+        nm = re.sub(r"^[A-ZÅÄÖ]{1,2}\d*\s+", "", osm_name(el["tags"]) if CFG.get("en") else el["tags"].get("name") or "")  # ”F2 Toppekspressen” → ”Toppekspressen”
         lift_osm.add(f"{el['tags'].get('ref', '')} {nm} ({el['tags'].get('aerialway')})".strip())
         key = norm(nm)
         cands = want_lift.get(key) or prefix_match(want_lift, key) or []
