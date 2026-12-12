@@ -356,13 +356,13 @@
  },
  "skistar": {
   "updated": "2026-12-11 08:43",
-  "terrain": 3,
+  "terrain": 2,
   "slope": 70,
   "new24": 0,
   "new72": 2,
-  "liftsOpen": 10,
+  "liftsOpen": 11,
   "liftsTotal": 22,
-  "slopesOpen": 13,
+  "slopesOpen": 14,
   "slopesTotal": 47,
   "status": {
    "Trolløypa": "Open",
@@ -371,7 +371,7 @@
    "Turistløypa": "Partially open",
    "Veslestølløypa": "Open",
    "Fjellsvingen": "Open",
-   "Fjelløypa": "Closed",
+   "Fjelløypa": "Open",
    "Solløypa": "Closed",
    "Fjellvegen": "Closed",
    "Transporten": "Closed",
@@ -424,7 +424,7 @@
    "Fjellreven": "Open",
    "Fjellugla": "Open",
    "Olaheisen": "Closed",
-   "Fjellheisen 1": "Closed",
+   "Fjellheisen 1": "Open",
    "Fjellheisen 2": "Open",
    "Ulven": "Closed",
    "Elgen": "Closed",
@@ -595,16 +595,16 @@
   {
    "date": "2026-12-11",
    "slope": 70,
-   "terrain": 3
+   "terrain": 2
   }
  ],
- "fetched": "2026-12-12T08:01+01:00",
+ "fetched": "2026-12-12T09:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-12T08:01+01:00",
+ "forecastFetched": "2026-12-12T09:01+01:00",
  "hourly": {
   "time": [
    "2026-12-12T00:00",
@@ -944,14 +944,14 @@
     "s": "Closed"
    }
   ],
-  "liftsUpdated": "2026-12-12 06:55",
+  "liftsUpdated": "2026-12-12 08:59",
   "liftsOpen": 5,
   "liftsTotal": 15,
   "slopesTotal": 57,
   "snow": {
-   "slope": 54,
+   "slope": 55,
    "terrain": 18,
-   "new24": 12,
+   "new24": 0,
    "slopesOpen": 4,
    "updated": "2026-12-11 13:00"
   },
@@ -993,7 +993,7 @@
    },
    {
     "date": "2026-12-11",
-    "slope": 54,
+    "slope": 55,
     "terrain": 18
    }
   ],
@@ -1285,14 +1285,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T08:01+01:00",
+  "forecastFetched": "2026-12-12T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T08:01+01:00"
+  "fetched": "2026-12-12T09:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2037,7 +2037,7 @@
   "liftsTotal": 40,
   "slopesOpen": 7,
   "slopesTotal": 81,
-  "updated": "2026-12-11 14:11",
+  "updated": "2026-12-12 08:53",
   "snow": {
    "Turistsenteret": {
     "depth": 23,
@@ -2105,6 +2105,13 @@
    },
    {
     "date": "2026-12-11",
+    "Turistsenteret": 23,
+    "Fageråsen": 17,
+    "Skihytta": 17,
+    "Høgegga": 23
+   },
+   {
+    "date": "2026-12-12",
     "Turistsenteret": 23,
     "Fageråsen": 17,
     "Skihytta": 17,
@@ -2399,7 +2406,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T08:01+01:00",
+  "forecastFetched": "2026-12-12T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2407,7 +2414,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T08:01+01:00"
+  "fetched": "2026-12-12T09:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2790,7 +2797,7 @@
     "date": "2026-12-13",
     "snow": 0,
     "tmax": -11,
-    "tmin": -14,
+    "tmin": -15,
     "wind": 4,
     "gust": 9
    },
@@ -2798,7 +2805,7 @@
     "date": "2026-12-14",
     "snow": 1.6,
     "tmax": -9,
-    "tmin": -14,
+    "tmin": -15,
     "wind": 4,
     "gust": 8
    },
@@ -3065,13 +3072,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T08:01+01:00",
+  "forecastFetched": "2026-12-12T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T08:01+01:00"
+  "fetched": "2026-12-12T09:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3088,12 +3095,12 @@
    {
     "n": "TC de la Gorge",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TC de Montjoie Lay",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TC du Signal",
@@ -3506,8 +3513,6 @@
    "Les Prés": "Closed"
   },
   "notes": {
-   "TC de la Gorge": "Prévision d'ouverture",
-   "TC de Montjoie Lay": "Prévision d'ouverture",
    "TC du Signal": "Prévision d'ouverture",
    "TSD de Montjoie": "Prévision d'ouverture",
    "TSD Olympique": "Prévision d'ouverture",
@@ -3520,7 +3525,7 @@
    "TSD du Col": "Prévision d'ouverture",
    "TK de la Ruelle": "Prévision d'ouverture"
   },
-  "liftsOpen": 0,
+  "liftsOpen": 2,
   "liftsTotal": 25,
   "slopesOpen": 26,
   "slopesTotal": 50,
@@ -3539,7 +3544,7 @@
     "tmax": -2,
     "tmin": -6,
     "wind": 2,
-    "gust": 7
+    "gust": 6
    },
    {
     "date": "2026-12-14",
@@ -3708,44 +3713,44 @@
     0,
     0,
     0,
-    6,
-    18,
-    11,
-    17,
-    23,
+    0,
+    3,
+    0,
+    2,
+    10,
     0,
     0,
     0,
-    18,
+    29,
+    24,
     75,
-    85,
+    93,
+    89,
+    100,
+    100,
+    99,
     96,
-    100,
-    100,
-    99,
-    99,
     95,
-    99,
-    97,
-    97,
-    97,
+    98,
     100,
     100,
     100,
     100,
-    97,
     100,
     100,
-    99,
-    100,
-    100,
-    91,
-    81,
-    76,
-    64,
-    21,
     90,
-    30,
+    100,
+    100,
+    100,
+    100,
+    94,
+    100,
+    100,
+    100,
+    98,
+    74,
+    84,
+    43,
     43,
     43,
     77,
@@ -3812,14 +3817,14 @@
     11
    ]
   },
-  "forecastFetched": "2026-12-12T08:01+01:00",
+  "forecastFetched": "2026-12-12T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T08:01+01:00",
+  "fetched": "2026-12-12T09:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3828,15 +3833,15 @@
     },
     "Signal": {
      "alt": 1880,
-     "depth": 88
+     "depth": 82
     },
     "Ruelle": {
      "alt": 1600,
-     "depth": 82
+     "depth": 76
     },
     "Étape": {
      "alt": 1450,
-     "depth": 34
+     "depth": 27
     },
     "Village": {
      "alt": 1160,
@@ -3844,7 +3849,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-12 07:49"
+   "updated": "2026-12-12 08:49"
   },
   "history": [
    {
@@ -3906,9 +3911,9 @@
    {
     "date": "2026-12-12",
     "Aiguille": 120,
-    "Signal": 88,
-    "Ruelle": 82,
-    "Étape": 34,
+    "Signal": 82,
+    "Ruelle": 76,
+    "Étape": 27,
     "Village": 0
    }
   ]
@@ -4069,7 +4074,7 @@
    {
     "n": "Banzai Chair",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
@@ -4224,21 +4229,21 @@
    "4 King/Ace Access Pass": "Open",
    "5 Onsenzawa Course": "Closed",
    "6 Super Course": "Closed",
-   "7 Beginners Access": "Open",
+   "7 Beginners Access": "Closed",
    "8 Green Course": "Closed",
    "9 Furiko Course": "Closed",
-   "10 Shirakaba Course": "Open",
-   "11 Center Course": "Open",
+   "10 Shirakaba Course": "Closed",
+   "11 Center Course": "Closed",
    "12 Large Course": "Closed",
-   "13 Kogen Course": "Open",
-   "14 Boyo Course": "Open",
-   "15 Dai 2 no Kabe Course": "Open",
-   "16 Kokutai Course": "Open",
+   "13 Kogen Course": "Closed",
+   "14 Boyo Course": "Closed",
+   "15 Dai 2 no Kabe Course": "Closed",
+   "16 Kokutai Course": "Closed",
    "17 Konayuki Course": "Closed",
-   "18 Holiday Course": "Open",
+   "18 Holiday Course": "Closed",
    "19 Miharashi Course": "Closed",
-   "20 Rinkan Course": "Open",
-   "21 Jumbo Course": "Open",
+   "20 Rinkan Course": "Closed",
+   "21 Jumbo Course": "Closed",
    "22 Dynamic Course": "Closed"
   },
   "notes": {
@@ -4291,9 +4296,9 @@
    "Jumbo Hooded Quad Lift #1": "08:30–19:30",
    "Jumbo Pair Lift #2": "08:40–15:15"
   },
-  "liftsOpen": 10,
+  "liftsOpen": 9,
   "liftsTotal": 27,
-  "slopesOpen": 11,
+  "slopesOpen": 1,
   "slopesTotal": 22,
   "snow": {
    "updated": "2026-12-12 07:24",
@@ -4612,14 +4617,14 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-12T08:01+01:00",
+  "forecastFetched": "2026-12-12T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T08:01+01:00"
+  "fetched": "2026-12-12T09:01+01:00"
  },
  "furano": {
   "lifts": [
@@ -5193,7 +5198,7 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-12T08:01+01:00",
+  "forecastFetched": "2026-12-12T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5202,6 +5207,6 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T08:01+01:00"
+  "fetched": "2026-12-12T09:01+01:00"
  }
 }
