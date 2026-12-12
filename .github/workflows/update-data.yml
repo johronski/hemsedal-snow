@@ -6,10 +6,10 @@ on:
   workflow_dispatch: {}
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: update-data
+  group: probe-are
   cancel-in-progress: false
 
 jobs:
@@ -21,25 +21,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Hämta data för alla orter
-        run: python scripts/update_data.py || { echo "SKISTAR_FAIL=1" >> "$GITHUB_ENV"; echo "::warning::SkiStar kunde inte läsas"; }
-      - name: Lägg in reservdata i sidan
-        run: python scripts/embed_fallback.py
-      - name: Committa om något ändrats
-        run: |
-          git add data.json index.html
-          if [ -f wxlog.json ]; then git add wxlog.json; fi   # väderloggen, ny fil första gången
-          if git diff --cached --quiet; then
-            echo "Ingen ändring."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Uppdatera snödata"
-          # En körning som väntat i kön har checkat ut en äldre main: lägg vår commit ovanpå den senaste.
-          # Vid krock i samma rader vinner vår egen, nyare data ("theirs" = den egna committen i en rebase).
-          git pull --rebase -X theirs
-          git push
-      - name: Markera körningen som misslyckad om SkiStar inte gick att läsa
-        if: env.SKISTAR_FAIL == '1'
-        run: exit 1
+      - name: Sond Åre
+        run: python scripts/probe_are.py
