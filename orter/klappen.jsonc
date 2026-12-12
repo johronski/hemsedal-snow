@@ -40,5 +40,13 @@
       {"kind": "ext", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2027-02-08", "to": "2027-04-04", "a": "16:30", "b": "18:00"}],
     "red": []},
   "terrang": {"center": [61.035, 13.335], "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
-              "log_ends": true, "fil": "terrain-klappen.json", "names": "list"}
+              "log_ends": true, "fil": "terrain-klappen.json", "names": "list",
+              // Bedömda med pistkartan 2026/27 (12 dec 2026; Drive: klappen-2026-27.webp). Kartan ses från väster:
+              // dalstationerna nederst, Toppstugan överst, söder till höger. Snowparken 36–39 ligger på båda sidor om
+              // liften A, som är Gladan (enda stolliften, 375→635 m, från Kläppentorget till Toppstugan).
+              "along_lift": {"36 Kläppen snowpark red line": "Gladan", "37 Kläppen Snowpark black line": "Gladan",
+                             "38 Kläppen Snowpark railgarden": "Gladan", "39 Kläppen Snowpark halfpipe": "Gladan"},
+              // Blue Line (41) går bredvid 40 Blåvingen vid Kläppentorget, på samma backe (Beckasin saknas i OSM)
+              "same_as": {"41 Kläppen Blue Line": "40 Blåvingen"}}
+              // Inte placerad: 10 Skogssnigeln (grön förbindelse i nordost; kartan pekar inte ut en OSM-väg entydigt)
 }

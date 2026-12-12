@@ -36,5 +36,11 @@
       {"kind": "ev", "dates": ["2026-12-11"], "a": "18:00", "b": "20:00"}],
     "red": ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-03-25", "2027-03-26", "2027-03-28", "2027-03-29"]},
   "terrang": {"center": [60.857, 8.475], "search": 7000, "tiles": ["N60_00_E008_00"],
-              "log_ends": true, "fil": "terrain.json", "names": "data"}
+              "log_ends": true, "fil": "terrain.json", "names": "data",
+              // Bedömda med pistkartan 2026/27 (12 dec 2026; Drive: hemsedal-2026-27.webp): SkiStar Snow Park (20 röd och
+              // 33 blå) ligger längs liften K, Olaheisen, under Skigaarden
+              "along_lift": {"SkiStar Snow Park Red": "Olaheisen", "SkiStar Snow Park Blue": "Olaheisen"}}
+              // Inte placerade: Valleløypa 1 och 2 (Valle-liftarna saknas i OSM), Panoramaløypa (kartan har 4 Panoramaparken
+              // nedanför Fjellheisen men ingen entydig OSM-väg) och SkiStar Fun Ride (32, följer dalgången bredvid 11
+              // Turistløypa men bara en del av den)
 }

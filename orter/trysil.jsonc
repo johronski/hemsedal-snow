@@ -50,5 +50,13 @@
               "log_ends": true, "fil": "terrain-trysil.json", "names": "list",
               // Områdenas namn i listan → liftnummerns bokstav (T7, F2, S1, H1). Områdets läge räknas
               // fram ur OSM-liftarna med de bokstäverna, och numrerade nedfarter matchas mot närmaste område.
-              "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}}
+              "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"},
+              // Bedömda med pistkartan 2026/27 (12 dec 2026; Drive: trysil-2026-27.webp). 79 är OSM:s väg ”Snowpark”
+              // (upplyst, 801→778 m vid Oddtrekkets topp; kartan har den upplysta parken längs Oddtrekket).
+              "osm_ids": {"79 Snowpark black, red and blue": [1583751282]},
+              // 21 Eventyr är barnbacken vid Eventyrheisene; 20 Fun Ride börjar vid Oddtrekkets dalstation (kartans
+              // FUN RIDE vid T11) på samma östsluttning
+              "along_lift": {"21 Eventyr": "T6 Eventyr", "20 Fun Ride": "T11 Oddtrekket"}}
+              // Inte placerade: 24 Turistsenteret (grön förbindelse vid Knettsetra, ingen entydig OSM-väg) och 82 Offpiste
+              // (inget spår: en sol för den vore påhittad)
 }

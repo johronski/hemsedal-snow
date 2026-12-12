@@ -50,5 +50,14 @@
               "log_ends": true, "fil": "terrain-contamines.json", "names": "plain",
               // Källans namn → OSM:s (pistkartan har ”route col-signal” vid Signal)
               "alias": {"Col Signal": "Route Col-Signal", "Route Col Ruelle": "Route Col - Ruelle"},
-              "lift_alias": {"Col": "Col du Joly"}}
+              "lift_alias": {"Col": "Col du Joly"},
+              // Bedömda med pistkartan (12 dec 2026; Drive: les-contamines-trolig-2021-22.jpg, 1200 px, troligen 2021/22):
+              // Chon Gorge och Chon Lay är de röda nedfarterna ner till La Gorge och Le Lay, i OSM ”Retour Gorge” och
+              // ”Retour Lay” (röda, i sektorn Montjoie). Les Coins Haut och Bas är OSM:s ”Coins”, delad vid TSD des
+              // Tierces dalstation (ca 1 830 m): övre vägen 2261→1785 m, nedre 1822→1663 m ner mot Jonction.
+              "osm_ids": {"Chon Gorge": [678512787], "Chon Lay": [240801584, 678512788, 1304984647],
+                          "Les Coins Haut": [229063077], "Les Coins Bas": [263494935, 29181381, 29181379]},
+              // La Ruelle (grön, Hauteluce) är nybörjarbacken vid TK de la Ruelle
+              "along_lift": {"La Ruelle": "TK de la Ruelle"}}
+              // Inte placerade: Écureuils och Ludopark (kartan är för grov för att peka ut läget)
 }

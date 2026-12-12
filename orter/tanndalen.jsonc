@@ -53,5 +53,21 @@
               "log_ends": true, "fil": "terrain-tanndalen.json", "names": "map",
               // Kvällsåkning i Hamra (tanndalen.com/en/skiing/night-skiing, 12 dec 2026): ”Renslingan, Hamrasnabben,
               // Renen, Headstråket and parts of Santa Cruz” är upplysta. OSM har ingen belysning för Tänndalen.
-              "lit_add": ["43 Renslingan", "36 Hamrasnabben", "44 Renen", "48 Headstråket", "46 Santa Cruz"]}
+              "lit_add": ["43 Renslingan", "36 Hamrasnabben", "44 Renen", "48 Headstråket", "46 Santa Cruz"],
+              // Bedömda med pistkartan 2026/27 (12 dec 2026; Drive: tanndalen-2026-27.pdf). Kartan ses från norr:
+              // Svansjön till vänster, Hamra till höger, dalstationerna nederst. OSM:s ”Blåbärsliden” går längs
+              // liftarna Blåbärsliden, där kartan har 21 Blåbärsbacken.
+              "osm_ids": {"21 Blåbärsbacken": [260320512]},
+              // Längs sin lift enligt kartan: Hip-Hop bredvid Lången (från Storkläppen), Krokskogens barnbackar (22,
+              // 24–27) längs Blåbärsliden, 23 längs Kläppliften, Komfort längs Hamra Komfort, 4 Motion Hill bredvid
+              // Vigelliften och Barnbacken vid Barnliften
+              "along_lift": {"1 Hip-Hop": "L1 Lången", "Nr 22": "L3 Blåbärsliden 1", "Nr 24": "L3 Blåbärsliden 1",
+                             "Nr 25": "L3 Blåbärsliden 1", "Nr 26": "L3 Blåbärsliden 1", "Nr 27": "L3 Blåbärsliden 1",
+                             "Nr 23": "L6 Kläppliften", "47 Komfort": "L10 Hamra Komfort",
+                             "49 4 Motion Hill": "L12 Vigelliften", "53 Barnbacken": "L11 Barnliften"}}
+              // Inte placerade: traverserna och förbindelserna (13, 28, 33, 37, 42, 54, 57: nästan platta, ger knappt
+              // någon sol att räkna), 7 och 8 (OSM:s Pelikanen ligger där men kan vara endera), 17, 19 och 20 Park (OSM:s
+              // Familjebacken och Örnsvängen ligger där, men kartan säger inte vilken som är vilken; Parkliften saknas i
+              // OSM), Renen, Lämmelstupet, Lodgesvängen, Gröngölingen, Boardercross och Evas Lilla Gröna (flera namnlösa
+              // OSM-vägar i Hamra, ingen entydig koppling)
 }

@@ -547,7 +547,9 @@ def main():
     for n, ln in CFG.get("along_lift", {}).items():
         if n in names and not any(len(q) > 1 for q in found.get(n, [])):
             key = norm(lalias.get(bare(ln), bare(ln)))
-            hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key]
+            # Typen måste stämma, som vid liftmatchningen (Trysil har både knappliften och ett rullband ”Eventyr”)
+            ok_t = OSM_TYPES.get(lift_type.get(ln), ALL_OSM) | CFG.get("lift_osm_type", {}).get(ln, set())
+            hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key and e["tags"].get("aerialway") in ok_t]
             if hit:
                 found[n] = lines(hit[0])
                 APPROX.add(n)
