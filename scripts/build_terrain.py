@@ -633,7 +633,8 @@ def main():
     # (barnbackar bredvid sin lift); liftens OSM-linje används som nedfart. Bara när OSM saknar nedfarten.
     by_id = {e["id"]: e for e in els}
     for n, ids in CFG.get("osm_ids", {}).items():
-        if n in names and n not in found:
+        if n in names and not any(len(q) > 1 for q in found.get(n, [])):  # saknas, eller namnträff utan linje (relation)
+            found.pop(n, None)
             hit = [by_id[i] for i in ids if i in by_id]
             for e in hit:
                 found.setdefault(n, []).extend(lines(e))
@@ -641,7 +642,7 @@ def main():
                     LIT.add(n)
             print(f"  {n}: OSM-väg enligt pistkartan ({', '.join(str(e['id']) for e in hit) or 'saknas i svaret'})")
     for n, ln in CFG.get("along_lift", {}).items():
-        if n in names and n not in found:
+        if n in names and not any(len(q) > 1 for q in found.get(n, [])):
             key = norm(lalias.get(bare(ln), bare(ln)))
             hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key]
             if hit:
