@@ -1,0 +1,13 @@
+{
+ "_om": "Orterna i väljarens ordning. Sanningskälla för väljaren, sidans beskrivning (description, og:) och terrängfilerna i sw.js. Kör python3 scripts/orter.py efter ändring: skriptet skriver de delarna och listar ställen i koden där en ort saknas. namn = rubrik och beskrivning, kort = väljaren (om annat än namn), terrang = terrängfilen.",
+ "orter": [
+  {"id": "hemsedal", "namn": "Hemsedal", "terrang": "terrain.json"},
+  {"id": "tanndalen", "namn": "Tänndalen", "terrang": "terrain-tanndalen.json"},
+  {"id": "are", "namn": "Åre", "terrang": "terrain-are.json"},
+  {"id": "klappen", "namn": "Kläppen", "terrang": "terrain-klappen.json"},
+  {"id": "trysil", "namn": "Trysil", "terrang": "terrain-trysil.json"},
+  {"id": "contamines", "namn": "Les Contamines", "kort": "Contamines", "terrang": "terrain-contamines.json"},
+  {"id": "niseko", "namn": "Niseko", "terrang": "terrain-niseko.json"},
+  {"id": "furano", "namn": "Furano", "terrang": "terrain-furano.json"}
+ ]
+}
