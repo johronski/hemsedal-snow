@@ -593,7 +593,20 @@ def main():
     for n in lift_names:
         want_lift.setdefault(norm(lalias.get(bare(n), bare(n))), []).append(n)
 
-    els = overpass()
+    try:
+        els = overpass()
+    except RuntimeError:
+        if not LIT_ONLY:
+            raise
+        # --lit utan Overpass (12 dec 2026, alla speglar nere): behåll terrängfilens lista och lägg till lit_add
+        doc = json.load(open(OUT, encoding="utf-8"))
+        names = set(doc.get("slopes", {})) | set(doc.get("missing", []))
+        doc["lit"] = sorted(n for n in (set(doc.get("lit", [])) | set(CFG.get("lit_add", []))) - set(CFG.get("lit_remove", [])) if n in names)
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        print(f"Overpass svarar inte: behöll terrängfilens upplysta och lade till lit_add ({len(doc['lit'])} nedfarter)")
+        return
     print(f"Overpass: {len(els)} element")
     lift_els = [e for e in els if e.get("tags", {}).get("aerialway") in ALL_OSM]  # inte stationer, master m.m.
     if CFG["names"] == "plain":  # bara liftar inom området (Megève har t.ex. ”Col”)
