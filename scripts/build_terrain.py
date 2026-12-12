@@ -77,6 +77,9 @@ ORTS = {
     # Yotei (1898 m) ligger ca 15–20 km österut, så horisonten räknas till 25 km (margin). En höjdruta.
     "niseko": {"center": (42.862, 140.685), "search": 6000, "tiles": ["N42_00_E140_00"],
                "out": "terrain-niseko.json", "names": "list", "en": True, "margin": 25000, "inside": "hirafu",
+               # Nattpisterna (gulkantade) på Niseko Uniteds pistkarta 2026/27 (12 dec 2026); OSM har ingen belysning i Hirafu
+               "lit_add": ["1 Family Course", "2 Sennoki Course", "3 Alpen Course", "6 Super Course", "7 Beginners Access",
+                           "8 Green Course", "9 Furiko Course", "13 Kogen Course", "14 Boyo Course", "16 Kokutai Course"],
                # Statussidans liftnamn → OSM:s (8 dec 2026). Ace Quad Lift #3 och King Sixpack Lift #3 är nya 2026/27
                # och går enligt pistkartan 2026/27 där OSM:s Ace Pair #3 och King Hooded Lift #3 går (9 dec 2026,
                # kontrollerat mot grannliftarnas stationer i loggen). Shinmori Gondola (”Shin Mori-no Gondola”, ny
