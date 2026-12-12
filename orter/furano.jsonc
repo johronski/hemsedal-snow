@@ -1,0 +1,96 @@
+// Furano (10 dec 2026): Prince Hotels. Liftar, snö och nedfarternas kartdelar från Furapuri (deras Snow Report,
+// uppdateras löpande), nedfarternas namn, zon och svårighetsgrad från Prince Hotels sida (planen kl. 07:30).
+// jp: japansk skala för svårighetsgraden (grön, röd, svart), som Niseko.
+// Webbkamera: Panomax vid Shin Furano (användarens tips 10 dec 2026)
+// Fakta, källor och beslut: docs/orter/furano.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "furano",
+  "namn": "Furano",
+  "tidszon": "Asia/Tokyo",
+  "prognos": {"lat": "43.3245", "lon": "142.3197", "hojd": "1050"},
+  "dal": {"lat": "43.3425", "lon": "142.3581", "hojd": "264"},
+  "sol": {"lat": 43.333, "lon": 142.34},
+  "sida": {
+    "areas": ["Furano Zone", "Kitanomine Zone"],
+    "src": "Prince Hotels",
+    "srcs": "Prince Hotels",
+    "snow": "Prince Hotels",
+    "url": "https://furapuri.com/ski/",
+    "hoursUrl": "https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/",
+    "season": {"open": "2026-11-28", "close": "2027-05-05"},
+    "elev": "1050",
+    "tzTxt": "japansk tid",
+    "jp": true,
+    "full": false,
+    "st": true,
+    "depthTxt": "Snödjup på toppen enligt Prince Hotels."
+  },
+  "karta": {"url": "https://www.princehotels.com/en/ski/furano/index.html#mountainmap", "vem": "Prince Hotels och Panomax", "kameror": "https://furano.panomax.com/?cu=en-GB"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från Prince Hotels och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Liftarna och nedfarternas status kommer från Prince Hotels löpande Snow Report (Furapuri), nedfarternas namn och svårighetsgrad från Prince Hotels sida om backarna. Öppettiderna är planerade och kan ändras: 08:30–16:00 eller till solnedgången, vårskidåkning 23 mars–5 maj 09:00–16:00 (bara Furano Zone). Kitanomine Zone öppnar i slutet av december och stänger 22 mars. Kvällsåkning i Prince Romance Lift och Kitanomine Swift Lift No.1 från mitten av december till 21 mars: vardagar till 18:00, helger, helgdagar och 26 december–3 januari till 19:30. Klockslagen är japansk tid, 8 timmar före svensk vintertid.",
+    "lista": [
+      ["https://furapuri.com/ski/", "Prince Hotels: Furano Snow Report (Furapuri)", "status per lift och nedfart, snödjup"],
+      ["https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift", "Prince Hotels: ゲレンデ・コース", "nedfarternas namn och svårighetsgrad"],
+      ["https://www.princehotels.co.jp/ski/furano/2026.2027_sk_iresorts_infor/", "Prince Hotels: säsong och öppettider 2026/27"],
+      ["https://www.princehotels.com/en/ski/furano/", "Prince Hotels: Furano Ski Resort (engelska)", "pistkarta, liftar och biljetter"],
+      ["https://furano.panomax.com/?cu=en-GB", "Panomax: webbkamera vid Shin Furano"]],
+    "osm": "nedfarternas lägen"},
+  // Japan Avalanche Networks prognos för Central Hokkaido (startade dec 2025; omfattar Furano Resort och Tokachi-kedjan).
+  // Kommer tis, tors och lör; vintern 2025/26 från 20 jan till 15 mar (bekräftat 10 dec 2026: ingen bulletin än i vinter).
+  "lavin": {"namn": "Japan Avalanche Network (Central Hokkaido)", "url": "https://data.nadare.jp/avalanche_informations?area_id=7&locale=en", "not": "Prognosen kommer tisdag, torsdag och lördag, i fjol från slutet av januari."},
+  // Öppettider 2026/27 i Furano (Japan) enligt Prince Hotels (営業概要 2026-2027), i japansk tid. Furano Zone
+  // 28 nov–22 mar 08:30–16:00 (”eller solnedgång”), vårskidåkning 23 mar–5 maj 09:00–16:00 (bara Furano Zone).
+  // Kitanomine Zone från slutet av december till 22 mar. Liftarna har egna tider (Furapuri), som visas per lift.
+  // Kvällsåkning i Prince Romance Lift och Kitanomine Swift Lift No.1 (Prince Hotels engelska sida) ”från mitten av
+  // december” till 21 mar: vardagar 16:00–18:00, helger, helgdagar och 26 dec–3 jan till 19:30. Startdagen är inte
+  // angiven, så kvällsåkningen räknas här från 26 dec (säkert inom perioden). x: räknas inte in i stängningen.
+  // Japanska helgdagar under perioden: 11 jan, 11 feb, 23 feb (21 mar är en söndag).
+  "oppettider": {
+    "base": [
+      {"to": "2027-03-22", "a": "08:30", "b": "16:00"},
+      {"to": "2099-12-31", "a": "09:00", "b": "16:00"}],
+    "rules": [
+      {"kind": "ev", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-26", "to": "2027-01-03", "a": "16:00", "b": "19:30", "x": true},
+      {"kind": "ev", "days": [0, 6], "from": "2027-01-04", "to": "2027-03-21", "a": "16:00", "b": "19:30", "x": true},
+      {"kind": "ev", "dates": ["2027-01-11", "2027-02-11", "2027-02-23"], "a": "16:00", "b": "19:30", "x": true},
+      {"kind": "ev", "days": [1, 2, 3, 4, 5], "from": "2027-01-04", "to": "2027-03-19", "not": ["2027-01-11", "2027-02-11", "2027-02-23"], "a": "16:00", "b": "18:00", "x": true}],
+    "red": []},
+  // Furano (10 dec 2026): Prince Hotels 28 nedfarter med kartans koder (”D1”, ”Premium Zone”) och 11 liftar med
+  // kartans bokstav först (”A Furano Ropeway”, lift_prefix tar bort den). Ashibetsu-dake (1726 m) ligger ca 15 km
+  // söderut, så horisonten räknas till 25 km. En höjdruta.
+  "terrang": {"center": [43.325, 142.345], "search": 6000, "tiles": ["N43_00_E142_00"],
+              "fil": "terrain-furano.json", "names": "list", "en": true, "margin": 25000, "lift_prefix": "^[A-Z]\\s+", "log_ends": true,
+              // Prince Hotels koder → OSM:s äldre namn (10 dec 2026). Jämfört Prince Hotels start- och målhöjd, längd,
+              // svårighet och beskrivning per kod med OSM-vägarnas (loggen ”OSM-vägar”, höjd från GLO-90). Ett namn kan
+              // bestå av flera vägar som hör till olika koder; då väljs vägarna med svårighet (diff) eller läge (östlig
+              // längd för vägens mittpunkt, lon). Osäkra (A1, B2, C2, K3, F7) är inte med: se CLAUDE.md.
+              // (OSM-namn, svårighet i OSM eller None, (lon från, lon till) eller None)
+              "osm_map": {
+                  "E1": [["Panorama", null, null]],            // 1064→925 / 1062→930, 430/513 m
+                  "E2": [["Technical", null, null]],           // 1064→883 / 1062→890, 620/606 m
+                  "D1": [["Sailer", "easy", null]],            // 899→723 / 890→718, 795/751 m (övre delen)
+                  "A2": [["Sailer", "intermediate", null]],    // 705→323 / 718→325, 1750/1780 m (nedre delen)
+                  "D3": [["Romance", null, null]],             // 851→725 / 834→718, 530/570 m
+                  "D2": [["Shirakaba", null, null]],           // 855→760 / 881→743, 510/700 m (medel)
+                  "A3": [["Challenge", null, null]],           // 792→335 / 795→356, 1770/1694 m, puckel
+                  "A4": [["Kumagera", null, null]],            // 812→665 / 822→664, 500/547 m
+                  "B1": [["Spies", null, [142.332, 142.36]]],  // 757→450 / 745→447, 1410/1272 m, övre delen medel (medel)
+                  "C1": [["Prince", null, null]],              // 450→335 / 452→330, 700/780 m, vid C-liften (medel)
+                  "H1": [["Link Run", null, null]],            // 830→525 / 840→530, 1500/1569 m, Furano → Kitanomine
+                  "K1": [["Ladies Downhill", null, null]],     // 942→662 / 938→662, 1320/991 m
+                  "Premium Zone": [["Premium Zone", null, null]],  // 930→605 / 938→616, 830/871 m
+                  "K2": [["Furikozawa", null, null]],          // 745→612 / 755→609, 280/322 m, 34° (brantast)
+                  "K4": [["Ura Kokabe", null, null]],          // 657→574 / 656→570, 360/320 m
+                  "G1": [["Kokabe", null, null], ["Wide G", null, null]],  // 665→435 / 656→418, 1080/1122 m
+                  "G2": [["Dynamic", null, null]],             // 569→435 / 570→434, 410/487 m
+                  "G3": [["Giant", null, null]],               // 645→433 / 655→434, 660/702 m
+                  "F1": [["Rinkan", null, null]],              // 660→318 / 662→322, 1900/1808 m, 林間 (skog)
+                  "F2": [["Training B", null, null]],          // 555→350 / 577→336, 880/1080 m, träning
+                  "F4": [["Azeria", null, null]],              // 370→252 / 378→251, 890/1031 m
+                  "F5": [["Family G", null, null]],            // 435→250 / 425→249, 1020/1022 m
+                  "F6": [["Junior G", null, null]]},           // 434→250 / 431→250, 1170/1192 m
+              // Prince Hotels namn → OSM:s (10 dec 2026). Rullbanden saknar namn i OSM och matchas inte.
+              "lift_alias": {"Furano Downhill Swift Lift No.1": "Furano Downhill Swift No. 1",
+                             "Downhill Romance Lift No.2": "Downhill Romance No. 2", "Downhill Romance Lift No.3": "Downhill Romance No. 3",
+                             "Kitanomine Swift Lift No.1": "Kitanomine Swift No. 1", "Kitanomine Romance Lift No.2": "Kitanomine Romance No. 2"}}
+}

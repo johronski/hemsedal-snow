@@ -2,7 +2,7 @@
 """Larm när en orts huvudkälla varit nere länge (12 dec 2026).
 
 Läser failSince i data.json (skrivs av update_data.py: när ortens huvudkälla började fallera; Hemsedal på
-toppnivå) och orternas namn i orter.json. Workflowen kör skriptet efter varje uppdatering:
+toppnivå) och orternas namn i orter/<id>.jsonc. Workflowen kör skriptet efter varje uppdatering:
   - nere minst ALERT_H timmar och inget öppet ärende → öppnar issue ”Källa nere: <Ort>”
   - fungerar igen (ingen failSince) och ärendet är öppet → stänger det med en kommentar
 Ärendena känns igen på titeln. Ett issue ger mejl om notiserna för repot är påslagna på GitHub.
@@ -42,8 +42,9 @@ def gh(*args):
 def main():
     with open(os.path.join(ROOT, "data.json"), encoding="utf-8") as f:
         data = json.load(f)
-    with open(os.path.join(ROOT, "orter.json"), encoding="utf-8") as f:
-        orter = json.load(f)["orter"]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import orter_cfg
+    orter = orter_cfg.all_orter()
     now = dt.datetime.now(dt.timezone.utc)
     nere = down(data, orter, now)
     for i, (n, since, h) in nere.items():

@@ -1,0 +1,54 @@
+// sa: snödjup per område (SkiStars SnowGraph): main ger nivå, trend och nysnö, sites står på raden under rubriken
+// Fakta, källor och beslut: docs/orter/trysil.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "trysil",
+  "namn": "Trysil",
+  "tidszon": "Europe/Oslo",
+  "prognos": {"lat": "61.31", "lon": "12.20", "hojd": "1100"},
+  "dal": {"lat": "61.3101", "lon": "12.2467", "hojd": "416"},
+  "sol": {"lat": 61.31, "lon": 12.2},
+  "sida": {
+    "areas": ["Turistsenteret", "Fageråsen", "Skihytta", "Høgegga"],
+    "src": "SkiStar",
+    "srcs": "SkiStars",
+    "snow": "SkiStar",
+    "url": "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/",
+    "hoursUrl": "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/opening-hours-lifts/",
+    "season": {"open": "2026-11-27", "close": "2027-04-18"},
+    "elev": "1100",
+    "full": false,
+    "st": true,
+    "n72": true,
+    "sa": {"main": "Turistsenteret", "at": "vid Turistsenteret", "second": "Fageråsen", "sites": ["Turistsenteret", "Fageråsen", "Skihytta", "Høgegga"]},
+    "depthTxt": "Snödjup vid Turistsenteret enligt SkiStar."
+  },
+  "karta": {"url": "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/piste-maps/", "vem": "SkiStar", "kameror": "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/webcams-trysil/"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras. Fageråsen öppnar 12 december, Skihytta och Høgegga 18 december.",
+    "lista": [
+      ["https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/", "SkiStar: liftar, nedfarter och väder i Trysil", "officiell status per område och snödjup"],
+      ["https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/opening-hours-lifts/", "SkiStar: öppettider i Trysil"]],
+    "osm": "nedfarternas lägen"},
+  // Varsoms regioner i södra Norge är bara västra högfjällen.
+  "lavin": {"saknas": "Det finns ingen lavinprognos för Trysil: Varsom gör inga prognoser för området."},
+  // Öppettider 2026/27 i Trysil enligt SkiStar (…/trysil/…/opening-hours-lifts/). Turistsenteret öppnar 27 nov
+  // (fre–sön, dagligen från 4 dec), Fageråsen 12 dec, Skihytta och Høgegga 18 dec. Kvällsåkning 09–19 mån, ons
+  // och fre 21 dec–2 apr (inte 24 och 26 mar), räknas som förlängd dag som non-stop i Hemsedal. Corduroy 07–09.
+  "oppettider": {
+    "base": [
+      {"to": "2026-12-03", "a": "09:00", "b": "15:30", "days": [5, 6, 0]},
+      {"to": "2027-02-12", "a": "09:00", "b": "15:30"},
+      {"to": "2099-12-31", "a": "09:00", "b": "16:30"}],
+    "rules": [
+      {"kind": "day", "dates": ["2026-12-24"], "a": "09:00", "b": "14:00"},
+      {"kind": "day", "days": [1, 3, 5], "from": "2026-12-21", "to": "2027-04-02", "b": "19:00"},
+      {"kind": "day", "dates": ["2027-03-24", "2027-03-26"], "b": "16:30"},
+      {"kind": "early", "days": [3, 6], "from": "2027-02-13", "to": "2027-04-03", "a": "07:00", "b": "09:00"},
+      {"kind": "early", "dates": ["2027-03-25", "2027-03-26"], "a": "07:00", "b": "09:00"}],
+    "red": ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-03-25", "2027-03-26", "2027-03-28", "2027-03-29"]},
+  "terrang": {"center": [61.31, 12.22], "search": 7000, "tiles": ["N61_00_E012_00"],
+              "log_ends": true, "fil": "terrain-trysil.json", "names": "list",
+              // Områdenas namn i listan → liftnummerns bokstav (T7, F2, S1, H1). Områdets läge räknas
+              // fram ur OSM-liftarna med de bokstäverna, och numrerade nedfarter matchas mot närmaste område.
+              "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}}
+}

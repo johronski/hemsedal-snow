@@ -43,7 +43,7 @@ CASES = [("dag", 390), ("kvall", 390), ("natt", 390), ("dag", 1280)]
 
 def orter():
     with open(os.path.join(ROOT, "orter.json"), encoding="utf-8") as f:
-        return [o["id"] for o in json.load(f)["orter"]]
+        return json.load(f)["ordning"]
 
 
 def val(key, i, lo, hi):

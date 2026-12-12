@@ -1,0 +1,57 @@
+// Fakta, källor och beslut: docs/orter/tanndalen.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "tanndalen",
+  "namn": "Tänndalen",
+  "tidszon": "Europe/Oslo",
+  "prognos": {"lat": "62.54", "lon": "12.30", "hojd": "1000"},
+  "dal": {"lat": "62.5620", "lon": "12.2470", "hojd": "760"},
+  "sol": {"lat": 62.555, "lon": 12.24},
+  "sida": {
+    "src": "Tänndalen",
+    "srcs": "Tänndalens",
+    "snow": "Tänndalen (SLAO)",
+    "url": "https://www.tanndalen.com/paa-plats/liftstatus/",
+    "hoursUrl": "https://www.tanndalen.com/paa-plats/oeppettider/",
+    "season": {"open": "2026-11-07", "close": "2027-05-03"},
+    "elev": "ca 1000",
+    "litOnly": "Tänndalens sida om kvällsåkning (delar av Santa Cruz)",
+    "full": false
+  },
+  "karta": {"url": "https://www.tanndalen.com/paa-plats/kartor/"},
+  "lavin": {"namn": "Lavinprognoser (västra Härjedalsfjällen)", "url": "https://lavinprognoser.se/"},
+  // Öppettider 2026/27 för allmänheten enligt tanndalen.com (Tänndalen → Öppettider → Lift).
+  // Samma form som HOURS, plus två tillägg i base: days (bara de veckodagarna) och none (stängt).
+  // Förhandssäsongen: bara helger 7/11–13/12, sedan stängt för allmänheten till 19/12.
+  // Kvällsåkning i Hamra: tis och fre v. 52–53, tis v. 1, fre v. 6–12 och tis v. 7–9.
+  // Morgonåkning (bara L12 Vigelliften) torsdagar v. 52–13. Säsongen slutar 3/5 (bara Vigelliften).
+  "oppettider": {
+    "base": [
+      {"to": "2026-12-13", "a": "09:00", "b": "15:00", "days": [0, 6]},
+      {"to": "2026-12-18", "none": true},
+      {"to": "2027-02-07", "a": "09:00", "b": "15:00"},
+      {"to": "2099-12-31", "a": "09:00", "b": "16:00"}],
+    "rules": [
+      {"kind": "day", "dates": ["2026-12-24"], "a": "09:00", "b": "14:00"},
+      {"kind": "early", "days": [4], "from": "2026-12-24", "to": "2027-04-01", "a": "07:30", "b": "09:00"},
+      {"kind": "ev", "dates": ["2026-12-22", "2026-12-25", "2026-12-29", "2027-01-01", "2027-01-05", "2027-02-12", "2027-02-16", "2027-02-19", "2027-02-23", "2027-02-26", "2027-03-02", "2027-03-05", "2027-03-12", "2027-03-19", "2027-03-26"], "a": "19:00", "b": "21:00"}],
+    "red": []},
+  // Pistkartan 2026/27 (nummer, namn, färg g/b/r/k); tio saknar namn och heter ”Nr N” på sidan.
+  "nedfarter": [
+    [1, "Hip-Hop", "b"], [2, "Fjället", "b"], [3, "Knix", "r"], [4, "Twist", "b"], [5, "Foxtrot", "r"],
+    [6, "Svarte Svan", "k"], [7, "Myksvängen", "r"], [8, "Renlöpan", "r"], [9, "Fjällhanget", "r"], [10, "Skrållan", "r"],
+    [11, "Svanlöpan", "b"], [12, "Pebe's Röda", "r"], [13, "Busklöpan", "b"], [14, "T-svängen", "b"], [15, "Pebe's", "k"],
+    [16, "Maggans Fall", "k"], [17, "", "g"], [18, "Ravinen", "r"], [19, "", "b"], [20, "Park", "b"],
+    [21, "Blåbärsbacken", "g"], [22, "", "g"], [23, "", "b"], [24, "", "g"], [25, "", "g"],
+    [26, "", "g"], [27, "", "g"], [28, "Tännlöpan", "b"], [29, "Kläpphanget", "r"], [30, "Kläppbacken", "r"],
+    [31, "Hamratraversen", "b"], [32, "Puckeln", "k"], [33, "Kläpptraversen", "r"], [34, "Vallhanget", "r"], [35, "Snowboardbacken", "r"],
+    [36, "Hamrasnabben", "b"], [37, "Valltraversen", "r"], [38, "Vallbacken", "r"], [39, "Busktraversen", "b"], [40, "Röda Rappet", "r"],
+    [41, "Röde Orm", "r"], [42, "Skogsstigen", "g"], [43, "Renslingan", "b"], [44, "Renen", "r"], [45, "Vargstupet", "k"],
+    [46, "Santa Cruz", "r"], [47, "Komfort", "r"], [48, "Headstråket", "r"], [49, "4 Motion Hill", "r"], [50, "Lodgesvängen", "b"],
+    [51, "Gröngölingen", "g"], [52, "Boardercross", "b"], [53, "Barnbacken", "g"], [54, "Fäbodsvängen", "g"], [55, "Evas Lilla Gröna", "g"],
+    [56, "Lämmelstupet", "k"], [57, "Forbondelöpan", "g"]],
+  "terrang": {"center": [62.545, 12.305], "search": 6000, "tiles": ["N62_00_E012_00"],
+              "log_ends": true, "fil": "terrain-tanndalen.json", "names": "map",
+              // Kvällsåkning i Hamra (tanndalen.com/en/skiing/night-skiing, 12 dec 2026): ”Renslingan, Hamrasnabben,
+              // Renen, Headstråket and parts of Santa Cruz” är upplysta. OSM har ingen belysning för Tänndalen.
+              "lit_add": ["43 Renslingan", "36 Hamrasnabben", "44 Renen", "48 Headstråket", "46 Santa Cruz"]}
+}
