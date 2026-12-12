@@ -1,0 +1,109 @@
+// Åre (12 dec 2026): SkiStar som Trysil, fyra listor. Tegefjäll ingår i Duveds lista hos SkiStar men är ett eget
+// område här (användarens beslut, enligt pistkartan; update_data.py delar). Snödjupet mäts i Åre by, Högzon, Björnen
+// och Duved, inte i Tegefjäll.
+// earlyTxt: VM8:an och Duveds Linbana börjar 08:00 varje dag, ingen särskild tidig åkning som Hemsedals Corduroy
+// Fakta, källor och beslut: docs/orter/are.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "are",
+  "namn": "Åre",
+  "tidszon": "Europe/Oslo",
+  "prognos": {"lat": "63.4275", "lon": "13.0876", "hojd": "1300"},
+  "dal": {"lat": "63.3984", "lon": "12.9765", "hojd": "396"},
+  "sol": {"lat": 63.4, "lon": 13.05},
+  "sida": {
+    "areas": ["Åre by", "Högzon", "Björnen", "Duved", "Tegefjäll"],
+    "src": "SkiStar",
+    "srcs": "SkiStars",
+    "snow": "SkiStar",
+    "url": "https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/",
+    "hoursUrl": "https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/opening-hours-lifts/",
+    "season": {"open": "2026-12-04", "close": "2027-05-02"},
+    "elev": "1300",
+    "full": false,
+    "st": true,
+    "n72": true,
+    "earlyTxt": "tidig start i vissa liftar",
+    "litSrc": "SkiStars pistkarta",
+    "sa": {"main": "Åre by", "at": "i Åre by", "second": "Högzon", "sites": ["Åre by", "Högzon", "Björnen", "Duved"]},
+    "depthTxt": "Snödjup i Åre by enligt SkiStar."
+  },
+  "karta": {"url": "https://www.skistar.com/en/ski-destinations/are/winter-in-are/piste-maps/", "vem": "SkiStar", "kameror": "https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/webcams-are/"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras. De flesta liftar går 09:30–15:00 till 7 februari och 09:00–16:30 därefter. VM8:an börjar 08:00, och Björnens upplysta nedfarter går till 18:00 från 18 december. Kvällsåkning 18–20 i Åre by måndagar och fredagar och i Duved tisdagar och lördagar. Björnen, Duved och Tegefjäll öppnar 18 december, Högzon 8 februari (före dess bara Gondolen). Bergbanan går till 22:00.",
+    "lista": [
+      ["https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/", "SkiStar: liftar, nedfarter och väder i Åre", "officiell status per område och snödjup"],
+      ["https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/opening-hours-lifts/", "SkiStar: öppettider i Åre"]],
+    "osm": "nedfarternas lägen"},
+  "lavin": {"namn": "Lavinprognoser (södra Jämtlandsfjällen)", "url": "https://lavinprognoser.se/"},
+  // Öppettider 2026/27 i Åre enligt SkiStar (…/are/…/opening-hours-lifts/), 12 dec 2026. Smygpremiär 4–6 dec,
+  // förhandssäsong från 10 dec, Åre by dagligen från 11 dec. Gondolen, Björnen och Duved/Tegefjäll från 18 dec,
+  // Högzon 8 feb (före det bara Gondolen). Björnen stänger 11 apr, Duved/Tegefjäll 4 apr, Åre by och Högzon 2 maj
+  // (26 apr–2 maj bara Kabinbanan och Tusenmetersliften). De flesta liftar går 09:30–15:00 till 7 feb, sedan 09:00–16:30.
+  // Tidig åkning ('early'): VM8:an (och från 18 dec Duveds Linbana) börjar 08:00. Förlängt i vissa liftar ('ext', räknas
+  // inte in i stängningen, som i Kläppen): VM8:an och Bräckeliften till 16:30 10–17 dec, Björnens upplysta nedfarter
+  // och liftar till 18:00 från 18 dec (till 11 apr). Kvällsåkning 18–20: Åre by mån och fre 11 dec–12 mar, Duved tis
+  // och lör 19 dec–13 mar, och 25 dec–3 jan dagligen utom onsdag och nyårsafton (då söndagarna 27 dec och 3 jan).
+  // Julafton stänger alla 15:00. 26–27 mar alla liftar till 18:00. Bergbanan (transport, till 22:00) räknas inte.
+  "oppettider": {
+    "base": [
+      {"to": "2026-12-06", "a": "09:30", "b": "15:00"},
+      {"to": "2026-12-09", "none": true},
+      {"to": "2027-02-07", "a": "09:30", "b": "15:00"},
+      {"to": "2099-12-31", "a": "09:00", "b": "16:30"}],
+    "rules": [
+      {"kind": "early", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-10", "to": "2027-02-07", "a": "08:00", "b": "09:30"},
+      {"kind": "early", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2027-02-08", "to": "2027-04-25", "a": "08:00", "b": "09:00"},
+      {"kind": "ext", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-10", "to": "2026-12-17", "a": "15:00", "b": "16:30"},
+      {"kind": "ext", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-18", "to": "2027-02-07", "not": ["2026-12-24"], "a": "15:00", "b": "18:00"},
+      {"kind": "ext", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2027-02-08", "to": "2027-04-11", "not": ["2027-03-26", "2027-03-27"], "a": "16:30", "b": "18:00"},
+      {"kind": "day", "dates": ["2027-03-26", "2027-03-27"], "b": "18:00"},
+      {"kind": "ev", "days": [1, 5], "from": "2026-12-11", "to": "2027-03-12", "a": "18:00", "b": "20:00"},
+      {"kind": "ev", "days": [2, 6], "from": "2026-12-19", "to": "2027-03-13", "a": "18:00", "b": "20:00"},
+      {"kind": "ev", "dates": ["2026-12-27", "2027-01-03"], "a": "18:00", "b": "20:00"}],
+    "red": []},
+  // Åre (12 dec 2026): SkiStars fyra listor som i Trysil. Duved och Tegefjäll är en lista. OSM:s liftar har bara
+  // numret (”22”), inte SkiStars bokstav, så områdets läge räknas fram ur OSM-liftar med samma namn som SkiStars
+  // liftar i området (area_by_lift). Högzon ligger ovanför Åre by (Kabinbanan Å29 står i Högzons lista), så de två
+  // räknas som samma område när en namnträff kontrolleras (area_group); Duved och Björnen ligger 6–10 km bort.
+  // OSM har ofta numret först i nedfartens namn (”12 Gunnilbacken”): strip_nr. Området sträcker sig från Tegefjäll
+  // (ca 12.96) till Björnen (ca 13.15): två höjdrutor.
+  "terrang": {"center": [63.40, 13.02], "search": 10000, "tiles": ["N63_00_E013_00", "N63_00_E012_00"],
+              "fil": "terrain-are.json", "names": "list", "strip_nr": true, "area_by_lift": true,
+              "areas": {"Åre by": "Å", "Högzon": "H", "Björnen": "B", "Duved": "D", "Tegefjäll": "D"},
+              "area_group": {"Högzon": "Åre by", "Tegefjäll": "Duved"}, "log_ends": true,
+              // Fjällblicken (ref 104 i OSM, som SkiStars nummer) går från Sadeln ner mot Björnen-sidan: ingen områdeskontroll
+              "area_ok": ["104 Fjällblicken"],
+              // Nedfarter som saknar namn i OSM, bedömda 12 dec 2026 med pistkartan 2026/27 och OSM-vägarnas ändar och
+              // höjder (loggen ”OSM-vägar”, närmaste liftände):
+              "osm_ids": {
+                  "39 Rödhaken": [1441693038],       // grön 625→613 m längs Å16 Rödhakeliften (613–626), barnområdet Rödkullen
+                  "37 Ripan": [209229750],           // grön 706→634 m från Ripanliften 2:s topp till Ripanliftens dal
+                  "38 Valles äventyrsbana": [1443001310],  // grön 704→646 m bredvid Ripan (kartan: 38 och 37 sida vid sida; inbördes oklart)
+                  "47 Worldcupleden": [48427124],    // 898→845 m från Rödkulleliftens topp till Gondolens dal (kartans gröna streckade 47)
+                  "50 Bräckeleden": [203626143, 203626150, 203626146, 203626139, 1443001301, 1443001302, 1443001303],
+                                                     // OSM:s Bräckevägen från VM8:ans topp + namnlös fortsättning ner till Bräckeliftens dal (664→538 m)
+                  "83 Tväråvalvsbacken": [36166783],  // röd 1187→933 m längs H25 Nedre Tväråvalvsliftarna (935–1202)
+                  "116 Mårdbacken": [32647687],      // grön 538→532 m längs B43 Mårdenliften
+                  "6 Träningsbacken Puckeln": [327550733],  // OSM:s ”Träningsbacken” (advanced, svart) bredvid 4 Träningsbacken (röd)
+                  // 12 dec 2026 eftermiddag, med Åres och Björnens pistkartor (användarens begäran: även parkerna):
+                  "103 Bibbos brant": [209229742, 1353041842],  // två röda från Sadeln längs Å34 (821→569 och 826→729 m)
+                  "118 Järvbacken": [32647645],      // OSM:s ”Förbacken” (Förberget): blå 712→543 m, Järvenliftens topp → Nalleliftens dal
+                  "119 Järvsvängen": [32647697],     // OSM:s ”Försvängen”, bredvid, samma ändar, upplyst
+                  "121 Örnleden": [32647647],        // grön 697→654 m från Björnlandet till Copperhill-liftens dal
+                  "122 Örnbacken": [32647705],       // grön 702→654 m längs B46 Copperhill-liften
+                  "5 Skistar Snow Park": [1372727372]},  // Duved: medel 677→629 m nedanför Hamreliftens topp, där kartan har parken
+              // Barnbackar och parker längs sin lift (Björnens pistkarta bekräftar barnbackarna; parkerna i Åre by ligger
+              // på båda sidor om Bräckeliften, Garden vid dess dalstation)
+              "along_lift": {"115 Lokattsbacken": "B41 Lokattliften", "117 Nallebacken": "B45 Nalleliften",
+                             "123 Getvalsbacken": "B48 Getvalsliften",
+                             "51 SkiStar Snow Park Svart linje": "Å21 Bräckeliften", "52 SkiStar Snow Park Röd linje": "Å21 Bräckeliften",
+                             "53 SkiStar Snow Park Blå linje": "Å21 Bräckeliften", "54 SkiStar Snow Park Blå linje Pepsi": "Å21 Bräckeliften",
+                             "Snow Park Grön linje": "Å21 Bräckeliften", "Garden (belyst parkområde)": "Å21 Bräckeliften"},
+              // Samma linje som en annan nedfart: barnslingan längs 48, 46 och 34 vid Rödkullen
+              "same_as": {"48,46,34 Valles Ski Adventure": "46 Rödkulleleden"},
+              // Rak linje mellan två liftars dalstationer: 101 Tottbryggan (blå) från Fjällgårdsexpressen till Tottliften
+              "line_between": {"101 Tottbryggan": ["Å34 Fjällgårdsexpressen", "Å35 Tottliften"]},
+              // Upplysta utöver OSM: Garden heter ”belyst parkområde”; parken i Duved har kvällsbelysning på pistkartan
+              "lit_add": ["Garden (belyst parkområde)", "5 Skistar Snow Park"],
+              "lift_alias": {"Lokattliften": "Lokattsliften"}}
+}

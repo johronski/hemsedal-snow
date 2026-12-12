@@ -1,0 +1,63 @@
+// Les Contamines: nedfarterna saknar nummer. Snödjup per mätställe; rubriken visar Signal och Aiguille (slope, slope2).
+// Kort namn i väljaren.
+// Fakta, källor och beslut: docs/orter/contamines.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "contamines",
+  "namn": "Les Contamines",
+  "kort": "Contamines",
+  "tidszon": "Europe/Oslo",
+  "prognos": {"lat": "45.79", "lon": "6.68", "hojd": "2000"},
+  "dal": {"lat": "45.8173", "lon": "6.7288", "hojd": "1161"},
+  "sol": {"lat": 45.795, "lon": 6.69},
+  "sida": {
+    "src": "Les Contamines",
+    "srcs": "skidområdets",
+    "snow": "Les Contamines",
+    "url": "https://www.lescontamines.net/ouverture.html",
+    "hoursUrl": "https://www.lescontas.ski/fr/horaires-hiver",
+    "season": {"open": "2026-12-05", "close": "2027-04-10"},
+    "elev": "2000",
+    "full": false,
+    "st": true,
+    "depthTxt": "Snödjup vid Signal (1 880 m) enligt Les Contamines."
+  },
+  "karta": {"url": "https://www.lescontamines.com/hiver/skier/domaine-alpin/presentation-et-plan-des-pistes", "vem": "Les Contamines", "kameror": "https://www.lescontamines.com/hiver/decouvrir/la-station/webcams"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från Les Contamines och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är skidområdets planerade tider och kan ändras: delvis öppet 5–6 och 12–18 december, hela området från 19 december om snön räcker. Liftarna har olika sista uppfart, de flesta 16:00 (från 1 februari 16:15). Les Contamines har samma tid som Sverige och Norge.",
+    "lista": [
+      ["https://www.lescontamines.net/ouverture.html", "Les Contamines: ouverture", "officiell status per lift och nedfart"],
+      ["https://www.lescontamines.net/meteo.html", "Les Contamines: météo", "snödjup per mätställe"],
+      ["https://www.lescontas.ski/fr/horaires-hiver", "Les Contamines: horaires hiver", "liftarnas sista uppfart"]],
+    "osm": "nedfarternas lägen"},
+  // Météo-Frances bulletin för Mont Blanc-massivet (bekräftat 6 dec 2026: Météo-Frances sida för orten ger den bulletinen).
+  "lavin": {"namn": "Météo-France (Mont Blanc-massivet)", "url": "https://en.chamonix.com/bulletin-avalanche"},
+  // Öppettider 2026/27 i Les Contamines enligt lescontas.ski (Horaires hiver). Delvis öppet 5–6 dec och 12–18 dec,
+  // hela området 19 dec–10 apr. Liftarna öppnar 08:50–10:00 och har olika sista uppfart: de flesta 16:00 till
+  // 31 jan, sedan cirka 16:15 (Veleray 15:30, Feux 15:15, byns liftar 16:30). Nedräkningen går till 16:00/16:15.
+  // Inga egna tider för helgdagar. Samma tid som Oslo (CET/CEST), så väggtiden stämmer.
+  "oppettider": {
+    "base": [
+      {"to": "2026-12-06", "a": "09:00", "b": "16:00"},
+      {"to": "2026-12-11", "none": true},
+      {"to": "2027-01-31", "a": "09:00", "b": "16:00"},
+      {"to": "2099-12-31", "a": "09:00", "b": "16:15"}],
+    "rules": [],
+    "red": []},
+  // Les Contamines (5 dec 2026): nedfarterna har inga nummer, se match_plain(). Mont Blanc ligger 11–12 km bort
+  // mot öst-nordost, utanför MARGIN_M, men åt det hållet står solen aldrig under öppettid på vintern
+  // (horisont 10 mot 30 km skilde bara mot 0–70°). En höjdruta räcker.
+  "terrang": {"center": [45.795, 6.69], "search": 6500, "tiles": ["N45_00_E006_00"],
+              "log_ends": true, "fil": "terrain-contamines.json", "names": "plain",
+              // Källans namn → OSM:s (pistkartan har ”route col-signal” vid Signal)
+              "alias": {"Col Signal": "Route Col-Signal", "Route Col Ruelle": "Route Col - Ruelle"},
+              "lift_alias": {"Col": "Col du Joly"},
+              // Bedömda med pistkartan (12 dec 2026; Drive: les-contamines-trolig-2021-22.jpg, 1200 px, troligen 2021/22):
+              // Chon Gorge och Chon Lay är de röda nedfarterna ner till La Gorge och Le Lay, i OSM ”Retour Gorge” och
+              // ”Retour Lay” (röda, i sektorn Montjoie). Les Coins Haut och Bas är OSM:s ”Coins”, delad vid TSD des
+              // Tierces dalstation (ca 1 830 m): övre vägen 2261→1785 m, nedre 1822→1663 m ner mot Jonction.
+              "osm_ids": {"Chon Gorge": [678512787], "Chon Lay": [240801584, 678512788, 1304984647],
+                          "Les Coins Haut": [229063077], "Les Coins Bas": [263494935, 29181381, 29181379]},
+              // La Ruelle (grön, Hauteluce) är nybörjarbacken vid TK de la Ruelle
+              "along_lift": {"La Ruelle": "TK de la Ruelle"}}
+              // Inte placerade: Écureuils och Ludopark (kartan är för grov för att peka ut läget)
+}

@@ -14,154 +14,20 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
 UA = {"User-Agent": "hemsedal-snow/1.0 (+github.com/johronski/hemsedal-snow)"}
 DEM_BASE = "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t}_DEM/Copernicus_DSM_COG_30_{t}_DEM.tif"
-# Inställningar per ort. Välj med argumentet (standard hemsedal).
-#   names: "data" = nedfarternas namn från data.json (SkiStar); "map" = listan MAP_T nedan (Tänndalens pistkarta);
+# Inställningar per ort: terrang i orter/<id>.jsonc (via orter_cfg). Välj ort med argumentet (standard hemsedal).
+#   names: "data" = nedfarternas namn från data.json (SkiStar); "map" = Tänndalens pistkarta (nedfarter i ortfilen);
 #          "list" = data.json[ort]["slopes"] med nummer först (”17 Turistsenteret”, ”1 Skidskolebacken”), se match_list()
 #          "plain" = data.json[ort]["slopes"] utan nummer (Les Contamines), se match_plain()
-#   tiles: höjdmodellens rutor (fler än en när horisonten når över en rutkant)
-ORTS = {
-    "hemsedal": {"center": (60.857, 8.475), "search": 7000, "tiles": ["N60_00_E008_00"],
-                 "out": "terrain.json", "names": "data"},
-    "tanndalen": {"center": (62.545, 12.305), "search": 6000, "tiles": ["N62_00_E012_00"],
-                  "out": "terrain-tanndalen.json", "names": "map",
-                  # Kvällsåkning i Hamra (tanndalen.com/en/skiing/night-skiing, 12 dec 2026): ”Renslingan, Hamrasnabben,
-                  # Renen, Headstråket and parts of Santa Cruz” är upplysta. OSM har ingen belysning för Tänndalen.
-                  "lit_add": ["43 Renslingan", "36 Hamrasnabben", "44 Renen", "48 Headstråket", "46 Santa Cruz"]},
-    "trysil": {"center": (61.31, 12.22), "search": 7000, "tiles": ["N61_00_E012_00"],
-               "out": "terrain-trysil.json", "names": "list",
-               # Områdenas namn i listan → liftnummerns bokstav (T7, F2, S1, H1). Områdets läge räknas
-               # fram ur OSM-liftarna med de bokstäverna, och numrerade nedfarter matchas mot närmaste område.
-               "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}},
-    # Åre (12 dec 2026): SkiStars fyra listor som i Trysil. Duved och Tegefjäll är en lista. OSM:s liftar har bara
-    # numret (”22”), inte SkiStars bokstav, så områdets läge räknas fram ur OSM-liftar med samma namn som SkiStars
-    # liftar i området (area_by_lift). Högzon ligger ovanför Åre by (Kabinbanan Å29 står i Högzons lista), så de två
-    # räknas som samma område när en namnträff kontrolleras (area_group); Duved och Björnen ligger 6–10 km bort.
-    # OSM har ofta numret först i nedfartens namn (”12 Gunnilbacken”): strip_nr. Området sträcker sig från Tegefjäll
-    # (ca 12.96) till Björnen (ca 13.15): två höjdrutor.
-    "are": {"center": (63.40, 13.02), "search": 10000, "tiles": ["N63_00_E013_00", "N63_00_E012_00"],
-            "out": "terrain-are.json", "names": "list", "strip_nr": True, "area_by_lift": True,
-            "areas": {"Åre by": "Å", "Högzon": "H", "Björnen": "B", "Duved": "D", "Tegefjäll": "D"},
-            "area_group": {"Högzon": "Åre by", "Tegefjäll": "Duved"}, "log_ends": True,
-            # Fjällblicken (ref 104 i OSM, som SkiStars nummer) går från Sadeln ner mot Björnen-sidan: ingen områdeskontroll
-            "area_ok": ["104 Fjällblicken"],
-            # Nedfarter som saknar namn i OSM, bedömda 12 dec 2026 med pistkartan 2026/27 och OSM-vägarnas ändar och
-            # höjder (loggen ”OSM-vägar”, närmaste liftände):
-            "osm_ids": {
-                "39 Rödhaken": [1441693038],       # grön 625→613 m längs Å16 Rödhakeliften (613–626), barnområdet Rödkullen
-                "37 Ripan": [209229750],           # grön 706→634 m från Ripanliften 2:s topp till Ripanliftens dal
-                "38 Valles äventyrsbana": [1443001310],  # grön 704→646 m bredvid Ripan (kartan: 38 och 37 sida vid sida; inbördes oklart)
-                "47 Worldcupleden": [48427124],    # 898→845 m från Rödkulleliftens topp till Gondolens dal (kartans gröna streckade 47)
-                "50 Bräckeleden": [203626143, 203626150, 203626146, 203626139, 1443001301, 1443001302, 1443001303],
-                                                   # OSM:s Bräckevägen från VM8:ans topp + namnlös fortsättning ner till Bräckeliftens dal (664→538 m)
-                "83 Tväråvalvsbacken": [36166783],  # röd 1187→933 m längs H25 Nedre Tväråvalvsliftarna (935–1202)
-                "116 Mårdbacken": [32647687],      # grön 538→532 m längs B43 Mårdenliften
-                "6 Träningsbacken Puckeln": [327550733],  # OSM:s ”Träningsbacken” (advanced, svart) bredvid 4 Träningsbacken (röd)
-                # 12 dec 2026 eftermiddag, med Åres och Björnens pistkartor (användarens begäran: även parkerna):
-                "103 Bibbos brant": [209229742, 1353041842],  # två röda från Sadeln längs Å34 (821→569 och 826→729 m)
-                "118 Järvbacken": [32647645],      # OSM:s ”Förbacken” (Förberget): blå 712→543 m, Järvenliftens topp → Nalleliftens dal
-                "119 Järvsvängen": [32647697],     # OSM:s ”Försvängen”, bredvid, samma ändar, upplyst
-                "121 Örnleden": [32647647],        # grön 697→654 m från Björnlandet till Copperhill-liftens dal
-                "122 Örnbacken": [32647705],       # grön 702→654 m längs B46 Copperhill-liften
-                "5 Skistar Snow Park": [1372727372]},  # Duved: medel 677→629 m nedanför Hamreliftens topp, där kartan har parken
-            # Barnbackar och parker längs sin lift (Björnens pistkarta bekräftar barnbackarna; parkerna i Åre by ligger
-            # på båda sidor om Bräckeliften, Garden vid dess dalstation)
-            "along_lift": {"115 Lokattsbacken": "B41 Lokattliften", "117 Nallebacken": "B45 Nalleliften",
-                           "123 Getvalsbacken": "B48 Getvalsliften",
-                           "51 SkiStar Snow Park Svart linje": "Å21 Bräckeliften", "52 SkiStar Snow Park Röd linje": "Å21 Bräckeliften",
-                           "53 SkiStar Snow Park Blå linje": "Å21 Bräckeliften", "54 SkiStar Snow Park Blå linje Pepsi": "Å21 Bräckeliften",
-                           "Snow Park Grön linje": "Å21 Bräckeliften", "Garden (belyst parkområde)": "Å21 Bräckeliften"},
-            # Samma linje som en annan nedfart: barnslingan längs 48, 46 och 34 vid Rödkullen
-            "same_as": {"48,46,34 Valles Ski Adventure": "46 Rödkulleleden"},
-            # Rak linje mellan två liftars dalstationer: 101 Tottbryggan (blå) från Fjällgårdsexpressen till Tottliften
-            "line_between": {"101 Tottbryggan": ("Å34 Fjällgårdsexpressen", "Å35 Tottliften")},
-            # Upplysta utöver OSM: Garden heter ”belyst parkområde”; parken i Duved har kvällsbelysning på pistkartan
-            "lit_add": ["Garden (belyst parkområde)", "5 Skistar Snow Park"],
-            "lift_alias": {"Lokattliften": "Lokattsliften"}},
-    "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
-                "out": "terrain-klappen.json", "names": "list"},
-    # Les Contamines (5 dec 2026): nedfarterna har inga nummer, se match_plain(). Mont Blanc ligger 11–12 km bort
-    # mot öst-nordost, utanför MARGIN_M, men åt det hållet står solen aldrig under öppettid på vintern
-    # (horisont 10 mot 30 km skilde bara mot 0–70°). En höjdruta räcker.
-    "contamines": {"center": (45.795, 6.69), "search": 6500, "tiles": ["N45_00_E006_00"],
-                   "out": "terrain-contamines.json", "names": "plain",
-                   # Källans namn → OSM:s (pistkartan har ”route col-signal” vid Signal)
-                   "alias": {"Col Signal": "Route Col-Signal", "Route Col Ruelle": "Route Col - Ruelle"},
-                   "lift_alias": {"Col": "Col du Joly"}},
-    # Niseko (8 dec 2026): Grand Hirafus 22 nedfarter (”1 Family Course”) och alla fyra områdenas liftar.
-    # OSM:s name är ofta japanskt, så name:en prövas först (en) och ”Course” räknas inte i namnet.
-    # Yotei (1898 m) ligger ca 15–20 km österut, så horisonten räknas till 25 km (margin). En höjdruta.
-    "niseko": {"center": (42.862, 140.685), "search": 6000, "tiles": ["N42_00_E140_00"],
-               "out": "terrain-niseko.json", "names": "list", "en": True, "margin": 25000, "inside": "hirafu",
-               # Nattpisterna (gulkantade) på Niseko Uniteds pistkarta 2026/27 (12 dec 2026); OSM har ingen belysning i Hirafu
-               "lit_add": ["1 Family Course", "2 Sennoki Course", "3 Alpen Course", "6 Super Course", "7 Beginners Access",
-                           "8 Green Course", "9 Furiko Course", "13 Kogen Course", "14 Boyo Course", "16 Kokutai Course"],
-               # Statussidans liftnamn → OSM:s (8 dec 2026). Ace Quad Lift #3 och King Sixpack Lift #3 är nya 2026/27
-               # och går enligt pistkartan 2026/27 där OSM:s Ace Pair #3 och King Hooded Lift #3 går (9 dec 2026,
-               # kontrollerat mot grannliftarnas stationer i loggen). Shinmori Gondola (”Shin Mori-no Gondola”, ny
-               # 2026/27) ersätter Mori-no Chair på samma linje; första etappen går från dalen till en mellanstation
-               # på 670 m (andra etappen till 970 m i dec 2027). OSM:s Mori-no Chair går 341–675 m (9 dec 2026).
-               # OSM har den fortfarande som stollift, därav lift_osm_type.
-               "lift_osm_type": {"Shinmori Gondola": {"chair_lift"}},
-               "lift_alias": {"Shinmori Gondola": "Mori-no Chair", "Ace Quad Lift #3": "Ace Pair #3", "King Sixpack Lift #3": "King Hooded Lift #3",
-                              "Ace Family Quad Lift": "Ace Family Quad #1", "Ace Pair Lift #4": "Ace Pair #4",
-                              "King Single Lift #4": "King Lift #4", "King Holiday Pair Lift": "King Holiday Pair #1",
-                              "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
-                              "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "Jumbo Quad Lift #1",
-                              "Jumbo Pair Lift #3": "Jumbo Pair #3", "Jumbo Pair Lift #4": "Jumbo Pair #4"}},
-    # Furano (10 dec 2026): Prince Hotels 28 nedfarter med kartans koder (”D1”, ”Premium Zone”) och 11 liftar med
-    # kartans bokstav först (”A Furano Ropeway”, lift_prefix tar bort den). Ashibetsu-dake (1726 m) ligger ca 15 km
-    # söderut, så horisonten räknas till 25 km. En höjdruta.
-    "furano": {"center": (43.325, 142.345), "search": 6000, "tiles": ["N43_00_E142_00"],
-               "out": "terrain-furano.json", "names": "list", "en": True, "margin": 25000, "lift_prefix": r"^[A-Z]\s+", "log_ends": True,
-               # Prince Hotels koder → OSM:s äldre namn (10 dec 2026). Jämfört Prince Hotels start- och målhöjd, längd,
-               # svårighet och beskrivning per kod med OSM-vägarnas (loggen ”OSM-vägar”, höjd från GLO-90). Ett namn kan
-               # bestå av flera vägar som hör till olika koder; då väljs vägarna med svårighet (diff) eller läge (östlig
-               # längd för vägens mittpunkt, lon). Osäkra (A1, B2, C2, K3, F7) är inte med: se CLAUDE.md.
-               # (OSM-namn, svårighet i OSM eller None, (lon från, lon till) eller None)
-               "osm_map": {
-                   "E1": [("Panorama", None, None)],            # 1064→925 / 1062→930, 430/513 m
-                   "E2": [("Technical", None, None)],           # 1064→883 / 1062→890, 620/606 m
-                   "D1": [("Sailer", "easy", None)],            # 899→723 / 890→718, 795/751 m (övre delen)
-                   "A2": [("Sailer", "intermediate", None)],    # 705→323 / 718→325, 1750/1780 m (nedre delen)
-                   "D3": [("Romance", None, None)],             # 851→725 / 834→718, 530/570 m
-                   "D2": [("Shirakaba", None, None)],           # 855→760 / 881→743, 510/700 m (medel)
-                   "A3": [("Challenge", None, None)],           # 792→335 / 795→356, 1770/1694 m, puckel
-                   "A4": [("Kumagera", None, None)],            # 812→665 / 822→664, 500/547 m
-                   "B1": [("Spies", None, (142.332, 142.36))],  # 757→450 / 745→447, 1410/1272 m, övre delen medel (medel)
-                   "C1": [("Prince", None, None)],              # 450→335 / 452→330, 700/780 m, vid C-liften (medel)
-                   "H1": [("Link Run", None, None)],            # 830→525 / 840→530, 1500/1569 m, Furano → Kitanomine
-                   "K1": [("Ladies Downhill", None, None)],     # 942→662 / 938→662, 1320/991 m
-                   "Premium Zone": [("Premium Zone", None, None)],  # 930→605 / 938→616, 830/871 m
-                   "K2": [("Furikozawa", None, None)],          # 745→612 / 755→609, 280/322 m, 34° (brantast)
-                   "K4": [("Ura Kokabe", None, None)],          # 657→574 / 656→570, 360/320 m
-                   "G1": [("Kokabe", None, None), ("Wide G", None, None)],  # 665→435 / 656→418, 1080/1122 m
-                   "G2": [("Dynamic", None, None)],             # 569→435 / 570→434, 410/487 m
-                   "G3": [("Giant", None, None)],               # 645→433 / 655→434, 660/702 m
-                   "F1": [("Rinkan", None, None)],              # 660→318 / 662→322, 1900/1808 m, 林間 (skog)
-                   "F2": [("Training B", None, None)],          # 555→350 / 577→336, 880/1080 m, träning
-                   "F4": [("Azeria", None, None)],              # 370→252 / 378→251, 890/1031 m
-                   "F5": [("Family G", None, None)],            # 435→250 / 425→249, 1020/1022 m
-                   "F6": [("Junior G", None, None)]},           # 434→250 / 431→250, 1170/1192 m
-               # Prince Hotels namn → OSM:s (10 dec 2026). Rullbanden saknar namn i OSM och matchas inte.
-               "lift_alias": {"Furano Downhill Swift Lift No.1": "Furano Downhill Swift No. 1",
-                              "Downhill Romance Lift No.2": "Downhill Romance No. 2", "Downhill Romance Lift No.3": "Downhill Romance No. 3",
-                              "Kitanomine Swift Lift No.1": "Kitanomine Swift No. 1", "Kitanomine Romance Lift No.2": "Kitanomine Romance No. 2"}},
-}
-# Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k). Tio saknar namn
-# på kartan och heter "Nr N". Samma lista finns som SLOPES_T i index.html: ändra båda.
-MAP_T = [(1, "Hip-Hop", "b"), (2, "Fjället", "b"), (3, "Knix", "r"), (4, "Twist", "b"), (5, "Foxtrot", "r"),
-         (6, "Svarte Svan", "k"), (7, "Myksvängen", "r"), (8, "Renlöpan", "r"), (9, "Fjällhanget", "r"),
-         (10, "Skrållan", "r"), (11, "Svanlöpan", "b"), (12, "Pebe's Röda", "r"), (13, "Busklöpan", "b"),
-         (14, "T-svängen", "b"), (15, "Pebe's", "k"), (16, "Maggans Fall", "k"), (17, "", "g"), (18, "Ravinen", "r"),
-         (19, "", "b"), (20, "Park", "b"), (21, "Blåbärsbacken", "g"), (22, "", "g"), (23, "", "b"), (24, "", "g"),
-         (25, "", "g"), (26, "", "g"), (27, "", "g"), (28, "Tännlöpan", "b"), (29, "Kläpphanget", "r"),
-         (30, "Kläppbacken", "r"), (31, "Hamratraversen", "b"), (32, "Puckeln", "k"), (33, "Kläpptraversen", "r"),
-         (34, "Vallhanget", "r"), (35, "Snowboardbacken", "r"), (36, "Hamrasnabben", "b"), (37, "Valltraversen", "r"),
-         (38, "Vallbacken", "r"), (39, "Busktraversen", "b"), (40, "Röda Rappet", "r"), (41, "Röde Orm", "r"),
-         (42, "Skogsstigen", "g"), (43, "Renslingan", "b"), (44, "Renen", "r"), (45, "Vargstupet", "k"),
-         (46, "Santa Cruz", "r"), (47, "Komfort", "r"), (48, "Headstråket", "r"), (49, "4 Motion Hill", "r"),
-         (50, "Lodgesvängen", "b"), (51, "Gröngölingen", "g"), (52, "Boardercross", "b"), (53, "Barnbacken", "g"),
-         (54, "Fäbodsvängen", "g"), (55, "Evas Lilla Gröna", "g"), (56, "Lämmelstupet", "k"), (57, "Forbondelöpan", "g")]
+#   tiles: höjdmodellens rutor (fler än en när horisonten når över en rutkant); fil: terrängfilen ("out" här)
+#   log_ends: logga varje OSM-väg med ändar, höjd och belysning (för att placera nedfarter som saknar namn i OSM)
+#   osm_ids, along_lift, same_as, line_between: bedömda lägen (CLAUDE.md avsnitt 4, Terrängdata), lit_add/lit_remove
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import orter_cfg  # noqa: E402
+_CFG = {c["id"]: c for c in orter_cfg.all_orter()}
+ORTS = {o: orter_cfg.terrain_cfg(c) for o, c in _CFG.items()}
+# Tänndalens 57 nedfarter enligt pistkartan 2026/27 (nummer, namn, färg g/b/r/k), i orter/tanndalen.jsonc. Tio saknar
+# namn på kartan och heter "Nr N" (sidan bygger SLOPES_T av samma lista).
+MAP_T = [tuple(x) for x in _CFG["tanndalen"]["nedfarter"]]
 map_name = lambda nr, n: f"{nr} {n}" if n else f"Nr {nr}"
 # --lit: bara vilka nedfarter som är upplysta (OSM:s lit), skrivs in i den befintliga terrängfilen (12 dec 2026)
 ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
@@ -681,7 +547,9 @@ def main():
     for n, ln in CFG.get("along_lift", {}).items():
         if n in names and not any(len(q) > 1 for q in found.get(n, [])):
             key = norm(lalias.get(bare(ln), bare(ln)))
-            hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key]
+            # Typen måste stämma, som vid liftmatchningen (Trysil har både knappliften och ett rullband ”Eventyr”)
+            ok_t = OSM_TYPES.get(lift_type.get(ln), ALL_OSM) | CFG.get("lift_osm_type", {}).get(ln, set())
+            hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key and e["tags"].get("aerialway") in ok_t]
             if hit:
                 found[n] = lines(hit[0])
                 APPROX.add(n)

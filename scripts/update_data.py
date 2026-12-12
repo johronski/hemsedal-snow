@@ -22,6 +22,8 @@ import urllib.request
 from html.parser import HTMLParser
 from zoneinfo import ZoneInfo
 
+import orter_cfg  # orter/<id>.jsonc: prognospunkt, tidszon, namn och terrängfil per ort
+
 
 def meteo_url(lat, lon, elev, tz="Europe/Oslo"):
     """Open-Meteo: femdagarsprognos per dag och molnighet per timme, i ortens tid (Oslo-tid utom Niseko).
@@ -32,7 +34,15 @@ def meteo_url(lat, lon, elev, tz="Europe/Oslo"):
 
 
 SKISTAR_URL = "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/"
-METEO_URL = meteo_url("60.85", "8.50", "1450")
+CFG = {c["id"]: c for c in orter_cfg.all_orter()}
+
+
+def meteo_for(oid):
+    """Ortens prognosadress (prognos och tidszon i orter/<id>.jsonc, samma punkt som sidan)."""
+    return meteo_url(*orter_cfg.meteo_args(CFG[oid]))
+
+
+METEO_URL = meteo_for("hemsedal")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data.json")
 TZ = ZoneInfo("Europe/Oslo")
@@ -49,7 +59,7 @@ STATUSES = {"open", "closed", "on hold", "opening soon", "preparing", "partially
 # Svårighetsgrad: färgen hos källan → g/b/r/k som sidan använder (o = park och övrigt)
 DIFF = {"green": "g", "blue": "b", "red": "r", "black": "k"}
 # Orterna utöver Hemsedal, var och en i en egen del av data.json
-ORTER = ("tanndalen", "trysil", "klappen", "contamines", "niseko", "furano", "are")
+ORTER = tuple(o for o in CFG if o != "hemsedal")  # orterna under egen nyckel i data.json
 
 
 def get(url, timeout=30):
@@ -220,7 +230,7 @@ def parse_meteo_hourly(raw):
 # Snödjupet kommer från SLAO-flödet som tanndalen.com själv läser in på samma sida.
 TD_LIFTS_URL = "https://www.tanndalen.com/en/on-site/tdidag"
 TD_SLAO_URL = "https://velitftp.swedencentral.cloudapp.azure.com/ftp/shared/TanndalenSlaoFtp.json"
-TD_METEO_URL = meteo_url("62.54", "12.30", "1000")
+TD_METEO_URL = meteo_for("tanndalen")
 # Liftsymbolernas namn på sidan → samma typnamn som för Hemsedal
 TD_TYPES = {"Fyrstol": "Stollift", "Sexstol": "Stollift"}
 # Statusikonerna (Font Awesome) → SkiStars statusord, som sidan redan översätter
@@ -298,7 +308,7 @@ TR_PAGE = "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/w
 TR_LPV = "https://www.skistar.com/Lpv/{kind}?lang=en&area={area}"
 TR_AREAS = [("turistsenteret", "Turistsenteret"), ("hoyfjellssenteret", "Fageråsen"),
             ("skihytta", "Skihytta"), ("hogegga", "Høgegga")]
-TR_METEO_URL = meteo_url("61.31", "12.20", "1100")
+TR_METEO_URL = meteo_for("trysil")
 LPV_TYPES = {"Gondolas": "Gondol", "Chairlifts": "Stollift", "T-bars": "Ankarlift",
              "Button lifts": "Knapplift", "Conveyor belts": "Rullband",
              # Åre (12 dec 2026): Kabinbanan (Å29) och Bergbanan (Å33, rälsbana i tunnel)
@@ -428,7 +438,7 @@ ARE_TEGE_LIFTS = {"D7", "D8", "D9", "D10", "DR2"}
 ARE_TEGE_SLOPES = range(12, 21)
 ARE_SNOW = {"Åre By": "Åre by", "Högzon": "Högzon", "Björnen": "Björnen", "Duved": "Duved"}
 # Kabinbanans toppstation (högsta punkten i terrängfilen 1 319 m); Åreskutans topp 1 420 m nås till fots
-ARE_METEO_URL = meteo_url("63.4275", "13.0876", "1300")
+ARE_METEO_URL = meteo_for("are")
 
 
 def update_are(data):
@@ -494,7 +504,7 @@ def update_are(data):
 # en rad per nedfart med ikon (check-green = öppen, cross-red = stängd), pistmarkering (färg + nummer/bokstav)
 # och namn. Snödjup (pist, terräng, nysnö) och antal öppna står på samma sida. Sidan anger ingen tid för statusen.
 KL_URL = "https://www.klappen.se/en/klappen-today/"
-KL_METEO_URL = meteo_url("61.04", "13.33", "600")
+KL_METEO_URL = meteo_for("klappen")
 KL_ICONS = {"check-green": "Open", "cross-red": "Closed"}
 # Kläppens lifttyper (sidan anger inte typ) enligt OSM:s aerialway 5 dec 2026: gondola, chair_lift, t-bar,
 # platter, rope_tow, magic_carpet. Beckasin och Falken heter 1/2 resp. gamla/nya i OSM, båda är t-bar.
@@ -573,7 +583,7 @@ def update_klappen(data):
 # Village) och automatisk mätning med tid och nysnö 24 h vid Signal.
 CO_URL = "https://www.lescontamines.net/ouverture.html"
 CO_SNOW_URL = "https://www.lescontamines.net/meteo.html"
-CO_METEO_URL = meteo_url("45.79", "6.68", "2000")
+CO_METEO_URL = meteo_for("contamines")
 CO_ICONS = {"O": "Open", "F": "Closed", "P": "Closed", "H": "Closed"}
 CO_TYPES = {"TC": "Gondol", "TSD": "Stollift", "TS": "Stollift", "TK": "Släplift", "TLC": "Replift"}
 CO_DIFF = {"V": "g", "B": "b", "R": "r", "N": "k", "S": "o"}
@@ -685,9 +695,9 @@ def update_contamines(data):
 # Niseko Uniteds fyra områden (Grand Hirafu, Hanazono, Niseko Village, Annupuri) med status och öppettid,
 # och Hirafus 22 numrerade nedfarter med status och svårighetsgrad. Snödjup topp/dal och nysnö 24 h på samma
 # sida (mäts kl. 08 japansk tid). Övriga områden redovisar inte status per nedfart. Tider i japansk tid.
-NI_TZ = ZoneInfo("Asia/Tokyo")
+NI_TZ = ZoneInfo(CFG["niseko"]["tidszon"])
 NI_URL = "https://en.grand-hirafu.jp/snow/status/"
-NI_METEO_URL = meteo_url("42.872", "140.672", "1150", "Asia/Tokyo")
+NI_METEO_URL = meteo_for("niseko")
 # Områdenas rubriker på sidan → namnet vi visar
 NI_AREAS = {"grand hirafu": "Grand Hirafu", "hanazono": "Hanazono", "niseko village": "Niseko Village", "annupuri": "Annupuri"}
 # Statusord på sidan → SkiStars statusord (som sidan översätter) och eventuell not. Första träffen gäller:
@@ -898,12 +908,12 @@ def update_niseko(data):
 #    robots.txt stänger bara en golf-PDF. Robotskyddet (Imperva) släppte igenom GitHub tre gånger 10 dec 2026
 #    och stoppade sedan (kontrollsida), så sidan är valfri: namnen ligger i FU_COURSES.
 # Statusen per nedfart tas från Furapuri när kartdelarna finns där, annars från Prince Hotels sida.
-FU_TZ = NI_TZ
+FU_TZ = ZoneInfo(CFG["furano"]["tidszon"])
 FU_JSON = "https://furapuri.com/ski/data.json"
 FU_PAGE = "https://www.princehotels.co.jp/ski/furano/winter/coursemap/?tab=lift"
 # Prognospunkten: toppen av Downhill Romance Lift No.3 (E), högsta liftpunkten i terrain-furano.json (1053 m;
 # Prince Hotels anger 1 074 m för toppen)
-FU_METEO_URL = meteo_url("43.3245", "142.3197", "1050", "Asia/Tokyo")
+FU_METEO_URL = meteo_for("furano")
 FU_ZONES = {"富良野": "Furano Zone", "北の峰": "Kitanomine Zone"}
 # Liftarna: kartans bokstav (id hos båda källorna) → engelskt namn (Prince Hotels engelska sida) och typ.
 # Furapuris name_en kallar B ”Furano Downhill Romance No.1”, men den är en fyrstols kurlift (第1高速リフト).
@@ -1168,13 +1178,9 @@ WXLOG = os.path.join(ROOT, "wxlog.json")
 WX_VARS = ("temperature_2m", "apparent_temperature", "wind_speed_10m", "wind_gusts_10m",
            "wind_direction_10m", "cloud_cover", "snowfall", "rain")
 WX_KEYS = ("t", "f", "w", "g", "d", "c", "s", "r")  # samma korta namn som sidan (HRS)
-WX_URLS = {"hemsedal": METEO_URL, "tanndalen": TD_METEO_URL, "klappen": KL_METEO_URL,
-           "trysil": TR_METEO_URL, "contamines": CO_METEO_URL, "niseko": NI_METEO_URL,
-           "furano": FU_METEO_URL, "are": ARE_METEO_URL}
-WX_TERRAIN = {"hemsedal": "terrain.json", "tanndalen": "terrain-tanndalen.json", "klappen": "terrain-klappen.json",
-              "trysil": "terrain-trysil.json", "contamines": "terrain-contamines.json", "niseko": "terrain-niseko.json",
-              "furano": "terrain-furano.json", "are": "terrain-are.json"}
-WX_TZ = {"niseko": NI_TZ, "furano": FU_TZ}  # ortens tid för morgonprognosen (07–10); övriga Oslo-tid
+WX_URLS = {o: meteo_for(o) for o in CFG}  # toppen = sidans prognospunkt
+WX_TERRAIN = {o: c["terrang"]["fil"] for o, c in CFG.items()}
+WX_TZ = {o: ZoneInfo(c["tidszon"]) for o, c in CFG.items() if c["tidszon"] != "Europe/Oslo"}  # ortens tid för morgonprognosen (07–10)
 WX_BACKFILL = 30  # dygn bakåt första gången en höjd loggas (Open-Meteo tillåter upp till 92)
 
 
@@ -1360,8 +1366,7 @@ def main():
     with open(DATA, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    names = {"tanndalen": "Tänndalen", "trysil": "Trysil", "klappen": "Kläppen", "contamines": "Les Contamines",
-             "niseko": "Niseko", "furano": "Furano", "are": "Åre"}
+    names = {o: c["namn"] for o, c in CFG.items()}
     print("Uppdaterat:", ", ".join(ok) or "inget (gamla värden behålls)",
           *(f"| {names[o]}: {', '.join(o_ok) or 'inget'}" for o, (o_ok, _) in oks.items()))
     return 2 if skistar_failed else 0

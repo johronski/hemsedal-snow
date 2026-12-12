@@ -1,0 +1,72 @@
+// Niseko (8 dec 2026): Grand Hirafus statussida ger alla fyra områdenas liftar men bara Hirafus nedfarter.
+// tz: ortens tidszon (övriga orter Oslo-tid). tzTxt skrivs ut efter klockslag i ortens tid.
+// jp: japansk skala för svårighetsgraden (grön = nybörjare, röd, svart).
+// Fakta, källor och beslut: docs/orter/niseko.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "niseko",
+  "namn": "Niseko",
+  "tidszon": "Asia/Tokyo",
+  "prognos": {"lat": "42.872", "lon": "140.672", "hojd": "1150"},
+  "dal": {"lat": "42.8588", "lon": "140.7015", "hojd": "275"},
+  "sol": {"lat": 42.865, "lon": 140.68},
+  "sida": {
+    "areas": ["Grand Hirafu", "Hanazono", "Niseko Village", "Annupuri"],
+    "slopeArea": "Grand Hirafu",
+    "noData": {"sl": "källan visar bara Grand Hirafu"},
+    "src": "Grand Hirafu",
+    "srcs": "Grand Hirafus",
+    "snow": "Grand Hirafu",
+    "url": "https://en.grand-hirafu.jp/snow/status/",
+    "hoursUrl": "https://www.niseko.ne.jp/en/lift",
+    "season": {"open": "2026-11-28", "close": "2027-05-05"},
+    "elev": "1150",
+    "tzTxt": "japansk tid",
+    "jp": true,
+    "litOnly": "Niseko Uniteds pistkarta 2026/27",
+    "full": false,
+    "st": true,
+    "depthTxt": "Snödjup på toppen i Grand Hirafu enligt Grand Hirafu."
+  },
+  "karta": {"url": "https://www.niseko.ne.jp/en/map/", "vem": "Niseko United", "kameror": "https://www.niseko.ne.jp/en/livecamera/"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från Grand Hirafu och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Grand Hirafus statussida visar liftarna i alla fyra områdena (Grand Hirafu, Hanazono, Niseko Village och Annupuri) men bara Grand Hirafus nedfarter. Öppettiderna är planerade och kan ändras: Grand Hirafu 08:30–16:30, kvällsåkning 12 december–22 mars till 19:00 (Hanazono till 20:00, Annupuri till ca 19:30). Hanazono stänger 11 april och Village 4 april. Klockslagen är japansk tid, 8 timmar före svensk vintertid.",
+    "lista": [
+      ["https://en.grand-hirafu.jp/snow/status/", "Grand Hirafu: Lift Status", "status per lift i alla fyra områdena, Hirafus nedfarter och snödjup"],
+      ["https://www.niseko.ne.jp/en/lift", "Niseko United: säsong och kvällsåkning"],
+      ["https://en.grand-hirafu.jp/snow/", "Grand Hirafu: öppettider och kvällsåkning"]],
+    "osm": "nedfarternas lägen"},
+  // Niseko Avalanche Information (dagligen december–mars, japanska och engelska; även öppna grindar).
+  "lavin": {"namn": "Niseko Avalanche Information", "url": "https://niseko.nadare.info/"},
+  // Öppettider 2026/27 i Niseko (Japan) enligt Grand Hirafu och Niseko United, i japansk tid. Säsong 28 nov–5 maj
+  // (Grand Hirafu och Annupuri; Hanazono till 11 apr, Village till 4 apr). Grand Hirafu 08:30–16:30. Kvällsåkning
+  // 12 dec–22 mar i alla fyra områdena, i Grand Hirafu till 19:00 (Hanazono till 20:00, Annupuri ca 19:30). x: passet
+  // räknas inte in i stängningen (som Kläppens förlängda åkning), så nedräkningen går till 16:30 och sedan till 19:00.
+  // Liftarna har egna tider (statussidan), som visas per lift.
+  "oppettider": {
+    "base": [
+      {"to": "2099-12-31", "a": "08:30", "b": "16:30"}],
+    "rules": [
+      {"kind": "ev", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-12", "to": "2027-03-22", "a": "16:30", "b": "19:00", "x": true}],
+    "red": []},
+  // Niseko (8 dec 2026): Grand Hirafus 22 nedfarter (”1 Family Course”) och alla fyra områdenas liftar.
+  // OSM:s name är ofta japanskt, så name:en prövas först (en) och ”Course” räknas inte i namnet.
+  // Yotei (1898 m) ligger ca 15–20 km österut, så horisonten räknas till 25 km (margin). En höjdruta.
+  "terrang": {"center": [42.862, 140.685], "search": 6000, "tiles": ["N42_00_E140_00"],
+              "fil": "terrain-niseko.json", "names": "list", "en": true, "margin": 25000, "inside": "hirafu",
+              // Nattpisterna (gulkantade) på Niseko Uniteds pistkarta 2026/27 (12 dec 2026); OSM har ingen belysning i Hirafu
+              "lit_add": ["1 Family Course", "2 Sennoki Course", "3 Alpen Course", "6 Super Course", "7 Beginners Access",
+                          "8 Green Course", "9 Furiko Course", "13 Kogen Course", "14 Boyo Course", "16 Kokutai Course"],
+              // Statussidans liftnamn → OSM:s (8 dec 2026). Ace Quad Lift #3 och King Sixpack Lift #3 är nya 2026/27
+              // och går enligt pistkartan 2026/27 där OSM:s Ace Pair #3 och King Hooded Lift #3 går (9 dec 2026,
+              // kontrollerat mot grannliftarnas stationer i loggen). Shinmori Gondola (”Shin Mori-no Gondola”, ny
+              // 2026/27) ersätter Mori-no Chair på samma linje; första etappen går från dalen till en mellanstation
+              // på 670 m (andra etappen till 970 m i dec 2027). OSM:s Mori-no Chair går 341–675 m (9 dec 2026).
+              // OSM har den fortfarande som stollift, därav lift_osm_type.
+              "lift_osm_type": {"Shinmori Gondola": ["chair_lift"]},
+              "lift_alias": {"Shinmori Gondola": "Mori-no Chair", "Ace Quad Lift #3": "Ace Pair #3", "King Sixpack Lift #3": "King Hooded Lift #3",
+                             "Ace Family Quad Lift": "Ace Family Quad #1", "Ace Pair Lift #4": "Ace Pair #4",
+                             "King Single Lift #4": "King Lift #4", "King Holiday Pair Lift": "King Holiday Pair #1",
+                             "Hanazono Quad Lift #2": "Hanazono Quad #2", "Hanazono Hooded Quad Lift #3": "Hanazono Quad #3",
+                             "Annupuri Gondola": "Niseko Annupuri Gondola", "Jumbo Hooded Quad Lift #1": "Jumbo Quad Lift #1",
+                             "Jumbo Pair Lift #3": "Jumbo Pair #3", "Jumbo Pair Lift #4": "Jumbo Pair #4"}}
+}

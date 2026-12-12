@@ -1,0 +1,52 @@
+// Fakta, källor och beslut: docs/orter/klappen.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "klappen",
+  "namn": "Kläppen",
+  "tidszon": "Europe/Oslo",
+  "prognos": {"lat": "61.04", "lon": "13.33", "hojd": "600"},
+  "dal": {"lat": "61.0308", "lon": "13.3403", "hojd": "359"},
+  "sol": {"lat": 61.035, "lon": 13.335},
+  "sida": {
+    "src": "Kläppen",
+    "srcs": "Kläppens",
+    "snow": "Kläppen",
+    "url": "https://www.klappen.se/klappen-idag/",
+    "hoursUrl": "https://www.klappen.se/om-klappen/oppettider/liftarnas/",
+    "season": {"open": "2026-12-11", "close": "2027-04-04"},
+    "elev": "600",
+    "full": false,
+    "st": true,
+    "depthTxt": "Snödjup i nedfarterna enligt Kläppen."
+  },
+  "karta": {"url": "https://www.klappen.se/skidakning/backar-och-liftar/pistkarta/", "vem": "Kläppen", "kameror": "https://www.klappen.se/klappen-idag/#webcam-section"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från Kläppen och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är Kläppens planerade tider och kan ändras. Gondolen, Beckasin, Ripan södra och Ärlan går till 18:00.",
+    "lista": [
+      ["https://www.klappen.se/klappen-idag/", "Kläppen idag", "officiell status per lift och nedfart, snödjup"],
+      ["https://www.klappen.se/om-klappen/oppettider/liftarnas/", "Kläppen: liftarnas öppettider"]],
+    "osm": "nedfarternas lägen och lifttyper"},
+  // lavinprognoser.se täcker inte Dalarna (Naturvårdsverket, SVT).
+  "lavin": {"saknas": "Det finns ingen lavinprognos för Kläppen: Naturvårdsverkets lavinprognoser täcker inte Dalafjällen."},
+  // Öppettider 2026/27 i Kläppen enligt klappen.se (Om Kläppen → Öppettider → Liftarnas). Ordinarie tid gäller
+  // de flesta liftar. Gondolen, Beckasin, Ripan södra och Ärlan går till 18:00: eget pass 'ext' (förlängd åkning
+  // i vissa liftar), som nedräkningen inte räknar in i stängningen (användarens beslut). Julafton 09–15:30 för alla.
+  "oppettider": {
+    "base": [
+      {"to": "2027-02-07", "a": "09:00", "b": "15:30"},
+      {"to": "2099-12-31", "a": "09:00", "b": "16:30"}],
+    "rules": [
+      {"kind": "ext", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-11", "to": "2026-12-23", "a": "15:30", "b": "18:00"},
+      {"kind": "ext", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-25", "to": "2027-02-07", "a": "15:30", "b": "18:00"},
+      {"kind": "ext", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2027-02-08", "to": "2027-04-04", "a": "16:30", "b": "18:00"}],
+    "red": []},
+  "terrang": {"center": [61.035, 13.335], "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
+              "log_ends": true, "fil": "terrain-klappen.json", "names": "list",
+              // Bedömda med pistkartan 2026/27 (12 dec 2026; Drive: klappen-2026-27.webp). Kartan ses från väster:
+              // dalstationerna nederst, Toppstugan överst, söder till höger. Snowparken 36–39 ligger på båda sidor om
+              // liften A, som är Gladan (enda stolliften, 375→635 m, från Kläppentorget till Toppstugan).
+              "along_lift": {"36 Kläppen snowpark red line": "Gladan", "37 Kläppen Snowpark black line": "Gladan",
+                             "38 Kläppen Snowpark railgarden": "Gladan", "39 Kläppen Snowpark halfpipe": "Gladan"},
+              // Blue Line (41) går bredvid 40 Blåvingen vid Kläppentorget, på samma backe (Beckasin saknas i OSM)
+              "same_as": {"41 Kläppen Blue Line": "40 Blåvingen"}}
+              // Inte placerad: 10 Skogssnigeln (grön förbindelse i nordost; kartan pekar inte ut en OSM-väg entydigt)
+}

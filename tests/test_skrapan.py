@@ -144,6 +144,13 @@ class Larm(unittest.TestCase):
 
 
 class Orter(unittest.TestCase):
+    def test_jsonc(self):
+        import orter_cfg
+        t = '// rubrik\n{"url": "https://x.se/a//b", // kommentar\n "s": "citat \\" // inte kommentar", "n": 1}\n'
+        self.assertEqual(json.loads(orter_cfg.strip_jsonc(t)), {"url": "https://x.se/a//b", "s": 'citat " // inte kommentar', "n": 1})
+        for c in orter_cfg.all_orter():  # varje fil läses, och skrapan och sidan får samma prognospunkt
+            self.assertEqual(ud.meteo_for(c["id"]), ud.meteo_url(c["prognos"]["lat"], c["prognos"]["lon"], c["prognos"]["hojd"], c["tidszon"]))
+
     def test_orter_check(self):
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "orter.py"), "--check"], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

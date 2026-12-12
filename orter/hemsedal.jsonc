@@ -1,0 +1,46 @@
+// Fakta, källor och beslut: docs/orter/hemsedal.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "hemsedal",
+  "namn": "Hemsedal",
+  "tidszon": "Europe/Oslo",
+  "prognos": {"lat": "60.85", "lon": "8.50", "hojd": "1450"},
+  "dal": {"lat": "60.8598", "lon": "8.5475", "hojd": "634"},
+  "sol": {"lat": 60.857, "lon": 8.475},
+  "sida": {
+    "src": "SkiStar",
+    "srcs": "SkiStars",
+    "snow": "SkiStar",
+    "url": "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/",
+    "hoursUrl": "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/weather-and-slopes/opening-hours/",
+    "elev": "1450",
+    "full": true
+  },
+  "karta": {"url": "https://www.skistar.com/en/ski-destinations/hemsedal/winter-in-hemsedal/piste-maps/"},
+  "lavin": {"namn": "Varsom (region Hallingdal)", "url": "https://www.varsom.no/en/snoskred/varsling/"},
+  // Öppettider 2026/27 enligt SkiStar. Måste uppdateras inför varje säsong.
+  // base:  ordinarie tider. Den första raden vars "to" inte har passerats gäller.
+  // rules: avvikelser. Antingen dates (lista med datum) eller days (0 = sön … 6 = lör) mellan from och to.
+  // kind 'day' ändrar dagens ordinarie tid, 'early' (tidig åkning) och 'ev' (kvällsåkning) är egna pass.
+  // red:   helgdagar där SkiStar inte anger egna tider. Sidan skriver att tiderna kan avvika.
+  "oppettider": {
+    "base": [
+      {"to": "2027-02-05", "a": "09:00", "b": "15:30"},
+      {"to": "2099-12-31", "a": "09:00", "b": "16:30"}],
+    "rules": [
+      {"kind": "day", "dates": ["2026-12-24"], "a": "09:00", "b": "14:00"},
+      {"kind": "day", "days": [1], "from": "2026-12-21", "to": "2026-12-28", "b": "19:00"},
+      {"kind": "day", "days": [2, 3], "from": "2026-12-22", "to": "2027-03-17", "b": "19:00"},
+      {"kind": "day", "days": [4], "from": "2027-02-18", "to": "2027-02-25", "b": "19:00"},
+      {"kind": "early", "days": [6], "from": "2026-12-26", "to": "2027-03-20", "a": "07:30", "b": "09:00"},
+      {"kind": "ev", "days": [5], "from": "2026-12-25", "to": "2027-03-19", "a": "18:00", "b": "20:00"},
+      {"kind": "ev", "dates": ["2026-12-11"], "a": "18:00", "b": "20:00"}],
+    "red": ["2026-12-25", "2026-12-26", "2026-12-31", "2027-01-01", "2027-03-25", "2027-03-26", "2027-03-28", "2027-03-29"]},
+  "terrang": {"center": [60.857, 8.475], "search": 7000, "tiles": ["N60_00_E008_00"],
+              "log_ends": true, "fil": "terrain.json", "names": "data",
+              // Bedömda med pistkartan 2026/27 (12 dec 2026; Drive: hemsedal-2026-27.webp): SkiStar Snow Park (20 röd och
+              // 33 blå) ligger längs liften K, Olaheisen, under Skigaarden
+              "along_lift": {"SkiStar Snow Park Red": "Olaheisen", "SkiStar Snow Park Blue": "Olaheisen"}}
+              // Inte placerade: Valleløypa 1 och 2 (Valle-liftarna saknas i OSM), Panoramaløypa (kartan har 4 Panoramaparken
+              // nedanför Fjellheisen men ingen entydig OSM-väg) och SkiStar Fun Ride (32, följer dalgången bredvid 11
+              // Turistløypa men bara en del av den)
+}
