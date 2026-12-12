@@ -55,10 +55,25 @@ ORTS = {
                                                    # OSM:s Bräckevägen från VM8:ans topp + namnlös fortsättning ner till Bräckeliftens dal (664→538 m)
                 "83 Tväråvalvsbacken": [36166783],  # röd 1187→933 m längs H25 Nedre Tväråvalvsliftarna (935–1202)
                 "116 Mårdbacken": [32647687],      # grön 538→532 m längs B43 Mårdenliften
-                "6 Träningsbacken Puckeln": [327550733]},  # OSM:s ”Träningsbacken” (advanced, svart) bredvid 4 Träningsbacken (röd)
-            # Björnens barnbackar längs sin lift (ingen pistkarta för Björnen; namnen följer liften)
+                "6 Träningsbacken Puckeln": [327550733],  # OSM:s ”Träningsbacken” (advanced, svart) bredvid 4 Träningsbacken (röd)
+                # 12 dec 2026 eftermiddag, med Åres och Björnens pistkartor (användarens begäran: även parkerna):
+                "103 Bibbos brant": [209229742, 1353041842],  # två röda från Sadeln längs Å34 (821→569 och 826→729 m)
+                "118 Järvbacken": [32647645],      # OSM:s ”Förbacken” (Förberget): blå 712→543 m, Järvenliftens topp → Nalleliftens dal
+                "119 Järvsvängen": [32647697],     # OSM:s ”Försvängen”, bredvid, samma ändar, upplyst
+                "121 Örnleden": [32647647],        # grön 697→654 m från Björnlandet till Copperhill-liftens dal
+                "122 Örnbacken": [32647705],       # grön 702→654 m längs B46 Copperhill-liften
+                "5 Skistar Snow Park": [1372727372]},  # Duved: medel 677→629 m nedanför Hamreliftens topp, där kartan har parken
+            # Barnbackar och parker längs sin lift (Björnens pistkarta bekräftar barnbackarna; parkerna i Åre by ligger
+            # på båda sidor om Bräckeliften, Garden vid dess dalstation)
             "along_lift": {"115 Lokattsbacken": "B41 Lokattliften", "117 Nallebacken": "B45 Nalleliften",
-                           "118 Järvbacken": "B44 Järvenliften", "123 Getvalsbacken": "B48 Getvalsliften"},
+                           "123 Getvalsbacken": "B48 Getvalsliften",
+                           "51 SkiStar Snow Park Svart linje": "Å21 Bräckeliften", "52 SkiStar Snow Park Röd linje": "Å21 Bräckeliften",
+                           "53 SkiStar Snow Park Blå linje": "Å21 Bräckeliften", "54 SkiStar Snow Park Blå linje Pepsi": "Å21 Bräckeliften",
+                           "Snow Park Grön linje": "Å21 Bräckeliften", "Garden (belyst parkområde)": "Å21 Bräckeliften"},
+            # Samma linje som en annan nedfart: barnslingan längs 48, 46 och 34 vid Rödkullen
+            "same_as": {"48,46,34 Valles Ski Adventure": "46 Rödkulleleden"},
+            # Rak linje mellan två liftars dalstationer: 101 Tottbryggan (blå) från Fjällgårdsexpressen till Tottliften
+            "line_between": {"101 Tottbryggan": ("Å34 Fjällgårdsexpressen", "Å35 Tottliften")},
             # Upplysta utöver OSM: Garden heter ”belyst parkområde”; parken i Duved har kvällsbelysning på pistkartan
             "lit_add": ["Garden (belyst parkområde)", "5 Skistar Snow Park"],
             "lift_alias": {"Lokattliften": "Lokattsliften"}},
@@ -667,6 +682,10 @@ def main():
             if hit:
                 found[n] = lines(hit[0])
             print(f"  {n}: längs {ln} ({'OSM-liften ' + str(hit[0]['id']) if hit else 'liften saknas i OSM'})")
+    for n, other in CFG.get("same_as", {}).items():
+        if n in names and other in found and not any(len(q) > 1 for q in found.get(n, [])):
+            found[n] = found[other]
+            print(f"  {n}: samma linje som {other}")
     print(f"Matchade {len(found)} av {len(names)} nedfarter")
     print("Saknas i OSM:", ", ".join(n for n in names if n not in found) or "inga")
     print("OSM-namn utan match:", ", ".join(sorted(n for n in osm_names if n and n not in used)) or "inga")
@@ -691,12 +710,32 @@ def main():
     # punkter längs nedfarterna
     pts = {n: sample(p, SAMPLES) for n, p in found.items()}
     pts = {n: p for n, p in pts.items() if p}
+    between = {}  # line_between: (namn, liftlinje 1, liftlinje 2), dalstationerna avgörs när höjdmodellen finns
+    for n, (l1, l2) in CFG.get("line_between", {}).items():
+        if n not in names or n in pts:
+            continue
+        ends = []
+        for ln in (l1, l2):
+            key = norm(lalias.get(bare(ln), bare(ln)))
+            hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key and len(e.get("geometry", [])) > 1]
+            if hit:
+                g = hit[0]["geometry"]
+                ends.append([(g[0]["lat"], g[0]["lon"]), (g[-1]["lat"], g[-1]["lon"])])
+        if len(ends) == 2:
+            between[n] = ends
+        print(f"  {n}: rak linje mellan {l1} och {l2} ({'båda liftarna finns' if len(ends) == 2 else 'lift saknas i OSM'})")
     allxy = [q for p in pts.values() for q in p]
     if not allxy and not lift_els:  # Furano (10 dec 2026): inga nedfarter matchade, men liftarna räcker
         raise SystemExit("Inga punkter, avbryter")
 
     dem = Dems(DEM_URLS)
     h = lambda x, y: dem(*to_ll(x, y))
+    for n, ends in between.items():  # den lägre änden av varje lift = dalstationen
+        lo = [min(e, key=lambda p: h(*to_xy(*p)) if h(*to_xy(*p)) is not None else 1e9) for e in ends]
+        p_ = sample([lo], SAMPLES)
+        if p_:
+            pts[n] = p_
+            found[n] = [lo]
     if CFG.get("log_ends"):
         # Furano (10 dec 2026): OSM har nedfarterna under äldre namn. Logga varje OSM-väg med start och mål
         # (höjd och läge), längd och svårighet, för att kunna jämföra med Prince Hotels start- och målhöjder per kod.
