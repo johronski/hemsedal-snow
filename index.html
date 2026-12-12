@@ -1201,7 +1201,10 @@ const renderTop=()=>{
   if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
   if(ORT==='are')note+=' Tegefjäll ingår i Duved i SkiStars lista och är ett eget område här enligt pistkartan. Snödjupet mäts i Duved, inte i Tegefjäll.';
   if(O.st&&!nter)note+=' Nedfarterna har ännu ingen solprognos: OpenStreetMap har dem under äldre namn, och kopplingen till dagens namn är inte gjord. Liftarna har solprognos.';
-  else if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  else if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i kartdatan från OpenStreetMap.`
+    // T.approx (Åre, 12 dec 2026): läget bedömt med pistkartan (namnlös OSM-linje, längs liften eller rak linje)
+    +(T&&T.approx&&T.approx.length?` För ${T.approx.length} av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.`:'')
+    +(nter<D.slopes.length?' Övriga visar varför de saknar solprognos.':'');
   else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
   // Upplysta nedfarter (12 dec 2026): källan för markeringen. O.litSrc: OpenStreetMap kompletterat med ortens egen
   // källa; O.litOnly: bara ortens källa (Tänndalen, där OpenStreetMap saknar belysning).

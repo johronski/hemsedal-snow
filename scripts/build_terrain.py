@@ -410,6 +410,7 @@ REF_OK = {("trysil", "Fun Ride"), ("trysil", "Self timer")}  # Self timer (ref 6
 AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil, Åre), fylls i main()
 AREA_LIFT = {}  # Åre: norm(liftens namn utan nummer) → område enligt SkiStar, fylls i main()
 LIT = set()  # nedfarter där någon matchad OSM-väg är upplyst (lit=yes m.fl.)
+APPROX = set()  # nedfarter vars läge är bedömt (osm_ids, along_lift, same_as, line_between), skrivs som "approx"
 
 
 def is_lit(t):
@@ -674,6 +675,8 @@ def main():
                 found.setdefault(n, []).extend(lines(e))
                 if is_lit(e.get("tags", {})):
                     LIT.add(n)
+            if hit:
+                APPROX.add(n)
             print(f"  {n}: OSM-väg enligt pistkartan ({', '.join(str(e['id']) for e in hit) or 'saknas i svaret'})")
     for n, ln in CFG.get("along_lift", {}).items():
         if n in names and not any(len(q) > 1 for q in found.get(n, [])):
@@ -681,10 +684,12 @@ def main():
             hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key]
             if hit:
                 found[n] = lines(hit[0])
+                APPROX.add(n)
             print(f"  {n}: längs {ln} ({'OSM-liften ' + str(hit[0]['id']) if hit else 'liften saknas i OSM'})")
     for n, other in CFG.get("same_as", {}).items():
         if n in names and other in found and not any(len(q) > 1 for q in found.get(n, [])):
             found[n] = found[other]
+            APPROX.add(n)
             print(f"  {n}: samma linje som {other}")
     print(f"Matchade {len(found)} av {len(names)} nedfarter")
     print("Saknas i OSM:", ", ".join(n for n in names if n not in found) or "inga")
@@ -736,6 +741,7 @@ def main():
         if p_:
             pts[n] = p_
             found[n] = [lo]
+            APPROX.add(n)
     if CFG.get("log_ends"):
         # Furano (10 dec 2026): OSM har nedfarterna under äldre namn. Logga varje OSM-väg med start och mål
         # (höjd och läge), längd och svårighet, för att kunna jämföra med Prince Hotels start- och målhöjder per kod.
@@ -815,7 +821,8 @@ def main():
 
     doc = {"built": time.strftime("%Y-%m-%d"), "azStep": AZ_STEP, "hUnit": 0.1,
            "source": "Lägen: © OpenStreetMap-bidragsgivare (ODbL). Höjd: Copernicus GLO-90 (© DLR/Airbus, ESA).",
-           "slopes": out, "missing": [n for n in names if n not in out], "lifts": lifts, "lit": lit}
+           "slopes": out, "missing": [n for n in names if n not in out], "lifts": lifts, "lit": lit,
+           "approx": sorted(n for n in APPROX if n in out)}
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
