@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Test av skrapan och hjälpskripten utan nät: python3 tests/test_skrapan.py
+
+- tolkarna med korta påhittade utdrag i källornas form (inte kopior av källsidorna: repot är publikt)
+- main() när alla källor fallerar: gamla värden behålls, exit 2, failSince sätts och tas bort igen
+- check_sources.py (larmet) och orter.py --check (alla ställen har alla orter)
+
+Bara standardbiblioteket. Lägg till ett test när en tolk ändras eller en källa byter form.
+"""
+import datetime as dt
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import update_data as ud  # noqa: E402
+import check_sources as cs  # noqa: E402
+
+FIXTURE = os.path.join(ROOT, "tests", "fixtures", "data.json")
+
+
+def rj(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def lpv_item(code, name, icon, status_cls, status_txt, info=None):
+    inf = f'<div class="c-lpv-list__item-status--is-info"><span>{info}</span></div>' if info else ""
+    return (f'<li class="c-lpv-list__item"><div class="c-lpv-list__item-icon {icon}"><span class="icon-text">{code}</span></div>'
+            f'<span class="c-lpv-list__item-name">{name}</span>'
+            f'<div class="c-lpv-list__item-status--{status_cls}"><span>{status_txt}</span></div>{inf}</li>')
+
+
+def lpv_group(head, items, deviation=False):
+    return (f'<div class="c-collapse c-collapse--plain c-lpv-list__group{" c-lpv-list__group--deviation" if deviation else ""}">'
+            f'<span class="c-lpv-list__group-toggle-text">{head} ({len(items)})</span><ul>{"".join(items)}</ul></div>')
+
+
+class Tolkar(unittest.TestCase):
+    def test_parse_updated(self):
+        now = dt.datetime(2026, 12, 12, 10, 0, tzinfo=ud.TZ)
+        self.assertEqual(ud.parse_updated("Updated: 2026-11-30 15:24", now), "2026-11-30 15:24")
+        self.assertEqual(ud.parse_updated("Updated: Today 9:52", now), "2026-12-12 09:52")
+        self.assertEqual(ud.parse_updated("Updated: Yesterday 18:00", now), "2026-12-11 18:00")
+        self.assertEqual(ud.parse_updated("Updated: 2 Dec 10:00", now), "2026-12-02 10:00")
+        self.assertEqual(ud.parse_updated("Updated: 30 Dec 10:00", dt.datetime(2027, 1, 2, tzinfo=ud.TZ)), "2026-12-30 10:00")
+        self.assertIsNone(ud.parse_updated("ingen tid"))
+
+    def test_parse_lpv(self):
+        page = (lpv_group("Chairlifts", [lpv_item("T7", "Trysilgondolen", "lift-icon", "is-open", "Open")])
+                + lpv_group("Slopes", [lpv_item("17", "17", "slope-icon slope-icon--red", "is-open", "Partially open", "Lower part open"),
+                                       lpv_item("84", "Vihammer&shy;skogen", "slope-icon slope-icon--green", "is-closed",
+                                                "Closed due to competition"),
+                                       lpv_item("79", "Snowpark", "slope-icon slope-icon--blue-park", "is-closed", "Closed")])
+                + lpv_group("Deviations", [lpv_item("T7", "Trysilgondolen", "lift-icon", "is-closed", "Closed")], deviation=True))
+        lifts, slopes = ud.parse_lpv(page, "Turistsenteret")
+        self.assertEqual(lifts, [{"n": "T7 Trysilgondolen", "t": "Stollift", "a": "Turistsenteret", "s": "Open", "note": None}])
+        self.assertEqual([(s["n"], s["d"], s["s"], s["note"]) for s in slopes],
+                         [("17 Turistsenteret", "r", "Partially open", "Lower part open"),
+                          ("84 Vihammer\xadskogen", "g", "Closed", "Closed due to competition"),
+                          ("79 Snowpark", "o", "Closed", None)])
+
+    def test_parse_snowgraph(self):
+        lines = ["Åre By", "36", "cm", "x", "x", "x", "7 cm", "x", "12 cm", "Duved", "21", "cm", "x", "x", "x", "0 cm", "x", "3 cm"]
+        page = "".join(f"<p>{x}</p>" for x in lines)
+        self.assertEqual(ud.parse_trysil_snow(page, ud.ARE_SNOW),
+                         {"Åre by": {"depth": 36, "new24": 7, "new72": 12}, "Duved": {"depth": 21, "new24": 0, "new72": 3}})
+
+    def test_parse_klappen(self):
+        row = ('<div class="facility-row"><img class="facility-status" src="/images/icons/{icon}.svg" alt="x" />'
+               '<span class="piste-marking-container"><span class="piste-marking {kind}"><span class="marking-text">{mark}</span>'
+               '</span></span><div class="facility-text"><p>{name}</p></div></div>')
+        page = (row.format(icon="check-green", kind="green", mark="1", name="Skidskolebacken")
+                + row.format(icon="cross-red", kind="lift", mark="L", name="Gladan")
+                + row.format(icon="cross-red", kind="skiTransportRoute", mark="S01", name="Skidväg")
+                + "<p>Open lifts</p><p>0/22</p><p>Open pistes</p><p>1/41</p><p>Snow depth</p><p>Piste</p><p>45 cm</p>"
+                  "<p>Terrain</p><p>20 cm</p><p>Fresh snow</p><p>3 cm</p>")
+        k = ud.parse_klappen(page)
+        self.assertEqual(k["slopes"], [{"n": "1 Skidskolebacken", "d": "g", "s": "Open"}])
+        self.assertEqual(k["lifts"], [{"n": "Gladan", "s": "Closed"}])
+        self.assertEqual(k["snow"], {"slope": 45, "terrain": 20, "new24": 3})
+        self.assertEqual((k["liftsOpen"], k["liftsTotal"], k["slopesOpen"], k["slopesTotal"]), (0, 22, 1, 41))
+
+
+class Huvudflodet(unittest.TestCase):
+    """main() utan nät: alla anrop fallerar."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.data = os.path.join(self.tmp, "data.json")
+        shutil.copy(FIXTURE, self.data)
+        self.patches = [mock.patch.object(ud, "DATA", self.data), mock.patch.object(ud, "WXLOG", os.path.join(self.tmp, "wxlog.json")),
+                        mock.patch.object(ud, "get", side_effect=OSError("inget nät i testet"))]
+        for p in self.patches:
+            p.start()
+
+    def tearDown(self):
+        for p in self.patches:
+            p.stop()
+        shutil.rmtree(self.tmp)
+
+    def run_main(self):
+        with mock.patch("sys.stdout"), mock.patch("sys.stderr"):
+            return ud.main()
+
+    def test_allt_fallerar(self):
+        before = rj(FIXTURE)
+        self.assertEqual(self.run_main(), 2)  # SkiStar (Hemsedal) gick inte att läsa
+        after = rj(self.data)
+        for o in ud.ORTER:  # gamla listor och snödjup behålls (en ny ort kan saknas i fixturen)
+            for k in ("lifts", "slopes", "snow", "history"):
+                if k in before.get(o, {}):
+                    self.assertEqual(after[o][k], before[o][k], f"{o}.{k}")
+            self.assertIn("failSince", after[o], o)
+            self.assertEqual(after[o].get("fetched"), before.get(o, {}).get("fetched"), o)  # ingen färsk kontroll
+        self.assertIn("failSince", after)
+        self.assertEqual(after["skistar"], before["skistar"])
+        # failSince ändras inte nästa körning, och tas bort när källan fungerar igen
+        first = after["failSince"]
+        self.run_main()
+        self.assertEqual(rj(self.data)["failSince"], first)
+        ok = {"skistar": "Hemsedal"}
+        with mock.patch.object(ud, "parse_skistar", return_value={**before["skistar"], "status": {}}), \
+             mock.patch.object(ud, "get", side_effect=lambda url, *a, **k: "" if url == ud.SKISTAR_URL else (_ for _ in ()).throw(OSError())):
+            self.assertEqual(self.run_main(), 0, ok)
+        self.assertNotIn("failSince", rj(self.data))
+
+
+class Larm(unittest.TestCase):
+    def test_down(self):
+        orter = [{"id": "hemsedal", "namn": "Hemsedal"}, {"id": "klappen", "namn": "Kläppen"}, {"id": "trysil", "namn": "Trysil"}]
+        data = {"failSince": "2026-12-12T08:00+01:00", "klappen": {"failSince": "2026-12-12T13:30+01:00"}, "trysil": {}}
+        now = dt.datetime(2026, 12, 12, 14, 0, tzinfo=dt.timezone(dt.timedelta(hours=1)))
+        d = cs.down(data, orter, now)
+        self.assertEqual(sorted(d), ["hemsedal", "klappen"])
+        self.assertAlmostEqual(d["hemsedal"][2], 6.0)
+        self.assertAlmostEqual(d["klappen"][2], 0.5)
+
+
+class Orter(unittest.TestCase):
+    def test_orter_check(self):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "orter.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=1)

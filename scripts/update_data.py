@@ -1327,7 +1327,17 @@ def main():
            "niseko": (update_niseko(data), "niseko"), "furano": (update_furano(data), "furano"),
            "are": (update_are(data), "skistar-lists")}
 
-    # 5. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
+    # 5. Larm (12 dec 2026): failSince = när ortens huvudkälla började fallera (tas bort när den fungerar igen).
+    #    scripts/check_sources.py öppnar ett issue när den varit nere länge. Ändras bara vid växling, så det
+    #    ger en commit då men inte varje timme.
+    now_txt = dt.datetime.now(TZ).isoformat(timespec="minutes")
+    for d, failing in [(data, skistar_failed)] + [(data[o], main_src not in o_ok) for o, (o_ok, main_src) in oks.items()]:
+        if failing:
+            d.setdefault("failSince", now_txt)
+        else:
+            d.pop("failSince", None)
+
+    # 6. Skriv bara om något annat än tidsstämplarna ändrats. Sidan frågar därför också
     #    GitHub när workflowen senast lyckades, för att veta när SkiStar senast kontrollerades.
     stamp = ("fetched", "forecastFetched", "sourcesOk")
 

@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write   # larm: check_sources.py öppnar och stänger ”Källa nere: <Ort>”
 
 concurrency:
   group: update-data
@@ -40,6 +41,11 @@ jobs:
           # Vid krock i samma rader vinner vår egen, nyare data ("theirs" = den egna committen i en rebase).
           git pull --rebase -X theirs
           git push
+      - name: Larma om en källa varit nere länge
+        continue-on-error: true   # larmet får aldrig stoppa uppdateringen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/check_sources.py --issues
       - name: Markera körningen som misslyckad om SkiStar inte gick att läsa
         if: env.SKISTAR_FAIL == '1'
         run: exit 1
