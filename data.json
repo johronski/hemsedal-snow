@@ -603,13 +603,13 @@
    "terrain": 2
   }
  ],
- "fetched": "2026-12-12T13:33+01:00",
+ "fetched": "2026-12-12T13:49+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-12T13:32+01:00",
+ "forecastFetched": "2026-12-12T13:49+01:00",
  "hourly": {
   "time": [
    "2026-12-12T00:00",
@@ -1290,14 +1290,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T13:32+01:00",
+  "forecastFetched": "2026-12-12T13:49+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T13:33+01:00"
+  "fetched": "2026-12-12T13:49+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2410,7 +2410,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T13:32+01:00",
+  "forecastFetched": "2026-12-12T13:49+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2418,7 +2418,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T13:33+01:00"
+  "fetched": "2026-12-12T13:49+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3076,13 +3076,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T13:33+01:00",
+  "forecastFetched": "2026-12-12T13:49+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T13:33+01:00"
+  "fetched": "2026-12-12T13:49+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3532,7 +3532,7 @@
    },
    {
     "date": "2026-12-13",
-    "snow": 1.4,
+    "snow": 1.1,
     "tmax": -2,
     "tmin": -5,
     "wind": 2,
@@ -3704,24 +3704,24 @@
     0,
     0,
     4,
-    2,
+    5,
+    3,
     0,
     0,
     0,
+    15,
+    23,
     0,
-    19,
-    22,
     0,
-    0,
-    39,
-    86,
-    89,
-    92,
-    95,
+    52,
+    71,
+    87,
+    94,
     100,
     100,
     100,
-    98,
+    100,
+    91,
     100,
     100,
     100,
@@ -3809,14 +3809,14 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-12T13:33+01:00",
+  "forecastFetched": "2026-12-12T13:49+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T13:33+01:00",
+  "fetched": "2026-12-12T13:49+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3841,7 +3841,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-12 13:29"
+   "updated": "2026-12-12 13:39"
   },
   "history": [
    {
@@ -4597,14 +4597,14 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-12T13:33+01:00",
+  "forecastFetched": "2026-12-12T13:49+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T13:33+01:00"
+  "fetched": "2026-12-12T13:49+01:00"
  },
  "furano": {
   "lifts": [
@@ -5178,15 +5178,16 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-12T13:33+01:00",
+  "forecastFetched": "2026-12-12T13:49+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
+   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T13:33+01:00"
+  "fetched": "2026-12-12T13:49+01:00"
  },
  "are": {
   "lifts": [
@@ -5410,73 +5411,73 @@
     "n": "D3 Duveds Linbana",
     "t": "Stollift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "D9 Tegeliften",
     "t": "Stollift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "D2 Hamreliften",
     "t": "Ankarlift",
     "s": "Open",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "D5 Leråliften",
     "t": "Ankarlift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "D6 Englandsliften",
     "t": "Ankarlift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "D7 Gunnilliften",
     "t": "Ankarlift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "D10 Fjällvallsliften",
     "t": "Ankarlift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "D1 Byliften",
     "t": "Knapplift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "D4 Torpliften",
     "t": "Knapplift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "D8 Mini Tege",
     "t": "Knapplift",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "DR1 Rullband - Duved",
     "t": "Rullband",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "DR2 Rullband - Tegefjäll",
     "t": "Rullband",
     "s": "Closed",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    }
   ],
   "slopes": [
@@ -5853,97 +5854,97 @@
    {
     "n": "1 Byspåret",
     "d": "g",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "7 Torpbacken",
     "d": "g",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "8 Dalbacken",
     "d": "g",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "17 Minitege",
     "d": "g",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "11 Englandsbacken",
     "d": "b",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "12 Gunnilbacken",
     "d": "b",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "13 Vildmarksstigen",
     "d": "b",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "16 Tegeleden",
     "d": "b",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "18 Fjällbacken",
     "d": "b",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "19 Bergesvängen",
     "d": "b",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "20 Lillåleden",
     "d": "b",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "2 Hamrebacken",
     "d": "r",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "3 Mullfjällsbacken",
     "d": "r",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "4 Träningsbacken",
     "d": "r",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "9 Leråbacken",
     "d": "r",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "14 Tegebacken",
     "d": "r",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "15 Tegesvängen",
     "d": "r",
-    "a": "Duved/Tegefjäll"
+    "a": "Tegefjäll"
    },
    {
     "n": "6 Träningsbacken Puckeln",
     "d": "k",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    },
    {
     "n": "5 Skistar Snow Park",
     "d": "o",
-    "a": "Duved/Tegefjäll"
+    "a": "Duved"
    }
   ],
   "status": {
@@ -6366,7 +6367,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T13:33+01:00",
+  "forecastFetched": "2026-12-12T13:49+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6374,6 +6375,6 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T13:33+01:00"
+  "fetched": "2026-12-12T13:49+01:00"
  }
 }
