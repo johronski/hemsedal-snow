@@ -21,14 +21,14 @@ DEM_BASE = "https://copernicus-dem-90m.s3.amazonaws.com/Copernicus_DSM_COG_30_{t
 #   tiles: höjdmodellens rutor (fler än en när horisonten når över en rutkant)
 ORTS = {
     "hemsedal": {"center": (60.857, 8.475), "search": 7000, "tiles": ["N60_00_E008_00"],
-                 "out": "terrain.json", "names": "data"},
+                 "log_ends": True, "out": "terrain.json", "names": "data"},
     "tanndalen": {"center": (62.545, 12.305), "search": 6000, "tiles": ["N62_00_E012_00"],
-                  "out": "terrain-tanndalen.json", "names": "map",
+                  "log_ends": True, "out": "terrain-tanndalen.json", "names": "map",
                   # Kvällsåkning i Hamra (tanndalen.com/en/skiing/night-skiing, 12 dec 2026): ”Renslingan, Hamrasnabben,
                   # Renen, Headstråket and parts of Santa Cruz” är upplysta. OSM har ingen belysning för Tänndalen.
                   "lit_add": ["43 Renslingan", "36 Hamrasnabben", "44 Renen", "48 Headstråket", "46 Santa Cruz"]},
     "trysil": {"center": (61.31, 12.22), "search": 7000, "tiles": ["N61_00_E012_00"],
-               "out": "terrain-trysil.json", "names": "list",
+               "log_ends": True, "out": "terrain-trysil.json", "names": "list",
                # Områdenas namn i listan → liftnummerns bokstav (T7, F2, S1, H1). Områdets läge räknas
                # fram ur OSM-liftarna med de bokstäverna, och numrerade nedfarter matchas mot närmaste område.
                "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}},
@@ -78,12 +78,12 @@ ORTS = {
             "lit_add": ["Garden (belyst parkområde)", "5 Skistar Snow Park"],
             "lift_alias": {"Lokattliften": "Lokattsliften"}},
     "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
-                "out": "terrain-klappen.json", "names": "list"},
+                "log_ends": True, "out": "terrain-klappen.json", "names": "list"},
     # Les Contamines (5 dec 2026): nedfarterna har inga nummer, se match_plain(). Mont Blanc ligger 11–12 km bort
     # mot öst-nordost, utanför MARGIN_M, men åt det hållet står solen aldrig under öppettid på vintern
     # (horisont 10 mot 30 km skilde bara mot 0–70°). En höjdruta räcker.
     "contamines": {"center": (45.795, 6.69), "search": 6500, "tiles": ["N45_00_E006_00"],
-                   "out": "terrain-contamines.json", "names": "plain",
+                   "log_ends": True, "out": "terrain-contamines.json", "names": "plain",
                    # Källans namn → OSM:s (pistkartan har ”route col-signal” vid Signal)
                    "alias": {"Col Signal": "Route Col-Signal", "Route Col Ruelle": "Route Col - Ruelle"},
                    "lift_alias": {"Col": "Col du Joly"}},
