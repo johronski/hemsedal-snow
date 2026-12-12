@@ -603,13 +603,13 @@
    "terrain": 2
   }
  ],
- "fetched": "2026-12-12T23:02+01:00",
+ "fetched": "2026-12-12T23:31+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-12T23:01+01:00",
+ "forecastFetched": "2026-12-12T23:30+01:00",
  "hourly": {
   "time": [
    "2026-12-12T00:00",
@@ -1295,14 +1295,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T23:01+01:00",
+  "forecastFetched": "2026-12-12T23:30+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T23:02+01:00"
+  "fetched": "2026-12-12T23:31+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2415,15 +2415,15 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T23:01+01:00",
-  "failing": false,
+  "forecastFetched": "2026-12-12T23:30+01:00",
+  "failing": true,
   "sourcesOk": [
-   "skistar-lists",
    "skistar-page",
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T23:02+01:00"
+  "fetched": "2026-12-12T23:02+01:00",
+  "failSince": "2026-12-12T23:31+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3081,13 +3081,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T23:01+01:00",
+  "forecastFetched": "2026-12-12T23:31+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T23:02+01:00"
+  "fetched": "2026-12-12T23:31+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3829,14 +3829,14 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-12T23:01+01:00",
+  "forecastFetched": "2026-12-12T23:31+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T23:02+01:00",
+  "fetched": "2026-12-12T23:31+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3861,7 +3861,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-12 22:49"
+   "updated": "2026-12-12 23:19"
   },
   "history": [
    {
@@ -4018,12 +4018,6 @@
     "a": "Niseko Village"
    },
    {
-    "n": "Dream Quad Lift #1",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
     "n": "Jumbo Pair Lift #3",
     "t": "Stollift",
     "s": "Closed",
@@ -4164,11 +4158,10 @@
   "hours": {
    "Ace Family Quad Lift": "08:30–16:30",
    "Ace Pair Lift #4": "09:00–15:00",
-   "King Single Lift #4": "08:50–15:00",
-   "Dream Quad Lift #1": "09:00–17:30"
+   "King Single Lift #4": "08:50–15:00"
   },
   "liftsOpen": 0,
-  "liftsTotal": 9,
+  "liftsTotal": 8,
   "slopesOpen": 0,
   "slopesTotal": 22,
   "snow": {
@@ -4488,14 +4481,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T23:01+01:00",
+  "forecastFetched": "2026-12-12T23:31+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T23:02+01:00"
+  "fetched": "2026-12-12T23:31+01:00"
  },
  "furano": {
   "lifts": [
@@ -4584,10 +4577,10 @@
   "snow": {
    "slope": 80,
    "slope2": 40,
-   "new24": 2,
-   "new24b": 2,
+   "new24": 0,
+   "new24b": 0,
    "quality": "packed snow",
-   "updated": "2026-12-12 07:30"
+   "updated": "2026-12-13 07:30"
   },
   "history": [
    {
@@ -4602,6 +4595,11 @@
    },
    {
     "date": "2026-12-12",
+    "slope": 80,
+    "slope2": 40
+   },
+   {
+    "date": "2026-12-13",
     "slope": 80,
     "slope2": 40
    }
@@ -5069,7 +5067,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-12T23:01+01:00",
+  "forecastFetched": "2026-12-12T23:31+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5078,7 +5076,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T23:02+01:00"
+  "fetched": "2026-12-12T23:31+01:00"
  },
  "are": {
   "lifts": [
@@ -6258,14 +6256,14 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-12T23:02+01:00",
-  "failing": false,
+  "forecastFetched": "2026-12-12T23:31+01:00",
+  "failing": true,
   "sourcesOk": [
-   "skistar-lists",
    "skistar-page",
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-12T23:02+01:00"
+  "fetched": "2026-12-12T23:02+01:00",
+  "failSince": "2026-12-12T23:31+01:00"
  }
 }
