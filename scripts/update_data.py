@@ -423,7 +423,8 @@ def update_trysil(data):
 ARE_PAGE = "https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/"
 ARE_AREAS = [("areby", "Åre by"), ("hogzon", "Högzon"), ("bjornen", "Björnen"), ("duved", "Duved/Tegefjäll")]
 ARE_SNOW = {"Åre By": "Åre by", "Högzon": "Högzon", "Björnen": "Björnen", "Duved": "Duved"}
-ARE_METEO_URL = meteo_url("63.4255", "13.0790", "1250")
+# Kabinbanans toppstation (högsta punkten i terrängfilen 1 319 m); Åreskutans topp 1 420 m nås till fots
+ARE_METEO_URL = meteo_url("63.4275", "13.0876", "1300")
 
 
 def update_are(data):
