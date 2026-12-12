@@ -183,7 +183,8 @@ i morgon
 Delvis öppen
 33 SkiStar Snow Park Blue
 , Park/övrigt, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+Ingen sol: skugga från fjällen
+i morgon
 Delvis öppen
 Visa 32 stängda nedfarter
 Mycket lätt
@@ -192,7 +193,7 @@ Medel
 Svår
 Park/övrigt
 Lift
-Status enligt SkiStar lör 12 dec kl. 09:06. Senast kontrollerat lör 12 dec kl. 15:41.
+Status enligt SkiStar lör 12 dec kl. 09:06. Senast kontrollerat lör 12 dec kl. 15:41. Sol räknas för de 43 av 47 nedfarter som finns i kartdatan från OpenStreetMap. För 2 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

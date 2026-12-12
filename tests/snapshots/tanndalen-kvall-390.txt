@@ -47,7 +47,7 @@ Prognos för kommande dagar
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (västra Härjedalsfjällen).
 Liftar och nedfarter
 Backen är stängd nu. Liftlistan visar Tänndalens senaste rapport (lör 12 dec kl. 11:43).
-☀ Sol i backarna i morgon (kl. 09:00–15:00): mest sol i 4 Twist (ca 15 min), 2 Fjället (ca 15 min). Molnighet i snitt 37 %. Backen är stängd i morgon, nästa åkdag är lör 19 dec. Tänndalen redovisar inte vilka nedfarter som är öppna, så alla 28 med terrängdata räknas.
+☀ Sol i backarna i morgon (kl. 09:00–15:00): mest sol i 4 Twist (ca 15 min), 2 Fjället (ca 15 min). Molnighet i snitt 37 %. Backen är stängd i morgon, nästa åkdag är lör 19 dec. Tänndalen redovisar inte vilka nedfarter som är öppna, så alla 39 med terrängdata räknas.
 Bara öppna
 ☀ Soligast först
 Alla (57)
@@ -78,7 +78,8 @@ Visa 14 stängda liftar
 Nedfarter (4 av 57 öppna)
 1 Hip-Hop
 , Lätt, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+Ingen sol: molnigt
+i morgon
 2 Fjället
 , Lätt, öppnar pistkartan
 ☀ Sol ca 15 min
@@ -119,7 +120,7 @@ Lätt
 Medel
 Svår
 Lift
-Status enligt Tänndalen lör 12 dec kl. 11:43. Senast kontrollerat lör 12 dec kl. 15:41. Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de 28 nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.
+Status enligt Tänndalen lör 12 dec kl. 11:43. Senast kontrollerat lör 12 dec kl. 15:41. Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de 39 nedfarter som finns i kartdatan från OpenStreetMap. För 11 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

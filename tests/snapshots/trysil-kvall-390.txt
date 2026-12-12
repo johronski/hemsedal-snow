@@ -47,7 +47,7 @@ Prognos för kommande dagar
 ⚠️ Det finns ingen lavinprognos för Trysil: Varsom gör inga prognoser för området.
 Liftar och nedfarter
 Backen är stängd nu. Listorna visar SkiStars senaste rapport (lör 12 dec kl. 08:53).
-☀ Sol i backarna i morgon (kl. 09:00–15:30): soligast bland de öppna är Turistsenteret, med sol i 9 av 9 öppna nedfarter (mest ca 3 h). Molnighet i snitt 33 %. Räknat på nedfarter som var öppna i senaste rapporten.
+☀ Sol i backarna i morgon (kl. 09:00–15:30): soligast bland de öppna är Turistsenteret, med sol i 10 av 10 öppna nedfarter (mest ca 3 h). Molnighet i snitt 33 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
 Bara öppna
 ☀ Soligast först
@@ -89,7 +89,7 @@ Høgegga · 0 av 2 öppna · ☀ sol i 2 av 2, mest ca 2 h 45 min
 Visa 36 stängda liftar
 Nedfarter (11 av 81 öppna)
 ▾
-Turistsenteret · 10 av 24 öppna · ☀ sol i 20 av 20, mest ca 3 h 15 min
+Turistsenteret · 10 av 24 öppna · ☀ sol i 23 av 23, mest ca 3 h 15 min
 13 Turistsenteret
 , Lätt, öppnar pistkartan
 ☀ Sol ca 3 h, kl. 9:15–11:15 och 12–13:45
@@ -107,7 +107,8 @@ i morgon
 Öppen
 21 Eventyr
 , Mycket lätt, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+☀ Sol ca 2 h 45 min, kl. 9:15–11:15 och 12–13:45
+i morgon
 Öppen
 22 Turistsenteret
 , Svår, öppnar pistkartan
@@ -158,7 +159,7 @@ Medel
 Svår
 Park/övrigt
 Lift
-Status enligt SkiStar lör 12 dec kl. 08:53. Senast kontrollerat lör 12 dec kl. 15:41. Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”). Sol räknas för de 76 av 81 nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.
+Status enligt SkiStar lör 12 dec kl. 08:53. Senast kontrollerat lör 12 dec kl. 15:41. Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”). Sol räknas för de 79 av 81 nedfarter som finns i kartdatan från OpenStreetMap. För 3 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

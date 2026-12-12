@@ -460,7 +460,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan (inte vid
 // reservdatan som workflowen lägger in). Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-12 17:40';
+const VERSION='2026-12-12 18:20';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -996,12 +996,16 @@ const renderTop=()=>{
   if(ORT==='furano')note+=' Liftarnas och nedfarternas status kommer från Prince Hotels löpande Snow Report; en nedfart är delvis öppen när bara några av dess delar på kartan är öppna. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid.';
   if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
   if(ORT==='are')note+=' Tegefjäll ingår i Duved i SkiStars lista och är ett eget område här enligt pistkartan. Snödjupet mäts i Duved, inte i Tegefjäll.';
+  // T.approx (Åre, 12 dec 2026; alla orter samma kväll): läget bedömt med pistkartan (namnlös OSM-linje, längs liften
+  // eller rak linje)
+  const apx=T&&T.approx&&T.approx.length?` För ${T.approx.length} av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.`:'';
   if(O.st&&!nter)note+=' Nedfarterna har ännu ingen solprognos: OpenStreetMap har dem under äldre namn, och kopplingen till dagens namn är inte gjord. Liftarna har solprognos.';
   else if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i kartdatan från OpenStreetMap.`
-    // T.approx (Åre, 12 dec 2026): läget bedömt med pistkartan (namnlös OSM-linje, längs liften eller rak linje)
-    +(T&&T.approx&&T.approx.length?` För ${T.approx.length} av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.`:'')
+    +apx
     +(nter<D.slopes.length?' Övriga visar varför de saknar solprognos.':'');
-  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i kartdatan från OpenStreetMap.`+apx+` Övriga visar varför de saknar solprognos.`;
+  // Hemsedal (full vy) har ingen räknenot, men säger när lägen är bedömda (12 dec 2026)
+  else if(apx)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i kartdatan från OpenStreetMap.`+apx;
   // Upplysta nedfarter (12 dec 2026): källan för markeringen. O.litSrc: OpenStreetMap kompletterat med ortens egen
   // källa; O.litOnly: bara ortens källa (Tänndalen, där OpenStreetMap saknar belysning).
   if(T&&T.lit&&T.lit.length&&litToday())note+=` ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på ${O.litOnly||'OpenStreetMap'+(O.litSrc?' och '+O.litSrc:'')}.`;

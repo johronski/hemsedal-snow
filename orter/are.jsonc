@@ -1,5 +1,6 @@
 // Åre (12 dec 2026): SkiStar som Trysil, fyra listor. Tegefjäll ingår i Duveds lista hos SkiStar men är ett eget
-// område här (användarens beslut, enligt pistkartan; update_data.py delar). Snödjupet mäts bara i Duved.
+// område här (användarens beslut, enligt pistkartan; update_data.py delar). Snödjupet mäts i Åre by, Högzon, Björnen
+// och Duved, inte i Tegefjäll.
 // earlyTxt: VM8:an och Duveds Linbana börjar 08:00 varje dag, ingen särskild tidig åkning som Hemsedals Corduroy
 // Fakta, källor och beslut: docs/orter/are.md. Delarna förklaras i scripts/orter_cfg.py.
 {
