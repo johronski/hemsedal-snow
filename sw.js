@@ -4,10 +4,10 @@
 // /beta/ (testversionen) går helt förbi: den styrs inte och sparas inte här.
 // Byt CACHE om listan nedan ändras, så att gamla cachar rensas.
 // v6 (6 dec 2026): förut sparades varje sida man navigerade till som './', även /beta/.
-const CACHE='hemsedal-v8';
+const CACHE='hemsedal-v9';
 const ROOT=new URL('./',location).pathname;   // '/hemsedal-snow/'
 const BETA=ROOT+'beta/';
-const PRE=['./','index.html','data.json','terrain.json','terrain-tanndalen.json','terrain-klappen.json','terrain-trysil.json','terrain-contamines.json','terrain-niseko.json','terrain-furano.json','manifest.webmanifest',
+const PRE=['./','index.html','data.json','terrain.json','terrain-tanndalen.json','terrain-klappen.json','terrain-trysil.json','terrain-contamines.json','terrain-niseko.json','terrain-furano.json','terrain-are.json','manifest.webmanifest',
   'icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png'];
 
 self.addEventListener('install',e=>{
