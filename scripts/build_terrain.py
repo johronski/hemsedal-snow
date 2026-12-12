@@ -37,8 +37,8 @@ ORTS = {
     # (ca 12.96) till Björnen (ca 13.15): två höjdrutor.
     "are": {"center": (63.40, 13.02), "search": 10000, "tiles": ["N63_00_E013_00", "N63_00_E012_00"],
             "out": "terrain-are.json", "names": "list", "strip_nr": True, "area_by_lift": True,
-            "areas": {"Åre by": "Å", "Högzon": "H", "Björnen": "B", "Duved/Tegefjäll": "D"},
-            "area_group": {"Högzon": "Åre by"},
+            "areas": {"Åre by": "Å", "Högzon": "H", "Björnen": "B", "Duved": "D", "Tegefjäll": "D"},
+            "area_group": {"Högzon": "Åre by", "Tegefjäll": "Duved"}, "log_ends": True,
             "lift_alias": {"Lokattliften": "Lokattsliften"}},
     "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
                 "out": "terrain-klappen.json", "names": "list"},
@@ -123,7 +123,10 @@ MAP_T = [(1, "Hip-Hop", "b"), (2, "Fjället", "b"), (3, "Knix", "r"), (4, "Twist
          (50, "Lodgesvängen", "b"), (51, "Gröngölingen", "g"), (52, "Boardercross", "b"), (53, "Barnbacken", "g"),
          (54, "Fäbodsvängen", "g"), (55, "Evas Lilla Gröna", "g"), (56, "Lämmelstupet", "k"), (57, "Forbondelöpan", "g")]
 map_name = lambda nr, n: f"{nr} {n}" if n else f"Nr {nr}"
-ORT = sys.argv[1] if len(sys.argv) > 1 else "hemsedal"
+# --lit: bara vilka nedfarter som är upplysta (OSM:s lit), skrivs in i den befintliga terrängfilen (12 dec 2026)
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+LIT_ONLY = "--lit" in sys.argv
+ORT = ARGS[0] if ARGS else "hemsedal"
 CFG = ORTS[ORT]
 OUT = os.path.join(ROOT, CFG["out"])
 CENTER = CFG["center"]            # ungefär mitt i skidområdet
@@ -366,6 +369,12 @@ INSIDE = {"hirafu": in_hirafu}
 REF_OK = {("trysil", "Fun Ride"), ("trysil", "Self timer")}  # Self timer (ref 60): kartans 60 vid tidtagningen
 AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil, Åre), fylls i main()
 AREA_LIFT = {}  # Åre: norm(liftens namn utan nummer) → område enligt SkiStar, fylls i main()
+LIT = set()  # nedfarter där någon matchad OSM-väg är upplyst (lit=yes m.fl.)
+
+
+def is_lit(t):
+    """Upplyst enligt OSM-taggarna: lit (yes, 24/7, limited, automatic, interval, sunset-sunrise) eller piste:lit."""
+    return t.get("lit") in ("yes", "24/7", "limited", "automatic", "interval", "sunset-sunrise") or t.get("piste:lit") == "yes"
 
 
 def osm_lift_name(t):
@@ -478,6 +487,8 @@ def match_list(els, lift_els, names, osm_names):
             for e in hit:
                 found.setdefault(n, []).extend(lines(e))
                 t = e.get("tags", {})
+                if is_lit(t):
+                    LIT.add(n)
                 used.add(osm_name(t) or f"ref {t.get('piste:ref') or t.get('ref')}")
     print("Matchning per nedfart:")
     for n in names:
@@ -531,6 +542,8 @@ def match_plain(els, slopes, osm_names):
         for e in ok:
             found.setdefault(n, []).extend(lines(e))
             used.add(osm_name(e["tags"]))
+            if is_lit(e["tags"]):
+                LIT.add(n)
         print(f"  {n}: namn ({len(ok)} OSM-vägar)")
     return found, used
 
@@ -593,12 +606,47 @@ def main():
             target = prefix_match(want, key)
         if target:
             found.setdefault(target, []).extend(lines(el)); used.add(nm)
+            if is_lit(el.get("tags", {})):
+                LIT.add(target)
+    # Åre (12 dec 2026): nedfarter utan namn i OSM, bedömda med pistkartan 2026/27. osm_ids: namnlösa (eller
+    # annorlunda namngivna) OSM-vägar som ligger där kartan har nedfarten. along_lift: nedfarten går längs liften
+    # (barnbackar bredvid sin lift); liftens OSM-linje används som nedfart. Bara när OSM saknar nedfarten.
+    by_id = {e["id"]: e for e in els}
+    for n, ids in CFG.get("osm_ids", {}).items():
+        if n in names and n not in found:
+            hit = [by_id[i] for i in ids if i in by_id]
+            for e in hit:
+                found.setdefault(n, []).extend(lines(e))
+                if is_lit(e.get("tags", {})):
+                    LIT.add(n)
+            print(f"  {n}: OSM-väg enligt pistkartan ({', '.join(str(e['id']) for e in hit) or 'saknas i svaret'})")
+    for n, ln in CFG.get("along_lift", {}).items():
+        if n in names and n not in found:
+            key = norm(lalias.get(bare(ln), bare(ln)))
+            hit = [e for e in lift_els if norm(osm_lift_name(e["tags"])) == key]
+            if hit:
+                found[n] = lines(hit[0])
+            print(f"  {n}: längs {ln} ({'OSM-liften ' + str(hit[0]['id']) if hit else 'liften saknas i OSM'})")
     print(f"Matchade {len(found)} av {len(names)} nedfarter")
     print("Saknas i OSM:", ", ".join(n for n in names if n not in found) or "inga")
     print("OSM-namn utan match:", ", ".join(sorted(n for n in osm_names if n and n not in used)) or "inga")
     if CFG["names"] == "list":
         refs = sorted({f"{e['tags'].get('piste:ref') or e['tags'].get('ref')}" for e in els if (e['tags'].get('piste:ref') or e['tags'].get('ref'))}, key=lambda r: (len(r), r))
         print("OSM-ref (alla):", ", ".join(refs) or "inga")
+
+    lit = sorted(n for n in (LIT | set(CFG.get("lit_add", []))) - set(CFG.get("lit_remove", [])) if n in names)
+    print("Upplysta enligt OSM:", ", ".join(sorted(LIT)) or "inga", "| tillagda:", ", ".join(CFG.get("lit_add", [])) or "inga",
+          "| borttagna:", ", ".join(CFG.get("lit_remove", [])) or "inga")
+    print("Upplysta OSM-vägar utan match:", ", ".join(f"{osm_name(e.get('tags', {})) or '(utan namn)'} {e['id']} {centroid(e)}"
+                                                   for e in els if is_lit(e.get("tags", {})) and osm_name(e.get("tags", {})) not in used) or "inga")
+    if LIT_ONLY:  # skriv bara in listan i den befintliga terrängfilen, rör inget annat
+        doc = json.load(open(OUT, encoding="utf-8"))
+        doc["lit"] = lit
+        with open(OUT, "w", encoding="utf-8") as f:
+            json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+            f.write("\n")
+        print(f"Skrev upplysta i {CFG['out']}: {len(lit)} nedfarter")
+        return
 
     # punkter längs nedfarterna
     pts = {n: sample(p, SAMPLES) for n, p in found.items()}
@@ -624,7 +672,7 @@ def main():
                     continue
                 ln = sum(math.dist(a_, b_) for a_, b_ in zip(xy, xy[1:]))
                 top, bot = (0, -1) if zs[0] >= zs[1] else (-1, 0)
-                print(f"  {osm_name(t) or '(utan namn)'} | {t.get('piste:difficulty', '-')} | {ln:.0f} m | "
+                print(f"  {osm_name(t) or '(utan namn)'} {el['id']}{' (upplyst)' if is_lit(t) else ''} | {t.get('piste:difficulty', '-')} | {ln:.0f} m | "
                       f"{max(zs):.0f} {poly[top][0]:.4f},{poly[top][1]:.4f} | {min(zs):.0f} {poly[bot][0]:.4f},{poly[bot][1]:.4f}")
     D = 90.0  # halva baslinjen för lutning (en pixel)
 
@@ -688,7 +736,7 @@ def main():
 
     doc = {"built": time.strftime("%Y-%m-%d"), "azStep": AZ_STEP, "hUnit": 0.1,
            "source": "Lägen: © OpenStreetMap-bidragsgivare (ODbL). Höjd: Copernicus GLO-90 (© DLR/Airbus, ESA).",
-           "slopes": out, "missing": [n for n in names if n not in out], "lifts": lifts}
+           "slopes": out, "missing": [n for n in names if n not in out], "lifts": lifts, "lit": lit}
 
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))

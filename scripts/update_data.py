@@ -421,7 +421,11 @@ def update_trysil(data):
 # utan ingår i Duveds (Tegeliften D9, Mini Tege D8, DR2 Rullband - Tegefjäll). Hela listan (area=are, 54 liftar)
 # tas inte med, som i Trysil. SnowGraph har fyra mätpunkter: Åre By, Högzon, Duved och Björnen.
 ARE_PAGE = "https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/"
-ARE_AREAS = [("areby", "Åre by"), ("hogzon", "Högzon"), ("bjornen", "Björnen"), ("duved", "Duved/Tegefjäll")]
+ARE_AREAS = [("areby", "Åre by"), ("hogzon", "Högzon"), ("bjornen", "Björnen"), ("duved", "Duved")]
+# Tegefjäll som eget område (användarens beslut 12 dec 2026) enligt SkiStars pistkarta 2026/27 över Duved:
+# liftarna D7 Gunnilliften, D8 Mini Tege, D9 Tegeliften, D10 Fjällvallsliften, DR2 och nedfarterna 12–20.
+ARE_TEGE_LIFTS = {"D7", "D8", "D9", "D10", "DR2"}
+ARE_TEGE_SLOPES = range(12, 21)
 ARE_SNOW = {"Åre By": "Åre by", "Högzon": "Högzon", "Björnen": "Björnen", "Duved": "Duved"}
 # Kabinbanans toppstation (högsta punkten i terrängfilen 1 319 m); Åreskutans topp 1 420 m nås till fots
 ARE_METEO_URL = meteo_url("63.4275", "13.0876", "1300")
@@ -439,6 +443,13 @@ def update_are(data):
                 raise ValueError(f"tom lista för {area}")
             for x in li + sl:  # rader utan nummer (”Garden (belyst parkområde)”, ”DR1 Rullband - Duved”) börjar med mellanslag
                 x["n"] = x["n"].strip()
+            for x in li if area == "Duved" else []:
+                if x["n"].split(" ")[0] in ARE_TEGE_LIFTS:
+                    x["a"] = "Tegefjäll"
+            for x in sl if area == "Duved" else []:
+                nr = x["n"].split(" ")[0]
+                if nr.isdigit() and int(nr) in ARE_TEGE_SLOPES:
+                    x["a"] = "Tegefjäll"
             seen = {x["n"] for x in lifts}
             lifts += [x for x in li if x["n"] not in seen]
             seen = {x["n"] for x in slopes}

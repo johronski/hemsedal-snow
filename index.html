@@ -638,8 +638,9 @@ const ORTS={
       ['https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/','SkiStar: liftar, nedfarter och väder i Trysil','officiell status per område och snödjup'],
       ['https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/opening-hours-lifts/','SkiStar: öppettider i Trysil']],
       'nedfarternas lägen')},
-  // Åre (12 dec 2026): SkiStar som Trysil, fyra listor. Duved och Tegefjäll är en lista hos SkiStar, snödjupet mäts i Duved.
-  are:{name:'Åre',areas:['Åre by','Högzon','Björnen','Duved/Tegefjäll'],src:'SkiStar',srcs:'SkiStars',snow:'SkiStar',url:'https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/',
+  // Åre (12 dec 2026): SkiStar som Trysil, fyra listor. Tegefjäll ingår i Duveds lista hos SkiStar men är ett eget
+  // område här (användarens beslut, enligt pistkartan; update_data.py delar). Snödjupet mäts bara i Duved.
+  are:{name:'Åre',areas:['Åre by','Högzon','Björnen','Duved','Tegefjäll'],src:'SkiStar',srcs:'SkiStars',snow:'SkiStar',url:'https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/',
     hoursUrl:'https://www.skistar.com/en/ski-destinations/are/winter-in-are/weather-and-slopes/opening-hours-lifts/',hours:HOURS_A,
     season:{open:'2026-12-04',close:'2027-05-02'},elev:'1300',
     meteo:meteoUrl('63.4275','13.0876','1300'),full:false,st:true,n72:true,
@@ -1194,10 +1195,12 @@ const renderTop=()=>{
   if(ORT==='niseko')note+=' Bara Grand Hirafu redovisar status per nedfart, så nedfartslistan gäller Grand Hirafu. Liftlistan gäller alla fyra områdena. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid.';
   if(ORT==='furano')note+=' Liftarnas och nedfarternas status kommer från Prince Hotels löpande Snow Report; en nedfart är delvis öppen när bara några av dess delar på kartan är öppna. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid.';
   if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
-  if(ORT==='are')note+=' SkiStar redovisar Duved och Tegefjäll i samma lista. Snödjupet för området mäts i Duved.';
+  if(ORT==='are')note+=' Tegefjäll ingår i Duved i SkiStars lista och är ett eget område här enligt pistkartan. Snödjupet mäts i Duved, inte i Tegefjäll.';
   if(O.st&&!nter)note+=' Nedfarterna har ännu ingen solprognos: OpenStreetMap har dem under äldre namn, och kopplingen till dagens namn är inte gjord. Liftarna har solprognos.';
   else if(O.st)note+=` Sol räknas för de ${nter} av ${D.slopes.length} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
   else if(!O.full)note+=` Nedfarternas nummer, namn och svårighetsgrad följer Tänndalens pistkarta 2026/27. Tänndalen redovisar bara hur många nedfarter som är öppna, inte vilka, så nedfarterna har ingen status. Sol räknas för de ${nter} nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.`;
+  // Upplysta nedfarter (12 dec 2026): källan för markeringen. O.litSrc: kompletterat med ortens pistkarta.
+  if(T&&T.lit&&T.lit.length)note+=` ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på OpenStreetMap${O.litSrc?` och ${O.litSrc}`:''}.`;
   setT($('statusnote'),note);
 
   updateSun(S,now,td);
@@ -1376,6 +1379,11 @@ const renderLists=()=>{
   const cls=n=>isOpen(n)&&!CLOSED?'open':'';
   // Not från källan (Trysil: ”Nedre delen öppen”, ”Stängd för tävling eller träning”)
   const noteOf=n=>D.notes&&D.notes[n]?`<span class="nt">${esc(NOTE_TXT[D.notes[n]]||D.notes[n])}</span>`:'';
+  // Upplyst för kvällsåkning (12 dec 2026): terrängfilens lit (OpenStreetMap, kompletterat med pistkartor), bara de
+  // dagar backen har öppet efter kl. 17 (kvällsåkning, non-stop, förlängd åkning). Furano: Furapuris egen not räcker.
+  const td0=dayOf(wall(new Date())),ses0=sessions(td0);
+  const litDay=ses0.length&&Math.max(...ses0.map(x=>x.b))-td0>=17*H,litSet=new Set(litDay&&T&&T.lit||[]);
+  const litOf=n=>litSet.has(n)&&!(D.notes&&/Night course|Upplyst/.test(D.notes[n]||''))?'<span class="nt lit">Upplyst för kvällsåkning</span>':'';
   // Med "Bara öppna" är allt i listan öppet, så bara avvikelser (t.ex. "Delvis öppen") får en etikett
   const tag=n=>onlyOpen&&statusOf(n)==='Open'?'':`<span class="st${isOpen(n)&&!CLOSED?' on':''}">${esc(statusText(n))}</span>`;
   // Solrad: lv = [klass, text] från sunLevel eller liftSun
@@ -1386,7 +1394,7 @@ const renderLists=()=>{
   fill(sortOpen(pool.filter(s=>(levelFilter==='all'||s.d===levelFilter)&&match(s))),'sl','slopes','sl-more','nedfarter',s=>{
     const z=SUN.slopes&&SUN.slopes[s.n];
     const sun=z?sunRow(sunLevel(z)):noSun('saknar kartdata');
-    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${lvl()[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sun}${noteOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
+    return `<li class="${cls(s.n)}"><i style="background:${COLOR[s.d]||COLOR.o}" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(slopeName(s.n))}<span class="sr">, ${lvl()[s.d]||'övrigt'}, öppnar pistkartan</span></a>${sun}${noteOf(s.n)}${litOf(s.n)}</span>${O.full||O.st?tag(s.n):''}</li>`},!O.full&&!O.st);
   fill(sortOpen(D.lifts.filter(l=>(!onlyOpen||isOpen(l.n))&&match(l))),'li','lifts','li-more','liftar',
     l=>{const z=SUN.lifts&&SUN.lifts[l.n];
       const sun=z?sunRow(liftSun(z)):noSun('saknar kartdata');
