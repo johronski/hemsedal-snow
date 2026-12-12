@@ -39,6 +39,25 @@ ORTS = {
             "out": "terrain-are.json", "names": "list", "strip_nr": True, "area_by_lift": True,
             "areas": {"Åre by": "Å", "Högzon": "H", "Björnen": "B", "Duved": "D", "Tegefjäll": "D"},
             "area_group": {"Högzon": "Åre by", "Tegefjäll": "Duved"}, "log_ends": True,
+            # Fjällblicken (ref 104 i OSM, som SkiStars nummer) går från Sadeln ner mot Björnen-sidan: ingen områdeskontroll
+            "area_ok": ["104 Fjällblicken"],
+            # Nedfarter som saknar namn i OSM, bedömda 12 dec 2026 med pistkartan 2026/27 och OSM-vägarnas ändar och
+            # höjder (loggen ”OSM-vägar”, närmaste liftände):
+            "osm_ids": {
+                "39 Rödhaken": [1441693038],       # grön 625→613 m längs Å16 Rödhakeliften (613–626), barnområdet Rödkullen
+                "37 Ripan": [209229750],           # grön 706→634 m från Ripanliften 2:s topp till Ripanliftens dal
+                "38 Valles äventyrsbana": [1443001310],  # grön 704→646 m bredvid Ripan (kartan: 38 och 37 sida vid sida; inbördes oklart)
+                "47 Worldcupleden": [48427124],    # 898→845 m från Rödkulleliftens topp till Gondolens dal (kartans gröna streckade 47)
+                "50 Bräckeleden": [203626143, 203626150, 203626146, 203626139, 1443001301, 1443001302, 1443001303],
+                                                   # OSM:s Bräckevägen från VM8:ans topp + namnlös fortsättning ner till Bräckeliftens dal (664→538 m)
+                "83 Tväråvalvsbacken": [36166783],  # röd 1187→933 m längs H25 Nedre Tväråvalvsliftarna (935–1202)
+                "116 Mårdbacken": [32647687],      # grön 538→532 m längs B43 Mårdenliften
+                "6 Träningsbacken Puckeln": [327550733]},  # OSM:s ”Träningsbacken” (advanced, svart) bredvid 4 Träningsbacken (röd)
+            # Björnens barnbackar längs sin lift (ingen pistkarta för Björnen; namnen följer liften)
+            "along_lift": {"115 Lokattsbacken": "B41 Lokattliften", "117 Nallebacken": "B45 Nalleliften",
+                           "118 Järvbacken": "B44 Järvenliften", "123 Getvalsbacken": "B48 Getvalsliften"},
+            # Upplysta utöver OSM: Garden heter ”belyst parkområde”; parken i Duved har kvällsbelysning på pistkartan
+            "lit_add": ["Garden (belyst parkområde)", "5 Skistar Snow Park"],
             "lift_alias": {"Lokattliften": "Lokattsliften"}},
     "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
                 "out": "terrain-klappen.json", "names": "list"},
@@ -463,7 +482,8 @@ def match_list(els, lift_els, names, osm_names):
         if hit and areas:  # namnträff måste ligga i samma område som SkiStar anger
             own = AREA_OF.get(n)
             grp = lambda a: CFG.get("area_group", {}).get(a, a)  # Åre: Högzon och Åre by räknas som ett område här
-            bad = [area_of(e)[0] for e in hit if centroid(e) and grp(area_of(e)[0]) != grp(own)]  # utan geometri: hoppa över
+            bad = [area_of(e)[0] for e in hit if centroid(e) and grp(area_of(e)[0]) != grp(own)
+                   and n not in CFG.get("area_ok", [])]  # utan geometri: hoppa över
             if bad and CFG.get("area_by_lift"):
                 # Åre: samma namn finns i flera områden (Fjällbacken 18 och 81, Dalbacken): behåll vägarna i rätt område
                 keep = [e for e in hit if not (centroid(e) and grp(area_of(e)[0]) != grp(own))]
