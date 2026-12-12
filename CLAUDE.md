@@ -286,4 +286,4 @@ Bygg på en gren som användaren bett om, och slå ihop först när användaren 
 - Tänndalen: säsongsgraf (bara SLAO:s historik från 4 dec 2026).
 - Förnya GitHub-nyckeln för cron-job.org innan den går ut (1 år).
 - Uppdatera öppettider och säsong för alla orter inför 2027/28.
-- Grenar som användaren ska ta bort på GitHub: `morgonkoll`, `probe-tanndalen`, `probe-pistkarta`, `foret-hojd`, `vader-dal`, `niseko`, `niseko-ux`, `omraden`, `omraden-sol`, `niseko-sortering`, `probe-klappen`, `probe-furano`, `lavin`, `are`.
+- Grenar som användaren ska ta bort på GitHub: `morgonkoll`, `probe-tanndalen`, `probe-pistkarta`, `foret-hojd`, `vader-dal`, `niseko`, `niseko-ux`, `omraden`, `omraden-sol`, `niseko-sortering`, `probe-klappen`, `probe-furano`, `lavin`, `are`, `underhall`.
