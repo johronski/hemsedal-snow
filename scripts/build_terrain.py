@@ -29,14 +29,17 @@ ORTS = {
                # Områdenas namn i listan → liftnummerns bokstav (T7, F2, S1, H1). Områdets läge räknas
                # fram ur OSM-liftarna med de bokstäverna, och numrerade nedfarter matchas mot närmaste område.
                "areas": {"Turistsenteret": "T", "Fageråsen": "F", "Skihytta": "S", "Høgegga": "H"}},
-    # Åre (12 dec 2026): SkiStars fyra listor som i Trysil, liftarna med bokstaven Å, H, B eller D först. Duved och
-    # Tegefjäll är en lista. Högzon ligger ovanför Åre by (Kabinbanan Å29 står i Högzons lista), så de två räknas
-    # som samma område när en namnträff kontrolleras (area_group); Duved och Björnen ligger 6–10 km bort.
-    # Området sträcker sig från Tegefjäll (ca 12.85) till Björnen (ca 13.17): två höjdrutor.
+    # Åre (12 dec 2026): SkiStars fyra listor som i Trysil. Duved och Tegefjäll är en lista. OSM:s liftar har bara
+    # numret (”22”), inte SkiStars bokstav, så områdets läge räknas fram ur OSM-liftar med samma namn som SkiStars
+    # liftar i området (area_by_lift). Högzon ligger ovanför Åre by (Kabinbanan Å29 står i Högzons lista), så de två
+    # räknas som samma område när en namnträff kontrolleras (area_group); Duved och Björnen ligger 6–10 km bort.
+    # OSM har ofta numret först i nedfartens namn (”12 Gunnilbacken”): strip_nr. Området sträcker sig från Tegefjäll
+    # (ca 12.96) till Björnen (ca 13.15): två höjdrutor.
     "are": {"center": (63.40, 13.02), "search": 10000, "tiles": ["N63_00_E013_00", "N63_00_E012_00"],
-            "out": "terrain-are.json", "names": "list",
+            "out": "terrain-are.json", "names": "list", "strip_nr": True, "area_by_lift": True,
             "areas": {"Åre by": "Å", "Högzon": "H", "Björnen": "B", "Duved/Tegefjäll": "D"},
-            "area_group": {"Högzon": "Åre by"}},
+            "area_group": {"Högzon": "Åre by"},
+            "lift_alias": {"Lokattliften": "Lokattsliften"}},
     "klappen": {"center": (61.035, 13.335), "search": 5000, "tiles": ["N61_00_E013_00", "N60_00_E013_00"],
                 "out": "terrain-klappen.json", "names": "list"},
     # Les Contamines (5 dec 2026): nedfarterna har inga nummer, se match_plain(). Mont Blanc ligger 11–12 km bort
@@ -137,7 +140,11 @@ ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen"
          # Tänndalen: kartans namn → OSM:s stavning
          "Skrållan": "Srållan", "Svanlöpan": "Svanslöparen", "Santa Cruz": "Santa Crus",
          # Niseko (Grand Hirafu): statussidans namn → OSM:s (Dai 2 no Kabe = andra väggen, ”Ni-kabe”)
-         "King/Ace Access Pass": "King Area Access Pass", "Dai 2 no Kabe Course": "Ni-kabe"}
+         "King/Ace Access Pass": "King Area Access Pass", "Dai 2 no Kabe Course": "Ni-kabe",
+         # Åre (12 dec 2026): OSM:s stavning. Samma nummer (ref) som SkiStars bekräftar de tre första
+         # (Vildmarsstigen 13, Bergsvängen 19, Tusenmetern 80); Vargbacken ligger vid Vargenliften i Björnen.
+         "Vildmarksstigen": "Vildmarsstigen", "Bergesvängen": "Bergsvängen", "Tusenmetersbacken": "Tusenmetern",
+         "Vargenbacken": "Vargbacken"}
 DIFF = {"novice": "g", "easy": "g", "intermediate": "b", "advanced": "r", "expert": "k", "freeride": "k", "extreme": "k"}
 # Liftarna (alla typer, 5 dec 2026; förut bara stolliftar). Typen i data.json måste stämma med OSM:s
 # aerialway, annars kan t.ex. en stollift och en gondol med samma namn förväxlas.
@@ -357,7 +364,13 @@ INSIDE = {"hirafu": in_hirafu}
 
 
 REF_OK = {("trysil", "Fun Ride"), ("trysil", "Self timer")}  # Self timer (ref 60): kartans 60 vid tidtagningen
-AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil), fylls i main()
+AREA_OF = {}  # nedfart → område enligt SkiStar (Trysil, Åre), fylls i main()
+AREA_LIFT = {}  # Åre: norm(liftens namn utan nummer) → område enligt SkiStar, fylls i main()
+
+
+def osm_lift_name(t):
+    """Liftens namn i OSM utan nummer först: ”F2 Toppekspressen” → ”Toppekspressen”."""
+    return re.sub(r"^[A-ZÅÄÖ]{1,2}\d*\s+", "", osm_name(t) if CFG.get("en") else t.get("name") or "")
 
 
 def match_list(els, lift_els, names, osm_names):
@@ -373,7 +386,11 @@ def match_list(els, lift_els, names, osm_names):
     code = lambda e: (e["tags"].get("ref") or (e["tags"].get("name") or "").split(" ")[0]).strip()
     if areas:
         for area, letter in areas.items():
-            pts = [centroid(e) for e in lift_els if re.fullmatch(letter + r"R?\d+", code(e))]
+            if CFG.get("area_by_lift"):  # Åre: OSM-liftar med samma namn som SkiStars liftar i området
+                pts = [centroid(e) for e in lift_els if (AREA_LIFT.get(norm(osm_lift_name(e["tags"])))
+                                                         or prefix_match(AREA_LIFT, norm(osm_lift_name(e["tags"])))) == area]
+            else:
+                pts = [centroid(e) for e in lift_els if re.fullmatch(letter + r"R?\d+", code(e))]
             pts = [p for p in pts if p]
             if pts:
                 acen[area] = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
@@ -393,8 +410,8 @@ def match_list(els, lift_els, names, osm_names):
         if inside and not (centroid(el) and inside(centroid(el))):
             continue  # Niseko: bara Grand Hirafus nedfarter
         osm_names.add(nm)
-        if nm:
-            by_name.setdefault(nkey(nm), []).append(el)
+        if nm:  # Åre: ”12 Gunnilbacken” → ”Gunnilbacken”
+            by_name.setdefault(nkey(re.sub(r"^\d+\s+", "", nm) if CFG.get("strip_nr") else nm), []).append(el)
         ref = (t.get("piste:ref") or t.get("ref") or "").strip()
         num_name = re.fullmatch(r"(?:Nr\s*)?(\d+)", nm.strip())
         if num_name and not ref:
@@ -537,6 +554,7 @@ def main():
         osm_names_list(els, diff)  # bara loggen
         names = [s_["n"] for s_ in data[ORT]["slopes"]]
         AREA_OF.update({s_["n"]: s_["a"] for s_ in data[ORT]["slopes"] if s_.get("a")})
+        AREA_LIFT.update({norm(lalias.get(bare(l["n"]), bare(l["n"]))): l["a"] for l in src["lifts"] if l.get("a")})
         want = {}
     else:
         osm_names_list(els, diff)  # bara loggen
@@ -616,7 +634,7 @@ def main():
     # (från dalstationen mot toppstationen, 0 = norr). Lutning och väderstreck spelar ingen roll.
     lifts, lift_osm = {}, set()
     for el in lift_els:
-        nm = re.sub(r"^[A-ZÅÄÖ]{1,2}\d*\s+", "", osm_name(el["tags"]) if CFG.get("en") else el["tags"].get("name") or "")  # ”F2 Toppekspressen” → ”Toppekspressen”
+        nm = osm_lift_name(el["tags"])  # ”F2 Toppekspressen” → ”Toppekspressen”
         lift_osm.add(f"{el['tags'].get('ref', '')} {nm} ({el['tags'].get('aerialway')})".strip())
         key = norm(nm)
         cands = want_lift.get(key) or prefix_match(want_lift, key) or []
