@@ -396,8 +396,20 @@ def match_list(els, lift_els, names, osm_names):
                 acen[area] = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
             print(f"Område {area}: {len(pts)} OSM-liftar med bokstaven {letter}, mitt {acen.get(area)}")
 
+    # Åre: området avgörs av närmaste liftpunkt (inte närmaste områdesmitt), eftersom Åre bys östra del
+    # (Tottliften) ligger närmare Björnens mitt än Åre bys
+    lpts = []
+    if CFG.get("area_by_lift"):
+        for e in lift_els:
+            a = AREA_LIFT.get(norm(osm_lift_name(e["tags"]))) or prefix_match(AREA_LIFT, norm(osm_lift_name(e["tags"])))
+            if a:
+                lpts += [(to_xy(p["lat"], p["lon"]), a) for p in e.get("geometry", [])]
+
     def area_of(el):
         c = centroid(el)
+        if c and lpts:
+            d, a = min((math.dist(to_xy(*c), xy), a) for xy, a in lpts)
+            return a, d
         if not c or not acen:
             return None, None
         d = sorted((math.dist(to_xy(*c), to_xy(*v)), a) for a, v in acen.items())
@@ -443,6 +455,12 @@ def match_list(els, lift_els, names, osm_names):
             own = AREA_OF.get(n)
             grp = lambda a: CFG.get("area_group", {}).get(a, a)  # Åre: Högzon och Åre by räknas som ett område här
             bad = [area_of(e)[0] for e in hit if centroid(e) and grp(area_of(e)[0]) != grp(own)]  # utan geometri: hoppa över
+            if bad and CFG.get("area_by_lift"):
+                # Åre: samma namn finns i flera områden (Fjällbacken 18 och 81, Dalbacken): behåll vägarna i rätt område
+                keep = [e for e in hit if not (centroid(e) and grp(area_of(e)[0]) != grp(own))]
+                print(f"  {n}: {len(hit) - len(keep)} OSM-vägar med namnet ligger närmast {', '.join(sorted(set(b or '?' for b in bad)))}, "
+                      f"inte {own}: {'tas bort' if keep else 'matchas inte'}")
+                hit, bad = keep or None, []
             if bad:
                 print(f"  {n}: OSM-namnet finns men närmast {', '.join(sorted(set(b or '?' for b in bad)))}, inte {own}: matchas inte")
                 hit = None
