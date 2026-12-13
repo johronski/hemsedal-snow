@@ -177,6 +177,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .grpbtn:focus-visible{outline:2px solid var(--btn);outline-offset:2px;border-radius:6px}
 .grpbtn .chev{width:1em;text-align:center;color:var(--mut)}
 .grpbtn .grpn{font-weight:400;font-size:13px;color:var(--mut)}
+.grpbtn.lsttog{font-size:inherit;font-weight:inherit}
 .grpbtn .gsun{color:light-dark(#7A5A12,#E5C46A);white-space:nowrap}
 .linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--btn);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;width:100%}
@@ -189,7 +190,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:13px;color:var(--mut)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .note{margin:6px 0 0}
-@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div.shut+div{margin-top:-18px}}
+.cols>div.shut h3{margin-bottom:0}
 
 /* Prognos och snödjup över säsongen */
 .sec2{background:var(--card);border-block:1px solid var(--line)}
@@ -341,12 +343,12 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
   <div class="chips" id="chips" role="group" aria-label="Svårighetsgrad"></div>
   <div class="cols">
     <div>
-      <h3>Liftar <span id="li-open" class="mut"></span></h3>
+      <h3><button type="button" class="grpbtn lsttog" id="li-tog" data-lst="li" aria-expanded="false" aria-controls="lifts" hidden><span class="chev" aria-hidden="true">▸</span><span>Liftar <span class="mut li-open"></span></span></button><span id="li-hd">Liftar <span class="mut li-open"></span></span></h3>
       <ul class="list" id="lifts" style="grid-template-columns:minmax(0,1fr)"></ul>
       <button class="more" id="li-more" hidden></button>
     </div>
     <div>
-      <h3>Nedfarter <span id="sl-open" class="mut"></span></h3>
+      <h3><button type="button" class="grpbtn lsttog" id="sl-tog" data-lst="sl" aria-expanded="false" aria-controls="slopes" hidden><span class="chev" aria-hidden="true">▸</span><span>Nedfarter <span class="mut sl-open"></span></span></button><span id="sl-hd">Nedfarter <span class="mut sl-open"></span></span></h3>
       <ul class="list" id="slopes"></ul>
       <button class="more" id="sl-more" hidden></button>
     </div>
@@ -461,7 +463,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-13 12:05';
+const VERSION='2026-12-13 18:40';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -565,7 +567,9 @@ let lastLive='';     // senaste text till skärmläsarnas aria-live-zon
 // Listornas filter. Svårighetsgrad och "Bara öppna" sparas i localStorage.
 let levelFilter='all', query='', onlyPref=null, sunSort=false, sunAll=false, hrsOpen=false; // sunAll: solsammanfattningen räknar alla nedfarter
 const showAll={li:false,sl:false}; // har besökaren fällt ut de stängda?
-let grpShut=new Set(); // infällda områden, 'ort|li|område' (sparas i hs-grp)
+// Utfällda listor och områden, 'ort|li|område' ('ort|li|*' = hela listan i orter utan områden), sparas i hs-grpopen.
+// Allt är infällt från början (användarens önskemål 13 dec 2026); förut sparades de infällda i hs-grp.
+let grpOpen=new Set();
 
 try{const g=JSON.parse(localStorage.getItem('hs-gh')||'null');if(g){ghRun=g.v;ghAt=g.t}}catch(e){}
 try{
@@ -573,7 +577,7 @@ try{
   const o=localStorage.getItem('hs-only');onlyPref=o===null?null:o!=='0';
   sunAll=localStorage.getItem('hs-sunall')==='1';
   hrsOpen=localStorage.getItem('hs-hrs')==='1';
-  grpShut=new Set(JSON.parse(localStorage.getItem('hs-grp')||'[]'));
+  grpOpen=new Set(JSON.parse(localStorage.getItem('hs-grpopen')||'[]'));
 }catch(e){}
 if(levelFilter!=='all'&&!LEVEL[levelFilter])levelFilter='all';
 
@@ -990,7 +994,7 @@ const renderTop=()=>{
   setT($('intro'),(D.snowPre||'')+mt); // terrängens snödjup står på raden under rubriken (10 dec 2026)
 
   // --- Rubriker och noter vid listorna ---
-  setT($('sl-open'),`(${so} av ${stt} öppna)`);setT($('li-open'),`(${lo} av ${lt} öppna)`);
+  document.querySelectorAll('.sl-open').forEach(e=>setT(e,`(${so} av ${stt} öppna)`));document.querySelectorAll('.li-open').forEach(e=>setT(e,`(${lo} av ${lt} öppna)`));
   const cn=$('closednote');cn.hidden=!CLOSED;
   if(CLOSED)setT(cn,`Backen är stängd nu. ${O.full||O.st?'Listorna':'Liftlistan'} visar ${O.srcs} senaste rapport (${Number.isFinite(lu)?relO(lu,now):relC()}).`);
   // Noten under listorna: statusens tid, senaste kontroll och ortens egna förklaringar
@@ -1141,9 +1145,10 @@ const renderLists=()=>{
   // Områden (9 dec 2026, användarens önskemål): orter med O.areas (Trysil, Niseko) visar listan under en rubrik per
   // område, i O.areas ordning, med öppna först inom området som förut. Rubriken räknar öppna i hela området.
   // Inte för nedfarterna med ”Soligast först” (då gäller rangordningen över hela orten), och bara när raderna har område.
+  const grouped=key=>{const all=key==='sl'?D.slopes:D.lifts;return !!O.areas&&!(sunSort&&key==='sl')&&all.some(x=>x.a)};
   const groups=(vis,key,item)=>{
     const all=key==='sl'?D.slopes:D.lifts;
-    if(!O.areas||(sunSort&&key==='sl')||!all.some(x=>x.a))return withSep(vis,key,item);
+    if(!grouped(key))return withSep(vis,key,item);
     const area=x=>x.a||'Övrigt',ord=a=>{const i=O.areas.indexOf(a);return i<0?O.areas.length:i};
     // Alla områden visas, även utan öppna eller synliga rader (användarens önskemål 9 dec 2026), utom vid sökning
     // Områden helt utan rader i källan (Nisekos nedfarter utanför Grand Hirafu) visas också, med förklaring
@@ -1151,7 +1156,7 @@ const renderLists=()=>{
     const names=[...new Set([...(query?vis:all).map(area),...(query?[]:O.areas)])].sort((p,q)=>ord(p)-ord(q));
     const out=[];
     for(const a of names){
-      const id=`${ORT}|${key}|${a}`,shut=grpShut.has(id)&&!query; // vid sökning visas alla träffar
+      const id=`${ORT}|${key}|${a}`,shut=!grpOpen.has(id)&&!query; // infällt från början; vid sökning visas alla träffar
       const t=all.filter(y=>area(y)===a),sun=areaSun(t,key);
       if(!t.length){const why=O.noData?.[key];
         out.push(`<li class="grp grp-none"><span class="gname">${esc(a)}</span><span class="grpn">Ingen uppgift om ${key==='sl'?'nedfarterna':'liftarna'}${why?` – ${esc(why)}`:''}. <a href="${MAPS[ORT]}" target="_blank" rel="noopener">Se pistkartan</a></span></li>`);
@@ -1184,7 +1189,14 @@ const renderLists=()=>{
     return sun.length?` · <span class="gsun">☀ sol i ${sun.length} av ${vs.length}, mest ${sunTime({v:Math.max(...sun)})}</span>`:' · ingen sol'};
   // Ritar en lista. På mobil fälls stängda ihop bakom en knapp när de är fler än fyra.
   // nost: listan saknar status (Tänndalens nedfarter). Då visas de tio första på mobil och resten fälls ihop.
+  // Orter utan områden (Hemsedal, Tänndalen, Kläppen, Les Contamines): hela listan fälls in under rubriken
+  // (användarens önskemål 13 dec 2026). Vid sökning och med ”Soligast först” visas den ändå.
   const fill=(arr,key,ul,btn,label,item,nost)=>{
+    const g=grouped(key),lid=`${ORT}|${key}|*`,tog=$(key+'-tog');
+    const shut=!g&&!grpOpen.has(lid)&&!query&&!(sunSort&&key==='sl');
+    tog.hidden=g;$(key+'-hd').hidden=!g;
+    tog.setAttribute('aria-expanded',!shut);tog.querySelector('.chev').textContent=shut?'▸':'▾';
+    $(ul).hidden=shut;$(ul).parentNode.classList.toggle('shut',shut);if(shut){$(ul).innerHTML='';$(btn).hidden=true;return}
     const open=nost?arr.slice(0,10):arr.filter(s=>isOpen(s.n)),rest=nost?arr.slice(10):arr.filter(s=>!isOpen(s.n));
     const cut=!query&&!showAll[key]&&small()&&rest.length>4,vis=cut?open:arr;
     $(ul).innerHTML=(vis.length?'':`<li class="empty">${cut?`Inga öppna ${label} just nu.`:onlyOpen&&!query&&!nost?`Inga öppna ${label} just nu. <button class="linkbtn" data-act="all">Visa alla</button>`:`Inga ${label} matchar.`}</li>`)+groups(vis,key,item).join('');
@@ -1220,9 +1232,9 @@ $('lists').addEventListener('click',e=>{if(e.target.closest('[data-act=all]'))se
 // Fäll in eller ut ett område. Fokus stannar på samma rubrik efter omritningen.
 $('lists').addEventListener('click',e=>{
   const b=e.target.closest('.grpbtn');if(!b)return;
-  const id=b.dataset.grp;grpShut.has(id)?grpShut.delete(id):grpShut.add(id);
-  try{localStorage.setItem('hs-grp',JSON.stringify([...grpShut]))}catch(e){}
-  renderLists();[...document.querySelectorAll('.grpbtn')].find(x=>x.dataset.grp===id)?.focus()});
+  const id=b.dataset.grp||`${ORT}|${b.dataset.lst}|*`;grpOpen.has(id)?grpOpen.delete(id):grpOpen.add(id);
+  try{localStorage.setItem('hs-grpopen',JSON.stringify([...grpOpen]))}catch(e){}
+  renderLists();(b.dataset.lst?b:[...document.querySelectorAll('.grpbtn')].find(x=>x.dataset.grp===id))?.focus()});
 $('chips').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   levelFilter=b.dataset.f;try{localStorage.setItem('hs-f',levelFilter)}catch(e){}

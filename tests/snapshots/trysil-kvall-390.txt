@@ -58,100 +58,24 @@ Medel (13)
 Svår (12)
 Park/övrigt (2)
 Liftar (4 av 40 öppna)
-▾
+▸
 Turistsenteret · 4 av 14 öppna · ☀ sol i 11 av 11, mest ca 2 h 15 min
-T7 Trysilgondolen · Gondol
-, öppnar pistkartan
-☀ Sol kl. 10–11:15 och 13–14
-i morgon
-Öppen
-T2 Fjellekspressen · Stollift
-, öppnar pistkartan
-☀ Sol kl. 10–11:15 och 13–14
-i morgon
-Öppen
-T3 Hygglo · Knapplift
-, öppnar pistkartan
-☀ Sol kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-T6 Eventyr · Knapplift
-, öppnar pistkartan
-☀ Sol kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-▾
+▸
 Fageråsen · 0 av 16 öppna · ingen sol
-▾
+▸
 Skihytta · 0 av 8 öppna · ☀ sol i 6 av 6, mest ca 3 h
-▾
+▸
 Høgegga · 0 av 2 öppna · ☀ sol i 2 av 2, mest ca 1 h 15 min
 Visa 36 stängda liftar
 Nedfarter (11 av 81 öppna)
-▾
+▸
 Turistsenteret · 10 av 24 öppna · ☀ sol i 23 av 23, mest ca 2 h 15 min
-13 Turistsenteret
-, Lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-15 Turistsenteret
-, Medel, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 13–13:30
-i morgon
-Öppen
-19 Turistsenteret
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-21 Eventyr
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-22 Turistsenteret
-, Svår, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-23 Turistsenteret
-, Medel, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–11:15 och 13–13:30
-i morgon
-Öppen
-39 Turistsenteret
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–11:15 och 13–13:30
-i morgon
-Öppen
-56 Turistsenteret
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–11:15 och 13–13:30
-i morgon
-Öppen
-62 Turistsenteret
-, Lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-64 Turistsenteret
-, Lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–11:15 och 13–13:45
-i morgon
-Öppen
-▾
+▸
 Fageråsen · 0 av 26 öppna · ingen sol
-▾
+▸
 Skihytta · 0 av 16 öppna · ☀ sol i 16 av 16, mest ca 2 h 30 min
-▾
+▸
 Høgegga · 1 av 15 öppna · ☀ sol i 12 av 14, mest ca 1 h 30 min
-17 Høgegga
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 13–14
-i morgon
-Öppen från gondolens toppstation
-Delvis öppen
 Visa 70 stängda nedfarter
 Mycket lätt
 Lätt
