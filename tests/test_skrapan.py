@@ -95,6 +95,10 @@ class Riksgransen(unittest.TestCase):
         self.assertEqual(ud.parse_riksgransen(page), {"rubrik": "SNÖRAPPORT 16 MARS",
                                                       "text": "God morgon!\nHårt i pisterna på morgonen."})
         self.assertIsNone(ud.parse_riksgransen("<p>Ingen rapport</p>"))
+        r = ud.parse_riksgransen("<h1>Fjällstatus och Snörapport.</h1><p>Senast uppdaterad:</p><p>12 mars 07:30</p>"
+                                 "<h2>Meddelande från skidpatrullen</h2><p>Hårt och isigt på morgonen.</p>")
+        self.assertEqual(r["rubrik"], "Senast uppdaterad: 12 mars 07:30")
+        self.assertIn("Hårt och isigt", r["text"])
 
     def test_sparas_en_gang(self):
         tmp = tempfile.mkdtemp()

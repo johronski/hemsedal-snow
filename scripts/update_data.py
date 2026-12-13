@@ -1285,10 +1285,13 @@ def update_wxlog():
 # rapporter/riksgransen-logg.json, för att i efterhand pröva föret mot en svensk ort (avsnitt 4, Föret).
 # Sidan visar den inte, och Riksgränsen är ingen ort i väljaren. robots.txt stänger bara /wp/wp-admin/.
 # Rapporten publiceras bara under säsongen (ca feb–jun); utanför den står förra rapporten kvar och sparas en gång.
-RIKS_URLS = ("https://riksgransen.se/skidakning/snorapport", "https://riksgransen.se/en/skidakning/snorapport")
+# Sidan flyttade (404 på /skidakning/snorapport 13 dec 2026). Den nya har ”Senast uppdaterad:”, ”Meddelande från
+# skidpatrullen” och ”Tidigare dagar”, tomma utanför säsongen; den engelska är reserv.
+RIKS_URLS = ("https://riksgransen.se/fjallstatus-snorapport/", "https://riksgransen.se/en/skidakning/snowreport-and-piste-map")
+RIKS_START = re.compile(r"^(Fjällstatus och Snörapport|Senast uppdaterad)", re.I)
 RIKS_LOG = os.path.join(ROOT, "rapporter", "riksgransen-logg.json")
 RIKS_HEAD = re.compile(r"^(SNÖRAPPORT|SNOW REPORT)\s+(.{1,30})$", re.I)
-RIKS_MAX = 60  # rader efter rubriken; texten är några stycken
+RIKS_MAX = 150  # rader efter rubriken; texten är några stycken, ”Tidigare dagar” fler
 
 
 def parse_riksgransen(page):
@@ -1303,6 +1306,15 @@ def parse_riksgransen(page):
                     break
                 body.append(x)
             return {"rubrik": ln, "text": "\n".join(body)}
+    # Fjällstatus-sidan: allt från sidrubriken, med ”Senast uppdaterad: …” som rubrik. Formen under säsongen
+    # är okänd (sidan var tom 13 dec 2026); läs loggen när den första rapporten kommer och skärp tolken.
+    for i, ln in enumerate(lines):
+        if RIKS_START.match(ln):
+            body = lines[i:i + RIKS_MAX]
+            upd = next((x for x in body if x.lower().startswith("senast uppdaterad")), ln)
+            if upd.rstrip(": ").lower() == "senast uppdaterad" and body.index(upd) + 1 < len(body):
+                upd += " " + body[body.index(upd) + 1]
+            return {"rubrik": upd, "text": "\n".join(body)}
     return None
 
 

@@ -104,7 +104,7 @@ Innehåll: 1 Arbetssätt · 2 Filer · 3 Skrapan och workflowen · 4 Sidan (geme
 
 ### Riksgränsens snörapport (13 dec 2026, grenen `foret-skorpa`)
 
-- `update_riksgransen_log()` (användarens önskemål) läser riksgransen.se/skidakning/snorapport (annars den engelska sidan), tar rubriken ”SNÖRAPPORT 16 MARS” och styckena efter den (`parse_riksgransen`) och lägger till dem i `rapporter/riksgransen-logg.json` när rubriken eller texten är ny. Egen try; påverkar varken `data.json` eller exit-koden. Syfte: pröva föret mot en svensk ort i efterhand (vädret hämtas då med `vaderhistorik.py --punkter`). Rapporten skrivs bara under säsongen (ca feb–jun). Samlar först när grenen slagits ihop (cron-job.org startar bara main); prova tolken med en körning på grenen.
+- `update_riksgransen_log()` (användarens önskemål) läser riksgransen.se/fjallstatus-snorapport/ (den gamla /skidakning/snorapport ger 404 sedan hösten 2026; engelska snowreport-and-piste-map som reserv) och tar antingen rubriken ”SNÖRAPPORT 16 MARS” och styckena efter den eller hela fjällstatusavsnittet med ”Senast uppdaterad: …” som rubrik (`parse_riksgransen`; formen under säsongen är okänd, skärp tolken när första rapporten kommer) och lägger till dem i `rapporter/riksgransen-logg.json` när rubriken eller texten är ny. Egen try; påverkar varken `data.json` eller exit-koden. Syfte: pröva föret mot en svensk ort i efterhand (vädret hämtas då med `vaderhistorik.py --punkter`). Rapporten skrivs bara under säsongen (ca feb–jun). Samlar först när grenen slagits ihop (cron-job.org startar bara main); prova tolken med en körning på grenen.
 
 ### Väderlogg (`wxlog.json`, 6 dec 2026)
 
