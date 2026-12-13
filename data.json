@@ -603,13 +603,13 @@
    "terrain": 2
   }
  ],
- "fetched": "2026-12-13T08:01+01:00",
+ "fetched": "2026-12-13T08:24+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-13T08:01+01:00",
+ "forecastFetched": "2026-12-13T08:24+01:00",
  "hourly": {
   "time": [
    "2026-12-13T00:00",
@@ -1295,14 +1295,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T08:01+01:00",
+  "forecastFetched": "2026-12-13T08:24+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T08:01+01:00"
+  "fetched": "2026-12-13T08:24+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2422,7 +2422,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T08:01+01:00",
+  "forecastFetched": "2026-12-13T08:24+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2430,7 +2430,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T08:01+01:00"
+  "fetched": "2026-12-13T08:24+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3093,13 +3093,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T08:01+01:00",
+  "forecastFetched": "2026-12-13T08:24+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T08:01+01:00"
+  "fetched": "2026-12-13T08:24+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3841,31 +3841,31 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T08:01+01:00",
+  "forecastFetched": "2026-12-13T08:24+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T08:01+01:00",
+  "fetched": "2026-12-13T08:24+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
      "alt": 2450,
-     "depth": 120
+     "depth": 110
     },
     "Signal": {
      "alt": 1880,
-     "depth": 82
+     "depth": 78
     },
     "Ruelle": {
      "alt": 1600,
-     "depth": 76
+     "depth": 773
     },
     "Étape": {
      "alt": 1450,
-     "depth": 27
+     "depth": 26
     },
     "Village": {
      "alt": 1160,
@@ -3873,7 +3873,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-13 07:49"
+   "updated": "2026-12-13 08:19"
   },
   "history": [
    {
@@ -3942,10 +3942,10 @@
    },
    {
     "date": "2026-12-13",
-    "Aiguille": 120,
-    "Signal": 82,
-    "Ruelle": 76,
-    "Étape": 27,
+    "Aiguille": 110,
+    "Signal": 78,
+    "Ruelle": 773,
+    "Étape": 26,
     "Village": 0
    }
   ]
@@ -4106,7 +4106,7 @@
    {
     "n": "Banzai Chair",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
@@ -4274,8 +4274,8 @@
    "17 Konayuki Course": "Closed",
    "18 Holiday Course": "Open",
    "19 Miharashi Course": "Closed",
-   "20 Rinkan Course": "Open",
-   "21 Jumbo Course": "Open",
+   "20 Rinkan Course": "Closed",
+   "21 Jumbo Course": "Closed",
    "22 Dynamic Course": "Closed"
   },
   "notes": {
@@ -4316,9 +4316,9 @@
    "Jumbo Hooded Quad Lift #1": "08:30–19:30",
    "Jumbo Pair Lift #2": "08:40–15:15"
   },
-  "liftsOpen": 10,
+  "liftsOpen": 9,
   "liftsTotal": 27,
-  "slopesOpen": 12,
+  "slopesOpen": 10,
   "slopesTotal": 22,
   "snow": {
    "updated": "2026-12-13 07:43",
@@ -4642,14 +4642,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T08:01+01:00",
+  "forecastFetched": "2026-12-13T08:24+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T08:01+01:00"
+  "fetched": "2026-12-13T08:24+01:00"
  },
  "furano": {
   "lifts": [
@@ -5228,7 +5228,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T08:01+01:00",
+  "forecastFetched": "2026-12-13T08:24+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5236,7 +5236,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T08:01+01:00"
+  "fetched": "2026-12-13T08:24+01:00"
  },
  "are": {
   "lifts": [
@@ -6423,7 +6423,7 @@
     43
    ]
   },
-  "forecastFetched": "2026-12-13T08:01+01:00",
+  "forecastFetched": "2026-12-13T08:24+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6431,6 +6431,6 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T08:01+01:00"
+  "fetched": "2026-12-13T08:24+01:00"
  }
 }
