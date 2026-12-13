@@ -608,13 +608,13 @@
    "terrain": 2
   }
  ],
- "fetched": "2026-12-13T14:01+01:00",
+ "fetched": "2026-12-13T15:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-13T14:01+01:00",
+ "forecastFetched": "2026-12-13T15:01+01:00",
  "hourly": {
   "time": [
    "2026-12-13T00:00",
@@ -963,7 +963,7 @@
    "terrain": 18,
    "new24": 0,
    "slopesOpen": 4,
-   "updated": "2026-12-12 13:00"
+   "updated": "2026-12-13 13:00"
   },
   "history": [
    {
@@ -1008,6 +1008,11 @@
    },
    {
     "date": "2026-12-12",
+    "slope": 55,
+    "terrain": 18
+   },
+   {
+    "date": "2026-12-13",
     "slope": 55,
     "terrain": 18
    }
@@ -1193,7 +1198,7 @@
     82,
     96,
     97,
-    97,
+    98,
     91,
     83,
     87,
@@ -1300,14 +1305,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T14:01+01:00",
+  "forecastFetched": "2026-12-13T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T14:01+01:00"
+  "fetched": "2026-12-13T15:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2152,7 +2157,7 @@
     "date": "2026-12-14",
     "snow": 3.2,
     "tmax": -10,
-    "tmin": -17,
+    "tmin": -18,
     "wind": 7,
     "gust": 14
    },
@@ -2319,10 +2324,10 @@
     43,
     98,
     92,
+    77,
+    81,
     89,
     91,
-    96,
-    95,
     91,
     91,
     94,
@@ -2427,7 +2432,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T14:01+01:00",
+  "forecastFetched": "2026-12-13T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2435,7 +2440,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T14:01+01:00"
+  "fetched": "2026-12-13T15:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3098,13 +3103,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T14:01+01:00",
+  "forecastFetched": "2026-12-13T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T14:01+01:00"
+  "fetched": "2026-12-13T15:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3546,7 +3551,7 @@
   "forecast": [
    {
     "date": "2026-12-13",
-    "snow": 2.0,
+    "snow": 2.3,
     "tmax": -2,
     "tmin": -6,
     "wind": 3,
@@ -3555,7 +3560,7 @@
    {
     "date": "2026-12-14",
     "snow": 0,
-    "tmax": 2,
+    "tmax": 1,
     "tmin": -3,
     "wind": 3,
     "gust": 8
@@ -3731,46 +3736,46 @@
     100,
     100,
     100,
-    97,
+    99,
     96,
-    94,
-    87,
-    69,
-    37,
-    0,
-    75,
-    74,
-    31,
-    40,
+    99,
+    83,
+    81,
+    14,
     9,
-    20,
+    55,
+    28,
+    22,
+    49,
     14,
     13,
-    42,
-    82,
-    77,
-    75,
-    83,
-    94,
-    94,
-    94,
-    92,
-    84,
-    65,
-    55,
-    17,
-    71,
-    10,
-    11,
-    37,
-    16,
-    35,
-    14,
-    8,
     2,
-    0,
-    0,
-    0,
+    12,
+    36,
+    81,
+    89,
+    95,
+    100,
+    100,
+    100,
+    92,
+    100,
+    100,
+    100,
+    100,
+    98,
+    83,
+    53,
+    2,
+    6,
+    30,
+    38,
+    8,
+    11,
+    15,
+    11,
+    4,
+    1,
     0,
     0,
     0,
@@ -3831,14 +3836,14 @@
     97
    ]
   },
-  "forecastFetched": "2026-12-13T14:01+01:00",
+  "forecastFetched": "2026-12-13T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T14:01+01:00",
+  "fetched": "2026-12-13T15:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3863,7 +3868,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-13 13:49"
+   "updated": "2026-12-13 14:49"
   },
   "history": [
    {
@@ -4632,14 +4637,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T14:01+01:00",
+  "forecastFetched": "2026-12-13T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T14:01+01:00"
+  "fetched": "2026-12-13T15:01+01:00"
  },
  "furano": {
   "lifts": [
@@ -5218,7 +5223,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T14:01+01:00",
+  "forecastFetched": "2026-12-13T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5226,7 +5231,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T14:01+01:00"
+  "fetched": "2026-12-13T15:01+01:00"
  },
  "are": {
   "lifts": [
@@ -6305,8 +6310,8 @@
     84,
     80,
     91,
-    86,
-    78,
+    87,
+    79,
     83,
     85,
     84,
@@ -6413,7 +6418,7 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-13T14:01+01:00",
+  "forecastFetched": "2026-12-13T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6421,6 +6426,6 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T14:01+01:00"
+  "fetched": "2026-12-13T15:01+01:00"
  }
 }
