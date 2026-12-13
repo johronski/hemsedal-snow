@@ -102,6 +102,10 @@ Innehåll: 1 Arbetssätt · 2 Filer · 3 Skrapan och workflowen · 4 Sidan (geme
 - Skriptet använder REST-API:t (`gh api`), inte `gh issue`, som går via GraphQL. Utan `--issues` listar det bara orter som är nere (fungerar i sessionen).
 - Bakgrund: Kläppens HTML ändrades 7 dec och gav 0 rader i två dygn.
 
+### Riksgränsens snörapport (13 dec 2026, grenen `foret-skorpa`)
+
+- `update_riksgransen_log()` (användarens önskemål) läser riksgransen.se/skidakning/snorapport (annars den engelska sidan), tar rubriken ”SNÖRAPPORT 16 MARS” och styckena efter den (`parse_riksgransen`) och lägger till dem i `rapporter/riksgransen-logg.json` när rubriken eller texten är ny. Egen try; påverkar varken `data.json` eller exit-koden. Syfte: pröva föret mot en svensk ort i efterhand (vädret hämtas då med `vaderhistorik.py --punkter`). Rapporten skrivs bara under säsongen (ca feb–jun). Samlar först när grenen slagits ihop (cron-job.org startar bara main); prova tolken med en körning på grenen.
+
 ### Väderlogg (`wxlog.json`, 6 dec 2026)
 
 - **Varför**: validera föret i efterhand (fre–sön 4–6 dec ”stämde sådär”). Sidans timvärden hämtas bara i webbläsaren, och sessionen når inte Open-Meteo.

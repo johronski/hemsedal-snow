@@ -28,6 +28,7 @@ jobs:
         run: |
           git add data.json
           if [ -f wxlog.json ]; then git add wxlog.json; fi   # väderloggen, ny fil första gången
+          if [ -f rapporter/riksgransen-logg.json ]; then git add rapporter/riksgransen-logg.json; fi   # Riksgränsens snörapport
           if git diff --cached --quiet; then
             echo "Ingen ändring."
             exit 0

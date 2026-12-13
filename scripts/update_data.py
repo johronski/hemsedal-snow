@@ -1281,11 +1281,70 @@ def update_wxlog():
         f.write("\n".join(out) + "\n")
 
 
+# Riksgränsens snörapport (13 dec 2026, användarens önskemål): ortens dagliga text med datum sparas i
+# rapporter/riksgransen-logg.json, för att i efterhand pröva föret mot en svensk ort (avsnitt 4, Föret).
+# Sidan visar den inte, och Riksgränsen är ingen ort i väljaren. robots.txt stänger bara /wp/wp-admin/.
+# Rapporten publiceras bara under säsongen (ca feb–jun); utanför den står förra rapporten kvar och sparas en gång.
+RIKS_URLS = ("https://riksgransen.se/skidakning/snorapport", "https://riksgransen.se/en/skidakning/snorapport")
+RIKS_LOG = os.path.join(ROOT, "rapporter", "riksgransen-logg.json")
+RIKS_HEAD = re.compile(r"^(SNÖRAPPORT|SNOW REPORT)\s+(.{1,30})$", re.I)
+RIKS_MAX = 60  # rader efter rubriken; texten är några stycken
+
+
+def parse_riksgransen(page):
+    """Rubriken (”SNÖRAPPORT 16 MARS”) och styckena efter den, till nästa rubrik i versaler eller RIKS_MAX rader."""
+    lines = text_lines(page)
+    for i, ln in enumerate(lines):
+        m = RIKS_HEAD.match(ln)
+        if m:
+            body = []
+            for x in lines[i + 1:i + 1 + RIKS_MAX]:
+                if body and len(x) > 3 and x.isupper():
+                    break
+                body.append(x)
+            return {"rubrik": ln, "text": "\n".join(body)}
+    return None
+
+
+def update_riksgransen_log():
+    """Sparar en ny rapport när rubriken eller texten ändrats. Påverkar varken data.json eller exit-koden."""
+    rep, src = None, None
+    for url in RIKS_URLS:
+        try:
+            rep = parse_riksgransen(get(url))
+        except Exception as e:  # noqa: BLE001
+            print("Riksgränsen:", url, e, file=sys.stderr)
+        if rep:
+            src = url
+            break
+    if not rep:
+        print("Riksgränsen: ingen rapport hittad", file=sys.stderr)
+        return
+    try:
+        with open(RIKS_LOG, encoding="utf-8") as f:
+            log = json.load(f)
+    except (OSError, ValueError):
+        log = {"om": "Riksgränsens snörapport (riksgransen.se), sparad av scripts/update_data.py", "rapporter": []}
+    if any(r["rubrik"] == rep["rubrik"] and r["text"] == rep["text"] for r in log["rapporter"]):
+        print("Riksgränsen: samma rapport som förut:", rep["rubrik"])
+        return
+    log["rapporter"].append({"hamtad": dt.datetime.now(TZ).isoformat(timespec="minutes"), "kalla": src, **rep})
+    os.makedirs(os.path.dirname(RIKS_LOG), exist_ok=True)
+    with open(RIKS_LOG, "w", encoding="utf-8") as f:
+        json.dump(log, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print("Riksgränsen: ny rapport sparad:", rep["rubrik"], f"({len(rep['text'])} tecken)")
+
+
 def main():
     try:
         update_wxlog()
     except Exception as e:  # noqa: BLE001 - loggen får aldrig stoppa resten
         print("Väderloggen misslyckades:", e, file=sys.stderr)
+    try:
+        update_riksgransen_log()
+    except Exception as e:  # noqa: BLE001
+        print("Riksgränsens rapport misslyckades:", e, file=sys.stderr)
     try:
         with open(DATA, encoding="utf-8") as f:
             data = json.load(f)
