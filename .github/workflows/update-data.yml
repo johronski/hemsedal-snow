@@ -1,49 +1,21 @@
 name: Uppdatera snödata
 
+# SOND (gren sond-historik, 13 dec 2026): hämtar historiskt väder för Les Contamines och skriver det i loggen.
+# Committar inget. Återställ med: git checkout origin/main -- .github/workflows/update-data.yml
 on:
-  schedule:
-    - cron: "29 * * * *"   # reserv; startar i praktiken via cron-job.org (minut 7)
   workflow_dispatch: {}
 
 permissions:
-  contents: write
-  issues: write   # larm: check_sources.py öppnar och stänger ”Källa nere: <Ort>”
-
-concurrency:
-  group: update-data
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  update:
+  sond:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Hämta data för alla orter
-        run: python scripts/update_data.py || { echo "SKISTAR_FAIL=1" >> "$GITHUB_ENV"; echo "::warning::SkiStar kunde inte läsas"; }
-      - name: Committa om något ändrats
-        run: |
-          git add data.json
-          if [ -f wxlog.json ]; then git add wxlog.json; fi   # väderloggen, ny fil första gången
-          if git diff --cached --quiet; then
-            echo "Ingen ändring."
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Uppdatera snödata"
-          # En körning som väntat i kön har checkat ut en äldre main: lägg vår commit ovanpå den senaste.
-          # Vid krock i samma rader vinner vår egen, nyare data ("theirs" = den egna committen i en rebase).
-          git pull --rebase -X theirs
-          git push
-      - name: Larma om en källa varit nere länge
-        continue-on-error: true   # larmet får aldrig stoppa uppdateringen
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/check_sources.py --issues
-      - name: Markera körningen som misslyckad om SkiStar inte gick att läsa
-        if: env.SKISTAR_FAIL == '1'
-        run: exit 1
+      - name: Historiskt väder
+        run: python scripts/vaderhistorik.py contamines 2024-11-25 2025-04-15 2025-11-15 2026-01-31 --skriv-ut
