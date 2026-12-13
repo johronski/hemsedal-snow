@@ -13,6 +13,8 @@ Hur: foret() plockas ur index.html (eller `git show <ref>:index.html`) och körs
 som sidan (wxlog.json: t, s, r, c, w per timme i ortens tid, upp till 7 dygn bakåt). Åkfönstret är dagens ordinarie pass ur ortfilens
 öppettider (base), annars 09–16. Ortens uppmätta nysnö (new24) finns inte i loggen och räknas som 0, så
 ”Nysnö” bygger bara på modellens snöfall. Texten avser åkdagen sedd från morgonen samma dag.
+Känslighet (13 dec 2026): en gräns som ändrar många dagar när den flyttas ett rimligt steg ligger mitt i det
+vanliga vädret och är bräcklig; gör den grövre eller ta bort den. Stegen står i STEG.
 Kräver node.
 """
 import datetime as dt
@@ -31,9 +33,11 @@ const DAY=864e5,H=36e5,MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep
 const dayOf=w=>w-((w%DAY)+DAY)%DAY,dm=w=>{const x=new Date(w);return x.getUTCDate()+' '+MON[x.getUTCMonth()]};
 const xday=()=>false,dname=dm;let NOW=0;const wall=()=>NOW;
 __FORET__
-const inp=JSON.parse(require('fs').readFileSync(0,'utf8'));const out=[];
-for(const c of inp.cases){NOW=c.w0-1;out.push(foret(c.m,c.w0,c.hrs,0,dayOf(c.w0)))}
-console.log(JSON.stringify(out));
+const BASE=typeof FORET!=="undefined"?{...FORET}:{};
+const inp=JSON.parse(require('fs').readFileSync(0,'utf8'));
+const run=()=>inp.cases.map(c=>{NOW=c.w0-1;return foret(inp.ms[c.mi],c.w0,c.hrs,0,dayOf(c.w0))});
+const res=[];for(const v of inp.variants){for(const k in v)FORET[k]=v[k];res.push(run());for(const k in v)FORET[k]=BASE[k]}
+console.log(JSON.stringify(res));
 """
 
 
@@ -45,7 +49,7 @@ def foret_src(ref=None):
         sys.exit("Hittar inte foret() i index.html")
     src = m.group(0)
     # Hjälpkonstanter som foret() kan använda och som ligger utanför funktionen i sidan
-    extra = "".join(re.findall(r"\nconst FORET_[A-Z_]+=.*?;", page))
+    extra = "".join(re.findall(r"\nconst FORET(?:_[A-Z_]+)?=.*?;", page))
     return extra + src
 
 
@@ -73,21 +77,64 @@ def cases(ort, level, days, log, keys):
         base = ms(d.isoformat() + "T00:00")
         w0 = base + int(a * 3600e3)
         hrs = [[t, m[t]] for t in range(w0 - w0 % 3600000, base + int(z * 3600e3), 3600000) if t in m and m[t]["t"] is not None]
-        out.append({"m": m, "w0": w0, "hrs": hrs} if hrs else None)
-    return out
+        out.append({"w0": w0, "hrs": hrs} if hrs else None)
+    return m, out
 
 
-def run(src, cs):
-    ok = [c for c in cs if c]
-    if not ok:
-        return [""] * len(cs)
-    # m är samma för alla dagar: skicka den en gång per anrop
-    res = subprocess.run(["node", "-e", JS.replace("__FORET__", src)], input=json.dumps({"cases": ok}),
+def run_many(src, series, variants=({},)):
+    """series: [(m, fall)] från cases(). Ger per variant (ändrade gränser i FORET) en lista med texter per serie."""
+    ms, cases, idx = [], [], []
+    for i, (m, cs) in enumerate(series):
+        ms.append(m)
+        for c in cs:
+            if c:
+                cases.append({"mi": i, **c})
+    res = subprocess.run(["node", "--max-old-space-size=4096", "-e", JS.replace("__FORET__", src)],
+                         input=json.dumps({"ms": ms, "cases": cases, "variants": list(variants)}),
                          capture_output=True, text=True)
     if res.returncode:
         sys.exit("Node: " + res.stderr[-800:])
-    it = iter(json.loads(res.stdout))
-    return [next(it) if c else "(saknar timvärden)" for c in cs]
+    out = []
+    for texts in json.loads(res.stdout):
+        it, per = iter(texts), []
+        for _, cs in series:
+            per.append([next(it) if c else "(saknar timvärden)" for c in cs])
+        out.append(per)
+    return out
+
+
+def run(src, mc):
+    """En serie (m, fall) med sidans gränser."""
+    return run_many(src, [mc])[0][0]
+
+
+# Steg för känslighetstestet: ett rimligt steg åt varje håll för varje gräns i FORET
+STEG = {"plus": 0.5, "wetT": 1, "wetMm": 0.1, "frost": 1, "brief": 1, "wind": 2, "iceMm": 0.5, "iceSnow": 5,
+        "snow": 2, "mild": 1, "cold": 3, "dayRain": 0.3}
+
+
+def kanslighet(src, days, log, keys):
+    base_vals = json.loads(subprocess.run(["node", "-e", src + "\nconsole.log(JSON.stringify(FORET))"],
+                                          capture_output=True, text=True, check=True).stdout)
+    series = [cases(o, lv, days, log, keys) for o in orter_cfg.order() for lv in ("topp", "dal")
+              if lv in log["orts"].get(o, {})]
+    variants = [{}] + [{k: base_vals[k] + sgn * st} for k, st in STEG.items() if k in base_vals for sgn in (-1, 1)]
+    res = run_many(src, series, variants)
+    base = [t for per in res[0] for t in per]
+    n = len(base)
+    print(f"{n} dagar (orter × höjder × dagar). Ändrade dagar när gränsen flyttas ett steg:")
+    i = 1
+    for k, st in STEG.items():
+        if k not in base_vals:
+            continue
+        cnt = []
+        for _ in (-1, 1):
+            txt = [t for per in res[i] for t in per]
+            cnt.append(sum(a != b for a, b in zip(base, txt)))
+            i += 1
+        worst = max(cnt) / n
+        flag = "  ← bräcklig" if worst >= 0.05 else ""
+        print(f"  {k:8} {base_vals[k]:>6} ±{st:<4}  −: {cnt[0]:3} ({cnt[0]/n:4.0%})  +: {cnt[1]:3} ({cnt[1]/n:4.0%}){flag}")
 
 
 def main():
@@ -104,13 +151,19 @@ def main():
     log = json.load(open(os.path.join(ROOT, "wxlog.json"), encoding="utf-8"))
     keys = log["keys"]
     new, old = foret_src(), foret_src(ref) if ref else None
+    if "--kanslighet" in sys.argv:
+        if not args:
+            d1 = dt.date(2026, 11, 20)
+            days = [d1 + dt.timedelta(days=i) for i in range((d2 - d1).days + 1)]
+        kanslighet(new, days, log, keys)
+        return
     for ort in orts:
         for level in ("topp", "dal"):
             if level not in log["orts"].get(ort, {}):
                 continue
-            cs = cases(ort, level, days, log, keys)
-            a = run(new, cs)
-            b = run(old, cs) if old else None
+            mc = cases(ort, level, days, log, keys)
+            a = run(new, mc)
+            b = run(old, mc) if old else None
             rows = [(d, x, b[i] if b else None) for i, (d, x) in enumerate(zip(days, a))]
             if alla and old:
                 rows = [r for r in rows if r[1] != r[2]]

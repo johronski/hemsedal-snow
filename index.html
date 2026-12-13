@@ -461,7 +461,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-13 09:45';
+const VERSION='2026-12-13 10:20';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1476,22 +1476,25 @@ const klo=w=>{const x=new Date(w),h=x.getUTCHours(),m=x.getUTCMinutes();return m
 // Hemsedal, en timme på +0,5° och sedan frost, gav ”vanligt vinterföre” fast det var hård skorpa).
 // Vind: snö som faller i minst 8 m/s medelvind blåser ihop (torr snö börjar oftast driva vid 4–11 m/s, i snitt
 // 7,7 m/s i 10 m höjd: Li & Pomeroy 1997, observationer på Kanadas prärie; i fjällen kan gränsen avvika).
-const FORET_PLUS=0.5,FORET_WIND=8;
+// Alla gränser på ett ställe, så att scripts/foretkoll.py --kanslighet kan flytta dem en i taget (13 dec 2026)
+const FORET={plus:0.5,wetT:-2,wetMm:0.2,frost:-1,brief:2,wind:8,iceMm:1,iceSnow:10,snow:5,mild:-2,cold:-12,dayRain:0.5};
 const foret=(m,w0,hrs,newSnow,td)=>{
   const t72=w0-w0%H-72*H,back=[],week=[];
   for(let t=w0-w0%H-168*H;t<w0;t+=H)if(m[t]&&m[t].t!=null){week.push([t,m[t]]);if(t>=t72)back.push([t,m[t]])}
   if(back.length<48)return '';
   // Regn räknas bara vid minst −2°: modellen ger ibland några tiondels mm ”regn” i sträng kyla (Niseko 5 dec: 0,3 mm vid −9,9°)
-  const wet=x=>(x.r||0)>=0.2&&x.t>=-2,sum=(a,k)=>a.reduce((n,[,x])=>n+(x[k]||0),0);
+  const F=FORET,wet=x=>(x.r||0)>=F.wetMm&&x.t>=F.wetT,sum=(a,k)=>a.reduce((n,[,x])=>n+(x[k]||0),0);
   const day1=back.filter(([t])=>t>=w0-24*H),snow24=Math.max(newSnow,sum(day1,'s'));
   // Medelvinden under snöfallet senaste dygnet, vägd med mängden
-  const sn=day1.filter(([,x])=>(x.s||0)>=0.3),sw=sum(sn,'s'),windy=sw>0&&sn.reduce((n,[,x])=>n+(x.w||0)*x.s,0)/sw>=FORET_WIND;
-  const warm=back.filter(([,x])=>x.t>=FORET_PLUS||wet(x));
+  const sn=day1.filter(([,x])=>(x.s||0)>=0.3),sw=sum(sn,'s'),windy=sw>0&&sn.reduce((n,[,x])=>n+(x.w||0)*x.s,0)/sw>=F.wind;
+  const warm=back.filter(([,x])=>x.t>=F.plus||wet(x));
   const last=warm.length?warm[warm.length-1][0]:null;
   const rain=warm.some(([,x])=>wet(x)),rainMm=warm.reduce((a,[,x])=>a+(wet(x)?x.r:0),0);
-  const after=t0=>back.filter(([t])=>t>t0),froze=last!=null&&after(last).some(([,x])=>x.t<=-1);
-  // Kort upptining: högst två timmar med plusgrader och inget regn ger en försiktigare text
-  const brief=!rain&&warm.length<=2;
+  const after=t0=>back.filter(([t])=>t>t0),froze=last!=null&&after(last).some(([,x])=>x.t<=F.frost);
+  // Kort upptining: högst två timmar med plusgrader och inget regn ger en försiktigare text. Samma gräns gäller
+  // under åkdagen: ”mjukare” kräver fler plustimmar än så (13 dec 2026; förut räknades två timmar som kort bakåt
+  // men som riktig upptining i dag)
+  const brief=!rain&&warm.length<=F.brief;
   const tmax=Math.max(...hrs.map(([,x])=>x.t));
   // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen
   const t0=Math.min(hrs[0][1].t,...back.filter(([t])=>t>=hrs[0][0]-6*H).map(([,x])=>x.t));
@@ -1504,32 +1507,32 @@ const foret=(m,w0,hrs,newSnow,td)=>{
   // under 10 cm snö sedan dess. Gäller oberoende av senare upptining, som annars döljer det äldre islagret.
   const wetW=week.filter(([,x])=>wet(x)),lastW=wetW.length?wetW[wetW.length-1][0]:null;
   const afterW=lastW==null?[]:week.filter(([t])=>t>lastW);
-  const iceW=lastW!=null&&wetW.reduce((a,[,x])=>a+x.r,0)>=1&&afterW.some(([,x])=>x.t<=-1)&&sum(afterW,'s')<10;
+  const iceW=lastW!=null&&wetW.reduce((a,[,x])=>a+x.r,0)>=F.iceMm&&afterW.some(([,x])=>x.t<=F.frost)&&sum(afterW,'s')<F.iceSnow;
   const iceTxt=iceW?` Isigt underlag möjligt (regn ${whenOf(lastW)}).`:'';
   // Efter längre plusgrader och frost (utan regn) bara vid nysnö: dagliga plusgrader och nattfrost är vanlig dygnsrytm
   const since=last==null?0:sum(after(last),'s');
-  const icySnow=iceTxt||(froze&&!brief&&!rain&&since<10?` Isigt underlag möjligt (plusgrader ${when}).`:'');
+  const icySnow=iceTxt||(froze&&!brief&&!rain&&since<F.iceSnow?` Isigt underlag möjligt (plusgrader ${when}).`:'');
   // 1. Regn under själva åkdagen
   const dayRain=hrs.reduce((a,[,x])=>a+(x.r||0),0);
-  if(dayRain>=0.5)return snow24>=5?'Nysnö, men blöt och tung när regnet kommer.':'Blött och tungt: regn eller blötsnö under dagen.';
+  if(dayRain>=F.dayRain)return snow24>=F.snow?'Nysnö, men blöt och tung när regnet kommer.':'Blött och tungt: regn eller blötsnö under dagen.';
   // 2. Nysnö, lugnt eller blåsigt
-  if(snow24>=5)return (windy?'Nysnö, men det blåste när den föll: troligen packad och ojämn, mjukare i skyddade lägen.'
-    :tmax<=-2?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.')+icySnow;
-  // 3. Plusgrader under åkdagen, minst två timmar (13 dec 2026: lördag 5 dec i Hemsedal var en timme på +0,5° på
-  // toppen, och användaren upplevde ”fint vinterföre”, inte mjukare)
-  if(hrs.filter(([,x])=>x.t>=FORET_PLUS).length>=2)return (t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.')+iceTxt;
-  // 4–7. Upptining de senaste tre dygnen
+  if(snow24>=F.snow)return (windy?'Nysnö, men det blåste när den föll: troligen packad och ojämn, mjukare i skyddade lägen.'
+    :tmax<=F.mild?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.')+icySnow;
+  // 3. Plusgrader under åkdagen, fler timmar än en kort upptining (13 dec 2026: lördag 5 dec i Hemsedal var en timme
+  // på +0,5° på toppen, och användaren upplevde ”fint vinterföre”, inte mjukare)
+  if(hrs.filter(([,x])=>x.t>=F.plus).length>F.brief)return (t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.')+iceTxt;
+  // 4–6. Upptining de senaste tre dygnen
   if(froze&&brief)return `Kan vara skare efter en kort stund med plusgrader ${when}.`+iceTxt;
-  // Nära nollan efter upptining och frost blir den hårda ytan kornig och halt under dagen (13 dec 2026: fredag
-  // 4 dec i Hemsedal, −2° på toppen: ”hårt på morgonen, kornigt från lunch på isig yta, lurigt och halkigt”).
-  // Inte knutet till solen: det blev kornigt med solen 7° över horisonten.
-  if(froze&&tmax>=-2)return `Hård och isig bas efter ${rain?'regn':'plusgrader'} ${when}, kan bli kornigt och halt under dagen.`;
-  if(froze)return `Troligen hårt och isigt: ${rain?'regn':'plusgrader'} ${when}, sedan frost.`;
+  // Upptining och frost: hårt och isigt, och nära nollan kornigt och halt (13 dec 2026: fredag 4 dec i Hemsedal,
+  // −2° på toppen: ”hårt på morgonen, kornigt från lunch på isig yta, lurigt och halkigt”). En text i stället för
+  // två med en gräns på −2° (den flyttade 44 → 28 kornigdagar med ett steg): läsaren ser temperaturen i
+  // väderkortet. Inte knutet till solen: det blev kornigt med solen 7° över horisonten.
+  if(froze)return `Hårt och isigt efter ${rain?'regn':'plusgrader'} ${when}, sedan frost. Kan bli kornigt och halt nära nollan.`;
   if(last!=null)return `Mjukt eller fuktigt efter ${rain?'regn':'plusgrader'} ${when}.`+iceTxt;
-  // 8. Is underst efter regn längre bak, annars vanligt före ovanpå (lördag 5 dec: ”fint vinterföre”)
+  // 7. Is underst efter regn längre bak, annars vanligt före ovanpå (lördag 5 dec: ”fint vinterföre”)
   if(iceW)return 'Vanligt vinterföre ovanpå.'+iceTxt;
   // 8–9. Kyla eller vanligt
-  if(tmax<=-12)return 'Kallt och torrt, snön kan kännas trög.';
+  if(tmax<=F.cold)return 'Kallt och torrt, snön kan kännas trög.';
   return 'Vanligt vinterföre, inga plusgrader de senaste tre dygnen.'};
 const renderDay=(td,op,cl)=>{
   const av=AVAL[ORT],no=AVAL_NO[ORT],ab=$('aval'),inSeason=td>=op&&td<=cl;
