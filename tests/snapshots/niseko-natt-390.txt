@@ -32,38 +32,38 @@ Kan vara inaktuellt. Senaste kontroll mot Grand Hirafu var lör 12 dec kl. 15:41
 Öppna nedfarter
 5 cm
 Nysnö senaste 24 h
-ca 53 cm
+ca 51 cm
 Väntad snö 5 dygn
 Snön: pudersnö. Mätt av Grand Hirafu lör 12 dec kl. 07:24 japansk tid.
-💨 Hård vind på toppen resten av dagen (byar upp till 25 m/s). Toppliftarna kan vara stängda.
+💨 Hård vind på toppen resten av dagen (byar upp till 26 m/s). Toppliftarna kan vara stängda.
 Föret i dag (vår uppskattning)
 Toppen och dalen (1150 och 275 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 16:30 japansk tid)
-−13° till 2°, hård vind i växlande riktning (byar 25 m/s), växlande moln, ca 2 cm snö, ca 2 mm regn. Känns som −20° i vinden.
+−13° till 1°, hård vind från norr (byar 26 m/s), växlande moln, ca 4 cm snö, ca 2 mm regn. Känns som −20° i vinden.
 Timme för timme resten av dagen
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Niseko Avalanche Information.
 Liftar och nedfarter
-☀ Sol i backarna resten av dagen (till kl. 16:30 japansk tid): mest sol i 3 Alpen Course (kl. 10:30–15:15), 13 Kogen Course (kl. 10:30–15:15), 14 Boyo Course (kl. 10:30–15:15). Molnighet i snitt 29 %.
+☀ Sol i backarna resten av dagen (till kl. 16:30 japansk tid): mest sol i 3 Alpen Course (kl. 11–15:15), 13 Kogen Course (kl. 11–15:15), 14 Boyo Course (kl. 11–15:15). Molnighet i snitt 36 %.
 ✓ Bara öppna
 ☀ Soligast först
 Alla (0)
 Liftar (0 av 27 öppna)
 Inga öppna liftar just nu. Visa alla
 ▾
-Grand Hirafu · 0 av 9 öppna · ☀ sol i 9 av 9, mest ca 5 h
+Grand Hirafu · 0 av 9 öppna · ☀ sol i 9 av 9, mest ca 4 h 30 min
 ▾
-Hanazono · 0 av 4 öppna · ☀ sol i 4 av 4, mest ca 4 h 15 min
+Hanazono · 0 av 4 öppna · ☀ sol i 4 av 4, mest ca 3 h 45 min
 ▾
-Niseko Village · 0 av 8 öppna · ☀ sol i 8 av 8, mest ca 5 h 45 min
+Niseko Village · 0 av 8 öppna · ☀ sol i 8 av 8, mest ca 5 h 15 min
 ▾
-Annupuri · 0 av 6 öppna · ☀ sol i 6 av 6, mest ca 5 h 45 min
+Annupuri · 0 av 6 öppna · ☀ sol i 6 av 6, mest ca 5 h 15 min
 Nedfarter (0 av 21 öppna)
 Inga öppna nedfarter just nu. Visa alla
 ▾
-Grand Hirafu · 0 av 21 öppna · ☀ sol i 21 av 21, mest ca 3 h 15 min
+Grand Hirafu · 0 av 21 öppna · ☀ sol i 21 av 21, mest ca 2 h 30 min
 Hanazono
 Ingen uppgift om nedfarterna – källan visar bara Grand Hirafu. Se pistkartan
 Niseko Village
@@ -90,8 +90,8 @@ Växlande moln
 fre 18/12	⛅
 Växlande moln
 	7 cm	1° / −8°	5 (8)
-lör 19/12	☀️
-Sol
+lör 19/12	⛅
+Växlande moln
 	9 cm	3° / −16°	12 (8)
 Vid toppen (1150 m) enligt Open-Meteo. Vind är dagens högsta medelvind i m/s med byar inom parentes, 💨 betyder byar på minst 20 m/s. Väder är molnigheten under öppettiden: ☀️ sol (under 30 %), ⛅ växlande, ☁️ mulet (över 70 %). Hämtat i dag kl. 02:30.
 Pistkarta och webbkameror

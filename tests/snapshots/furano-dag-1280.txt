@@ -33,27 +33,27 @@ Liftar, senaste rapport
 Nedfarter, senaste rapport
 2 cm
 Nysnö senaste 24 h
-ca 40 cm
+ca 44 cm
 Väntad snö 5 dygn
 Snön: packad snö. Mätt av Prince Hotels lör 12 dec kl. 07:30 japansk tid.
-💨 Hård vind på toppen i morgon (byar upp till 27 m/s). Toppliftarna kan vara stängda.
+💨 Hård vind på toppen i morgon (byar upp till 25 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
 Toppen och dalen (1050 och 257 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 08:30–16:00 japansk tid
-Före öppning väntas ca 6 cm snö. −14° till 2°, hård vind i växlande riktning (byar 27 m/s), växlande moln, ca 3 cm snö, ca 2 mm regn. Känns som −20° i vinden.
+Före öppning väntas ca 9 cm snö. −14° till 2°, hård vind i växlande riktning (byar 25 m/s), växlande moln, ca 2 cm snö, ca 2 mm regn. Känns som −20° i vinden.
 Timme för timme i morgon
 Kl.	8	9	10	11	12	13	14	15
 Toppen (1050 m)
-Temp	−7°	−2°	−9°	−6°	−12°	−10°	−14°	2°
-Vind	5	13	16	1	15	15	16	5
-Byar	9	12	20	27	16	24	23	26
-Från	SV	S	NV	–	NO	NO	N	O
-Himmel	🌨️	☀️	🌨️	🌨️	🌧️	🌨️	☀️	🌨️
-Snö cm	1,2	0,1	0,8	0,2	0,1	0,5	–	0,5
-Regn mm	0,3	–	0,2	0,4	0,4	0,2	–	0,2
+Temp	2°	−3°	−11°	1°	−1°	−6°	−14°	−7°
+Vind	7	8	13	15	15	10	15	2
+Byar	19	5	2	3	25	5	25	9
+Från	SV	SV	SO	SO	SV	N	O	N
+Himmel	🌨️	🌧️	🌧️	⛅	🌨️	🌨️	🌧️	🌧️
+Snö cm	0,9	–	0,1	0,1	0,3	0,2	0,1	–
+Regn mm	0,1	0,2	0,4	–	0,1	0,4	0,2	0,4
 Dalen (257 m)
-Temp	2°	−2°	−12°	−10°	−10°	−12°	−13°	−4°
+Temp	−13°	−2°	−12°	−13°	−13°	0°	−2°	−13°
 Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
 Prognos för kommande dagar
 ↓
@@ -72,7 +72,7 @@ Rikligt
 Ner 5 cm sedan 10 dec.
 Liftar och nedfarter
 Backen är stängd nu. Listorna visar Prince Hotels senaste rapport (lör 12 dec kl. 15:41).
-☀ Sol i backarna i morgon (kl. 08:30–16:00 japansk tid): mest sol av de öppna i C1 (kl. 9–14:45), A2 (kl. 9–14:45), B1 (kl. 9–14:45). Molnighet i snitt 18 %. Räknat på nedfarter som var öppna i senaste rapporten.
+☀ Sol i backarna i morgon (kl. 08:30–16:00 japansk tid): mest sol av de öppna i D1 (kl. 8:30–9:15 och 11–13:15), D2 (kl. 8:30–9:15 och 11–13:15), B1 (kl. 8:30–9:15 och 11–13:15). Molnighet i snitt 65 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
 Bara öppna
 ☀ Soligast först
@@ -82,35 +82,35 @@ Medel (10)
 Svår (7)
 Liftar (1 av 11 öppna)
 ▾
-Furano Zone · 1 av 6 öppna · ☀ sol i 5 av 5, mest ca 5 h 45 min
+Furano Zone · 1 av 6 öppna · ☀ sol i 5 av 5, mest ca 2 h 45 min
 C Prince Romance Lift · Stollift
 , öppnar pistkartan
-☀ Sol kl. 9–14:45, i ansiktet 12:30–14:45
+☀ Sol kl. 8:30–9:15 och 11–13:15, i ansiktet 12:30–13:15
 i morgon
 Går 08:30–19:30
 Öppen
 Stängda
 A Furano Ropeway · Gondol
 , öppnar pistkartan
-☀ Sol kl. 9–14:45, i ansiktet 14–14:45
+☀ Sol kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd för dagen (gick 08:30–15:10)
 Stängd
 B Furano Downhill Swift Lift No.1 · Stollift
 , öppnar pistkartan
-☀ Sol kl. 9–14:45, i ansiktet 14–14:45
+☀ Sol kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd för dagen (gick 09:00–15:10)
 Stängd
 D Downhill Romance Lift No.2 · Stollift
 , öppnar pistkartan
-☀ Sol kl. 9–14:30
+☀ Sol kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd för dagen (gick 08:40–15:10)
 Stängd
 E Downhill Romance Lift No.3 · Stollift
 , öppnar pistkartan
-☀ Sol kl. 9–13:30, i ansiktet 11:15–13:30
+☀ Sol kl. 8:30–9:15 och 11–13:15, i ansiktet 11:15–13:15
 i morgon
 Stängd
 Snow Escalator Furano Zone · Rullband
@@ -118,25 +118,25 @@ Snow Escalator Furano Zone · Rullband
 Ingen solprognos (saknar kartdata)
 Stängd
 ▾
-Kitanomine Zone · 0 av 5 öppna · ☀ sol i 4 av 4, mest ca 5 h 45 min
+Kitanomine Zone · 0 av 5 öppna · ☀ sol i 4 av 4, mest ca 2 h 45 min
 K Kitanomine Gondola · Gondol
 , öppnar pistkartan
-☀ Sol kl. 9–14:30, i ansiktet 12:15–14:30
+☀ Sol kl. 8:30–9:15 och 11–13:15, i ansiktet 12:15–13:15
 i morgon
 Stängd
 F Kitanomine Swift Lift No.1 · Stollift
 , öppnar pistkartan
-☀ Sol kl. 9–14:45, i ansiktet 13:15–14:45
+☀ Sol kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 G Kitanomine Romance Lift No.2 · Stollift
 , öppnar pistkartan
-☀ Sol kl. 9–14, i ansiktet 12:45–14
+☀ Sol kl. 8:30–9:15 och 11–13:15, i ansiktet 12:45–13:15
 i morgon
 Stängd
 H Link Lift · Stollift
 , öppnar pistkartan
-☀ Sol kl. 9–13:15, i ansiktet 9:30–13:15
+☀ Sol kl. 8:30–9:15 och 11–13:15, i ansiktet 11–13:15
 i morgon
 Stängd
 Snow Escalator Kitanomine Zone · Rullband
@@ -145,30 +145,30 @@ Ingen solprognos (saknar kartdata)
 Stängd
 Nedfarter (6 av 28 öppna)
 ▾
-Furano Zone · 6 av 14 öppna · ☀ sol i 11 av 11, mest ca 4 h 45 min
+Furano Zone · 6 av 14 öppna · ☀ sol i 11 av 11, mest ca 1 h 30 min
 D1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 30 min, kl. 9–14:15
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Öppen
 D2
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 30 min, kl. 9–14:30
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Öppen
 C1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Öppen
 A2
 , Medel, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Öppen
 B1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Delvis öppen
 A1
@@ -182,12 +182,12 @@ Ingen solprognos (saknar kartdata)
 Stängd
 E2
 , Medel, öppnar pistkartan
-☀ Sol ca 4 h, kl. 9–13:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 D3
 , Medel, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 C2
@@ -196,49 +196,49 @@ Ingen solprognos (saknar kartdata)
 Stängd
 H1
 , Medel, öppnar pistkartan
-☀ Sol ca 3 h 30 min, kl. 9–13:30
+☀ Sol ca 1 h 15 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 E1
 , Svår, öppnar pistkartan
-☀ Sol ca 3 h 45 min, kl. 9–13:30
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 A4
 , Svår, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 A3
 , Svår, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 ▾
-Kitanomine Zone · 0 av 14 öppna · ☀ sol i 12 av 12, mest ca 4 h 45 min
+Kitanomine Zone · 0 av 14 öppna · ☀ sol i 12 av 12, mest ca 1 h 30 min
 G1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 30 min, kl. 9–14:30
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 F1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h, kl. 9–14:15
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 F4
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 F5
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 F6
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 4 h 45 min, kl. 9–14:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 F7
@@ -247,32 +247,32 @@ Ingen solprognos (saknar kartdata)
 Stängd
 G2
 , Medel, öppnar pistkartan
-☀ Sol ca 4 h, kl. 9–13:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 F2
 , Medel, öppnar pistkartan
-☀ Sol ca 4 h 30 min, kl. 9–14:15
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 K1
 , Medel, öppnar pistkartan
-☀ Sol ca 4 h 15 min, kl. 9–14:15
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 G3
 , Medel, öppnar pistkartan
-☀ Sol ca 3 h 45 min, kl. 9–13:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 K2
 , Svår, öppnar pistkartan
-☀ Sol ca 4 h, kl. 9–14
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 K4
 , Svår, öppnar pistkartan
-☀ Sol ca 4 h 30 min, kl. 9–14:30
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 K3
@@ -281,7 +281,7 @@ Ingen solprognos (saknar kartdata)
 Stängd
 Premium Zone
 , Svår, öppnar pistkartan
-☀ Sol ca 3 h 45 min, kl. 9–13:45
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
 i morgon
 Stängd
 Nybörjare
@@ -292,11 +292,11 @@ Status enligt Prince Hotels (sidan anger ingen tid). Senast kontrollerat lör 12
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s
-I dag	☁️
-Mulet
+I dag	⛅
+Växlande moln
 	–	−4° / −14°	5 (10)
-tis 15/12	☀️
-Sol
+tis 15/12	⛅
+Växlande moln
 	8 cm	−8° / −15°	11 (10)
 ons 16/12	⛅
 Växlande moln

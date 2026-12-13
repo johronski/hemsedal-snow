@@ -33,28 +33,27 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 7 cm
 Nysnö senaste 24/72 h
-ca 45 cm
+ca 52 cm
 Väntad snö 5 dygn
 Nysnö i Åre by. Mätt av SkiStar lör 12 dec kl. 11:35.
-💨 Hård vind på toppen resten av dagen (byar upp till 27 m/s). Toppliftarna kan vara stängda.
+💨 Blåsigt på toppen resten av dagen (byar upp till 23 m/s). De övre liftarna kan stänga.
 Föret i dag (vår uppskattning)
-Toppen (1300 m): Nysnö senaste dygnet, mjukt och fint. Isigt underlag möjligt efter regnet tidigare i dag.
-Dalen (396 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Toppen och dalen (1300 och 396 m): Nysnö, men blöt och tung när regnet kommer.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:00)
-−14° till −4°, frisk vind från norr (byar 27 m/s), växlande moln, ca 1 cm snö. Känns som −20° i vinden.
+−10° till 1°, hård vind från norr (byar 23 m/s), växlande moln, ca 2 cm snö, under 1 mm regn. Känns som −17° i vinden.
 Timme för timme resten av dagen
 Kl.	11	12	13	14
 Toppen (1300 m)
-Temp	−10°	−4°	−14°	−10°
-Vind	5	9	3	4
-Byar	4	13	27	3
-Från	NV	N	SO	N
-Himmel	🌨️	🌨️	☀️	☁️
-Snö cm	0,4	0,8	–	–
-Regn mm	–	0,1	–	0,1
+Temp	−1°	−8°	1°	−10°
+Vind	4	7	2	16
+Byar	15	23	12	2
+Från	NV	SO	N	N
+Himmel	🌨️	🌨️	🌧️	🌧️
+Snö cm	1,0	0,6	0,1	–
+Regn mm	–	0,2	0,3	0,2
 Dalen (396 m)
-Temp	2°	−14°	−13°	2°
+Temp	2°	1°	−6°	−13°
 Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
 Prognos för kommande dagar
 ↓
@@ -71,7 +70,7 @@ Rikligt
 60
 100+ cm
 Liftar och nedfarter
-☀ Sol i backarna resten av dagen (till kl. 15:00): soligast bland de öppna är Duved, med sol i 1 av 1 öppna nedfarter (mest ca 1 h). Molnighet i snitt 58 %.
+☀ Sol i backarna resten av dagen (till kl. 15:00): soligast bland de öppna är Åre by, med sol i 13 av 13 öppna nedfarter (mest ca 1 h 30 min). Molnighet i snitt 57 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
@@ -82,7 +81,7 @@ Medel (6)
 Park/övrigt (1)
 Liftar (9 av 48 öppna)
 ▾
-Åre by · 8 av 16 öppna · ☀ sol i 13 av 14, mest ca 2 h 30 min
+Åre by · 8 av 16 öppna · ☀ sol i 13 av 14, mest ca 3 h 15 min
 Å22 VM8:an · Stollift
 , öppnar pistkartan
 ☀ Sol kl. 11–12:45
@@ -97,15 +96,15 @@ fram till stängning
 fram till stängning
 Å32 Hummelliften · Stollift
 , öppnar pistkartan
-☀ Sol kl. 11–13:15
+☀ Sol kl. 11–14
 fram till stängning
 Å19 Rödkulleliften 1 · Ankarlift
 , öppnar pistkartan
-☀ Sol kl. 11–13:15 och 14–14:30
+☀ Sol kl. 11–14:15
 fram till stängning
 Å16 Rödhakeliften · Knapplift
 , öppnar pistkartan
-☀ Sol kl. 11–13:15 och 14–14:30
+☀ Sol kl. 11–14:15
 fram till stängning
 Å33 Bergbanan · Bergbana
 , öppnar pistkartan
@@ -114,91 +113,91 @@ Ingen solprognos (saknar kartdata)
 , öppnar pistkartan
 Ingen solprognos (saknar kartdata)
 ▾
-Högzon · 0 av 7 öppna · ☀ sol i 4 av 7, mest ca 2 h 30 min
+Högzon · 0 av 7 öppna · ☀ sol i 4 av 7, mest ca 3 h 15 min
 ▾
-Björnen · 0 av 13 öppna · ☀ sol i 12 av 12, mest ca 2 h 15 min
+Björnen · 0 av 13 öppna · ☀ sol i 12 av 12, mest ca 3 h 15 min
 ▾
-Duved · 1 av 7 öppna · ☀ sol i 5 av 7, mest ca 2 h 30 min
+Duved · 1 av 7 öppna · ☀ sol i 5 av 7, mest ca 3 h 15 min
 D2 Hamreliften · Ankarlift
 , öppnar pistkartan
-☀ Sol kl. 11–13:15
+☀ Sol kl. 11–14
 fram till stängning
 ▾
-Tegefjäll · 0 av 5 öppna · ☀ sol i 3 av 4, mest ca 2 h 30 min
+Tegefjäll · 0 av 5 öppna · ☀ sol i 3 av 4, mest ca 3 h 15 min
 Nedfarter (14 av 93 öppna)
 ▾
-Åre by · 13 av 41 öppna · ☀ sol i 40 av 41, mest ca 1 h
+Åre by · 13 av 41 öppna · ☀ sol i 41 av 41, mest ca 1 h 30 min
 34 Långsvängen Lågzon
 , Lätt, öppnar pistkartan
-☀ Sol ca 30 min, kl. 11–13:15 och 14–14:30
+☀ Sol ca 45 min, kl. 11–14:15
 fram till stängning
 Upplyst för kvällsåkning
 39 Rödhaken
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:15 och 14–14:30
+☀ Sol ca 1 h 30 min, kl. 11–14:15
 fram till stängning
 42 Rödbäcken
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:15 och 14–14:30
+☀ Sol ca 1 h 30 min, kl. 11–14:15
 fram till stängning
 46 Rödkulleleden
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:15 och 14–14:30
+☀ Sol ca 1 h 30 min, kl. 11–14:15
 fram till stängning
 Upplyst för kvällsåkning
 47 Worldcupleden
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:15 och 14–14:30
+☀ Sol ca 1 h 30 min, kl. 11–14:15
 fram till stängning
 48 Åreleden lågzon
 , Lätt, öppnar pistkartan
-☀ Sol ca 45 min, kl. 11–13:15
+☀ Sol ca 1 h, kl. 11–14:15
 fram till stängning
 Upplyst för kvällsåkning
 50 Bräckeleden
 , Lätt, öppnar pistkartan
-☀ Sol ca 45 min, kl. 11–13:15
+☀ Sol ca 1 h, kl. 11–13:45
 fram till stängning
 55 Lundsrappet
 , Medel, öppnar pistkartan
-☀ Sol ca 30 min, kl. 11–13:15
+☀ Sol ca 1 h, kl. 11–13:45
 fram till stängning
 Upplyst för kvällsåkning
 57 Gästrappet
 , Medel, öppnar pistkartan
-☀ Sol ca 45 min, kl. 11–13:15
+☀ Sol ca 1 h, kl. 11–14:15
 fram till stängning
 Upplyst för kvällsåkning
 74 Stjärnbacken
 , Medel, öppnar pistkartan
-☀ Sol ca 30 min, kl. 11–12:45
+☀ Sol ca 45 min, kl. 11–12:45
 fram till stängning
 75 Snobbrännan
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:15
+☀ Sol ca 1 h 15 min, kl. 11–13:15
 fram till stängning
 78 VM leden
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:15 och 14–14:30
+☀ Sol ca 1 h 30 min, kl. 11–14:15
 fram till stängning
 Garden (belyst parkområde)
 , Park/övrigt, öppnar pistkartan
-☀ Sol ca 45 min, kl. 11–13:15
+☀ Sol ca 1 h, kl. 11–14:15
 fram till stängning
 Upplyst för kvällsåkning
 ▾
-Högzon · 0 av 15 öppna · ☀ sol i 10 av 15, mest ca 1 h
+Högzon · 0 av 15 öppna · ☀ sol i 10 av 15, mest ca 1 h 30 min
 ▾
-Björnen · 0 av 18 öppna · ☀ sol i 18 av 18, mest ca 1 h
+Björnen · 0 av 18 öppna · ☀ sol i 18 av 18, mest ca 1 h 30 min
 ▾
-Duved · 1 av 10 öppna · ☀ sol i 7 av 10, mest ca 1 h
+Duved · 1 av 10 öppna · ☀ sol i 8 av 10, mest ca 1 h 30 min
 2 Hamrebacken
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:15 och 14–14:30
+☀ Sol ca 1 h 15 min, kl. 11–14:15
 fram till stängning
 Upplyst för kvällsåkning
 ▾
-Tegefjäll · 0 av 9 öppna · ☀ sol i 8 av 9, mest ca 1 h
+Tegefjäll · 0 av 9 öppna · ☀ sol i 8 av 9, mest ca 1 h 30 min
 Mycket lätt
 Lätt
 Medel
@@ -220,8 +219,8 @@ Blåsigt, byar 22 m/s.
 ons 16/12	⛅
 Växlande moln
 	9 cm	−7° / −9°	14 (9)
-tor 17/12	☁️
-Mulet
+tor 17/12	⛅
+Växlande moln
 	9 cm	3° / −9°	💨
 Blåsigt, byar 26 m/s.
 6 (26)

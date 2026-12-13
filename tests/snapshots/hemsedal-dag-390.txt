@@ -32,21 +32,21 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 2 cm
 Nysnö senaste 24/72 h
-ca 44 cm
+ca 39 cm
 Väntad snö 5 dygn
 Mätt av SkiStar lör 12 dec kl. 09:06.
-💨 Hård vind på toppen resten av dagen (byar upp till 27 m/s). Toppliftarna kan vara stängda.
+💨 Hård vind på toppen resten av dagen (byar upp till 25 m/s). Toppliftarna kan vara stängda.
 Föret i dag (vår uppskattning)
 Toppen och dalen (1450 och 634 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:30)
-−13° till −1°, hård vind från norr (byar 27 m/s), växlande moln, ca 2 cm snö, under 1 mm regn.
+−14° till −4°, hård vind från norr (byar 25 m/s), mest sol, ca 4 cm snö, ca 1 mm regn. Känns som −19° i vinden.
 Timme för timme resten av dagen
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Varsom (region Hallingdal).
 Liftar och nedfarter
-☀ Sol i backarna resten av dagen (till kl. 15:30): mest sol av de öppna i 25 Hallinghovdløypa (ca 15 min). Molnighet i snitt 17 %.
+☀ Sol i backarna resten av dagen (till kl. 15:30): mest sol av de öppna i 25 Hallinghovdløypa (ca 15 min). Molnighet i snitt 26 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
@@ -168,8 +168,8 @@ Status enligt SkiStar lör 12 dec kl. 09:06. Senast kontrollerat lör 12 dec kl.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s
-I dag	☀️
-Sol
+I dag	⛅
+Växlande moln
 	5 cm	3° / −13°	14 (11)
 tis 15/12	⛅
 Växlande moln

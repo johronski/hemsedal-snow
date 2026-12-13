@@ -10,7 +10,7 @@ med vad som faktiskt kändes i backen (användarens rapporter).
   python3 scripts/foretkoll.py --alla --ref origin/main    alla orter, bara dagar där texten skiljer sig
 
 Hur: foret() plockas ur index.html (eller `git show <ref>:index.html`) och körs i Node med samma timvärden
-som sidan (wxlog.json: t, s, r, c per timme i ortens tid). Åkfönstret är dagens ordinarie pass ur ortfilens
+som sidan (wxlog.json: t, s, r, c, w per timme i ortens tid, upp till 7 dygn bakåt). Åkfönstret är dagens ordinarie pass ur ortfilens
 öppettider (base), annars 09–16. Ortens uppmätta nysnö (new24) finns inte i loggen och räknas som 0, så
 ”Nysnö” bygger bara på modellens snöfall. Texten avser åkdagen sedd från morgonen samma dag.
 Kräver node.
@@ -64,7 +64,7 @@ def window(cfg, day):
 def cases(ort, level, days, log, keys):
     hours = log["orts"][ort][level]["hours"]
     ms = lambda k: int(dt.datetime.fromisoformat(k).replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
-    m = {ms(k): {"t": v[keys.index("t")], "s": v[keys.index("s")], "r": v[keys.index("r")], "c": v[keys.index("c")]}
+    m = {ms(k): {x: v[keys.index(x)] for x in ("t", "s", "r", "c", "w")}
          for k, v in hours.items()}
     cfg = orter_cfg.load(ort)
     out = []

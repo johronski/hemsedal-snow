@@ -32,20 +32,20 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 7 cm
 Nysnö senaste 24/72 h
-ca 40 cm
+ca 48 cm
 Väntad snö 5 dygn
 Nysnö i Åre by. Mätt av SkiStar lör 12 dec kl. 11:35.
 Föret i kväll (vår uppskattning)
 Toppen och dalen (1300 och 396 m): Nysnö senaste dygnet, mjukt och fint. Isigt underlag möjligt efter regnet tidigare i dag.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av kvällen (till kl. 20:00)
-−14°, svag vind från norr (byar 14 m/s), växlande moln, under 1 cm snö. Känns som −20° i vinden.
+−4°, frisk vind från nordost (byar 17 m/s), mest mulet, ca 1 cm snö.
 Timme för timme i kväll
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (södra Jämtlandsfjällen).
 Liftar och nedfarter
-☀ Sol i backarna i morgon (kl. 09:30–15:00): soligast bland de öppna är Åre by, med sol i 13 av 13 öppna nedfarter (mest ca 2 h 30 min). Molnighet i snitt 52 %.
+☀ Sol i backarna i morgon (kl. 09:30–15:00): soligast bland de öppna är Åre by, med sol i 13 av 13 öppna nedfarter (mest ca 2 h). Molnighet i snitt 62 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
@@ -59,27 +59,27 @@ Liftar (9 av 48 öppna)
 Åre by · 8 av 16 öppna · ☀ sol i 13 av 14, mest ca 3 h 15 min
 Å22 VM8:an · Stollift
 , öppnar pistkartan
-☀ Sol kl. 10–11:15 och 12–12:45
+☀ Sol kl. 10–12:45
 i morgon
 Å30 Stjärnliften · Stollift
 , öppnar pistkartan
-☀ Sol kl. 10–11:15 och 12–12:45
+☀ Sol kl. 10–12:45
 i morgon
 Å31 VM6:an · Stollift
 , öppnar pistkartan
-☀ Sol kl. 10–11:15 och 12–13:15
+☀ Sol kl. 10–13:15
 i morgon
 Å32 Hummelliften · Stollift
 , öppnar pistkartan
-☀ Sol kl. 10–11:15 och 12–14
+☀ Sol kl. 10–13:15
 i morgon
 Å19 Rödkulleliften 1 · Ankarlift
 , öppnar pistkartan
-☀ Sol kl. 10–11:15 och 12–14:15
+☀ Sol kl. 10–13:15
 i morgon
 Å16 Rödhakeliften · Knapplift
 , öppnar pistkartan
-☀ Sol kl. 10:15–11:15 och 12–14:15
+☀ Sol kl. 10:15–13:15
 i morgon
 Å33 Bergbanan · Bergbana
 , öppnar pistkartan
@@ -90,89 +90,89 @@ Ingen solprognos (saknar kartdata)
 ▾
 Högzon · 0 av 7 öppna · ☀ sol i 4 av 7, mest ca 3 h 15 min
 ▾
-Björnen · 0 av 13 öppna · ☀ sol i 12 av 12, mest ca 2 h 45 min
+Björnen · 0 av 13 öppna · ☀ sol i 12 av 12, mest ca 3 h 15 min
 ▾
 Duved · 1 av 7 öppna · ☀ sol i 4 av 7, mest ca 3 h 15 min
 D2 Hamreliften · Ankarlift
 , öppnar pistkartan
-☀ Sol kl. 10:15–11:15 och 12–14
+☀ Sol kl. 10:15–13:15
 i morgon
 ▾
 Tegefjäll · 0 av 5 öppna · ☀ sol i 3 av 4, mest ca 3 h 15 min
 Nedfarter (14 av 93 öppna)
 ▾
-Åre by · 13 av 41 öppna · ☀ sol i 40 av 41, mest ca 2 h 30 min
+Åre by · 13 av 41 öppna · ☀ sol i 41 av 41, mest ca 2 h
 34 Långsvängen Lågzon
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 1 h, kl. 10–13:15
 i morgon
 Upplyst för kvällsåkning
 39 Rödhaken
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h 15 min, kl. 10:15–11:15 och 12–14:15
+☀ Sol ca 1 h 45 min, kl. 10:15–13:15
 i morgon
 42 Rödbäcken
 , Medel, öppnar pistkartan
-☀ Sol ca 2 h 30 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 2 h, kl. 10–13:15
 i morgon
 46 Rödkulleleden
 , Lätt, öppnar pistkartan
-☀ Sol ca 2 h 30 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 2 h, kl. 10–13:15
 i morgon
 Upplyst för kvällsåkning
 47 Worldcupleden
 , Lätt, öppnar pistkartan
-☀ Sol ca 2 h 30 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 2 h, kl. 10–13:15
 i morgon
 48 Åreleden lågzon
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 1 h 45 min, kl. 10–13:15
 i morgon
 Upplyst för kvällsåkning
 50 Bräckeleden
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 12–13:45
+☀ Sol ca 1 h 30 min, kl. 10–13:15
 i morgon
 55 Lundsrappet
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–11:15 och 12–13:45
+☀ Sol ca 1 h 15 min, kl. 10–13:15
 i morgon
 Upplyst för kvällsåkning
 57 Gästrappet
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 1 h 15 min, kl. 10–13:15
 i morgon
 Upplyst för kvällsåkning
 74 Stjärnbacken
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h, kl. 10–11:15 och 12–12:45
+☀ Sol ca 1 h 15 min, kl. 10–12:45
 i morgon
 75 Snobbrännan
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10:15–11:15 och 12–13:15
+☀ Sol ca 1 h 30 min, kl. 10:15–13:15
 i morgon
 78 VM leden
 , Lätt, öppnar pistkartan
-☀ Sol ca 2 h 30 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 2 h, kl. 10–13:15
 i morgon
 Garden (belyst parkområde)
 , Park/övrigt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 1 h 30 min, kl. 10–13:15
 i morgon
 Upplyst för kvällsåkning
 ▾
-Högzon · 0 av 15 öppna · ☀ sol i 10 av 15, mest ca 2 h 30 min
+Högzon · 0 av 15 öppna · ☀ sol i 10 av 15, mest ca 2 h
 ▾
-Björnen · 0 av 18 öppna · ☀ sol i 18 av 18, mest ca 2 h 15 min
+Björnen · 0 av 18 öppna · ☀ sol i 18 av 18, mest ca 2 h
 ▾
-Duved · 1 av 10 öppna · ☀ sol i 7 av 10, mest ca 2 h 30 min
+Duved · 1 av 10 öppna · ☀ sol i 7 av 10, mest ca 2 h
 2 Hamrebacken
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 10–11:15 och 12–14:15
+☀ Sol ca 1 h 30 min, kl. 10–13:15
 i morgon
 Upplyst för kvällsåkning
 ▾
-Tegefjäll · 0 av 9 öppna · ☀ sol i 8 av 9, mest ca 2 h 30 min
+Tegefjäll · 0 av 9 öppna · ☀ sol i 8 av 9, mest ca 2 h
 Mycket lätt
 Lätt
 Medel
@@ -194,8 +194,8 @@ Blåsigt, byar 22 m/s.
 ons 16/12	⛅
 Växlande moln
 	9 cm	−7° / −9°	14 (9)
-tor 17/12	☁️
-Mulet
+tor 17/12	⛅
+Växlande moln
 	9 cm	3° / −9°	💨
 Blåsigt, byar 26 m/s.
 6 (26)

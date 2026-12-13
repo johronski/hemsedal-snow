@@ -67,10 +67,13 @@ def meteo(url, now):
            "snowfall": (0, 1.2), "rain": (0, 0.4)}
     seed = q.get("latitude", "") + q.get("elevation", "")
     out = {"hourly": {"time": hours}}
+    # Värdet hänger på timmen (timmar sedan 1 dec), inte på platsen i svaret, så att past_days kan ändras
+    # utan att allt påhittat väder förskjuts (13 dec 2026, när föret fick sju dygn bakåt)
+    h0 = int((start - dt.datetime(2026, 12, 1)).total_seconds() // 3600)
     for v in q.get("hourly", "").split(","):
         if v:
             lo, hi = rng.get(v, (0, 10))
-            out["hourly"][v] = [val(seed + v, i, lo, hi) for i in range(n)]
+            out["hourly"][v] = [val(seed + v, h0 + i, lo, hi) for i in range(n)]
     if "daily" in q:
         d = [(start + dt.timedelta(days=past + i)).strftime("%Y-%m-%d") for i in range(days)]
         out["daily"] = {"time": d, "snowfall_sum": [val(seed + "s", i, 0, 9) for i in range(days)],

@@ -33,21 +33,21 @@ Liftar, senaste rapport
 Nedfarter, senaste rapport
 0 cm
 Nysnö senaste 24 h
-ca 44 cm
+ca 42 cm
 Väntad snö 5 dygn
 Mätt av Tänndalen (SLAO) lör 12 dec kl. 13:00.
 Föret i morgon (vår uppskattning)
 Toppen och dalen (1000 och 759 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 09:00–15:00 (backen stängd)
-Före öppning väntas ca 7 cm snö. −14° till 2°, frisk vind från väster (byar 26 m/s), växlande moln, ca 3 cm snö, ca 2 mm regn. Känns som −19° i vinden.
+Före öppning väntas ca 6 cm snö. −13° till −1°, hård vind i växlande riktning (byar 27 m/s), mest sol, ca 3 cm snö, ca 2 mm regn. Känns som −18° i vinden.
 Timme för timme i morgon
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (västra Härjedalsfjällen).
 Liftar och nedfarter
 Backen är stängd nu. Liftlistan visar Tänndalens senaste rapport (lör 12 dec kl. 11:43).
-☀ Sol i backarna i morgon (kl. 09:00–15:00): mest sol i 4 Twist (ca 15 min), 2 Fjället (ca 15 min). Molnighet i snitt 37 %. Backen är stängd i morgon, nästa åkdag är lör 19 dec. Tänndalen redovisar inte vilka nedfarter som är öppna, så alla 39 med terrängdata räknas.
+☀ Sol i backarna i morgon (kl. 09:00–15:00): mest sol i 4 Twist (ca 45 min), 2 Fjället (ca 30 min), 1 Hip-Hop (ca 15 min). Molnighet i snitt 28 %. Backen är stängd i morgon, nästa åkdag är lör 19 dec. Tänndalen redovisar inte vilka nedfarter som är öppna, så alla 39 med terrängdata räknas.
 Bara öppna
 ☀ Soligast först
 Alla (57)
@@ -78,11 +78,11 @@ Visa 14 stängda liftar
 Nedfarter (4 av 57 öppna)
 1 Hip-Hop
 , Lätt, öppnar pistkartan
-Ingen sol: molnigt
+☀ Sol ca 15 min
 i morgon
 2 Fjället
 , Lätt, öppnar pistkartan
-☀ Sol ca 15 min
+☀ Sol ca 30 min
 i morgon
 3 Knix
 , Medel, öppnar pistkartan
@@ -90,7 +90,7 @@ Ingen sol: skugga från fjällen
 i morgon
 4 Twist
 , Lätt, öppnar pistkartan
-☀ Sol ca 15 min
+☀ Sol ca 45 min
 i morgon
 5 Foxtrot
 , Medel, öppnar pistkartan
@@ -129,8 +129,8 @@ Växlande moln
 	5 cm	−1° / −7°	💨
 Blåsigt, byar 24 m/s.
 6 (24)
-tis 15/12	⛅
-Växlande moln
+tis 15/12	☀️
+Sol
 	6 cm	−1° / −13°	💨
 Blåsigt, byar 26 m/s.
 3 (26)
