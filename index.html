@@ -1489,12 +1489,12 @@ const klo=w=>{const x=new Date(w),h=x.getUTCHours(),m=x.getUTCMinutes();return m
 // Vind: snö som faller i minst 8 m/s medelvind blåser ihop (torr snö börjar oftast driva vid 4–11 m/s, i snitt
 // 7,7 m/s i 10 m höjd: Li & Pomeroy 1997, observationer på Kanadas prärie; i fjällen kan gränsen avvika).
 // Alla gränser på ett ställe, så att scripts/foretkoll.py --kanslighet kan flytta dem en i taget (13 dec 2026)
-// crust*: skorpa efter en rejäl upptining (minst crustH plustimmar samma dygn) ligger kvar tills det kommit crustSnow cm
+// crust*: skorpa efter en rejäl upptining (minst crustDH gradtimmar samma dygn) ligger kvar tills det kommit crustSnow cm
 // eller ny upptining, högst crustDays dygn bakåt (så långt sidan hämtar väder); efter crustNew dygn står ”hårt packat”
 // (pistningen fräser upp skorpan). clear*: en klar natt (moln högst clearCloud %) med luft högst clearT° räknas som frost, eftersom snöytan strålar
 // ut värme och fryser fast luften på 2 m är strax över noll (13 dec 2026: Bad Gastein vecka 4 2025, Les Contamines).
-const FORET={plus:0.5,wetT:-2,wetMm:0.2,frost:-1,brief:2,wind:8,iceMm:1,iceSnow:10,snow:5,mild:-2,cold:-12,dayRain:0.5,spring:15,
-  crustDays:21,iceDays:7,crustH:6,crustSnow:10,crustNew:3,clearCloud:30,clearT:2};
+const FORET={plus:0.5,wetT:-2,wetMm:0.2,frost:-1,wind:8,iceMm:1,iceSnow:10,snow:5,mild:-2,cold:-12,dayRain:0.5,spring:15,
+  crustDays:21,iceDays:7,crustDH:8,crustSnow:10,crustNew:3,clearCloud:30,clearT:2,briefDH:2,softDH:4};
 const foret=(m,w0,hrs,newSnow,td,lat)=>{
   const t72=w0-w0%H-72*H,t168=w0-w0%H-FORET.iceDays*24*H,back=[],week=[],long=[];
   for(let t=w0-w0%H-Math.max(FORET.iceDays,FORET.crustDays)*24*H;t<w0;t+=H)if(m[t]&&m[t].t!=null){long.push([t,m[t]]);if(t>=t168)week.push([t,m[t]]);if(t>=t72)back.push([t,m[t]])}
@@ -1513,7 +1513,10 @@ const foret=(m,w0,hrs,newSnow,td,lat)=>{
   // Kort upptining: högst två timmar med plusgrader och inget regn ger en försiktigare text. Samma gräns gäller
   // under åkdagen: ”mjukare” kräver fler plustimmar än så (13 dec 2026; förut räknades två timmar som kort bakåt
   // men som riktig upptining i dag)
-  const brief=!rain&&warm.length<=F.brief;
+  // Gradtimmar (13 dec 2026): summan av graderna över noll, timme för timme. En timme strax över noll väger nästan
+  // ingenting, så några tiondels graders fel i modellen ändrar summan lite i stället för att slå om en hel timme.
+  const dh=a=>a.reduce((n,[,x])=>n+Math.max(0,x.t),0);
+  const brief=!rain&&dh(warm)<=F.briefDH;
   const tmax=Math.max(...hrs.map(([,x])=>x.t));
   // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen
   const pre6=back.filter(([t])=>t>=hrs[0][0]-6*H);
@@ -1529,13 +1532,14 @@ const foret=(m,w0,hrs,newSnow,td,lat)=>{
   const afterW=lastW==null?[]:week.filter(([t])=>t>lastW);
   const iceW=lastW!=null&&wetW.reduce((a,[,x])=>a+x.r,0)>=F.iceMm&&afterW.some(([t,x])=>frz(t,x))&&sum(afterW,'s')<F.iceSnow;
   // Skorpa efter en rejäl upptining längre bak (13 dec 2026: Les Contamines 5–6 jan 2026 ”journée glacée”, ”neige béton”
-  // efter +6° 27–29 dec och sedan en vecka i kyla utan nysnö). Senaste dygnet med minst F.crustH plustimmar, frost efteråt,
+  // efter +6° 27–29 dec och sedan en vecka i kyla utan nysnö). Senaste dygnet med minst F.crustDH gradtimmar, frost efteråt,
   // under F.crustSnow cm snö sedan dess; gäller så länge sidan har väder bakåt (F.crustDays).
   let crust=null;
-  // Regn räknas som upptining här: en regnskorpa i ytan är lika hård som en smältskorpa
-  const thaw=x=>x.t>=F.plus||wet(x);
-  for(let i=long.length-1;i>=0;i--){const [t,x]=long[i];if(!thaw(x))continue;
-    if(long.filter(([u,y])=>u>t-24*H&&u<=t&&thaw(y)).length>=F.crustH){crust=t;break}}
+  // Regn räknas via sin värme: regn faller nästan alltid i plusgrader, och då ger det gradtimmar. Ett par mm regn
+  // ensamt gav skorpa på Hemsedals topp 5 dec 2026, när användaren upplevde ”fint vinterföre”.
+  for(let i=long.length-1;i>=0;i--){const [t,x]=long[i];if(x.t<F.plus)continue;
+    const d24=long.filter(([u])=>u>t-24*H&&u<=t);
+    if(dh(d24)>=F.crustDH){crust=t;break}}
   const aftC=crust==null?[]:long.filter(([t])=>t>crust);
   if(crust!=null&&!(aftC.some(([t,x])=>frz(t,x))&&sum(aftC,'s')<F.crustSnow))crust=null;
   const iceTxt=iceW?` Isigt underlag möjligt (regn ${whenOf(lastW)}).`:'';
@@ -1555,7 +1559,7 @@ const foret=(m,w0,hrs,newSnow,td,lat)=>{
   // molnprognos, så tillägget är robust; i Skandinavien från ungefär mitten av februari, i Alperna och Japan tidigare.
   const doy=Math.floor((dayOf(w0)-Date.UTC(new Date(w0).getUTCFullYear(),0,1))/DAY)+1;
   const noonSun=lat==null?0:90-lat-23.44*Math.cos(2*Math.PI*(doy+10)/365);
-  if(hrs.filter(([,x])=>x.t>=F.plus).length>F.brief)return (nightFrost?'Hårt på morgonen, mjukare när det blir plusgrader.'
+  if(dh(hrs)>=F.softDH)return (nightFrost?'Hårt på morgonen, mjukare när det blir plusgrader.'
     +(noonSun>=F.spring?' Isigt längre i skuggiga backar.':''):'Mjuk och blöt snö redan från morgonen (ingen nattfrost), mer spårig efter hand.')+iceTxt;
   // 4–6. Upptining de senaste tre dygnen
   if(froze&&brief)return `Kan vara skare efter en kort stund med plusgrader ${when}.`+iceTxt;
