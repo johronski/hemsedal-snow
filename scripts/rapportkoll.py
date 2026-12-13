@@ -7,8 +7,8 @@ git-historiken för data.json och ger en rad per ort och rapportdag: ortens kval
 modellens snö och regn och temperaturspannet vid toppen och dalen de 24 timmarna före kl. 09 (ur wxlog.json),
 och vad föret säger (scripts/foretkoll.py, sidans foret()).
 
-Viktigt vid jämförelsen: foretkoll räknar ortens nysnö som 0, men sidan använder den (regel 2, minst 5 cm).
-Modellen underskattar ofta snön i Hokkaido (Niseko 13 dec 2026: modellen 2,8 cm, orten 10 cm, ”Powder snow”).
+foretkoll använder ortens nysnö som sidan (sedan 13 dec 2026). Modellen underskattar ofta snön i Hokkaido
+(Niseko 13 dec 2026: modellen 2,8 cm, orten 10 cm, ”Powder snow”).
 
   python3 scripts/rapportkoll.py              Niseko och Furano
   python3 scripts/rapportkoll.py niseko
@@ -70,7 +70,7 @@ def foret(ort, a, b):
             level = w[1]
         elif level and len(w) > 2 and re.fullmatch(r"\d\d/\d\d", w[1]):  # ”  Wed 09/12  Vanligt vinterföre …”
             dd, mm = w[1].split("/")
-            out[(level, f"{a[:4]}-{mm}-{dd}")] = " ".join(w[2:])
+            out[(level, f"{a[:4]}-{mm}-{dd}")] = re.sub(r"\s+\[ortens nysnö.*", "", " ".join(w[2:]))
     return out
 
 

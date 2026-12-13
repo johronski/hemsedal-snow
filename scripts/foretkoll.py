@@ -11,8 +11,10 @@ med vad som faktiskt kändes i backen (användarens rapporter).
 
 Hur: foret() plockas ur index.html (eller `git show <ref>:index.html`) och körs i Node med samma timvärden
 som sidan (wxlog.json: t, s, r, c, w per timme i ortens tid, upp till 7 dygn bakåt). Åkfönstret är dagens ordinarie pass ur ortfilens
-öppettider (base), annars 09–16. Ortens uppmätta nysnö (new24) finns inte i loggen och räknas som 0, så
-”Nysnö” bygger bara på modellens snöfall. Texten avser åkdagen sedd från morgonen samma dag.
+öppettider (base), annars 09–16. Ortens uppmätta nysnö (new24) tas ur git-historiken för data.json, som på
+sidan: bara när ortens mättid (updated) är samma dag som åkdagen (13 dec 2026; förut räknades den som 0, och
+Nisekos ”Powder snow” med 10 cm uppmätt blev ”vanligt vinterföre”). Kläppen anger ingen mättid och får 0, som
+på sidan. --utan-nysno räknar som förut. Texten avser åkdagen sedd från morgonen samma dag.
 Känslighet (13 dec 2026): en gräns som ändrar många dagar när den flyttas ett rimligt steg ligger mitt i det
 vanliga vädret och är bräcklig; gör den grövre eller ta bort den. Stegen står i STEG.
 Kräver node.
@@ -35,7 +37,7 @@ const xday=()=>false,dname=dm;let NOW=0;const wall=()=>NOW;
 __FORET__
 const BASE=typeof FORET!=="undefined"?{...FORET}:{};
 const inp=JSON.parse(require('fs').readFileSync(0,'utf8'));
-const run=()=>inp.cases.map(c=>{NOW=c.w0-1;return foret(inp.ms[c.mi],c.w0,c.hrs,0,dayOf(c.w0),c.lat)});
+const run=()=>inp.cases.map(c=>{NOW=c.w0-1;return foret(inp.ms[c.mi],c.w0,c.hrs,c.nw||0,dayOf(c.w0),c.lat)});
 const res=[];for(const v of inp.variants){for(const k in v)FORET[k]=v[k];res.push(run());for(const k in v)FORET[k]=BASE[k]}
 console.log(JSON.stringify(res));
 """
@@ -65,6 +67,45 @@ def window(cfg, day):
     return 9, 16
 
 
+NEW24 = None  # {(ort, datum): nysnö}, fylls av ort_new24()
+
+
+def snow_of(d, ort):
+    """(nysnö, mättid) för orten i en version av data.json, på samma sätt som sidan (viewS/viewT/Hemsedal)."""
+    if ort == "hemsedal":
+        k = d.get("skistar") or {}
+        return k.get("new24"), k.get("updated")
+    t = d.get(ort) or {}
+    sn = t.get("snow") or {}
+    sa = (orter_cfg.load(ort).get("sida") or {}).get("sa")
+    if sa:  # Trysil, Åre: nysnö i huvudområdet, mättid för orten
+        return (sn.get(sa["main"]) or {}).get("new24"), t.get("updated")
+    if ort in ("tanndalen", "contamines", "niseko", "furano"):
+        return sn.get("new24"), sn.get("updated")
+    return sn.get("new24"), t.get("updated")
+
+
+def ort_new24():
+    """Ortens uppmätta nysnö per ort och dag ur git-historiken för data.json (senaste värdet med mättid den dagen)."""
+    global NEW24
+    if NEW24 is not None:
+        return NEW24
+    NEW24 = {}
+    log = subprocess.run(["git", "-C", ROOT, "log", "--reverse", "--format=%H", "--", "data.json"],
+                         capture_output=True, text=True).stdout.split()
+    for h in log:
+        try:
+            d = json.loads(subprocess.run(["git", "-C", ROOT, "show", f"{h}:data.json"],
+                                          capture_output=True, text=True).stdout)
+        except ValueError:
+            continue
+        for o in orter_cfg.order():
+            n, u = snow_of(d, o)
+            if isinstance(n, (int, float)) and u:
+                NEW24[(o, u[:10])] = n
+    return NEW24
+
+
 def cases(ort, level, days, log, keys):
     hours = log["orts"][ort][level]["hours"]
     ms = lambda k: int(dt.datetime.fromisoformat(k).replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
@@ -77,7 +118,8 @@ def cases(ort, level, days, log, keys):
         base = ms(d.isoformat() + "T00:00")
         w0 = base + int(a * 3600e3)
         hrs = [[t, m[t]] for t in range(w0 - w0 % 3600000, base + int(z * 3600e3), 3600000) if t in m and m[t]["t"] is not None]
-        out.append({"w0": w0, "hrs": hrs, "lat": cfg["sol"]["lat"]} if hrs else None)
+        nw = 0 if "--utan-nysno" in sys.argv else ort_new24().get((ort, d.isoformat()), 0)
+        out.append({"w0": w0, "hrs": hrs, "lat": cfg["sol"]["lat"], "nw": nw} if hrs else None)
     return m, out
 
 
@@ -171,7 +213,8 @@ def main():
                 continue
             print(f"\n{ort} {level} ({log['orts'][ort][level]['elev']} m)")
             for d, x, y in rows:
-                print(f"  {d:%a %d/%m}  {x}")
+                nw = NEW24.get((ort, d.isoformat())) if NEW24 else None
+                print(f"  {d:%a %d/%m}  {x}" + (f"  [ortens nysnö {nw} cm]" if nw else ""))
                 if y is not None and y != x:
                     print(f"  {'':9}  förut: {y}")
 
