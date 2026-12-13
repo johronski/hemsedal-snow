@@ -63,7 +63,9 @@
               // Prince Hotels koder → OSM:s äldre namn (10 dec 2026). Jämfört Prince Hotels start- och målhöjd, längd,
               // svårighet och beskrivning per kod med OSM-vägarnas (loggen ”OSM-vägar”, höjd från GLO-90). Ett namn kan
               // bestå av flera vägar som hör till olika koder; då väljs vägarna med svårighet (diff) eller läge (östlig
-              // längd för vägens mittpunkt, lon). Osäkra (A1, B2, C2, K3, F7) är inte med: se CLAUDE.md.
+              // längd för vägens mittpunkt, lon). Kontrollerat 13 dec 2026 mot pistkartan 2023/24 (engelsk, Prince Hotels;
+              // samma liftar och nedfarter som 2022/23, nyare finns inte i användarens Drive). Kartan är ritad med väster
+              // uppåt och norr åt höger (Furano Ropeway går uppåt 276°), vilket stämmer med liftarnas ändar i terrängfilen.
               // (OSM-namn, svårighet i OSM eller None, (lon från, lon till) eller None)
               "osm_map": {
                   "E1": [["Panorama", null, null]],            // 1064→925 / 1062→930, 430/513 m
@@ -71,11 +73,20 @@
                   "D1": [["Sailer", "easy", null]],            // 899→723 / 890→718, 795/751 m (övre delen)
                   "A2": [["Sailer", "intermediate", null]],    // 705→323 / 718→325, 1750/1780 m (nedre delen)
                   "D3": [["Romance", null, null]],             // 851→725 / 834→718, 530/570 m
-                  "D2": [["Shirakaba", null, null]],           // 855→760 / 881→743, 510/700 m (medel)
+                  "D2": [["Shirakaba", null, null]],           // 855→760 / 881→743, 510/700 m. Pistkarta 2023/24: grön från D-liftens topp,
+                                                               // norr om (till höger om) D1 = Sailer easy, som Shirakaba (bekräftad)
                   "A3": [["Challenge", null, null]],           // 792→335 / 795→356, 1770/1694 m, puckel
                   "A4": [["Kumagera", null, null]],            // 812→665 / 822→664, 500/547 m
-                  "B1": [["Spies", null, [142.332, 142.36]]],  // 757→450 / 745→447, 1410/1272 m, övre delen medel (medel)
-                  "C1": [["Prince", null, null]],              // 450→335 / 452→330, 700/780 m, vid C-liften (medel)
+                  "B1": [["Spies", null, [142.332, 142.36]]],  // 757→450 / 745→447, 1410/1272 m, övre delen medel. Pistkarta 2023/24:
+                                                               // från B-liftens topp längs södra kanten till C-liftens topp (bekräftad)
+                  "A1": [["Spies", null, [142.30, 142.332]]],  // 890→745 / 890→745, 650 m, blå. Pistkarta 2023/24: från linbanans topp
+                                                               // ner till B-liftens topp, där B1 och A2 börjar = Spies väster om 142.332
+                  "C1": [["Prince", null, null]],              // 450→335 / 452→330, 700/780 m. Pistkarta 2023/24: grön från C-liftens
+                                                               // topp söder om liften (vänster på kartan), som Prince (bekräftad)
+                  "B2": [["Ropeway", null, null]],             // 452→325 / 452→325, 722 m, grön. Pistkarta 2023/24: från C-liftens topp
+                                                               // norr om C2, slutar vid linbanans dalstation; Ropeway är easy
+                  "C2": [["Todomatsu", null, null]],           // 452→325 / 449→325, 656 m, blå. Pistkarta 2023/24: från C-liftens topp
+                                                               // mellan C1 och B2; Todomatsu är intermediate (samma sluttning som B2)
                   "H1": [["Link Run", null, null]],            // 830→525 / 840→530, 1500/1569 m, Furano → Kitanomine
                   "K1": [["Ladies Downhill", null, null]],     // 942→662 / 938→662, 1320/991 m
                   "Premium Zone": [["Premium Zone", null, null]],  // 930→605 / 938→616, 830/871 m
@@ -88,7 +99,16 @@
                   "F2": [["Training B", null, null]],          // 555→350 / 577→336, 880/1080 m, träning
                   "F4": [["Azeria", null, null]],              // 370→252 / 378→251, 890/1031 m
                   "F5": [["Family G", null, null]],            // 435→250 / 425→249, 1020/1022 m
-                  "F6": [["Junior G", null, null]]},           // 434→250 / 431→250, 1170/1192 m
+                  "F6": [["Junior G", null, null]],            // 434→250 / 431→250, 1170/1192 m
+                  "F7": [["Lesson", null, null]]},             // 414→290 / 434→237, 1270 m, grön. Pistkarta 2023/24: från F-liftens topp
+                                                               // längs norra kanten (höger) till gondolens dalstation (237 m); Lesson
+                                                               // är den enda nedfarten där och slutar nordligast. Prince Hotels anger 290 m
+                                                               // som mål, OSM-vägen går 50 m längre ner.
+              // K3 (845→712, svart): ingen egen OSM-väg. Pistkarta 2023/24: rak brant genväg bredvid K1 från strax under
+              // gondolens topp ner till K1 igen, på samma nordostvända sluttning. Den namnlösa vägen 667342804 (843→804)
+              // täcker bara de översta 40 höjdmetrarna. same_as K1 (bedömt läge); solkoll 13 dec: K1 288/315/360/388 min,
+              // K2 298/308/338/370, Premium Zone 272/295/328/362, alltså samma sol på hela sluttningen.
+              "same_as": {"K3": "K1"},
               // Prince Hotels namn → OSM:s (10 dec 2026). Rullbanden saknar namn i OSM och matchas inte.
               "lift_alias": {"Furano Downhill Swift Lift No.1": "Furano Downhill Swift No. 1",
                              "Downhill Romance Lift No.2": "Downhill Romance No. 2", "Downhill Romance Lift No.3": "Downhill Romance No. 3",
