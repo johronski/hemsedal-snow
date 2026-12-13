@@ -32,21 +32,21 @@ Kan vara inaktuellt. Senaste kontroll mot Prince Hotels var lör 12 dec kl. 15:4
 Öppna nedfarter
 2 cm
 Nysnö senaste 24 h
-ca 43 cm
+ca 50 cm
 Väntad snö 5 dygn
 Snön: packad snö. Mätt av Prince Hotels lör 12 dec kl. 07:30 japansk tid.
-💨 Hård vind på toppen resten av dagen (byar upp till 27 m/s). Toppliftarna kan vara stängda.
+💨 Hård vind på toppen resten av dagen (byar upp till 25 m/s). Toppliftarna kan vara stängda.
 Föret i dag (vår uppskattning)
 Toppen och dalen (1050 och 257 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 16:00 japansk tid)
-−14° till 1°, hård vind i växlande riktning (byar 27 m/s), växlande moln, ca 3 cm snö, ca 2 mm regn.
+−14° till 1°, hård vind i växlande riktning (byar 25 m/s), växlande moln, under 1 cm snö, ca 2 mm regn. Känns som −20° i vinden.
 Timme för timme resten av dagen
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Japan Avalanche Network (Central Hokkaido). Prognosen kommer tisdag, torsdag och lördag, i fjol från slutet av januari.
 Liftar och nedfarter
-☀ Sol i backarna resten av dagen (till kl. 16:00 japansk tid): mest sol av de öppna i D1 (kl. 10:30–11:15), D2 (kl. 10:30–11:15), B1 (kl. 10:30–11:15). Molnighet i snitt 72 %.
+☀ Sol i backarna resten av dagen (till kl. 16:00 japansk tid): mest sol av de öppna i D1 (kl. 11–13:15), D2 (kl. 11–13:15), B1 (kl. 11–13:15). Molnighet i snitt 61 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
@@ -55,51 +55,51 @@ Nybörjare (4)
 Medel (2)
 Liftar (4 av 11 öppna)
 ▾
-Furano Zone · 4 av 6 öppna · ☀ sol i 5 av 5, mest ca 45 min
+Furano Zone · 4 av 6 öppna · ☀ sol i 5 av 5, mest ca 2 h 15 min
 A Furano Ropeway · Gondol
 , öppnar pistkartan
-☀ Sol kl. 10:30–11:15
+☀ Sol kl. 11–13:15
 fram till stängning
 Går 08:30–15:10
 B Furano Downhill Swift Lift No.1 · Stollift
 , öppnar pistkartan
-☀ Sol kl. 10:30–11:15
+☀ Sol kl. 11–13:15
 fram till stängning
 Går 09:00–15:10
 D Downhill Romance Lift No.2 · Stollift
 , öppnar pistkartan
-☀ Sol kl. 10:30–11:15
+☀ Sol kl. 11–13:15
 fram till stängning
 Går 08:40–15:10
 C Prince Romance Lift · Stollift
 , öppnar pistkartan
-☀ Sol kl. 10:30–11:15
+☀ Sol kl. 11–13:15, i ansiktet 12:30–13:15
 fram till stängning
 Går 08:30–19:30
 ▾
-Kitanomine Zone · 0 av 5 öppna · ☀ sol i 4 av 4, mest ca 45 min
+Kitanomine Zone · 0 av 5 öppna · ☀ sol i 4 av 4, mest ca 2 h 15 min
 Nedfarter (6 av 28 öppna)
 ▾
-Furano Zone · 6 av 14 öppna · ☀ sol i 11 av 11, mest ca 45 min
+Furano Zone · 6 av 14 öppna · ☀ sol i 11 av 11, mest ca 1 h
 D1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 45 min, kl. 10:30–11:15
+☀ Sol ca 1 h, kl. 11–13:15
 fram till stängning
 D2
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 45 min, kl. 10:30–11:15
+☀ Sol ca 1 h, kl. 11–13:15
 fram till stängning
 C1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 45 min, kl. 10:30–11:15
+☀ Sol ca 1 h, kl. 11–13:15
 fram till stängning
 A2
 , Medel, öppnar pistkartan
-☀ Sol ca 45 min, kl. 10:30–11:15
+☀ Sol ca 1 h, kl. 11–13:15
 fram till stängning
 B1
 , Nybörjare, öppnar pistkartan
-☀ Sol ca 45 min, kl. 10:30–11:15
+☀ Sol ca 1 h, kl. 11–13:15
 fram till stängning
 Delvis öppen
 A1
@@ -107,7 +107,7 @@ A1
 Ingen solprognos (saknar kartdata)
 Delvis öppen
 ▾
-Kitanomine Zone · 0 av 14 öppna · ☀ sol i 12 av 12, mest ca 45 min
+Kitanomine Zone · 0 av 14 öppna · ☀ sol i 12 av 12, mest ca 1 h
 Nybörjare
 Medel
 Svår
@@ -116,11 +116,11 @@ Status enligt Prince Hotels (sidan anger ingen tid). Senast kontrollerat lör 12
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s
-I dag	☁️
-Mulet
+I dag	⛅
+Växlande moln
 	–	−4° / −14°	5 (10)
-ons 16/12	☀️
-Sol
+ons 16/12	⛅
+Växlande moln
 	8 cm	−8° / −15°	11 (10)
 tor 17/12	⛅
 Växlande moln

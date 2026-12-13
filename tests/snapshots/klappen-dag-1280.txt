@@ -33,27 +33,27 @@ Kan vara inaktuellt. Senaste kontroll mot Kläppen var lör 12 dec kl. 15:41. Se
 Öppna nedfarter
 0 cm
 Nysnö senaste 24 h
-ca 44 cm
+ca 48 cm
 Väntad snö 5 dygn
 Enligt Kläppen, hämtat lör 12 dec kl. 15:41.
-💨 Hård vind på toppen resten av dagen (byar upp till 27 m/s). Toppliftarna kan vara stängda.
+💨 Blåsigt på toppen resten av dagen (byar upp till 24 m/s). De övre liftarna kan stänga.
 Föret i dag (vår uppskattning)
 Toppen och dalen (600 och 359 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:30)
-−4° till 2°, frisk vind från väster (byar 27 m/s), mest mulet, ca 4 cm snö, under 1 mm regn. Känns som −18° i vinden.
+−14° till −6°, hård vind från norr (byar 24 m/s), växlande moln, ca 2 cm snö, under 1 mm regn. Känns som −20° i vinden.
 Timme för timme resten av dagen
 Kl.	11	12	13	14	15
 Toppen (600 m)
-Temp	−2°	2°	−4°	−2°	1°
-Vind	13	3	11	11	1
-Byar	5	2	22	20	27
-Från	NV	NV	SV	V	SV
-Himmel	🌨️	🌨️	🌨️	🌨️	🌨️
-Snö cm	1,1	1,1	1,2	0,3	0,6
-Regn mm	–	0,2	0,4	–	0,3
+Temp	−9°	−11°	−14°	−11°	−6°
+Vind	16	15	8	16	11
+Byar	12	24	16	8	6
+Från	S	N	NO	N	N
+Himmel	🌨️	☀️	🌨️	☀️	🌨️
+Snö cm	0,8	0,1	0,3	–	0,4
+Regn mm	–	0,1	0,2	–	0,3
 Dalen (359 m)
-Temp	−12°	2°	−6°	−14°	−3°
+Temp	2°	−4°	−4°	1°	1°
 Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
 Prognos för kommande dagar
 ↓
@@ -71,7 +71,7 @@ Rikligt
 100+ cm
 Oförändrat sedan 5 dec.
 Liftar och nedfarter
-☀ Sol i backarna resten av dagen (till kl. 15:30): mest sol av de öppna i 2 Barnbacken (kl. 13–15), 12 Lämmeltåget (kl. 13–15), 40 Blåvingen (kl. 13–14:45). Molnighet i snitt 65 %.
+☀ Sol i backarna resten av dagen (till kl. 15:30): mest sol av de öppna i 40 Blåvingen (kl. 11–13:15 och 14–14:45), 41 Kläppen Blue Line (kl. 11–13:15 och 14–14:45), 2 Barnbacken (kl. 11:15–13:15 och 14–15). Molnighet i snitt 37 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
@@ -82,26 +82,26 @@ Medel (3)
 Liftar (13 av 22 öppna)
 Gladan · Stollift
 , öppnar pistkartan
-☀ Sol kl. 13–15
+☀ Sol kl. 11–13:15 och 14–15
 fram till stängning
 Lommen · Knapplift
 , öppnar pistkartan
-☀ Sol kl. 13–14:45
+☀ Sol kl. 11–13:15 och 14–14:45
 fram till stängning
 Beckasin Norr · Ankarlift
 , öppnar pistkartan
 Ingen solprognos (saknar kartdata)
 Ripan Syd · Knapplift
 , öppnar pistkartan
-☀ Sol kl. 13–14:45
+☀ Sol kl. 11:30–13:15 och 14–14:45
 fram till stängning
 Sparven · Knapplift
 , öppnar pistkartan
-☀ Sol kl. 13–15
+☀ Sol kl. 11:15–13:15 och 14–15
 fram till stängning
 Duvan · Knapplift
 , öppnar pistkartan
-☀ Sol kl. 13–14:45
+☀ Sol kl. 11:15–13:15 och 14–14:45
 fram till stängning
 Höken · Knapplift
 , öppnar pistkartan
@@ -115,7 +115,7 @@ Falken Syd · Ankarlift
 Ingen solprognos (saknar kartdata)
 Blåmesen · Rullband
 , öppnar pistkartan
-☀ Sol kl. 13–14:30
+☀ Sol kl. 11–13:15 och 14–14:30
 fram till stängning
 Tjädern · Knapplift
 , öppnar pistkartan
@@ -123,26 +123,26 @@ Ingen sol: skugga från fjällen
 fram till stängning
 Gondol Sälen · Gondol
 , öppnar pistkartan
-☀ Sol kl. 13–15
+☀ Sol kl. 11:30–13:15 och 14–15, i ansiktet 11:30–12:30
 fram till stängning
 Ärlan · Ankarlift
 , öppnar pistkartan
-☀ Sol kl. 13–14:45
+☀ Sol kl. 11–13:15 och 14–14:45
 fram till stängning
 Nedfarter (19 av 41 öppna)
 1 Skidskolebacken
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–14:45
+☀ Sol ca 2 h, kl. 11–13:15 och 14–14:45
 fram till stängning
 Upplyst för kvällsåkning
 2 Barnbacken
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–15
+☀ Sol ca 2 h, kl. 11:15–13:15 och 14–15
 fram till stängning
 Upplyst för kvällsåkning
 4 Björnidet
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–14:45
+☀ Sol ca 1 h 45 min, kl. 11:15–13:15 och 14–14:45
 fram till stängning
 Upplyst för kvällsåkning
 9 Skogsmusslingan
@@ -152,24 +152,24 @@ fram till stängning
 Upplyst för kvällsåkning
 11 Rådjursstigen
 , Mycket lätt, öppnar pistkartan
-Ingen sol: molnigt
+☀ Sol ca 30 min, kl. 11:30–12:30
 fram till stängning
 12 Lämmeltåget
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–15
+☀ Sol ca 2 h, kl. 11:15–13:15 och 14–15
 fram till stängning
 Upplyst för kvällsåkning
 16 Myrstigen
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 30 min, kl. 13–14:15
+☀ Sol ca 1 h 30 min, kl. 11–13:15
 fram till stängning
 19 Utterleken
 , Lätt, öppnar pistkartan
-☀ Sol ca 45 min, kl. 13–14:45
+☀ Sol ca 45 min, kl. 12:15–13:15 och 14–14:45
 fram till stängning
 20 Humlan
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–14:45
+☀ Sol ca 2 h, kl. 11–13:15 och 14–14:45
 fram till stängning
 Upplyst för kvällsåkning
 21 Bäverdalen
@@ -187,35 +187,35 @@ Ingen sol: skugga från fjällen
 fram till stängning
 25 Ekorrsvansen
 , Lätt, öppnar pistkartan
-Ingen sol: molnigt
+☀ Sol ca 45 min, kl. 11–13:15
 fram till stängning
 26 Renfållan
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–14:45
+☀ Sol ca 2 h, kl. 11–13:15 och 14–14:45
 fram till stängning
 Upplyst för kvällsåkning
 27 Familjebacken
 , Medel, öppnar pistkartan
-☀ Sol ca 30 min, kl. 13–14:45
+☀ Sol ca 45 min, kl. 12:15–13:15 och 14–14:45
 fram till stängning
 Upplyst för kvällsåkning
 28 Älgstråket
 , Medel, öppnar pistkartan
-☀ Sol ca 45 min, kl. 13–14:30
+☀ Sol ca 1 h 15 min, kl. 11:15–13:15 och 14–14:30
 fram till stängning
 Upplyst för kvällsåkning
 30 Minkspåret
 , Medel, öppnar pistkartan
-Ingen sol: molnigt
+☀ Sol ca 30 min, kl. 11–12:45
 fram till stängning
 40 Blåvingen
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–14:45
+☀ Sol ca 2 h, kl. 11–13:15 och 14–14:45
 fram till stängning
 Upplyst för kvällsåkning
 41 Kläppen Blue Line
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 13–14:45
+☀ Sol ca 2 h, kl. 11–13:15 och 14–14:45
 fram till stängning
 Mycket lätt
 Lätt

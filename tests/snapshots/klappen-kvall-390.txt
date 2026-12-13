@@ -32,22 +32,22 @@ Liftar, senaste rapport
 Nedfarter, senaste rapport
 0 cm
 Nysnö senaste 24 h
-ca 38 cm
+ca 45 cm
 Väntad snö 5 dygn
 Enligt Kläppen, hämtat lör 12 dec kl. 15:41.
 💨 Hård vind på toppen i morgon (byar upp till 27 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
 Toppen och dalen (600 och 359 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 09:00–15:30
-Före öppning väntas ca 7 cm snö. −14° till −2°, hård vind från nordväst (byar 27 m/s), växlande moln, ca 3 cm snö, ca 2 mm regn. Känns som −20° i vinden.
+Före öppning väntas ca 8 cm snö. −14° till 2°, hård vind i växlande riktning (byar 27 m/s), mest sol, ca 4 cm snö, ca 1 mm regn. Känns som −20° i vinden.
 Timme för timme i morgon
 Prognos för kommande dagar
 ↓
 ⚠️ Det finns ingen lavinprognos för Kläppen: Naturvårdsverkets lavinprognoser täcker inte Dalafjällen.
 Liftar och nedfarter
 Backen är stängd nu. Listorna visar Kläppens senaste rapport (lör 12 dec kl. 15:41).
-☀ Sol i backarna i morgon (kl. 09:00–15:30): mest sol av de öppna i 40 Blåvingen (kl. 11–14:45), 41 Kläppen Blue Line (kl. 11–14:45), 20 Humlan (kl. 11–14:45). Molnighet i snitt 29 %. Räknat på nedfarter som var öppna i senaste rapporten.
+☀ Sol i backarna i morgon (kl. 09:00–15:30): mest sol av de öppna i 26 Renfållan (kl. 10:45–14:45), 40 Blåvingen (kl. 10:45–14:45), 41 Kläppen Blue Line (kl. 10:45–14:45). Molnighet i snitt 27 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
 Bara öppna
 ☀ Soligast först
@@ -59,12 +59,12 @@ Svår (7)
 Liftar (13 av 22 öppna)
 Gladan · Stollift
 , öppnar pistkartan
-☀ Sol kl. 11–15
+☀ Sol kl. 10:45–15
 i morgon
 Öppen
 Lommen · Knapplift
 , öppnar pistkartan
-☀ Sol kl. 11–14:45
+☀ Sol kl. 10:45–14:45
 i morgon
 Öppen
 Beckasin Norr · Ankarlift
@@ -116,26 +116,26 @@ i morgon
 Öppen
 Ärlan · Ankarlift
 , öppnar pistkartan
-☀ Sol kl. 11–14:45
+☀ Sol kl. 10:45–14:45
 i morgon
 Öppen
 Visa 9 stängda liftar
 Nedfarter (19 av 41 öppna)
 1 Skidskolebacken
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h 45 min, kl. 11–14:45
+☀ Sol ca 2 h 15 min, kl. 11–14:45
 i morgon
 Upplyst för kvällsåkning
 Öppen
 2 Barnbacken
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 3 h, kl. 11:15–15
+☀ Sol ca 2 h 30 min, kl. 11:15–15
 i morgon
 Upplyst för kvällsåkning
 Öppen
 4 Björnidet
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h 45 min, kl. 11:15–14:45
+☀ Sol ca 2 h 15 min, kl. 11:15–14:45
 i morgon
 Upplyst för kvällsåkning
 Öppen
@@ -152,23 +152,23 @@ i morgon
 Öppen
 12 Lämmeltåget
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 3 h, kl. 11:15–15
+☀ Sol ca 2 h 30 min, kl. 11:15–15
 i morgon
 Upplyst för kvällsåkning
 Öppen
 16 Myrstigen
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h 15 min, kl. 9:45–10:15 och 11–14:15
+☀ Sol ca 2 h 15 min, kl. 9:45–14:15
 i morgon
 Öppen
 19 Utterleken
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 12:15–14:45
+☀ Sol ca 1 h, kl. 12:15–14:45
 i morgon
 Öppen
 20 Humlan
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 3 h, kl. 11–14:45
+☀ Sol ca 2 h 30 min, kl. 10:45–14:45
 i morgon
 Upplyst för kvällsåkning
 Öppen
@@ -190,41 +190,41 @@ i morgon
 Öppen
 25 Ekorrsvansen
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h, kl. 11–13:30
+☀ Sol ca 1 h, kl. 10:30–13:30
 i morgon
 Öppen
 26 Renfållan
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 3 h, kl. 11–14:45
+☀ Sol ca 2 h 30 min, kl. 10:45–14:45
 i morgon
 Upplyst för kvällsåkning
 Öppen
 27 Familjebacken
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 12:15–14:45
+☀ Sol ca 1 h, kl. 12:15–14:45
 i morgon
 Upplyst för kvällsåkning
 Öppen
 28 Älgstråket
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11:30–14:30
+☀ Sol ca 1 h 15 min, kl. 11:30–14:30
 i morgon
 Upplyst för kvällsåkning
 Öppen
 30 Minkspåret
 , Medel, öppnar pistkartan
-☀ Sol ca 45 min, kl. 11–12:45
+☀ Sol ca 45 min, kl. 10:45–12:45
 i morgon
 Öppen
 40 Blåvingen
 , Lätt, öppnar pistkartan
-☀ Sol ca 3 h, kl. 11–14:45
+☀ Sol ca 2 h 30 min, kl. 10:45–14:45
 i morgon
 Upplyst för kvällsåkning
 Öppen
 41 Kläppen Blue Line
 , Lätt, öppnar pistkartan
-☀ Sol ca 3 h, kl. 11–14:45
+☀ Sol ca 2 h 30 min, kl. 10:45–14:45
 i morgon
 Öppen
 Visa 22 stängda nedfarter

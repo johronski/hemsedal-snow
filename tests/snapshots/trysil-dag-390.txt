@@ -32,21 +32,21 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 9 cm
 Nysnö senaste 24/72 h
-ca 45 cm
+ca 41 cm
 Väntad snö 5 dygn
 Nysnö vid Turistsenteret. Mätt av SkiStar lör 12 dec kl. 08:53.
-💨 Blåsigt på toppen resten av dagen (byar upp till 24 m/s). De övre liftarna kan stänga.
+💨 Blåsigt på toppen resten av dagen (byar upp till 22 m/s). De övre liftarna kan stänga.
 Föret i dag (vår uppskattning)
 Toppen och dalen (1100 och 416 m): Nysnö, men blöt och tung när regnet kommer.
-Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
+Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:30)
-−11° till 2°, hård vind från sydväst (byar 24 m/s), växlande moln, ca 3 cm snö, under 1 mm regn. Känns som −16° i vinden.
+−10° till 2°, hård vind från norr (byar 22 m/s), mest sol, ca 2 cm snö, under 1 mm regn. Känns som −20° i vinden.
 Timme för timme resten av dagen
 Prognos för kommande dagar
 ↓
 ⚠️ Det finns ingen lavinprognos för Trysil: Varsom gör inga prognoser för området.
 Liftar och nedfarter
-☀ Sol i backarna resten av dagen (till kl. 15:30): soligast bland de öppna är Turistsenteret, med sol i 10 av 10 öppna nedfarter (mest ca 1 h 45 min). Molnighet i snitt 50 %.
+☀ Sol i backarna resten av dagen (till kl. 15:30): soligast bland de öppna är Turistsenteret, med sol i 10 av 10 öppna nedfarter (mest ca 2 h 15 min). Molnighet i snitt 13 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
@@ -77,61 +77,61 @@ fram till stängning
 ▾
 Fageråsen · 0 av 16 öppna · ingen sol
 ▾
-Skihytta · 0 av 8 öppna · ☀ sol i 6 av 6, mest ca 3 h 15 min
+Skihytta · 0 av 8 öppna · ☀ sol i 6 av 6, mest ca 4 h
 ▾
 Høgegga · 0 av 2 öppna · ☀ sol i 1 av 2, mest ca 2 h
 Nedfarter (11 av 81 öppna)
 ▾
-Turistsenteret · 10 av 24 öppna · ☀ sol i 23 av 23, mest ca 2 h
+Turistsenteret · 10 av 24 öppna · ☀ sol i 23 av 23, mest ca 3 h
 13 Turistsenteret
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:45
+☀ Sol ca 2 h 15 min, kl. 11–13:45
 fram till stängning
 15 Turistsenteret
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:30
+☀ Sol ca 2 h, kl. 11–13:30
 fram till stängning
 19 Turistsenteret
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:45
+☀ Sol ca 2 h, kl. 11–13:45
 fram till stängning
 21 Eventyr
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:45
+☀ Sol ca 2 h 15 min, kl. 11–13:45
 fram till stängning
 22 Turistsenteret
 , Svår, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:45
+☀ Sol ca 2 h 15 min, kl. 11–13:45
 fram till stängning
 23 Turistsenteret
 , Medel, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 11–13:30
+☀ Sol ca 2 h, kl. 11–13:30
 fram till stängning
 39 Turistsenteret
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:30
+☀ Sol ca 2 h, kl. 11–13:30
 fram till stängning
 56 Turistsenteret
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:45
+☀ Sol ca 2 h, kl. 11–13:45
 fram till stängning
 62 Turistsenteret
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:45
+☀ Sol ca 2 h 15 min, kl. 11–13:45
 fram till stängning
 64 Turistsenteret
 , Lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 11–13:45
+☀ Sol ca 2 h, kl. 11–13:45
 fram till stängning
 ▾
-Fageråsen · 0 av 26 öppna · ☀ sol i 2 av 26, mest ca 45 min
+Fageråsen · 0 av 26 öppna · ☀ sol i 3 av 26, mest ca 45 min
 ▾
-Skihytta · 0 av 16 öppna · ☀ sol i 16 av 16, mest ca 2 h
+Skihytta · 0 av 16 öppna · ☀ sol i 16 av 16, mest ca 3 h 15 min
 ▾
-Høgegga · 1 av 15 öppna · ☀ sol i 9 av 14, mest ca 1 h 30 min
+Høgegga · 1 av 15 öppna · ☀ sol i 9 av 14, mest ca 2 h
 17 Høgegga
 , Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 11–14
+☀ Sol ca 2 h, kl. 11–14
 fram till stängning
 Öppen från gondolens toppstation
 Delvis öppen
