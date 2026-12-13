@@ -1,0 +1,11 @@
+{
+ "om": "Riksgränsens snörapport (riksgransen.se), sparad av scripts/update_data.py",
+ "rapporter": [
+  {
+   "hamtad": "2026-12-13T21:03+01:00",
+   "kalla": "https://riksgransen.se/fjallstatus-snorapport/",
+   "rubrik": "Senast uppdaterad:",
+   "text": "Fjällstatus och Snörapport.\nMeddelande från skidpatrullen\nVäder\nTemp. topp\nTemp. dalgång\nVind topp\nVinddalen\nSnödjup\nNysnö\nSenast uppdaterad:\nLiftar\nPist\nSpår för längdskidåkning\nOff Pists\nLift\nLängd / Fallhöjd\nStatus\nSkidpatrull\nÖppettider\nPist\nSvårighetsgrad\nStatus\nSkidpatrull\nLängd\nSpår\nStatus\nSkipatrol\nPist\nSvårighetsgrad\nStatus\nInformation om laviner\nSenaste uppdateringen\nTidigare dagar"
+  }
+ ]
+}
