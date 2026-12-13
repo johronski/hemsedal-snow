@@ -440,7 +440,7 @@
   {
    "date": "2026-12-13",
    "snow": 1.5,
-   "tmax": -10,
+   "tmax": -11,
    "tmin": -17,
    "wind": 4,
    "gust": 6
@@ -608,13 +608,13 @@
    "terrain": 2
   }
  ],
- "fetched": "2026-12-13T18:02+01:00",
+ "fetched": "2026-12-13T19:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-13T18:01+01:00",
+ "forecastFetched": "2026-12-13T19:01+01:00",
  "hourly": {
   "time": [
    "2026-12-13T00:00",
@@ -1305,14 +1305,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T18:01+01:00",
+  "forecastFetched": "2026-12-13T19:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T18:02+01:00"
+  "fetched": "2026-12-13T19:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2157,7 +2157,7 @@
     "date": "2026-12-14",
     "snow": 4.0,
     "tmax": -10,
-    "tmin": -17,
+    "tmin": -16,
     "wind": 7,
     "gust": 14
    },
@@ -2432,7 +2432,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T18:01+01:00",
+  "forecastFetched": "2026-12-13T19:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2440,7 +2440,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T18:02+01:00"
+  "fetched": "2026-12-13T19:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3103,13 +3103,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T18:01+01:00",
+  "forecastFetched": "2026-12-13T19:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T18:02+01:00"
+  "fetched": "2026-12-13T19:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3564,17 +3564,17 @@
   "forecast": [
    {
     "date": "2026-12-13",
-    "snow": 2.6,
+    "snow": 2.8,
     "tmax": -2,
     "tmin": -6,
-    "wind": 3,
+    "wind": 2,
     "gust": 7
    },
    {
     "date": "2026-12-14",
     "snow": 0,
     "tmax": 1,
-    "tmin": -4,
+    "tmin": -3,
     "wind": 3,
     "gust": 8
    },
@@ -3750,29 +3750,29 @@
     100,
     100,
     100,
-    96,
-    97,
     99,
-    90,
-    76,
-    7,
-    62,
-    64,
-    15,
-    0,
-    5,
-    8,
+    98,
+    79,
+    89,
+    34,
     3,
-    13,
-    10,
-    56,
-    78,
-    83,
-    97,
-    87,
-    81,
-    82,
-    77,
+    64,
+    65,
+    0,
+    11,
+    3,
+    22,
+    3,
+    14,
+    24,
+    73,
+    76,
+    91,
+    100,
+    86,
+    71,
+    65,
+    68,
     91,
     100,
     100,
@@ -3849,14 +3849,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-13T18:01+01:00",
+  "forecastFetched": "2026-12-13T19:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T18:02+01:00",
+  "fetched": "2026-12-13T19:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3880,8 +3880,8 @@
      "depth": 0
     }
    },
-   "new24": 2,
-   "updated": "2026-12-13 17:49"
+   "new24": null,
+   "updated": null
   },
   "history": [
    {
@@ -4650,14 +4650,14 @@
     93
    ]
   },
-  "forecastFetched": "2026-12-13T18:01+01:00",
+  "forecastFetched": "2026-12-13T19:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T18:02+01:00"
+  "fetched": "2026-12-13T19:01+01:00"
  },
  "furano": {
   "lifts": [
@@ -5236,15 +5236,16 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-13T18:01+01:00",
+  "forecastFetched": "2026-12-13T19:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
+   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T18:02+01:00"
+  "fetched": "2026-12-13T19:01+01:00"
  },
  "are": {
   "lifts": [
@@ -6431,7 +6432,7 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-13T18:02+01:00",
+  "forecastFetched": "2026-12-13T19:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6439,6 +6440,6 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-13T18:02+01:00"
+  "fetched": "2026-12-13T19:01+01:00"
  }
 }
