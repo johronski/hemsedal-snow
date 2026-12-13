@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 
 OVERPASS = ("https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-            "https://overpass.private.coffee/api/interpreter")
+            "https://overpass.private.coffee/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter")
 
 
 def get(url, data=None, tries=3):
@@ -42,7 +42,7 @@ def main():
             ways = json.loads(raw)["elements"]
             break
         except (TypeError, ValueError, KeyError):
-            print(f"  {m}: inget JSON-svar", file=sys.stderr)
+            print(f"  {m}: inget JSON-svar: {(raw or '')[:200]!r}", file=sys.stderr)
             time.sleep(5)
     if ways is None:
         sys.exit("Overpass svarade inte")
