@@ -35,7 +35,7 @@ const xday=()=>false,dname=dm;let NOW=0;const wall=()=>NOW;
 __FORET__
 const BASE=typeof FORET!=="undefined"?{...FORET}:{};
 const inp=JSON.parse(require('fs').readFileSync(0,'utf8'));
-const run=()=>inp.cases.map(c=>{NOW=c.w0-1;return foret(inp.ms[c.mi],c.w0,c.hrs,0,dayOf(c.w0))});
+const run=()=>inp.cases.map(c=>{NOW=c.w0-1;return foret(inp.ms[c.mi],c.w0,c.hrs,0,dayOf(c.w0),c.lat)});
 const res=[];for(const v of inp.variants){for(const k in v)FORET[k]=v[k];res.push(run());for(const k in v)FORET[k]=BASE[k]}
 console.log(JSON.stringify(res));
 """
@@ -77,7 +77,7 @@ def cases(ort, level, days, log, keys):
         base = ms(d.isoformat() + "T00:00")
         w0 = base + int(a * 3600e3)
         hrs = [[t, m[t]] for t in range(w0 - w0 % 3600000, base + int(z * 3600e3), 3600000) if t in m and m[t]["t"] is not None]
-        out.append({"w0": w0, "hrs": hrs} if hrs else None)
+        out.append({"w0": w0, "hrs": hrs, "lat": cfg["sol"]["lat"]} if hrs else None)
     return m, out
 
 
@@ -110,7 +110,7 @@ def run(src, mc):
 
 # Steg för känslighetstestet: ett rimligt steg åt varje håll för varje gräns i FORET
 STEG = {"plus": 0.5, "wetT": 1, "wetMm": 0.1, "frost": 1, "brief": 1, "wind": 2, "iceMm": 0.5, "iceSnow": 5,
-        "snow": 2, "mild": 1, "cold": 3, "dayRain": 0.3}
+        "snow": 2, "mild": 1, "cold": 3, "dayRain": 0.3, "spring": 5}
 
 
 def kanslighet(src, days, log, keys):

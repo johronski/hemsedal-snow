@@ -461,7 +461,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-13 10:20';
+const VERSION='2026-12-13 10:45';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1477,8 +1477,8 @@ const klo=w=>{const x=new Date(w),h=x.getUTCHours(),m=x.getUTCMinutes();return m
 // Vind: snö som faller i minst 8 m/s medelvind blåser ihop (torr snö börjar oftast driva vid 4–11 m/s, i snitt
 // 7,7 m/s i 10 m höjd: Li & Pomeroy 1997, observationer på Kanadas prärie; i fjällen kan gränsen avvika).
 // Alla gränser på ett ställe, så att scripts/foretkoll.py --kanslighet kan flytta dem en i taget (13 dec 2026)
-const FORET={plus:0.5,wetT:-2,wetMm:0.2,frost:-1,brief:2,wind:8,iceMm:1,iceSnow:10,snow:5,mild:-2,cold:-12,dayRain:0.5};
-const foret=(m,w0,hrs,newSnow,td)=>{
+const FORET={plus:0.5,wetT:-2,wetMm:0.2,frost:-1,brief:2,wind:8,iceMm:1,iceSnow:10,snow:5,mild:-2,cold:-12,dayRain:0.5,spring:15};
+const foret=(m,w0,hrs,newSnow,td,lat)=>{
   const t72=w0-w0%H-72*H,back=[],week=[];
   for(let t=w0-w0%H-168*H;t<w0;t+=H)if(m[t]&&m[t].t!=null){week.push([t,m[t]]);if(t>=t72)back.push([t,m[t]])}
   if(back.length<48)return '';
@@ -1519,8 +1519,14 @@ const foret=(m,w0,hrs,newSnow,td)=>{
   if(snow24>=F.snow)return (windy?'Nysnö, men det blåste när den föll: troligen packad och ojämn, mjukare i skyddade lägen.'
     :tmax<=F.mild?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.')+icySnow;
   // 3. Plusgrader under åkdagen, fler timmar än en kort upptining (13 dec 2026: lördag 5 dec i Hemsedal var en timme
-  // på +0,5° på toppen, och användaren upplevde ”fint vinterföre”, inte mjukare)
-  if(hrs.filter(([,x])=>x.t>=F.plus).length>F.brief)return (t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.')+iceTxt;
+  // på +0,5° på toppen, och användaren upplevde ”fint vinterföre”, inte mjukare).
+  // Vårföre (13 dec 2026, användarens önskemål): när solen står högt nog mitt på dagen (minst F.spring°) mjuknar
+  // solsidan medan skuggiga backar förblir isiga. Solhöjden är ren geometri (breddgrad och datum), inte en
+  // molnprognos, så tillägget är robust; i Skandinavien från ungefär mitten av februari, i Alperna och Japan tidigare.
+  const doy=Math.floor((dayOf(w0)-Date.UTC(new Date(w0).getUTCFullYear(),0,1))/DAY)+1;
+  const noonSun=lat==null?0:90-lat-23.44*Math.cos(2*Math.PI*(doy+10)/365);
+  if(hrs.filter(([,x])=>x.t>=F.plus).length>F.brief)return (t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.'
+    +(noonSun>=F.spring?' Isigt längre i skuggiga backar.':''):'Blött och tungt i plusgraderna.')+iceTxt;
   // 4–6. Upptining de senaste tre dygnen
   if(froze&&brief)return `Kan vara skare efter en kort stund med plusgrader ${when}.`+iceTxt;
   // Upptining och frost: hårt och isigt, och nära nollan kornigt och halt (13 dec 2026: fredag 4 dec i Hemsedal,
@@ -1592,10 +1598,10 @@ const renderDay=(td,op,cl)=>{
   // Texten gäller toppen; dalen syns i föret och i timtabellen (användarens val 8 dec 2026)
   setT($('today-s'),(pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö. `:'')+words(hrs));
   const k=D.skistar||{},nm=wallLocal(k.updated),nw=Number.isFinite(nm)&&dayOf(nm)===dayOf(w[0])?num(k.new24):0;
-  const f=foret(m,w[0],hrs,nw,td);
+  const f=foret(m,w[0],hrs,nw,td,O.lat);
   // Föret i egen ruta före vädret (användarens önskemål 6 dec 2026)
   // Samma regel nere i backen (DAL). Saknas dalens timvärden visas bara toppen, som förut.
-  const fD=f&&hasD?foret(mL,w[0],hrsD,nw,td):'';
+  const fD=f&&hasD?foret(mL,w[0],hrsD,nw,td,O.lat):'';
   $('foret').hidden=!f;
   if(f){setT($('foret-t'),`Föret ${rest?tdw:when} (vår uppskattning)`);
     const top=elev;
