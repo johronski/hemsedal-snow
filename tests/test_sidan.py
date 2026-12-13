@@ -3,7 +3,9 @@
 
 Sidan körs lokalt (http.server) i Chromium via Playwright med fast klocka, tests/fixtures/data.json och
 påhittade svar från Open-Meteo och GitHub, så att resultatet bara beror på koden och terrängfilerna.
-Kontrollerar också skriptfel och att sidan inte är bredare än skärmen.
+Kontrollerar också skriptfel och att sidan inte är bredare än skärmen, och att sidans anrop till Open-Meteo
+(prognosen, timvärdena för toppen och dalen) har samma parametrar som skrapans (meteo_for, wx_url, wx_levels),
+så att sidan och väderloggen inte glider isär (13 dec 2026).
 
   python3 tests/test_sidan.py            jämför (exit 1 vid skillnad)
   python3 tests/test_sidan.py --update   skriv nya ögonblicksbilder (granska diffen i git innan commit)
@@ -79,6 +81,42 @@ def meteo(url, now):
     return out
 
 
+# Skillnader som är avsiktliga: sidan hämtar tre dygn framåt, väderloggen ett (och 30 bakåt första gången)
+METEO_SKIP = {"past_days", "forecast_days"}
+
+
+def meteo_params(url):
+    """Parametrarna i en Open-Meteo-adress, oberoende av ordning och kodning (JS kodar , och / på annat sätt)."""
+    q = dict(urllib.parse.parse_qsl(urllib.parse.urlsplit(url).query))
+    out = {}
+    for k, v in q.items():
+        if k in METEO_SKIP:
+            continue
+        out[k] = (round(float(v), 4) if k in ("latitude", "longitude", "elevation")
+                  else frozenset(v.split(",")) if k in ("daily", "hourly") else v)
+    return out
+
+
+def check_meteo(seen):
+    """Sidans Open-Meteo-anrop per ort mot skrapans adresser. seen: {ort: set(adresser)}."""
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import update_data as ud
+    problems = []
+    for ort, urls in seen.items():
+        url = ud.meteo_for(ort)
+        lv = ud.wx_levels(ort, url)
+        want = {"prognos": meteo_params(url), "toppen": meteo_params(ud.wx_url(url, 3))}
+        if "dal" in lv:
+            want["dalen"] = meteo_params(ud.wx_url(url, 3, *lv["dal"]))
+        got = [meteo_params(u) for u in urls]
+        for name, w in want.items():
+            if w not in got:
+                near = min(got, key=lambda g: len(set(g.items()) ^ set(w.items())), default={})
+                diff = sorted(k for k in set(w) | set(near) if w.get(k) != near.get(k))
+                problems.append(f"Open-Meteo {ort} {name}: sidan och skrapan skiljer sig i {', '.join(diff) or '?'}")
+    return problems
+
+
 def serve():
     class Quiet(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a):
@@ -88,7 +126,7 @@ def serve():
     return s
 
 
-def shoot(browser, ort, when, width, fixture, fetched):
+def shoot(browser, ort, when, width, fixture, fetched, seen=None):
     now = TIMES[when]
     ctx = browser.new_context(viewport={"width": width, "height": 900}, timezone_id="Europe/Stockholm",
                               locale="sv-SE", service_workers="block")
@@ -97,6 +135,8 @@ def shoot(browser, ort, when, width, fixture, fetched):
     page.on("pageerror", lambda e: errors.append(str(e)))
 
     def om(route, request):
+        if seen is not None:
+            seen.add(request.url)
         route.fulfill(status=200, content_type="application/json", body=json.dumps(meteo(request.url, now)))
     page.route("https://api.open-meteo.com/**", om)
     page.route("https://api.github.com/**", lambda route, request: route.fulfill(
@@ -128,13 +168,14 @@ def main():
     os.makedirs(SNAP, exist_ok=True)
     srv = serve()
     fails = 0
+    seen = {}
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
             for ort in [o for o in orter() if not only or o in only]:
                 for when, width in CASES:
                     name = f"{ort}-{when}-{width}.txt"
-                    text, problems = shoot(browser, ort, when, width, fixture, fetched)
+                    text, problems = shoot(browser, ort, when, width, fixture, fetched, seen.setdefault(ort, set()))
                     path = os.path.join(SNAP, name)
                     for pr in problems:
                         print(f"FEL {name}: {pr}")
@@ -152,6 +193,9 @@ def main():
             browser.close()
     finally:
         srv.shutdown()
+    for pr in check_meteo(seen):
+        print("FEL", pr)
+        fails += 1
     print(("Ögonblicksbilderna skrivna." if update else "Sidan: inga skillnader.") if not fails else f"{fails} fel eller skillnader.")
     return 1 if fails else 0
 

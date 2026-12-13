@@ -38,7 +38,7 @@ ca 48 cm
 Väntad snö 5 dygn
 Mätt av Tänndalen (SLAO) lör 12 dec kl. 13:00.
 Föret i dag (vår uppskattning)
-Toppen och dalen (1000 och 760 m): Nysnö, men blöt och tung när regnet kommer.
+Toppen och dalen (1000 och 759 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste tre dygnen. Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i dag, kl. 11:00–15:00 (backen stängd)
 −14° till 2°, frisk vind i växlande riktning (byar 22 m/s), växlande moln, ca 2 cm snö, under 1 mm regn.
@@ -52,8 +52,8 @@ Från	–	S	N	SO
 Himmel	🌨️	🌨️	🌧️	🌨️
 Snö cm	0,6	1,2	–	0,3
 Regn mm	–	0,1	0,4	0,1
-Dalen (760 m)
-Temp	−8°	−1°	−10°	−1°
+Dalen (759 m)
+Temp	−13°	−9°	−8°	1°
 Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
 Prognos för kommande dagar
 ↓
