@@ -38,7 +38,7 @@ Väntad snö 5 dygn
 Snön: packad snö. Mätt av Prince Hotels lör 12 dec kl. 07:30 japansk tid.
 💨 Hård vind på toppen i morgon (byar upp till 25 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
-Toppen och dalen (1050 och 257 m): Nysnö, men blöt och tung när regnet kommer.
+Toppen och dalen (1050 och 250 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 08:30–16:00 japansk tid
 Före öppning väntas ca 9 cm snö. −14° till 2°, hård vind i växlande riktning (byar 25 m/s), växlande moln, ca 2 cm snö, ca 2 mm regn. Känns som −20° i vinden.
@@ -52,8 +52,8 @@ Från	SV	SV	SO	SO	SV	N	O	N
 Himmel	🌨️	🌧️	🌧️	⛅	🌨️	🌨️	🌧️	🌧️
 Snö cm	0,9	–	0,1	0,1	0,3	0,2	0,1	–
 Regn mm	0,1	0,2	0,4	–	0,1	0,4	0,2	0,4
-Dalen (257 m)
-Temp	−13°	−2°	−12°	−13°	−13°	0°	−2°	−13°
+Dalen (250 m)
+Temp	2°	2°	−1°	−10°	−9°	−6°	−14°	2°
 Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
 Prognos för kommande dagar
 ↓
@@ -145,7 +145,7 @@ Ingen solprognos (saknar kartdata)
 Stängd
 Nedfarter (6 av 28 öppna)
 ▾
-Furano Zone · 6 av 14 öppna · ☀ sol i 11 av 11, mest ca 1 h 30 min
+Furano Zone · 6 av 14 öppna · ☀ sol i 14 av 14, mest ca 1 h 30 min
 D1
 , Nybörjare, öppnar pistkartan
 ☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
@@ -173,12 +173,14 @@ i morgon
 Delvis öppen
 A1
 , Medel, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
+i morgon
 Delvis öppen
 Stängda
 B2
 , Nybörjare, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
+i morgon
 Stängd
 E2
 , Medel, öppnar pistkartan
@@ -192,7 +194,8 @@ i morgon
 Stängd
 C2
 , Medel, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
+i morgon
 Stängd
 H1
 , Medel, öppnar pistkartan
@@ -215,7 +218,7 @@ A3
 i morgon
 Stängd
 ▾
-Kitanomine Zone · 0 av 14 öppna · ☀ sol i 12 av 12, mest ca 1 h 30 min
+Kitanomine Zone · 0 av 14 öppna · ☀ sol i 14 av 14, mest ca 1 h 30 min
 G1
 , Nybörjare, öppnar pistkartan
 ☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
@@ -243,7 +246,8 @@ i morgon
 Stängd
 F7
 , Nybörjare, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
+i morgon
 Stängd
 G2
 , Medel, öppnar pistkartan
@@ -277,7 +281,8 @@ i morgon
 Stängd
 K3
 , Svår, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
+☀ Sol ca 1 h 30 min, kl. 8:30–9:15 och 11–13:15
+i morgon
 Stängd
 Premium Zone
 , Svår, öppnar pistkartan
@@ -288,7 +293,7 @@ Nybörjare
 Medel
 Svår
 Lift
-Status enligt Prince Hotels (sidan anger ingen tid). Senast kontrollerat lör 12 dec kl. 15:41. Liftarnas och nedfarternas status kommer från Prince Hotels löpande Snow Report; en nedfart är delvis öppen när bara några av dess delar på kartan är öppna. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid. Sol räknas för de 23 av 28 nedfarter som finns i kartdatan från OpenStreetMap. Övriga visar varför de saknar solprognos.
+Status enligt Prince Hotels (sidan anger ingen tid). Senast kontrollerat lör 12 dec kl. 15:41. Liftarnas och nedfarternas status kommer från Prince Hotels löpande Snow Report; en nedfart är delvis öppen när bara några av dess delar på kartan är öppna. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid. Sol räknas för de 28 av 28 nedfarter som finns i kartdatan från OpenStreetMap. För 1 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

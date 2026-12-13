@@ -8,7 +8,7 @@
   "namn": "Furano",
   "tidszon": "Asia/Tokyo",
   "prognos": {"lat": "43.3245", "lon": "142.3197", "hojd": "1050"},
-  "dal": {"lat": "43.3417", "lon": "142.3589", "hojd": "257"},
+  "dal": {"lat": "43.3436", "lon": "142.3590", "hojd": "250"},
   "sol": {"lat": 43.333, "lon": 142.34},
   "sida": {
     "areas": ["Furano Zone", "Kitanomine Zone"],
