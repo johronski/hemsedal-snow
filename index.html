@@ -302,7 +302,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
     <div class="today" id="foret" hidden>
       <p class="today-t" id="foret-t"></p>
       <p id="foret-s"></p>
-      <p class="mut small" style="margin-top:6px">Räknat från vädret de senaste dygnen (regn upp till en vecka bakåt). Det är inte ortens rapport och säger inget om pistning.</p>
+      <p class="mut small" style="margin-top:6px">Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.</p>
     </div>
     <div class="today" id="today" hidden>
       <p class="today-t" id="today-t"></p>
@@ -463,7 +463,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-13 18:40';
+const VERSION='2026-12-13 21:05';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1452,7 +1452,7 @@ const DAL=Object.fromEntries(CFG.ordning.map(o=>{const d=CFG.orter[o].dal;return
 const dayUrl=(o,p)=>{const u=new URL(ORTS[o].meteo);u.searchParams.delete('daily');
   if(p){u.searchParams.set('latitude',p[0]);u.searchParams.set('longitude',p[1]);u.searchParams.set('elevation',p[2])}
   u.searchParams.set('hourly','temperature_2m,apparent_temperature,wind_speed_10m,wind_gusts_10m,wind_direction_10m,cloud_cover,snowfall,rain');
-  u.searchParams.set('past_days','7');u.searchParams.set('forecast_days','3');return u.href};
+  u.searchParams.set('past_days',String(Math.max(7,FORET.crustDays)));u.searchParams.set('forecast_days','3');return u.href};
 const loadHrs=o=>{getHrs(o,null,HRS);if(DAL[o])getHrs(o,DAL[o],HRSD)};
 const getHrs=(o,p,into)=>{
   fetch(dayUrl(o,p)).then(r=>r.ok?r.json():null).then(j=>{
@@ -1489,27 +1489,38 @@ const klo=w=>{const x=new Date(w),h=x.getUTCHours(),m=x.getUTCMinutes();return m
 // Vind: snö som faller i minst 8 m/s medelvind blåser ihop (torr snö börjar oftast driva vid 4–11 m/s, i snitt
 // 7,7 m/s i 10 m höjd: Li & Pomeroy 1997, observationer på Kanadas prärie; i fjällen kan gränsen avvika).
 // Alla gränser på ett ställe, så att scripts/foretkoll.py --kanslighet kan flytta dem en i taget (13 dec 2026)
-const FORET={plus:0.5,wetT:-2,wetMm:0.2,frost:-1,brief:2,wind:8,iceMm:1,iceSnow:10,snow:5,mild:-2,cold:-12,dayRain:0.5,spring:15};
+// crust*: skorpa efter en rejäl upptining (minst crustDH gradtimmar samma dygn) ligger kvar tills det kommit crustSnow cm
+// eller ny upptining, högst crustDays dygn bakåt (så långt sidan hämtar väder); efter crustNew dygn står ”hårt packat”
+// (pistningen fräser upp skorpan). clear*: en klar natt (moln högst clearCloud %) med luft högst clearT° räknas som frost, eftersom snöytan strålar
+// ut värme och fryser fast luften på 2 m är strax över noll (13 dec 2026: Bad Gastein vecka 4 2025, Les Contamines).
+const FORET={plus:0.5,wetT:-2,wetMm:0.2,frost:-1,wind:8,iceMm:1,iceSnow:10,snow:5,mild:-2,cold:-12,dayRain:0.5,spring:15,
+  crustDays:21,iceDays:7,crustDH:8,crustSnow:10,crustNew:3,clearCloud:30,clearT:2,briefDH:2,softDH:4};
 const foret=(m,w0,hrs,newSnow,td,lat)=>{
-  const t72=w0-w0%H-72*H,back=[],week=[];
-  for(let t=w0-w0%H-168*H;t<w0;t+=H)if(m[t]&&m[t].t!=null){week.push([t,m[t]]);if(t>=t72)back.push([t,m[t]])}
+  const t72=w0-w0%H-72*H,t168=w0-w0%H-FORET.iceDays*24*H,back=[],week=[],long=[];
+  for(let t=w0-w0%H-Math.max(FORET.iceDays,FORET.crustDays)*24*H;t<w0;t+=H)if(m[t]&&m[t].t!=null){long.push([t,m[t]]);if(t>=t168)week.push([t,m[t]]);if(t>=t72)back.push([t,m[t]])}
   if(back.length<48)return '';
   // Regn räknas bara vid minst −2°: modellen ger ibland några tiondels mm ”regn” i sträng kyla (Niseko 5 dec: 0,3 mm vid −9,9°)
   const F=FORET,wet=x=>(x.r||0)>=F.wetMm&&x.t>=F.wetT,sum=(a,k)=>a.reduce((n,[,x])=>n+(x[k]||0),0);
+  // Frost: luften högst F.frost, eller en klar natt (kl. 19–07) med luften högst F.clearT
+  const frz=(t,x)=>{const h=new Date(t).getUTCHours();return x.t<=F.frost||((h>=19||h<7)&&x.c!=null&&x.c<=F.clearCloud&&x.t<=F.clearT)};
   const day1=back.filter(([t])=>t>=w0-24*H),snow24=Math.max(newSnow,sum(day1,'s'));
   // Medelvinden under snöfallet senaste dygnet, vägd med mängden
   const sn=day1.filter(([,x])=>(x.s||0)>=0.3),sw=sum(sn,'s'),windy=sw>0&&sn.reduce((n,[,x])=>n+(x.w||0)*x.s,0)/sw>=F.wind;
   const warm=back.filter(([,x])=>x.t>=F.plus||wet(x));
   const last=warm.length?warm[warm.length-1][0]:null;
   const rain=warm.some(([,x])=>wet(x)),rainMm=warm.reduce((a,[,x])=>a+(wet(x)?x.r:0),0);
-  const after=t0=>back.filter(([t])=>t>t0),froze=last!=null&&after(last).some(([,x])=>x.t<=F.frost);
+  const after=t0=>back.filter(([t])=>t>t0),froze=last!=null&&after(last).some(([t,x])=>frz(t,x));
   // Kort upptining: högst två timmar med plusgrader och inget regn ger en försiktigare text. Samma gräns gäller
   // under åkdagen: ”mjukare” kräver fler plustimmar än så (13 dec 2026; förut räknades två timmar som kort bakåt
   // men som riktig upptining i dag)
-  const brief=!rain&&warm.length<=F.brief;
+  // Gradtimmar (13 dec 2026): summan av graderna över noll, timme för timme. En timme strax över noll väger nästan
+  // ingenting, så några tiondels graders fel i modellen ändrar summan lite i stället för att slå om en hel timme.
+  const dh=a=>a.reduce((n,[,x])=>n+Math.max(0,x.t),0);
+  const brief=!rain&&dh(warm)<=F.briefDH;
   const tmax=Math.max(...hrs.map(([,x])=>x.t));
   // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen
-  const t0=Math.min(hrs[0][1].t,...back.filter(([t])=>t>=hrs[0][0]-6*H).map(([,x])=>x.t));
+  const pre6=back.filter(([t])=>t>=hrs[0][0]-6*H);
+  const t0=Math.min(hrs[0][1].t,...pre6.map(([,x])=>x.t)),nightFrost=t0<0||pre6.some(([t,x])=>frz(t,x));
   const now=wall(new Date());
   const whenOf=w=>{const dd=(td-dayOf(w))/DAY,lh=new Date(w).getUTCHours();
     return xday()&&dd<7?dname(w):w>now?(dd===0?(lh>=18?'i kväll':'senare i dag'):'i natt'):dd===0?(lh<6?'i natt':'tidigare i dag'):dd===1?'i går':dd===2?'i förrgår':dd===3?'för tre dagar sedan':dm(w)};
@@ -1519,7 +1530,18 @@ const foret=(m,w0,hrs,newSnow,td,lat)=>{
   // under 10 cm snö sedan dess. Gäller oberoende av senare upptining, som annars döljer det äldre islagret.
   const wetW=week.filter(([,x])=>wet(x)),lastW=wetW.length?wetW[wetW.length-1][0]:null;
   const afterW=lastW==null?[]:week.filter(([t])=>t>lastW);
-  const iceW=lastW!=null&&wetW.reduce((a,[,x])=>a+x.r,0)>=F.iceMm&&afterW.some(([,x])=>x.t<=F.frost)&&sum(afterW,'s')<F.iceSnow;
+  const iceW=lastW!=null&&wetW.reduce((a,[,x])=>a+x.r,0)>=F.iceMm&&afterW.some(([t,x])=>frz(t,x))&&sum(afterW,'s')<F.iceSnow;
+  // Skorpa efter en rejäl upptining längre bak (13 dec 2026: Les Contamines 5–6 jan 2026 ”journée glacée”, ”neige béton”
+  // efter +6° 27–29 dec och sedan en vecka i kyla utan nysnö). Senaste dygnet med minst F.crustDH gradtimmar, frost efteråt,
+  // under F.crustSnow cm snö sedan dess; gäller så länge sidan har väder bakåt (F.crustDays).
+  let crust=null;
+  // Regn räknas via sin värme: regn faller nästan alltid i plusgrader, och då ger det gradtimmar. Ett par mm regn
+  // ensamt gav skorpa på Hemsedals topp 5 dec 2026, när användaren upplevde ”fint vinterföre”.
+  for(let i=long.length-1;i>=0;i--){const [t,x]=long[i];if(x.t<F.plus)continue;
+    const d24=long.filter(([u])=>u>t-24*H&&u<=t);
+    if(dh(d24)>=F.crustDH){crust=t;break}}
+  const aftC=crust==null?[]:long.filter(([t])=>t>crust);
+  if(crust!=null&&!(aftC.some(([t,x])=>frz(t,x))&&sum(aftC,'s')<F.crustSnow))crust=null;
   const iceTxt=iceW?` Isigt underlag möjligt (regn ${whenOf(lastW)}).`:'';
   // Efter längre plusgrader och frost (utan regn) bara vid nysnö: dagliga plusgrader och nattfrost är vanlig dygnsrytm
   const since=last==null?0:sum(after(last),'s');
@@ -1537,8 +1559,8 @@ const foret=(m,w0,hrs,newSnow,td,lat)=>{
   // molnprognos, så tillägget är robust; i Skandinavien från ungefär mitten av februari, i Alperna och Japan tidigare.
   const doy=Math.floor((dayOf(w0)-Date.UTC(new Date(w0).getUTCFullYear(),0,1))/DAY)+1;
   const noonSun=lat==null?0:90-lat-23.44*Math.cos(2*Math.PI*(doy+10)/365);
-  if(hrs.filter(([,x])=>x.t>=F.plus).length>F.brief)return (t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.'
-    +(noonSun>=F.spring?' Isigt längre i skuggiga backar.':''):'Blött och tungt i plusgraderna.')+iceTxt;
+  if(dh(hrs)>=F.softDH)return (nightFrost?'Hårt på morgonen, mjukare när det blir plusgrader.'
+    +(noonSun>=F.spring?' Isigt längre i skuggiga backar.':''):'Mjuk och blöt snö redan från morgonen (ingen nattfrost), mer spårig efter hand.')+iceTxt;
   // 4–6. Upptining de senaste tre dygnen
   if(froze&&brief)return `Kan vara skare efter en kort stund med plusgrader ${when}.`+iceTxt;
   // Upptining och frost: hårt och isigt, och nära nollan kornigt och halt (13 dec 2026: fredag 4 dec i Hemsedal,
@@ -1547,6 +1569,9 @@ const foret=(m,w0,hrs,newSnow,td,lat)=>{
   // väderkortet. Inte knutet till solen: det blev kornigt med solen 7° över horisonten.
   if(froze)return `Hårt och isigt efter ${rain?'regn':'plusgrader'} ${when}, sedan frost. Kan bli kornigt och halt nära nollan.`;
   if(last!=null)return `Mjukt eller fuktigt efter ${rain?'regn':'plusgrader'} ${when}.`+iceTxt;
+  // Skorpa efter en rejäl upptining som inte längre syns de tre senaste dygnen
+  if(crust!=null)return (td-dayOf(crust))/DAY<=F.crustNew?`Hårt och isigt efter plusgrader ${whenOf(crust)}, sedan frost.`
+    :`Hårt packat: ingen nysnö sedan upptiningen ${dm(crust)} (${Math.round((td-dayOf(crust))/DAY)} dagar).`;
   // 7. Is underst efter regn längre bak, annars vanligt före ovanpå (lördag 5 dec: ”fint vinterföre”)
   if(iceW)return 'Vanligt vinterföre ovanpå.'+iceTxt;
   // 8–9. Kyla eller vanligt

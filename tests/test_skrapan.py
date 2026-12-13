@@ -88,6 +88,29 @@ class Tolkar(unittest.TestCase):
         self.assertEqual((k["liftsOpen"], k["liftsTotal"], k["slopesOpen"], k["slopesTotal"]), (0, 22, 1, 41))
 
 
+class Riksgransen(unittest.TestCase):
+    def test_rapport(self):
+        page = ("<nav>Meny</nav><h2>SNÖRAPPORT 16 MARS</h2><p>God morgon!</p><p>Hårt i pisterna på morgonen.</p>"
+                "<h3>LIFTAR</h3><p>Alla öppna</p>")
+        self.assertEqual(ud.parse_riksgransen(page), {"rubrik": "SNÖRAPPORT 16 MARS",
+                                                      "text": "God morgon!\nHårt i pisterna på morgonen."})
+        self.assertIsNone(ud.parse_riksgransen("<p>Ingen rapport</p>"))
+        r = ud.parse_riksgransen("<h1>Fjällstatus och Snörapport.</h1><p>Senast uppdaterad:</p><p>12 mars 07:30</p>"
+                                 "<h2>Meddelande från skidpatrullen</h2><p>Hårt och isigt på morgonen.</p>")
+        self.assertEqual(r["rubrik"], "Senast uppdaterad: 12 mars 07:30")
+        self.assertIn("Hårt och isigt", r["text"])
+
+    def test_sparas_en_gang(self):
+        tmp = tempfile.mkdtemp()
+        f = os.path.join(tmp, "r", "logg.json")
+        page = "<h2>SNOW REPORT MARCH 2</h2><p>Good morning</p>"
+        with mock.patch.object(ud, "RIKS_LOG", f), mock.patch.object(ud, "get", return_value=page), mock.patch("sys.stdout"):
+            ud.update_riksgransen_log()
+            ud.update_riksgransen_log()
+        self.assertEqual(len(rj(f)["rapporter"]), 1)
+        shutil.rmtree(tmp)
+
+
 class Huvudflodet(unittest.TestCase):
     """main() utan nät: alla anrop fallerar."""
 
@@ -95,7 +118,7 @@ class Huvudflodet(unittest.TestCase):
         self.tmp = tempfile.mkdtemp()
         self.data = os.path.join(self.tmp, "data.json")
         shutil.copy(FIXTURE, self.data)
-        self.patches = [mock.patch.object(ud, "DATA", self.data), mock.patch.object(ud, "WXLOG", os.path.join(self.tmp, "wxlog.json")),
+        self.patches = [mock.patch.object(ud, "DATA", self.data), mock.patch.object(ud, "WXLOG", os.path.join(self.tmp, "wxlog.json")), mock.patch.object(ud, "RIKS_LOG", os.path.join(self.tmp, "riks.json")),
                         mock.patch.object(ud, "get", side_effect=OSError("inget nät i testet"))]
         for p in self.patches:
             p.start()

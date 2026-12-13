@@ -53,7 +53,7 @@ def foret_src(ref=None):
         sys.exit("Hittar inte foret() i index.html")
     src = m.group(0)
     # Hjälpkonstanter som foret() kan använda och som ligger utanför funktionen i sidan
-    extra = "".join(re.findall(r"\nconst FORET(?:_[A-Z_]+)?=.*?;", page))
+    extra = "".join(re.findall(r"\nconst FORET(?:_[A-Z_]+)?=\{.*?\};", page, re.S))  # kan gå över flera rader
     return extra + src
 
 
@@ -156,8 +156,10 @@ def run(src, mc):
 
 
 # Steg för känslighetstestet: ett rimligt steg åt varje håll för varje gräns i FORET
-STEG = {"plus": 0.5, "wetT": 1, "wetMm": 0.1, "frost": 1, "brief": 1, "wind": 2, "iceMm": 0.5, "iceSnow": 5,
-        "snow": 2, "mild": 1, "cold": 3, "dayRain": 0.3, "spring": 5}
+STEG = {"plus": 0.5, "wetT": 1, "wetMm": 0.1, "frost": 1, "wind": 2, "iceMm": 0.5, "iceSnow": 5,
+        "snow": 2, "mild": 1, "cold": 3, "dayRain": 0.3, "spring": 5,
+        "crustDays": 7, "crustDH": 4, "crustSnow": 5, "crustNew": 1, "clearCloud": 10, "clearT": 1,
+        "briefDH": 1, "softDH": 2, "iceDays": 7}
 
 
 def kanslighet(src, days, log, keys):

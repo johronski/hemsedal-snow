@@ -78,8 +78,8 @@ def foret(ort, a, b, wx=None):
     return out
 
 
-KLASS = (("nysno", r"^Nysnö"), ("blott", r"Blött|blöt"), ("mjukt", r"mjukare|Mjukt"),
-         ("hart", r"Hårt och isigt|skare"), ("bra", r"Vanligt vinterföre|Kallt och torrt"))
+KLASS = (("nysno", r"^Nysnö"), ("blott", r"^Blött"), ("mjukt", r"mjukare|^Mjuk"),
+         ("hart", r"^Hårt|skare"), ("bra", r"^Vanligt vinterföre|^Kallt och torrt"))
 
 
 def klass(text):
