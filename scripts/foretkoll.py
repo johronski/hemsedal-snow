@@ -113,7 +113,10 @@ def cases(ort, level, days, log, keys):
     ms = lambda k: int(dt.datetime.fromisoformat(k).replace(tzinfo=dt.timezone.utc).timestamp() * 1000)
     m = {ms(k): {x: v[keys.index(x)] for x in ("t", "s", "r", "c", "w")}
          for k, v in hours.items()}
-    cfg = orter_cfg.load(ort)
+    try:
+        cfg = orter_cfg.load(ort)
+    except OSError:  # ingen ortfil (vaderhistorik.py --punkter): 09–16 och toppens breddgrad
+        cfg = {"sol": {"lat": float(log["orts"][ort]["topp"]["lat"])}}
     out = []
     for d in days:
         a, z = window(cfg, d)
