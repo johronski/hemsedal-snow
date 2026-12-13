@@ -1,6 +1,6 @@
 // Service worker för PWA:n. Nätet först för allt på den egna sidan, så att
 // index.html och data.json alltid är färska när det finns täckning. Utan nät
-// visas senast sparade versionen. Open-Meteo och GitHubs API går förbi (andra adresser).
+// visas senast sparade versionen, märkt med X-Fran-Cache. Open-Meteo och GitHubs API går förbi (andra adresser).
 // /beta/ (testversionen) går helt förbi: den styrs inte och sparas inte här.
 // Byt CACHE om listan nedan ändras, så att gamla cachar rensas.
 // v6 (6 dec 2026): förut sparades varje sida man navigerade till som './', även /beta/.
@@ -26,5 +26,11 @@ self.addEventListener('fetch',e=>{
     if(res.ok){const c=res.clone();caches.open(CACHE).then(k=>k.put(key,c))}
     return res;
   }).catch(()=>caches.match(key,{ignoreSearch:true})
-    .then(m=>m||caches.match(r,{ignoreSearch:true}))));
+    .then(m=>m||caches.match(r,{ignoreSearch:true})).then(fromCache)));
 });
+// Svar ur cachen märks med X-Fran-Cache: 1 (13 dec 2026), så att sidan kan säga att den visar sparad data
+function fromCache(m){
+  if(!m)return m;
+  const h=new Headers(m.headers);h.set('X-Fran-Cache','1');
+  return new Response(m.body,{status:m.status,statusText:m.statusText,headers:h});
+}

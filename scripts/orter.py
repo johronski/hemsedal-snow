@@ -62,7 +62,7 @@ def gen_index(page, orter):
     if '<script type="application/json" id="orter">' in page:
         page = re.sub(r'<script type="application/json" id="orter">.*?</script>', lambda m: tag, page, count=1, flags=re.S)
     else:
-        page = page.replace('<script type="application/json" id="fallback">', tag + '\n<script type="application/json" id="fallback">', 1)
+        page = page.replace('\n<script>\n', '\n' + tag + '\n<script>\n', 1)
     links = "".join(f'  <a href="?ort={o["id"]}" data-o="{o["id"]}"{" aria-current=\"page\"" if i == 0 else ""}>'
                     f'{o.get("kort", o["namn"])}</a>\n' for i, o in enumerate(orter))
     page = re.sub(r'(<nav class="ortbar" id="ort" aria-label="Välj ort"><div class="seg2">\n).*?(</div></nav>)',
@@ -160,7 +160,7 @@ def main():
                     f.write(new)
     if changed:
         print(("Skulle ändra: " if only_check else "Ändrat: ") + ", ".join(changed)
-              + (". Sätt VERSION i index.html och kör python3 scripts/embed_fallback.py." if "index.html" in changed and not only_check else ""))
+              + (". Sätt VERSION i index.html." if "index.html" in changed and not only_check else ""))
     miss = check(orter) + [f"hittade inte ortlistan att skriva ({p})" for p in NOT_FOUND]
     for m in miss:
         print("Saknas:", m)

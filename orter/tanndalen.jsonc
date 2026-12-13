@@ -4,7 +4,7 @@
   "namn": "Tänndalen",
   "tidszon": "Europe/Oslo",
   "prognos": {"lat": "62.54", "lon": "12.30", "hojd": "1000"},
-  "dal": {"lat": "62.5620", "lon": "12.2470", "hojd": "760"},
+  "dal": {"lat": "62.5624", "lon": "12.2463", "hojd": "759"},
   "sol": {"lat": 62.555, "lon": 12.24},
   "sida": {
     "src": "Tänndalen",
