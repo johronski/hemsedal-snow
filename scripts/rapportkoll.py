@@ -12,6 +12,9 @@ foretkoll använder ortens nysnö som sidan (sedan 13 dec 2026). Modellen unders
 
   python3 scripts/rapportkoll.py              Niseko och Furano
   python3 scripts/rapportkoll.py niseko
+  python3 scripts/rapportkoll.py contamines   rapporter/contamines.json (användarrapporter med datum och en grov
+                                              kategori) mot föret på historiskt väder, rapporter/wx-contamines.json
+                                              (vaderhistorik.py); träff per höjd och en tabell rapport → föret
 
 Kräver full git-historik (inte en grund klon). Tar ca 1 min för 250 versioner av data.json.
 """
@@ -59,10 +62,10 @@ def model(wx, ort, level, day):
     return f"snö {s:.1f} cm, regn {r:.1f} mm, {min(ts):.0f}..{max(ts):.0f}°"
 
 
-def foret(ort, a, b):
-    """{(nivå, datum): text} från foretkoll.py."""
-    res = subprocess.run([sys.executable, os.path.join(ROOT, "scripts", "foretkoll.py"), ort, a, b],
-                         capture_output=True, text=True, cwd=ROOT).stdout
+def foret(ort, a, b, wx=None):
+    """{(nivå, datum): text} från foretkoll.py (med --wxlog för historiskt väder)."""
+    cmd = [sys.executable, os.path.join(ROOT, "scripts", "foretkoll.py"), ort, a, b] + (["--wxlog", wx] if wx else [])
+    res = subprocess.run(cmd, capture_output=True, text=True, cwd=ROOT).stdout
     out, level = {}, None
     for line in res.splitlines():
         w = line.split()
@@ -70,11 +73,60 @@ def foret(ort, a, b):
             level = w[1]
         elif level and len(w) > 2 and re.fullmatch(r"\d\d/\d\d", w[1]):  # ”  Wed 09/12  Vanligt vinterföre …”
             dd, mm = w[1].split("/")
-            out[(level, f"{a[:4]}-{mm}-{dd}")] = re.sub(r"\s+\[ortens nysnö.*", "", " ".join(w[2:]))
+            yr = int(a[:4]) + (1 if int(mm) < int(a[5:7]) else 0)  # perioden kan gå över nyår
+            out[(level, f"{yr}-{mm}-{dd}")] = re.sub(r"\s+\[ortens nysnö.*", "", " ".join(w[2:]))
     return out
 
 
+KLASS = (("nysno", r"^Nysnö"), ("blott", r"Blött|blöt"), ("mjukt", r"mjukare|Mjukt"),
+         ("hart", r"Hårt och isigt|skare"), ("bra", r"Vanligt vinterföre|Kallt och torrt"))
+
+
+def klass(text):
+    """Förets text i samma grova kategorier som rapporterna."""
+    return next((k for k, rx in KLASS if re.search(rx, text)), "?")
+
+
+def fran_fil(ort):
+    """Rapporter med datum ur rapporter/<ort>.json mot föret på historiskt väder (rapporter/wx-<ort>.json)."""
+    doc = json.load(open(os.path.join(ROOT, "rapporter", f"{ort}.json"), encoding="utf-8"))
+    wx = f"rapporter/wx-{ort}.json"
+    reps = sorted(doc["rapporter"])
+    # en körning per säsong (perioder utan rapporter på över 60 dagar delas)
+    spans, cur = [], [reps[0][0], reps[0][0]]
+    for d, _, _ in reps[1:]:
+        if (dt.date.fromisoformat(d) - dt.date.fromisoformat(cur[1])).days > 60:
+            spans.append(cur)
+            cur = [d, d]
+        cur[1] = d
+    spans.append(cur)
+    fo = {}
+    for a, b in spans:
+        fo.update(foret(ort, a, b, wx))
+    levels = ("topp", "mitt", "dal")
+    hits = {lv: 0 for lv in levels}
+    conf = {}
+    print(f"{ort}: {len(reps)} rapporter ({doc['kalla'].split(',')[0]}); föret per höjd, * = samma kategori")
+    for d, k, words in reps:
+        print(f"  {d}  {k:5}  {words}")
+        for lv in levels:
+            t = fo.get((lv, d), "–")
+            c = klass(t)
+            hits[lv] += c == k
+            if lv == "mitt":
+                conf[(k, c)] = conf.get((k, c), 0) + 1
+            print(f"      {lv:4} {'*' if c == k else ' '} {t}")
+    print("\nTräff per höjd:", ", ".join(f"{lv} {hits[lv]} av {len(reps)}" for lv in levels))
+    print("Mitt, rapport → föret:")
+    for k in [x for x, _ in KLASS]:
+        row = {c: n for (r, c), n in conf.items() if r == k}
+        if row:
+            print(f"  {k:5} → " + ", ".join(f"{c} {n}" for c, n in sorted(row.items(), key=lambda x: -x[1])))
+
+
 def main():
+    if os.path.exists(os.path.join(ROOT, "rapporter", f"{(sys.argv[1:] or [''])[0]}.json")):
+        return fran_fil(sys.argv[1])
     orts = [a for a in sys.argv[1:] if a in ORTER] or list(ORTER)
     wx = json.load(open(os.path.join(ROOT, "wxlog.json"), encoding="utf-8"))
     rep = reports(orts)

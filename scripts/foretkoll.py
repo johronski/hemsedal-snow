@@ -8,6 +8,8 @@ med vad som faktiskt kändes i backen (användarens rapporter).
   python3 scripts/foretkoll.py hemsedal 2026-12-01 2026-12-13
   python3 scripts/foretkoll.py hemsedal --ref origin/main  jämför med foret() i en annan version
   python3 scripts/foretkoll.py --alla --ref origin/main    alla orter, bara dagar där texten skiljer sig
+  python3 scripts/foretkoll.py contamines 2025-02-01 2025-02-28 --wxlog rapporter/wx-contamines.json
+                                                           historiskt väder (vaderhistorik.py) i stället för wxlog.json
 
 Hur: foret() plockas ur index.html (eller `git show <ref>:index.html`) och körs i Node med samma timvärden
 som sidan (wxlog.json: t, s, r, c, w per timme i ortens tid, upp till 7 dygn bakåt). Åkfönstret är dagens ordinarie pass ur ortfilens
@@ -190,7 +192,10 @@ def main():
     d1 = dt.date.fromisoformat(args[0]) if args else today - dt.timedelta(days=9)
     d2 = dt.date.fromisoformat(args[1]) if len(args) > 1 else today
     days = [d1 + dt.timedelta(days=i) for i in range((d2 - d1).days + 1)]
-    log = json.load(open(os.path.join(ROOT, "wxlog.json"), encoding="utf-8"))
+    wx = sys.argv[sys.argv.index("--wxlog") + 1] if "--wxlog" in sys.argv else "wxlog.json"  # t.ex. vaderhistorik.py
+    if wx in args:
+        args.remove(wx)
+    log = json.load(open(os.path.join(ROOT, wx), encoding="utf-8"))
     keys = log["keys"]
     new, old = foret_src(), foret_src(ref) if ref else None
     if "--kanslighet" in sys.argv:
@@ -200,7 +205,7 @@ def main():
         kanslighet(new, days, log, keys)
         return
     for ort in orts:
-        for level in ("topp", "dal"):
+        for level in (("topp", "mitt", "dal") if "--wxlog" in sys.argv else ("topp", "dal")):
             if level not in log["orts"].get(ort, {}):
                 continue
             mc = cases(ort, level, days, log, keys)
