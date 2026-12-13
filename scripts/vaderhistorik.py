@@ -10,6 +10,10 @@ med --skriv-ut, som skriver filen komprimerad i loggen mellan B64START och B64EN
   awk '/Z B64START\\r?$/{f=1;next}/Z B64END\\r?$/{f=0}f' logg | sed 's/^.*Z //' | tr -d '\\r\\n' | base64 -d | gunzip
 
   python3 scripts/vaderhistorik.py contamines 2024-12-01 2025-04-15 2025-11-15 2026-01-31 --ut rapporter/wx-contamines.json
+
+En plats som inte är en ort (t.ex. en användarrapport från en annan backe): --punkter med höjderna och --tz,
+  python3 scripts/vaderhistorik.py gastein 2025-01-05 2025-01-31 --tz Europe/Vienna \
+      --punkter topp:47.098,13.096,2200 mitt:47.106,13.112,1600 dal:47.114,13.130,1050
 """
 import base64
 import gzip
@@ -26,25 +30,37 @@ import update_data as u  # noqa: E402
 HOST = "https://historical-forecast-api.open-meteo.com/v1/forecast"
 
 
-def url_for(ort, lat, lon, elev, a, b):
-    base = u.wx_url(u.meteo_for(ort), 1, lat, lon, elev)
+def url_for(ort, lat, lon, elev, a, b, tz=None):
+    if ort in u.CFG:
+        base = u.wx_url(u.meteo_for(ort), 1, lat, lon, elev)
+    else:  # ingen ortfil: samma timvärden som väderloggen
+        base = u.wx_url(u.meteo_url(lat, lon, elev, tz or "Europe/Oslo"), 1, lat, lon, elev)
     q = base.split("?", 1)[1]
     q = re.sub(r"&?(past_days|forecast_days)=\d+", "", q)
     return f"{HOST}?{q}&start_date={a}&end_date={b}"
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    out = sys.argv[sys.argv.index("--ut") + 1] if "--ut" in sys.argv else None
-    if out in args:
-        args.remove(out)
+    argv = sys.argv[1:]
+    opt = lambda k: argv[argv.index(k) + 1] if k in argv else None
+    out, tz = opt("--ut"), opt("--tz")
+    pts = []
+    if "--punkter" in argv:
+        i = argv.index("--punkter") + 1
+        while i < len(argv) and not argv[i].startswith("--"):
+            pts.append(argv[i])
+            i += 1
+    args = [a for a in argv if not a.startswith("--") and a not in (out, tz) and a not in pts]
     ort, spans = args[0], list(zip(args[1::2], args[2::2]))
-    levels = u.wx_levels(ort, u.meteo_for(ort))
-    doc = {"keys": list(u.WX_KEYS), "source": "Open-Meteo historical-forecast-api", "orts": {ort: {}}}
+    if pts:
+        levels = {p.split(":")[0]: tuple(p.split(":")[1].split(",")) for p in pts}
+    else:
+        levels = u.wx_levels(ort, u.meteo_for(ort))
+    doc = {"keys": list(u.WX_KEYS), "source": "Open-Meteo historical-forecast-api", "orts": {ort: {}}, "tz": tz}
     for lv, (lat, lon, elev) in levels.items():
         hours = {}
         for a, b in spans:
-            url = url_for(ort, lat, lon, elev, a, b)
+            url = url_for(ort, lat, lon, elev, a, b, tz)
             print(f"{ort} {lv} {a}–{b}: {url}", file=sys.stderr)
             rows = u.wx_rows(u.get(url, timeout=60))
             print(f"  {len(rows)} timmar", file=sys.stderr)

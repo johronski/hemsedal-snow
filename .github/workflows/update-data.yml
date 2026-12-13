@@ -18,4 +18,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Historiskt väder
-        run: python scripts/vaderhistorik.py contamines 2024-11-25 2025-04-15 2025-11-15 2026-01-31 --skriv-ut
+        run: python scripts/vaderhistorik.py gastein 2025-01-05 2025-01-31 --tz Europe/Vienna --punkter topp:47.098,13.096,2200 mitt:47.106,13.112,1600 dal:47.114,13.130,1050 --skriv-ut
