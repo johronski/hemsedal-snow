@@ -55,66 +55,10 @@ Mycket lätt (13)
 Lätt (16)
 Medel (22)
 Svår (6)
+▸
 Liftar (4 av 18 öppna)
-L9 Fäbodknappen · Knapplift
-, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
-Öppen
-L11 Barnliften · Knapplift
-, öppnar pistkartan
-Ingen sol: skugga från fjällen
-i morgon
-Öppen
-L12 Vigelliften · Ankarlift
-, öppnar pistkartan
-Ingen sol: skugga från fjällen
-i morgon
-Öppen
-R3 Rullbandet Hamra · Rullband
-, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
-Öppen
-Visa 14 stängda liftar
+▸
 Nedfarter (4 av 57 öppna)
-1 Hip-Hop
-, Lätt, öppnar pistkartan
-☀ Sol ca 15 min
-i morgon
-2 Fjället
-, Lätt, öppnar pistkartan
-☀ Sol ca 30 min
-i morgon
-3 Knix
-, Medel, öppnar pistkartan
-Ingen sol: skugga från fjällen
-i morgon
-4 Twist
-, Lätt, öppnar pistkartan
-☀ Sol ca 45 min
-i morgon
-5 Foxtrot
-, Medel, öppnar pistkartan
-Ingen sol: skugga från fjällen
-i morgon
-6 Svarte Svan
-, Svår, öppnar pistkartan
-Ingen sol: skugga från fjällen
-i morgon
-7 Myksvängen
-, Medel, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
-8 Renlöpan
-, Medel, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
-9 Fjällhanget
-, Medel, öppnar pistkartan
-Ingen sol: skugga från fjällen
-i morgon
-10 Skrållan
-, Medel, öppnar pistkartan
-Ingen sol: skugga från fjällen
-i morgon
-Visa alla 57 nedfarter
 Mycket lätt
 Lätt
 Medel

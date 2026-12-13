@@ -60,7 +60,7 @@ def main():
 
             def bar():
                 return page.evaluate("(f=>[f.textContent,f.classList.contains('off'),"
-                                     "!!document.querySelector('#lifts li, #slopes li')])(document.getElementById('fetchbar'))")
+                                     "!!document.querySelector('#lifts li, #slopes li, .lsttog:not([hidden])')])(document.getElementById('fetchbar'))")
 
             def check(name, want, off):
                 text, is_off, lists = bar()

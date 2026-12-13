@@ -55,123 +55,26 @@ Lätt (6)
 Medel (6)
 Park/övrigt (1)
 Liftar (9 av 48 öppna)
-▾
+▸
 Åre by · 8 av 16 öppna · ☀ sol i 13 av 14, mest ca 3 h 15 min
-Å22 VM8:an · Stollift
-, öppnar pistkartan
-☀ Sol kl. 10–12:45
-i morgon
-Å30 Stjärnliften · Stollift
-, öppnar pistkartan
-☀ Sol kl. 10–12:45
-i morgon
-Å31 VM6:an · Stollift
-, öppnar pistkartan
-☀ Sol kl. 10–13:15
-i morgon
-Å32 Hummelliften · Stollift
-, öppnar pistkartan
-☀ Sol kl. 10–13:15
-i morgon
-Å19 Rödkulleliften 1 · Ankarlift
-, öppnar pistkartan
-☀ Sol kl. 10–13:15
-i morgon
-Å16 Rödhakeliften · Knapplift
-, öppnar pistkartan
-☀ Sol kl. 10:15–13:15
-i morgon
-Å33 Bergbanan · Bergbana
-, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
-ÅR1 Rullband - Rödkullen · Rullband
-, öppnar pistkartan
-Ingen solprognos (saknar kartdata)
-▾
+▸
 Högzon · 0 av 7 öppna · ☀ sol i 4 av 7, mest ca 3 h 15 min
-▾
+▸
 Björnen · 0 av 13 öppna · ☀ sol i 12 av 12, mest ca 3 h 15 min
-▾
+▸
 Duved · 1 av 7 öppna · ☀ sol i 4 av 7, mest ca 3 h 15 min
-D2 Hamreliften · Ankarlift
-, öppnar pistkartan
-☀ Sol kl. 10:15–13:15
-i morgon
-▾
+▸
 Tegefjäll · 0 av 5 öppna · ☀ sol i 3 av 4, mest ca 3 h 15 min
 Nedfarter (14 av 93 öppna)
-▾
+▸
 Åre by · 13 av 41 öppna · ☀ sol i 41 av 41, mest ca 2 h
-34 Långsvängen Lågzon
-, Lätt, öppnar pistkartan
-☀ Sol ca 1 h, kl. 10–13:15
-i morgon
-Upplyst för kvällsåkning
-39 Rödhaken
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 10:15–13:15
-i morgon
-42 Rödbäcken
-, Medel, öppnar pistkartan
-☀ Sol ca 2 h, kl. 10–13:15
-i morgon
-46 Rödkulleleden
-, Lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 10–13:15
-i morgon
-Upplyst för kvällsåkning
-47 Worldcupleden
-, Lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 10–13:15
-i morgon
-48 Åreleden lågzon
-, Lätt, öppnar pistkartan
-☀ Sol ca 1 h 45 min, kl. 10–13:15
-i morgon
-Upplyst för kvällsåkning
-50 Bräckeleden
-, Lätt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–13:15
-i morgon
-55 Lundsrappet
-, Medel, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–13:15
-i morgon
-Upplyst för kvällsåkning
-57 Gästrappet
-, Medel, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–13:15
-i morgon
-Upplyst för kvällsåkning
-74 Stjärnbacken
-, Medel, öppnar pistkartan
-☀ Sol ca 1 h 15 min, kl. 10–12:45
-i morgon
-75 Snobbrännan
-, Medel, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10:15–13:15
-i morgon
-78 VM leden
-, Lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 10–13:15
-i morgon
-Garden (belyst parkområde)
-, Park/övrigt, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–13:15
-i morgon
-Upplyst för kvällsåkning
-▾
+▸
 Högzon · 0 av 15 öppna · ☀ sol i 10 av 15, mest ca 2 h
-▾
+▸
 Björnen · 0 av 18 öppna · ☀ sol i 18 av 18, mest ca 2 h
-▾
+▸
 Duved · 1 av 10 öppna · ☀ sol i 7 av 10, mest ca 2 h
-2 Hamrebacken
-, Medel, öppnar pistkartan
-☀ Sol ca 1 h 30 min, kl. 10–13:15
-i morgon
-Upplyst för kvällsåkning
-▾
+▸
 Tegefjäll · 0 av 9 öppna · ☀ sol i 8 av 9, mest ca 2 h
 Mycket lätt
 Lätt

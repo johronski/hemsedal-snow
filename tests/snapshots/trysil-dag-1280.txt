@@ -81,85 +81,23 @@ Lätt (3)
 Medel (2)
 Svår (1)
 Liftar (4 av 40 öppna)
-▾
+▸
 Turistsenteret · 4 av 14 öppna · ☀ sol i 11 av 11, mest ca 3 h 15 min
-T7 Trysilgondolen · Gondol
-, öppnar pistkartan
-☀ Sol kl. 11–14
-fram till stängning
-T2 Fjellekspressen · Stollift
-, öppnar pistkartan
-☀ Sol kl. 11–14
-fram till stängning
-T3 Hygglo · Knapplift
-, öppnar pistkartan
-☀ Sol kl. 11–13:45
-fram till stängning
-T6 Eventyr · Knapplift
-, öppnar pistkartan
-☀ Sol kl. 11–13:45
-fram till stängning
-▾
+▸
 Fageråsen · 0 av 16 öppna · ingen sol
-▾
+▸
 Skihytta · 0 av 8 öppna · ☀ sol i 6 av 6, mest ca 4 h
-▾
+▸
 Høgegga · 0 av 2 öppna · ☀ sol i 1 av 2, mest ca 2 h
 Nedfarter (11 av 81 öppna)
-▾
+▸
 Turistsenteret · 10 av 24 öppna · ☀ sol i 23 av 23, mest ca 3 h
-13 Turistsenteret
-, Lätt, öppnar pistkartan
-☀ Sol ca 2 h 15 min, kl. 11–13:45
-fram till stängning
-15 Turistsenteret
-, Medel, öppnar pistkartan
-☀ Sol ca 2 h, kl. 11–13:30
-fram till stängning
-19 Turistsenteret
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 11–13:45
-fram till stängning
-21 Eventyr
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h 15 min, kl. 11–13:45
-fram till stängning
-22 Turistsenteret
-, Svår, öppnar pistkartan
-☀ Sol ca 2 h 15 min, kl. 11–13:45
-fram till stängning
-23 Turistsenteret
-, Medel, öppnar pistkartan
-☀ Sol ca 2 h, kl. 11–13:30
-fram till stängning
-39 Turistsenteret
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 11–13:30
-fram till stängning
-56 Turistsenteret
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 11–13:45
-fram till stängning
-62 Turistsenteret
-, Lätt, öppnar pistkartan
-☀ Sol ca 2 h 15 min, kl. 11–13:45
-fram till stängning
-64 Turistsenteret
-, Lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 11–13:45
-fram till stängning
-▾
+▸
 Fageråsen · 0 av 26 öppna · ☀ sol i 3 av 26, mest ca 45 min
-▾
+▸
 Skihytta · 0 av 16 öppna · ☀ sol i 16 av 16, mest ca 3 h 15 min
-▾
+▸
 Høgegga · 1 av 15 öppna · ☀ sol i 9 av 14, mest ca 2 h
-17 Høgegga
-, Mycket lätt, öppnar pistkartan
-☀ Sol ca 2 h, kl. 11–14
-fram till stängning
-Öppen från gondolens toppstation
-Delvis öppen
 Mycket lätt
 Lätt
 Medel
