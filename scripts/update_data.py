@@ -1311,9 +1311,12 @@ def parse_riksgransen(page):
     for i, ln in enumerate(lines):
         if RIKS_START.match(ln):
             body = lines[i:i + RIKS_MAX]
+            if "Bo & resa" in body:  # sidfoten
+                body = body[:body.index("Bo & resa")]
             upd = next((x for x in body if x.lower().startswith("senast uppdaterad")), ln)
-            if upd.rstrip(": ").lower() == "senast uppdaterad" and body.index(upd) + 1 < len(body):
-                upd += " " + body[body.index(upd) + 1]
+            nxt = body[body.index(upd) + 1] if upd in body and body.index(upd) + 1 < len(body) else ""
+            if upd.rstrip(": ").lower() == "senast uppdaterad" and re.search(r"\d", nxt):
+                upd += " " + nxt
             return {"rubrik": upd, "text": "\n".join(body)}
     return None
 
