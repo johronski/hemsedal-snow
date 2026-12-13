@@ -35,14 +35,17 @@ def main():
     name, lat, lon = sys.argv[1], float(sys.argv[2]), float(sys.argv[3])
     rad = int(sys.argv[4]) if len(sys.argv) > 4 else 4000
     q = f'[out:json][timeout:60];way(around:{rad},{lat},{lon})["aerialway"]["name"~"{name}",i];out geom;'
-    raw = None
-    for m in OVERPASS:
-        raw = get(m, urllib.parse.urlencode({"data": q}).encode())
-        if raw:
+    ways = None
+    for m in OVERPASS * 2:  # speglarna svarar ibland 502/504 eller HTML (CLAUDE.md avsnitt 7)
+        raw = get(m, urllib.parse.urlencode({"data": q}).encode(), tries=1)
+        try:
+            ways = json.loads(raw)["elements"]
             break
-    if not raw:
+        except (TypeError, ValueError, KeyError):
+            print(f"  {m}: inget JSON-svar", file=sys.stderr)
+            time.sleep(5)
+    if ways is None:
         sys.exit("Overpass svarade inte")
-    ways = json.loads(raw)["elements"]
     ends = []
     for w in ways:
         g = w.get("geometry") or []
