@@ -461,7 +461,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-13 08:10';
+const VERSION='2026-12-13 09:00';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1467,28 +1467,51 @@ const dec=v=>(v||0)<0.1?'–':(Math.round(v*10)/10).toFixed(1).replace('.',',');
 const klo=w=>{const x=new Date(w),h=x.getUTCHours(),m=x.getUTCMinutes();return m?h+':'+String(m).padStart(2,'0'):String(h)};
 // Föret: egen tumregel från temperatur, regn och snöfall på toppen. hrs = timmarna i åkfönstret,
 // td = i dag (för 'i går' osv., räknat från dagen man läser, inte åkdagen).
+// Plusgrad: +0,5° (visas avrundat som 1°). Samma gräns bakåt och under åkdagen sedan 13 dec 2026; förut +1°
+// bakåt, så att 5 dec i Hemsedal (+0,2–0,5° på toppen, sedan frost) inte räknades och söndagen blev ”vanligt
+// vinterföre” fast det var hård skorpa och isigt underst. Pröva ändringar med scripts/foretkoll.py.
+const FORET_PLUS=0.5;
 const foret=(m,w0,hrs,newSnow,td)=>{
   const back=[];for(let t=w0-w0%H-72*H;t<w0;t+=H)if(m[t]&&m[t].t!=null)back.push([t,m[t]]);
   if(back.length<48)return '';
   const snow24=Math.max(newSnow,back.filter(([t])=>t>=w0-24*H).reduce((a,[,x])=>a+(x.s||0),0));
-  const warm=back.filter(([,x])=>x.t>=1||(x.r||0)>=0.2);
+  // Regn räknas bara vid minst −2° (13 dec 2026): modellen ger ibland några tiondels mm ”regn” i sträng kyla
+  // (Niseko 5 dec: 0,3 mm vid −9,9°), som förut räknades som upptining
+  const wet=x=>(x.r||0)>=0.2&&x.t>=-2;
+  const warm=back.filter(([,x])=>x.t>=FORET_PLUS||wet(x));
   const last=warm.length?warm[warm.length-1][0]:null;
-  const rain=warm.some(([,x])=>(x.r||0)>=0.2);
+  const rain=warm.some(([,x])=>wet(x)),rainMm=warm.reduce((a,[,x])=>a+(wet(x)?x.r:0),0);
   const froze=last!=null&&back.some(([t,x])=>t>last&&x.t<=-1);
+  // Kort upptining (13 dec 2026): högst två timmar med plusgrader och inget regn ger en försiktigare text
+  // (Hemsedal 5 dec: en timme på +0,5° i mulet väder)
+  const brief=!rain&&warm.length<=2;
   const tmax=Math.max(...hrs.map(([,x])=>x.t));
+  // Molnighet under åkdagen (för solens uppvärmning), null om den saknas
+  const cs=hrs.map(([,x])=>x.c).filter(v=>v!=null),cloud=cs.length?cs.reduce((a,b)=>a+b,0)/cs.length:null,sunny=cloud!=null&&cloud<60;
   // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen
   const t0=Math.min(hrs[0][1].t,...back.filter(([t])=>t>=hrs[0][0]-6*H).map(([,x])=>x.t));
   const dd=last==null?0:(td-dayOf(last))/DAY;
   const lh=new Date(last??0).getUTCHours(),now=wall(new Date());
   const when=xday()&&last!=null&&dd<7?dname(last):last>now?(dd===0?(lh>=18?'i kväll':'senare i dag'):'i natt'):dd===0?(lh<6?'i natt':'tidigare i dag'):dd===1?'i går':dd===2?'i förrgår':dd===3?'för tre dagar sedan':dm(last);
+  // Isigt underlag (13 dec 2026): regn (minst 1 mm) eller längre plusgrader följt av frost kan ligga kvar under
+  // en mjuk yta. Bara under ett tunt lager nysnö (under 10 cm efter upptiningen), och under en dag med plusgrader
+  // bara efter regn: dagliga plusgrader och nattfrost är vanlig dygnsrytm, som ”Hårt på morgonen” redan säger.
+  const since=last==null?0:back.filter(([t])=>t>last).reduce((a,[,x])=>a+(x.s||0),0);
+  const icyTxt=` Isigt underlag möjligt efter ${rain?'regnet':'plusgraderna'} ${when}.`;
+  const icySnow=froze&&!brief&&since<10&&(!rain||rainMm>=1)?icyTxt:'',icyThaw=froze&&rainMm>=1?icyTxt:'';
   // Regn under själva åkdagen går före allt annat
   const dayRain=hrs.reduce((a,[,x])=>a+(x.r||0),0);
   if(dayRain>=0.5)return snow24>=5?'Nysnö, men blöt och tung när regnet kommer.':'Blött och tungt: regn eller blötsnö under dagen.';
-  if(snow24>=5)return tmax<=-2?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.';
+  if(snow24>=5)return (tmax<=-2?'Nysnö senaste dygnet, mjukt och fint.':'Nysnö senaste dygnet, kan bli tung när det blir mildare.')+icySnow;
   // +0,5° visas avrundat som 1°, så samma gräns här
-  if(tmax>=0.5)return t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.';
+  if(tmax>=FORET_PLUS)return (t0<0?'Hårt på morgonen, mjukare när det blir plusgrader.':'Blött och tungt i plusgraderna.')+icyThaw;
+  // Hård bas efter upptining och frost; nära nollan i sol blir ytan kornig (13 dec 2026)
+  if(froze&&!brief&&tmax>=-2&&sunny)return `Hård och isig bas efter ${rain?'regn':'plusgrader'} ${when}, kornigt på ytan när solen värmer.`;
+  if(froze&&brief)return `Kan vara skare efter en kort stund med plusgrader ${when}.`;
   if(last!=null&&froze)return `Troligen hårt och isigt: ${rain?'regn':'plusgrader'} ${when}, sedan frost.`;
   if(last!=null)return `Mjukt eller fuktigt efter ${rain?'regn':'plusgrader'} ${when}.`;
+  // Mellanläge kring nollan (13 dec 2026): kall natt, nära 0° och sol under dagen
+  if(tmax>=-1.5&&t0<=tmax-2&&sunny)return 'Hårt på morgonen, kan mjukna i solen när det närmar sig nollan.';
   if(tmax<=-12)return 'Kallt och torrt, snön kan kännas trög.';
   return 'Vanligt vinterföre, inga plusgrader de senaste tre dygnen.'};
 const renderDay=(td,op,cl)=>{
