@@ -613,13 +613,13 @@
    "terrain": 6
   }
  ],
- "fetched": "2026-12-14T15:02+01:00",
+ "fetched": "2026-12-14T16:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-14T15:01+01:00",
+ "forecastFetched": "2026-12-14T16:01+01:00",
  "hourly": {
   "time": [
    "2026-12-14T00:00",
@@ -1047,7 +1047,7 @@
    {
     "date": "2026-12-16",
     "snow": 3.8,
-    "tmax": -2,
+    "tmax": -1,
     "tmin": -6,
     "wind": 10,
     "gust": 17
@@ -1208,9 +1208,9 @@
     53,
     93,
     38,
-    55,
+    54,
     98,
-    98,
+    97,
     100,
     100,
     100,
@@ -1315,14 +1315,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-14T15:01+01:00",
+  "forecastFetched": "2026-12-14T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-14T15:02+01:00"
+  "fetched": "2026-12-14T16:01+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2342,7 +2342,7 @@
     100,
     100,
     100,
-    100,
+    99,
     100,
     100,
     100,
@@ -2449,7 +2449,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-14T15:01+01:00",
+  "forecastFetched": "2026-12-14T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2457,7 +2457,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-14T15:02+01:00"
+  "fetched": "2026-12-14T16:01+01:00"
  },
  "klappen": {
   "lifts": [
@@ -2856,7 +2856,7 @@
    },
    {
     "date": "2026-12-16",
-    "snow": 3.0,
+    "snow": 2.3,
     "tmax": 1,
     "tmin": -3,
     "wind": 4,
@@ -3125,30 +3125,25 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-14T15:01+01:00",
+  "forecastFetched": "2026-12-14T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-14T15:02+01:00"
+  "fetched": "2026-12-14T16:01+01:00"
  },
  "contamines": {
   "lifts": [
-   {
-    "n": "Télébaby",
-    "t": "Släplift",
-    "s": "Closed"
-   },
    {
     "n": "TK des Loyers",
     "t": "Släplift",
     "s": "Closed"
    },
    {
-    "n": "TC de la Gorge",
-    "t": "Gondol",
-    "s": "Open"
+    "n": "Télébaby",
+    "t": "Släplift",
+    "s": "Closed"
    },
    {
     "n": "TC de Montjoie Lay",
@@ -3156,9 +3151,14 @@
     "s": "Open"
    },
    {
-    "n": "TC du Signal",
+    "n": "TC de la Gorge",
     "t": "Gondol",
     "s": "Open"
+   },
+   {
+    "n": "TC du Signal",
+    "t": "Gondol",
+    "s": "Closed"
    },
    {
     "n": "TSD de Montjoie",
@@ -3173,32 +3173,27 @@
    {
     "n": "TSD Olympique",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD Bûche Croisée",
     "t": "Stollift",
-    "s": "Open"
-   },
-   {
-    "n": "TK de Roselette",
-    "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Signal",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
+   },
+   {
+    "n": "TK de Roselette",
+    "t": "Släplift",
+    "s": "Closed"
    },
    {
     "n": "TK Pierre Blanche",
     "t": "Släplift",
-    "s": "Open"
-   },
-   {
-    "n": "TSD de Nant Rouge",
-    "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD des Tierces",
@@ -3206,7 +3201,7 @@
     "s": "Closed"
    },
    {
-    "n": "TS Aiguille Croche",
+    "n": "TSD de Nant Rouge",
     "t": "Stollift",
     "s": "Closed"
    },
@@ -3216,12 +3211,17 @@
     "s": "Open"
    },
    {
-    "n": "TK de la Grevettaz",
-    "t": "Släplift",
+    "n": "TS Aiguille Croche",
+    "t": "Stollift",
     "s": "Closed"
    },
    {
     "n": "TK du Monument",
+    "t": "Släplift",
+    "s": "Closed"
+   },
+   {
+    "n": "TK de la Grevettaz",
     "t": "Släplift",
     "s": "Closed"
    },
@@ -3243,7 +3243,7 @@
    {
     "n": "TSD du Col",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de la Ruelle",
@@ -3278,18 +3278,13 @@
     "a": "Village"
    },
    {
-    "n": "Écureuils",
-    "d": "g",
-    "a": "Montjoie"
-   },
-   {
     "n": "Les Foyères",
     "d": "g",
     "a": "Montjoie"
    },
    {
-    "n": "Jonction",
-    "d": "b",
+    "n": "Écureuils",
+    "d": "g",
     "a": "Montjoie"
    },
    {
@@ -3308,12 +3303,17 @@
     "a": "Montjoie"
    },
    {
-    "n": "Chon Gorge",
-    "d": "r",
+    "n": "Jonction",
+    "d": "b",
     "a": "Montjoie"
    },
    {
     "n": "Chon Lay",
+    "d": "r",
+    "a": "Montjoie"
+   },
+   {
+    "n": "Chon Gorge",
     "d": "r",
     "a": "Montjoie"
    },
@@ -3338,7 +3338,12 @@
     "a": "Roselette"
    },
    {
-    "n": "Col",
+    "n": "Col Signal",
+    "d": "g",
+    "a": "Roselette"
+   },
+   {
+    "n": "Les Chamois",
     "d": "r",
     "a": "Roselette"
    },
@@ -3358,12 +3363,12 @@
     "a": "Roselette"
    },
    {
-    "n": "La Bûche",
+    "n": "Col",
     "d": "r",
     "a": "Roselette"
    },
    {
-    "n": "Les Chamois",
+    "n": "La Bûche",
     "d": "r",
     "a": "Roselette"
    },
@@ -3375,11 +3380,6 @@
    {
     "n": "Tobogan",
     "d": "k",
-    "a": "Roselette"
-   },
-   {
-    "n": "Col Signal",
-    "d": "g",
     "a": "Roselette"
    },
    {
@@ -3398,23 +3398,8 @@
     "a": "Tierces"
    },
    {
-    "n": "Aiguille",
-    "d": "r",
-    "a": "Tierces"
-   },
-   {
-    "n": "Bartavelle",
-    "d": "r",
-    "a": "Tierces"
-   },
-   {
-    "n": "Les Besoens",
-    "d": "r",
-    "a": "Tierces"
-   },
-   {
-    "n": "Les Rhodos",
-    "d": "r",
+    "n": "Ludopark",
+    "d": "o",
     "a": "Tierces"
    },
    {
@@ -3428,12 +3413,32 @@
     "a": "Tierces"
    },
    {
-    "n": "La Croche",
-    "d": "k",
+    "n": "Les Besoens",
+    "d": "r",
+    "a": "Tierces"
+   },
+   {
+    "n": "Bartavelle",
+    "d": "r",
+    "a": "Tierces"
+   },
+   {
+    "n": "Les Rhodos",
+    "d": "r",
+    "a": "Tierces"
+   },
+   {
+    "n": "Aiguille",
+    "d": "r",
     "a": "Tierces"
    },
    {
     "n": "La Grevettaz",
+    "d": "k",
+    "a": "Tierces"
+   },
+   {
+    "n": "La Croche",
     "d": "k",
     "a": "Tierces"
    },
@@ -3453,17 +3458,12 @@
     "a": "Tierces"
    },
    {
-    "n": "Ludopark",
-    "d": "o",
-    "a": "Tierces"
-   },
-   {
-    "n": "La Ruelle",
+    "n": "Route Col Ruelle",
     "d": "g",
     "a": "Hauteluce"
    },
    {
-    "n": "Route Col Ruelle",
+    "n": "La Ruelle",
     "d": "g",
     "a": "Hauteluce"
    },
@@ -3493,17 +3493,17 @@
     "a": "Hauteluce"
    },
    {
-    "n": "Choton",
-    "d": "r",
-    "a": "Hauteluce"
-   },
-   {
     "n": "Les Marmottes",
     "d": "r",
     "a": "Hauteluce"
    },
    {
     "n": "Les Plans",
+    "d": "r",
+    "a": "Hauteluce"
+   },
+   {
+    "n": "Choton",
     "d": "r",
     "a": "Hauteluce"
    },
@@ -3517,56 +3517,56 @@
    "Dahu": "Closed",
    "Les Morgiers": "Closed",
    "Verdasses": "Closed",
-   "Écureuils": "Open",
    "Les Foyères": "Open",
-   "Jonction": "Open",
+   "Écureuils": "Open",
    "La Montjoie": "Open",
    "La Variante": "Open",
    "Village": "Open",
-   "Chon Gorge": "Closed",
+   "Jonction": "Open",
    "Chon Lay": "Closed",
+   "Chon Gorge": "Closed",
    "La Joux": "Closed",
    "Signal": "Open",
    "Boulevard": "Open",
    "La Combe": "Closed",
-   "Col": "Open",
+   "Col Signal": "Open",
+   "Les Chamois": "Open",
    "Frédzé": "Open",
    "Gentianes": "Open",
    "La Bretelle": "Open",
+   "Col": "Open",
    "La Bûche": "Open",
-   "Les Chamois": "Open",
    "Olympique": "Open",
    "Tobogan": "Open",
-   "Col Signal": "Open",
    "Les Coins Bas": "Open",
    "Les Coins Haut": "Open",
    "Monument": "Closed",
-   "Aiguille": "Closed",
-   "Bartavelle": "Open",
-   "Les Besoens": "Open",
-   "Les Rhodos": "Closed",
+   "Ludopark": "Closed",
    "Les Tierces": "Closed",
    "Nant Rouge": "Open",
-   "La Croche": "Closed",
+   "Les Besoens": "Open",
+   "Bartavelle": "Open",
+   "Les Rhodos": "Closed",
+   "Aiguille": "Closed",
    "La Grevettaz": "Closed",
+   "La Croche": "Closed",
    "Liaison": "Closed",
    "Rebans Bas": "Closed",
    "Rebans Haut": "Closed",
-   "Ludopark": "Closed",
-   "La Ruelle": "Open",
    "Route Col Ruelle": "Open",
+   "La Ruelle": "Open",
    "La Croix": "Open",
    "Le Col": "Open",
    "Les Choucas": "Open",
    "Belleville": "Closed",
    "Bouquetins": "Closed",
-   "Choton": "Closed",
    "Les Marmottes": "Open",
    "Les Plans": "Open",
+   "Choton": "Closed",
    "Les Prés": "Closed"
   },
   "notes": {},
-  "liftsOpen": 15,
+  "liftsOpen": 7,
   "liftsTotal": 25,
   "slopesOpen": 29,
   "slopesTotal": 50,
@@ -3858,14 +3858,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-14T15:01+01:00",
+  "forecastFetched": "2026-12-14T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-14T15:02+01:00",
+  "fetched": "2026-12-14T16:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4386,14 +4386,6 @@
   ],
   "forecast": [
    {
-    "date": "2026-12-14",
-    "snow": 1.5,
-    "tmax": -9,
-    "tmin": -17,
-    "wind": 3,
-    "gust": 10
-   },
-   {
     "date": "2026-12-15",
     "snow": 0,
     "tmax": -8,
@@ -4424,34 +4416,18 @@
     "tmin": -13,
     "wind": 6,
     "gust": 18
+   },
+   {
+    "date": "2026-12-19",
+    "snow": 3.2,
+    "tmax": -13,
+    "tmin": -16,
+    "wind": 6,
+    "gust": 20
    }
   ],
   "hourly": {
    "time": [
-    "2026-12-14T00:00",
-    "2026-12-14T01:00",
-    "2026-12-14T02:00",
-    "2026-12-14T03:00",
-    "2026-12-14T04:00",
-    "2026-12-14T05:00",
-    "2026-12-14T06:00",
-    "2026-12-14T07:00",
-    "2026-12-14T08:00",
-    "2026-12-14T09:00",
-    "2026-12-14T10:00",
-    "2026-12-14T11:00",
-    "2026-12-14T12:00",
-    "2026-12-14T13:00",
-    "2026-12-14T14:00",
-    "2026-12-14T15:00",
-    "2026-12-14T16:00",
-    "2026-12-14T17:00",
-    "2026-12-14T18:00",
-    "2026-12-14T19:00",
-    "2026-12-14T20:00",
-    "2026-12-14T21:00",
-    "2026-12-14T22:00",
-    "2026-12-14T23:00",
     "2026-12-15T00:00",
     "2026-12-15T01:00",
     "2026-12-15T02:00",
@@ -4547,33 +4523,33 @@
     "2026-12-18T20:00",
     "2026-12-18T21:00",
     "2026-12-18T22:00",
-    "2026-12-18T23:00"
+    "2026-12-18T23:00",
+    "2026-12-19T00:00",
+    "2026-12-19T01:00",
+    "2026-12-19T02:00",
+    "2026-12-19T03:00",
+    "2026-12-19T04:00",
+    "2026-12-19T05:00",
+    "2026-12-19T06:00",
+    "2026-12-19T07:00",
+    "2026-12-19T08:00",
+    "2026-12-19T09:00",
+    "2026-12-19T10:00",
+    "2026-12-19T11:00",
+    "2026-12-19T12:00",
+    "2026-12-19T13:00",
+    "2026-12-19T14:00",
+    "2026-12-19T15:00",
+    "2026-12-19T16:00",
+    "2026-12-19T17:00",
+    "2026-12-19T18:00",
+    "2026-12-19T19:00",
+    "2026-12-19T20:00",
+    "2026-12-19T21:00",
+    "2026-12-19T22:00",
+    "2026-12-19T23:00"
    ],
    "cloud": [
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    96,
-    92,
-    95,
-    95,
-    95,
-    98,
-    96,
-    91,
-    52,
-    53,
-    16,
-    36,
-    32,
-    45,
-    40,
-    11,
-    98,
     94,
     79,
     88,
@@ -4669,17 +4645,41 @@
     84,
     82,
     81,
-    82
+    82,
+    81,
+    78,
+    75,
+    73,
+    75,
+    79,
+    83,
+    85,
+    86,
+    87,
+    88,
+    89,
+    89,
+    86,
+    83,
+    80,
+    80,
+    82,
+    83,
+    81,
+    79,
+    77,
+    78,
+    79
    ]
   },
-  "forecastFetched": "2026-12-14T15:02+01:00",
+  "forecastFetched": "2026-12-14T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-14T15:02+01:00"
+  "fetched": "2026-12-14T16:01+01:00"
  },
  "furano": {
   "lifts": [
@@ -4977,14 +4977,6 @@
   "slopesTotal": 28,
   "forecast": [
    {
-    "date": "2026-12-14",
-    "snow": 1.1,
-    "tmax": -9,
-    "tmin": -18,
-    "wind": 3,
-    "gust": 7
-   },
-   {
     "date": "2026-12-15",
     "snow": 0,
     "tmax": -10,
@@ -5015,34 +5007,18 @@
     "tmin": -13,
     "wind": 7,
     "gust": 20
+   },
+   {
+    "date": "2026-12-19",
+    "snow": 2.2,
+    "tmax": -13,
+    "tmin": -16,
+    "wind": 7,
+    "gust": 18
    }
   ],
   "hourly": {
    "time": [
-    "2026-12-14T00:00",
-    "2026-12-14T01:00",
-    "2026-12-14T02:00",
-    "2026-12-14T03:00",
-    "2026-12-14T04:00",
-    "2026-12-14T05:00",
-    "2026-12-14T06:00",
-    "2026-12-14T07:00",
-    "2026-12-14T08:00",
-    "2026-12-14T09:00",
-    "2026-12-14T10:00",
-    "2026-12-14T11:00",
-    "2026-12-14T12:00",
-    "2026-12-14T13:00",
-    "2026-12-14T14:00",
-    "2026-12-14T15:00",
-    "2026-12-14T16:00",
-    "2026-12-14T17:00",
-    "2026-12-14T18:00",
-    "2026-12-14T19:00",
-    "2026-12-14T20:00",
-    "2026-12-14T21:00",
-    "2026-12-14T22:00",
-    "2026-12-14T23:00",
     "2026-12-15T00:00",
     "2026-12-15T01:00",
     "2026-12-15T02:00",
@@ -5138,33 +5114,33 @@
     "2026-12-18T20:00",
     "2026-12-18T21:00",
     "2026-12-18T22:00",
-    "2026-12-18T23:00"
+    "2026-12-18T23:00",
+    "2026-12-19T00:00",
+    "2026-12-19T01:00",
+    "2026-12-19T02:00",
+    "2026-12-19T03:00",
+    "2026-12-19T04:00",
+    "2026-12-19T05:00",
+    "2026-12-19T06:00",
+    "2026-12-19T07:00",
+    "2026-12-19T08:00",
+    "2026-12-19T09:00",
+    "2026-12-19T10:00",
+    "2026-12-19T11:00",
+    "2026-12-19T12:00",
+    "2026-12-19T13:00",
+    "2026-12-19T14:00",
+    "2026-12-19T15:00",
+    "2026-12-19T16:00",
+    "2026-12-19T17:00",
+    "2026-12-19T18:00",
+    "2026-12-19T19:00",
+    "2026-12-19T20:00",
+    "2026-12-19T21:00",
+    "2026-12-19T22:00",
+    "2026-12-19T23:00"
    ],
    "cloud": [
-    100,
-    99,
-    97,
-    100,
-    100,
-    98,
-    98,
-    95,
-    90,
-    91,
-    98,
-    34,
-    22,
-    86,
-    97,
-    98,
-    88,
-    11,
-    30,
-    31,
-    47,
-    52,
-    30,
-    38,
     13,
     2,
     1,
@@ -5260,10 +5236,34 @@
     92,
     88,
     87,
-    87
+    87,
+    84,
+    73,
+    58,
+    51,
+    60,
+    76,
+    88,
+    91,
+    89,
+    88,
+    89,
+    90,
+    88,
+    81,
+    71,
+    62,
+    54,
+    47,
+    46,
+    55,
+    70,
+    82,
+    88,
+    91
    ]
   },
-  "forecastFetched": "2026-12-14T15:02+01:00",
+  "forecastFetched": "2026-12-14T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5271,7 +5271,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-14T15:02+01:00"
+  "fetched": "2026-12-14T16:01+01:00"
  },
  "are": {
   "lifts": [
@@ -6465,7 +6465,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-14T15:02+01:00",
+  "forecastFetched": "2026-12-14T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6473,6 +6473,6 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-14T15:02+01:00"
+  "fetched": "2026-12-14T16:01+01:00"
  }
 }
