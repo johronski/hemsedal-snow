@@ -618,13 +618,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-15T15:02+01:00",
+ "fetched": "2026-12-15T15:13+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-15T15:01+01:00",
+ "forecastFetched": "2026-12-15T15:13+01:00",
  "hourly": {
   "time": [
    "2026-12-15T00:00",
@@ -1325,14 +1325,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-15T15:01+01:00",
+  "forecastFetched": "2026-12-15T15:13+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-15T15:02+01:00"
+  "fetched": "2026-12-15T15:13+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2466,7 +2466,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-15T15:01+01:00",
+  "forecastFetched": "2026-12-15T15:13+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2474,7 +2474,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-15T15:02+01:00"
+  "fetched": "2026-12-15T15:13+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3147,13 +3147,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-15T15:01+01:00",
+  "forecastFetched": "2026-12-15T15:13+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-15T15:02+01:00"
+  "fetched": "2026-12-15T15:13+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3240,7 +3240,7 @@
    {
     "n": "TK du Monument",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de la Grevettaz",
@@ -3588,7 +3588,7 @@
    "Les Prés": "Closed"
   },
   "notes": {},
-  "liftsOpen": 16,
+  "liftsOpen": 15,
   "liftsTotal": 25,
   "slopesOpen": 33,
   "slopesTotal": 50,
@@ -3880,14 +3880,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-15T15:01+01:00",
+  "forecastFetched": "2026-12-15T15:13+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-15T15:02+01:00",
+  "fetched": "2026-12-15T15:13+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3912,7 +3912,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-15 14:59"
+   "updated": "2026-12-15 15:09"
   },
   "history": [
    {
@@ -4707,14 +4707,14 @@
     75
    ]
   },
-  "forecastFetched": "2026-12-15T15:02+01:00",
+  "forecastFetched": "2026-12-15T15:13+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-15T15:02+01:00"
+  "fetched": "2026-12-15T15:13+01:00"
  },
  "furano": {
   "lifts": [
@@ -5303,7 +5303,7 @@
     81
    ]
   },
-  "forecastFetched": "2026-12-15T15:02+01:00",
+  "forecastFetched": "2026-12-15T15:13+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5311,7 +5311,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-15T15:02+01:00"
+  "fetched": "2026-12-15T15:13+01:00"
  },
  "are": {
   "lifts": [
@@ -6512,7 +6512,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-15T15:02+01:00",
+  "forecastFetched": "2026-12-15T15:13+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6520,6 +6520,6 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-15T15:02+01:00"
+  "fetched": "2026-12-15T15:13+01:00"
  }
 }
