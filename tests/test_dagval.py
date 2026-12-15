@@ -23,7 +23,7 @@ CASES = [("hemsedal", "dag", 390), ("hemsedal", "dag", 360), ("hemsedal", "kvall
 LAGE = """()=>{const $=s=>document.querySelector(s),sw=$('.hrsw'),l=$('#hrs th[scope=row]').offsetWidth;
   const c=[...document.querySelectorAll('#hrs th[data-d]')].find(e=>e.offsetLeft+e.offsetWidth/2>sw.scrollLeft+l);
   return {dag:$('#dgr [aria-pressed=true]').dataset.d,namn:$('#dgr [aria-pressed=true]').ariaLabel,foret:$('#foret').hidden?null:$('#foret-t').textContent,
-    vader:$('#today-t').textContent,kol:c&&c.dataset.d,slut:sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-2,
+    vader:$('#today-t').textContent,kol:c&&c.dataset.d,natt:c&&c.classList.contains('ntt'),slut:sw.scrollLeft+sw.clientWidth>=sw.scrollWidth-2,
     knapp:$('#dgr').getBoundingClientRect().top+scrollY,tabell:$('#hrsbox').getBoundingClientRect().top,
     bredd:document.documentElement.scrollWidth,not:$('#foret-n').textContent}}"""
 
@@ -75,6 +75,7 @@ def main():
                     s = g.evaluate(LAGE)
                     ok(s["dag"] == g.get_attribute(f"#dgr button:nth-child({n})", "data-d"), f"{namn}: dag {n} valdes inte")
                     ok(s["kol"] == s["dag"] or s["slut"], f"{namn}: tabellen står på en annan dag än {s['namn']}")
+                    ok(not s["natt"], f"{namn}: tabellen börjar på natten vid {s['namn']}")
                     ok(abs(s["knapp"] - start["knapp"]) < 1, f"{namn}: knapparna flyttade sig vid {s['namn']}")
                     ok(s["bredd"] <= width, f"{namn}: sidan är för bred vid {s['namn']}")
                     d = dt.datetime.fromtimestamp(int(s["dag"]) / 1000, dt.timezone.utc)
@@ -117,6 +118,7 @@ def main():
                         g.wait_for_timeout(400)
                         s = g.evaluate(LAGE)
                         ok(s["kol"] == s["dag"] or s["slut"], f"{namn}: tabellen följde inte med svepet i {ruta}")
+                        ok(dx in (-60, 150, -30) or not s["natt"], f"{namn}: tabellen börjar på natten efter svep i {ruta}")
                         return (int(s["dag"]) - int(a["dag"])) / 864e5, abs(g.evaluate(r) - y)
                     for ruta in ("#foret", "#today"):
                         g.click("#dgr button:nth-child(4)")
