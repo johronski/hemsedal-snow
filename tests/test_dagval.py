@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Dagväljaren (15 dec 2026): knapparna, föret, vädret och timtabellen ska alltid visa samma dag.
 
-Trycker på alla sju dagar och rullar timtabellen i sidled, med samma fasta klocka, fixtur och påhittade väder som
+Trycker på alla sju dagar, rullar timtabellen i sidled och sveper i föret och väderrutan (ett svep = en dag), med samma fasta klocka, fixtur och påhittade väder som
 test_sidan.py (ca 15 s). Kontrollerar skriptfel, sidans bredd, att knapparna ligger still när en dag väljs, att
 tabellen ligger still när den rullas till en annan dag, att valet följer med vid ortbyte, och att ortens uppmätta
 nysnö (newSnow i data.json) räknas i föret bakåt. Kör vid ändring av dagväljaren, timtabellen eller renderDay().
@@ -47,7 +47,7 @@ def main():
             for ort, when, width in CASES:
                 now, namn = T.TIMES[when], f"{ort} {when} {width}"
                 ctx = b.new_context(viewport={"width": width, "height": 800}, timezone_id="Europe/Stockholm",
-                                    locale="sv-SE", service_workers="block")
+                                    locale="sv-SE", service_workers="block", has_touch=width < 500)
                 ctx.add_init_script("localStorage.setItem('hs-hrs','1')")
                 g = ctx.new_page()
                 g.on("pageerror", lambda e, n=namn: ok(False, f"{n}: skriptfel {e}"))
@@ -97,6 +97,42 @@ def main():
                     ok(s["dag"] != fore["dag"], f"{namn}: dagen följde inte med när tabellen rullades {dx}")
                     ok(abs(s["tabell"] - fore["tabell"]) < 2, f"{namn}: tabellen hoppade {s['tabell'] - fore['tabell']:.0f} px")
                     fore = s
+                # I dag är markerad, utom när ortens och telefonens dag skiljer sig (Japan på svensk kväll)
+                markt = g.evaluate("[...document.querySelectorAll('#dgr .idag')].map(e=>e.innerText.split('\\n')[0])")
+                ok(markt == ([] if (ort, when) == ("niseko", "kvall") else ["I dag"]), f"{namn}: fel markering av i dag: {markt}")
+                if width < 500:
+                    cdp = ctx.new_cdp_session(g)
+
+                    def svep(ruta, x0, dx, dy):
+                        """Svep i rutan; ger hur många dagar valet flyttades och hur mycket rutan flyttades i höjdled."""
+                        g.evaluate(f"document.querySelector('{ruta}').scrollIntoView({{block:'center'}})")
+                        g.wait_for_timeout(250)
+                        r = "document.querySelector('%s').getBoundingClientRect().top" % ruta
+                        y, a = g.evaluate(r), g.evaluate(LAGE)
+                        yy = y + 30
+                        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x0, "y": yy}]})
+                        for i in range(1, 6):
+                            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x0 + dx * i / 5, "y": yy + dy * i / 5}]})
+                        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                        g.wait_for_timeout(400)
+                        s = g.evaluate(LAGE)
+                        ok(s["kol"] == s["dag"] or s["slut"], f"{namn}: tabellen följde inte med svepet i {ruta}")
+                        return (int(s["dag"]) - int(a["dag"])) / 864e5, abs(g.evaluate(r) - y)
+                    for ruta in ("#foret", "#today"):
+                        g.click("#dgr button:nth-child(4)")
+                        g.wait_for_timeout(250)
+                        if not g.is_visible(ruta):
+                            continue
+                        for vad, args, vantat in (("vänster", (250, -120, 8), 1), ("höger", (100, 120, 8), -1),
+                                                  ("kort", (200, -30, 0), 0), ("från kanten", (8, 150, 0), 0)):
+                            d, hopp = svep(ruta, *args)
+                            ok(d == vantat, f"{namn}: svep {vad} i {ruta} flyttade {d} dagar, inte {vantat}")
+                            ok(hopp < 2, f"{namn}: {ruta} hoppade {hopp:.0f} px vid svep {vad}")
+                        d, _ = svep(ruta, 200, -60, 120)
+                        ok(d == 0, f"{namn}: ett svep mest i höjdled i {ruta} bytte dag")
+                    g.click("#dgr button:nth-child(7)")
+                    d, _ = svep("#today", 250, -120, 0)
+                    ok(d == 0, f"{namn}: svep förbi sista dagen")
                 if ort == "hemsedal":  # ortbyte med samma dygn: dagen behålls och tabellen rullas dit
                     g.click("#dgr button:nth-child(2)")
                     g.click("#ort [data-o=trysil]")

@@ -120,8 +120,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .dgr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:12px 0 0;max-width:560px}
 .dgr button{min-height:48px;padding:2px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 13px/1.25 system-ui,sans-serif;cursor:pointer}
 .dgr b{display:block;font-size:16px;font-weight:700}.dgr .old{background:none;color:var(--hero-mut)}
+/* I dag har egen markering (blå ram och text), skild från vald dag (mörk fyllning) */
+.dgr .idag{border:2px solid light-dark(#3B6E8F,#7FB0CE);color:light-dark(#3B6E8F,#7FB0CE);font-weight:700;padding:1px 0}
 .dgr [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:389px){.dgr{gap:2px}}
+#foret,#today{touch-action:pan-y pinch-zoom} /* vågräta svep byter dag */
 .hrs th[scope=row]{position:sticky;left:0;background:var(--card);z-index:1;min-width:74px}
 .hrs .dl{position:sticky;left:80px;display:inline-block}.hrs .gl{position:sticky;left:4px;display:inline-block}
 .hrs .hc{position:sticky;left:0;z-index:2;background:var(--card)}.hrs th.dayh{text-align:left}
@@ -477,7 +480,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-15 20:23';
+const VERSION='2026-12-15 20:33';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1644,7 +1647,7 @@ const renderDay=(td,op,cl)=>{
   if(!wh.hidden)wh.innerHTML=`<span aria-hidden="true">💨 </span><b>${gu>=GUST_HARD?'Hård vind på toppen':'Blåsigt på toppen'} ${esc(when)}</b> (byar upp till ${gu}${NB}m/s). `+(gu>=GUST_HARD?'Toppliftarna kan vara stängda.':'De övre liftarna kan stänga.');
   const dg=$('dgr');dg.hidden=!m||!w;dg.dataset.def=def;$('dgr-t').hidden=dg.hidden;
   if(!dg.hidden){const h=[];for(let d=td-DAYS_BACK*DAY;d<=td+DAYS_FWD*DAY;d+=DAY){const x=new Date(d),t=d===td&&!xday()?'I dag':WD[x.getUTCDay()].replace(/^./,c=>c.toUpperCase());
-      h.push(`<button type="button" data-d="${d}" class="${d<td?'old':''}" aria-pressed="${d===sel}" aria-label="${dayW(d,td)===dname(d)?dname(d):dayW(d,td)+', '+dname(d)}">${t}<b>${x.getUTCDate()}</b></button>`)}
+      h.push(`<button type="button" data-d="${d}" class="${d<td?'old':d===td&&!xday()?'idag':''}" aria-pressed="${d===sel}" aria-label="${dayW(d,td)===dname(d)?dname(d):dayW(d,td)+', '+dname(d)}">${t}<b>${x.getUTCDate()}</b></button>`)}
     const foc=document.activeElement&&document.activeElement.dataset?document.activeElement.dataset.d:null,inS=dg.contains(document.activeElement);
     dg.innerHTML=h.join('');if(inS&&foc)dg.querySelector(`[data-d="${foc}"]`)?.focus({preventScroll:true})}
   if(box.hidden)return;
@@ -1717,8 +1720,9 @@ const renderDay=(td,op,cl)=>{
   setT($('hrs-n'),(hasD?'Väder från Open-Meteo':`Väder för toppen (${elev}${NB}m) från Open-Meteo`)+`. Vind och byar i m/s. ”Från” är varifrån det blåser. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.`)};
 
 // Dagknapparna och tabellen visar alltid samma dag. Tabellen byter dag när den stannat och fingret släppt; höjdskillnaden
-// ovanför tas bort ur sidans läge, så att tabellen ligger kvar.
-const pick=(d,by)=>{SEL={d,by,def:+$('dgr').dataset.def};renderDay(...selArgs)};
+// ovanför tas bort ur sidans läge, så att tabellen ligger kvar (hold = elementet som ska ligga still).
+const pick=(d,by,hold)=>{const top=()=>hold.getBoundingClientRect().top,y=hold&&top();
+  SEL={d,by,def:+$('dgr').dataset.def};renderDay(...selArgs);if(hold&&!hold.hidden)scrollBy(0,top()-y)};
 $('dgr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.d,'btn')});
 {const sw=$('hrs').parentNode;let t=0,down=false;
   const settle=()=>{clearTimeout(t);t=setTimeout(()=>{
@@ -1727,10 +1731,23 @@ $('dgr').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pi
     const c=[...$('hrs').querySelectorAll('th[data-d]')].find(e=>e.offsetLeft+e.offsetWidth>x),on=$('dgr').querySelector('[aria-pressed=true]');
     hrsAt=sw.scrollLeft;
     if(!c||!on||c.dataset.d===on.dataset.d)return;
-    const top=()=>$('hrsbox').getBoundingClientRect().top,y=top();pick(+c.dataset.d,'tab');scrollBy(0,top()-y)},160)};
+    pick(+c.dataset.d,'tab',$('hrsbox'))},160)};
   sw.addEventListener('scroll',settle,{passive:true});
   sw.addEventListener('touchstart',()=>{down=true},{passive:true});
   for(const e of ['touchend','touchcancel'])sw.addEventListener(e,()=>{down=false;settle()},{passive:true})}
+// Svep i föret eller väderrutan (15 dec 2026, användarens önskemål): ett vågrätt svep = en dag. Minst 50 px och dubbelt så
+// långt i sidled som i höjdled. Svep som börjar inom 24 px från skärmens kant lämnas åt webbläsaren (tillbaka i Safari).
+for(const id of ['foret','today']){const el=$(id);let p=null;
+  el.addEventListener('touchstart',e=>{const t=e.touches[0];p=e.touches.length===1&&t.clientX>=24&&t.clientX<=innerWidth-24?[t.clientX,t.clientY]:null},{passive:true});
+  el.addEventListener('touchcancel',()=>{p=null},{passive:true});
+  el.addEventListener('touchend',e=>{if(!p)return;
+    const t=e.changedTouches[0],dx=t.clientX-p[0],dy=t.clientY-p[1];p=null;
+    if(Math.abs(dx)<50||Math.abs(dx)<2*Math.abs(dy)||String(getSelection()))return; // markerad text: inget byte
+    const dir=dx<0?1:-1,on=$('dgr').querySelector('[aria-pressed=true]'),b=on&&(dir>0?on.nextElementSibling:on.previousElementSibling);
+    if(b)pick(+b.dataset.d,'btn',el);
+    // Kort glidning åt svepets håll; i ändarna bara en liten knuff
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)for(const i of ['foret','today'])
+      $(i).animate?.(b?[{transform:`translateX(${dir*28}px)`,opacity:.3},{transform:'none',opacity:1}]:[{transform:'none'},{transform:`translateX(${-dir*10}px)`},{transform:'none'}],{duration:180,easing:'ease-out'})},{passive:true})}
 
 
 // Senaste lyckade körning enligt GitHub. data.json skrivs bara när datan ändrats, så en gammal
