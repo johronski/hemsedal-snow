@@ -52,8 +52,13 @@ def main():
                 g = ctx.new_page()
                 g.on("pageerror", lambda e, n=namn: ok(False, f"{n}: skriptfel {e}"))
 
-                def om(route, request, now=now):
-                    route.fulfill(status=200, content_type="application/json", body=json.dumps(T.meteo(request.url, now)))
+                def om(route, request, now=now, torrt=(ort, when) == ("hemsedal", "dag")):
+                    m = T.meteo(request.url, now)
+                    if torrt:  # inget faller i modellen, så att bara ortens uppmätta nysnö kan ge ”Nysnö …”
+                        for k in ("snowfall", "rain"):
+                            if k in m["hourly"]:
+                                m["hourly"][k] = [0] * len(m["hourly"][k])
+                    route.fulfill(status=200, content_type="application/json", body=json.dumps(m))
                 g.route("https://api.open-meteo.com/**", lambda route, request, om=om: om(route, request))
                 g.route("https://api.github.com/**", lambda route, request: route.abort())
                 g.route(f"http://127.0.0.1:{T.PORT}/data.json*", lambda route, request: route.fulfill(
