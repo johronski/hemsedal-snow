@@ -58,7 +58,7 @@ Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining up
 Väder på toppen i dag, kl. 11:00–15:00 (backen stängd)
 −14° till 2°, hård vind i växlande riktning (byar 24 m/s), växlande moln, ca 3 cm snö, under 1 mm regn. Känns som −20° i vinden.
 Timme för timme
-	Fre 11 dec	Lör 12 dec	I går	I dag	I morgon	Ons 16 dec	Tor 17 dec
+		Fre 11 dec		Lör 12 dec		I går		I dag		I morgon		Ons 16 dec		Tor 17 dec
 Kl.
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
@@ -67,7 +67,9 @@ Natten
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
 Natten
-18–08	8	9	10	11	12	13	14	15	16	17
+18–08	8	9	10
+Nu,
+11	12	13	14	15	16	17
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
 Natten
@@ -84,7 +86,7 @@ Snö cm	7,9	–	–	1,1	1,0	0,6	0,1	1,0	0,1	1,1	0,1	7,1	0,1	0,3	0,1	1,2	0,9	0,2	
 Regn mm	3,2	–	0,2	0,2	–	0,3	0,4	0,4	0,2	0,4	0,1	3,4	0,4	0,1	0,4	0,3	0,3	0,1	0,3	0,4	0,2	0,4	3,5	–	0,4	0,1	0,1	0,4	0,3	–	0,1	0,4	0,3	3,3	0,4	0,1	0,1	0,4	0,1	0,4	–	0,4	0,4	0,3	2,2	–	0,4	0,4	–	0,4	0,2	0,2	–	–	–	3,7	0,1	–	–	0,3	0,4	0,2	0,3	–	0,4	0,3	2,8	0,4	0,1	0,4	–	0,4	0,4	0,4	0,3	0,4	0,1
 Dalen (759 m)
 Temp	−14°	−14°	−2°	−11°	0°	0°	−3°	−6°	2°	−2°	−7°	−14°	−9°	0°	−13°	−12°	−3°	−2°	−10°	−8°	−2°	−14°	−13°	−5°	−10°	−13°	−3°	1°	−8°	2°	−11°	1°	2°	−14°	1°	−5°	2°	−4°	−12°	−10°	−12°	−8°	1°	−14°	−14°	−14°	−9°	−13°	−5°	−12°	2°	−7°	−14°	−12°	2°	−12°	−2°	−2°	−4°	−14°	−6°	−14°	−2°	2°	−14°	−1°	−13°	−13°	−2°	2°	−2°	1°	−12°	−6°	−11°	1°	−11°
-Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (västra Härjedalsfjällen).

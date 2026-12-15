@@ -85,6 +85,19 @@ def main():
                            f"{namn}: rubrikerna säger inte {ord_}: {s['vader']} / {s['foret']}")
                     if (ort, when, d.day) == ("hemsedal", "dag", 13):
                         ok("Nysnö" in g.inner_text("#foret-s") and "uppmätta" in s["not"], f"{namn}: uppmätt nysnö räknades inte i går")
+                # Klockslaget som pågår är markerat, en gång, och natten har ingen dagrubrik
+                nu = g.evaluate("""()=>{const e=[...document.querySelectorAll('#hrs .nu')];if(e.length!==1)return e.length;
+                  const t=e[0].closest('th'),r=document.querySelector('#hrs thead tr'),x=t.offsetLeft+t.offsetWidth/2;
+                  const o=[...r.children].slice(1).find(c=>c.offsetLeft<=x&&c.offsetLeft+c.offsetWidth>x);
+                  return [e[0].lastChild.textContent,t.classList.contains('ntt'),o.textContent]}""")
+                tim = now.astimezone(T.ZoneInfo("Asia/Tokyo" if ort in ("niseko", "furano") else "Europe/Oslo")).hour
+                if isinstance(nu, int):
+                    ok(False, f"{namn}: {nu} markerade klockslag i stället för ett")
+                elif nu[1]:
+                    a, z = (int(x) for x in nu[0].split("–"))
+                    ok((tim >= a or tim < z) and nu[2] == "", f"{namn}: fel natt markerad: {nu}, klockan är {tim}")
+                else:
+                    ok(int(nu[0]) == tim and nu[2] != "", f"{namn}: fel timme markerad: {nu}, klockan är {tim}")
                 # Rulla tabellen: dagen följer med och tabellen ligger still
                 g.evaluate("document.querySelector('#hrsbox').scrollIntoView({block:'center'})")
                 g.wait_for_timeout(250)

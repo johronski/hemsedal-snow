@@ -58,7 +58,7 @@ Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining up
 Väder på toppen resten av dagen (till kl. 16:00)
 −11° till −5°, frisk vind från norr (byar 27 m/s), växlande moln, ca 2 cm snö, under 1 mm regn. Känns som −19° i vinden.
 Timme för timme
-	Fre 11 dec	Lör 12 dec	I går	I dag	I morgon	Ons 16 dec	Tor 17 dec
+		Fre 11 dec		Lör 12 dec		I går		I dag		I morgon		Ons 16 dec		Tor 17 dec
 Kl.
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
@@ -67,7 +67,9 @@ Natten
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
 Natten
-18–08	8	9	10	11	12	13	14	15	16	17
+18–08	8	9	10
+Nu,
+11	12	13	14	15	16	17
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
 Natten
@@ -84,7 +86,7 @@ Snö cm	8,1	1,1	0,7	0,3	–	0,8	–	1,1	1,2	1,2	0,9	9,1	–	–	0,4	1,0	0,6	1,2	
 Regn mm	3,6	0,1	0,3	0,1	0,1	0,1	0,1	–	0,4	0,3	0,2	2,2	0,2	0,1	0,1	0,1	0,4	0,2	–	–	–	0,2	2,7	0,3	0,4	0,1	0,1	0,1	0,3	0,4	0,4	0,3	0,2	3,2	–	–	–	0,3	0,3	–	–	–	–	0,4	3,7	0,1	0,4	0,4	0,4	–	0,1	–	0,4	0,1	0,2	1,0	0,4	0,1	0,1	0,3	0,4	0,2	0,1	0,3	0,4	0,3	2,8	0,3	0,1	–	–	–	0,4	–	0,3	0,4	0,4
 Dalen (1161 m)
 Temp	−14°	−3°	−12°	−8°	−13°	1°	1°	−12°	−14°	−14°	−12°	−13°	−1°	−1°	−10°	−1°	2°	−10°	2°	−14°	−5°	−14°	−14°	−2°	−3°	2°	2°	−14°	−11°	0°	−9°	−9°	−1°	−14°	−3°	−14°	0°	−8°	−14°	1°	−4°	−14°	−14°	−7°	−14°	−1°	1°	2°	−12°	−7°	−14°	−14°	2°	−14°	−12°	−14°	−14°	2°	−4°	2°	−6°	−3°	−3°	−13°	−4°	0°	−14°	1°	−8°	0°	0°	−1°	−13°	−10°	−13°	−1°	−1°
-Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Météo-France (Mont Blanc-massivet).

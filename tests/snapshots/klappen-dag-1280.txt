@@ -58,7 +58,7 @@ Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining up
 Väder på toppen resten av dagen (till kl. 15:30)
 −14° till −6°, hård vind från norr (byar 24 m/s), växlande moln, ca 2 cm snö, under 1 mm regn. Känns som −20° i vinden.
 Timme för timme
-	Fre 11 dec	Lör 12 dec	I går	I dag	I morgon	Ons 16 dec	Tor 17 dec
+		Fre 11 dec		Lör 12 dec		I går		I dag		I morgon		Ons 16 dec		Tor 17 dec
 Kl.
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
@@ -67,7 +67,9 @@ Natten
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
 Natten
-18–08	8	9	10	11	12	13	14	15	16	17
+18–08	8	9	10
+Nu,
+11	12	13	14	15	16	17
 Natten
 18–08	8	9	10	11	12	13	14	15	16	17
 Natten
@@ -84,7 +86,7 @@ Snö cm	7,9	0,2	0,4	0,1	1,2	0,5	–	0,7	1,1	1,2	0,1	9,8	1,0	0,1	–	1,2	–	0,9	
 Regn mm	2,6	0,1	0,4	–	0,2	–	0,1	0,3	0,1	0,2	0,1	3,7	0,4	0,4	0,1	–	–	0,3	0,4	0,2	0,4	–	2,1	0,3	0,1	0,1	0,3	–	–	–	–	0,4	0,2	3,4	0,3	0,1	0,2	–	0,1	0,2	–	0,3	–	0,2	3,6	0,3	0,3	0,3	0,1	0,2	0,3	0,2	–	0,1	0,3	2,9	0,1	0,3	0,4	0,2	0,4	–	0,4	0,1	0,4	0,4	3,3	0,3	–	0,3	0,3	–	0,4	0,3	0,1	0,1	0,2
 Dalen (359 m)
 Temp	−14°	0°	2°	0°	1°	−6°	−3°	−14°	2°	−9°	−10°	−14°	−1°	−12°	−9°	−13°	1°	−2°	−8°	−1°	−14°	−7°	−14°	−13°	−14°	−12°	1°	−12°	0°	−3°	−1°	−3°	−1°	−13°	−13°	−1°	−1°	2°	−4°	−4°	1°	1°	−13°	−1°	−12°	−12°	2°	−13°	2°	−12°	1°	−3°	−14°	0°	−5°	−13°	−12°	0°	1°	−6°	−5°	2°	−1°	−13°	−12°	−10°	−14°	−2°	−14°	−3°	−13°	−4°	−8°	−13°	−2°	−6°	−1°
-Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Det finns ingen lavinprognos för Kläppen: Naturvårdsverkets lavinprognoser täcker inte Dalafjällen.
