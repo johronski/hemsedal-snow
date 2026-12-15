@@ -33,28 +33,44 @@ Liftar, senaste rapport
 Nedfarter, senaste rapport
 2 cm
 Nysnö senaste 24 h
-ca 44 cm
+ca 55 cm
 Väntad snö 5 dygn
 Snön: packad snö. Mätt av Prince Hotels lör 12 dec kl. 07:30 japansk tid.
+Föret och vädret dag för dag
+Fre
+11
+Lör
+12
+Sön
+13
+I dag
+14
+Tis
+15
+Ons
+16
+Tor
+17
 💨 Hård vind på toppen i morgon (byar upp till 25 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
 Toppen och dalen (1050 och 250 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 08:30–16:00 japansk tid
 Före öppning väntas ca 9 cm snö. −14° till 2°, hård vind i växlande riktning (byar 25 m/s), växlande moln, ca 2 cm snö, ca 2 mm regn. Känns som −20° i vinden.
-Timme för timme i morgon
-Kl.	8	9	10	11	12	13	14	15
+Timme för timme
+	Fre 11 dec	Lör 12 dec	I går	I dag	I morgon	Ons 16 dec	Tor 17 dec
+Kl.	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17
 Toppen (1050 m)
-Temp	2°	−3°	−11°	1°	−1°	−6°	−14°	−7°
-Vind	7	8	13	15	15	10	15	2
-Byar	19	5	2	3	25	5	25	9
-Från	SV	SV	SO	SO	SV	N	O	N
-Himmel	🌨️	🌧️	🌧️	⛅	🌨️	🌨️	🌧️	🌧️
-Snö cm	0,9	–	0,1	0,1	0,3	0,2	0,1	–
-Regn mm	0,1	0,2	0,4	–	0,1	0,4	0,2	0,4
+Temp	−14°	−3°	−4°	−14°	−12°	−14°	2°	1°	−11°	−14°	−4°	−13°	−13°	−6°	−9°	−3°	1°	−5°	2°	−7°	−10°	−3°	−13°	−12°	−9°	−12°	2°	−4°	0°	−7°	−2°	−2°	−2°	−14°	−6°	−12°	−13°	−11°	−4°	−11°	−2°	−10°	−11°	−7°	−14°	2°	−3°	−11°	1°	−1°	−6°	−14°	−7°	−3°	−12°	−14°	−11°	−6°	−6°	−9°	−14°	−1°	−3°	−14°	−1°	−2°	−14°	−10°	−14°	−11°	2°	−3°	1°	−13°	−2°	1°	−13°
+Vind	16	15	15	9	10	15	12	10	9	8	8	16	11	3	7	2	1	3	14	16	8	7	16	14	15	4	12	4	13	0	11	14	16	16	0	6	14	0	4	4	12	10	1	8	11	7	8	13	15	15	10	15	2	15	16	16	5	1	1	1	5	14	9	8	0	16	16	13	13	15	1	16	6	0	12	3	11
+Byar	27	7	6	14	2	8	21	9	7	3	17	27	13	23	19	20	26	4	27	22	15	26	27	3	5	23	23	9	25	22	13	24	6	27	7	22	24	11	12	16	24	3	21	23	27	19	5	2	3	25	5	25	9	25	26	27	27	27	19	5	2	9	17	27	22	6	26	21	12	13	23	3	2	9	13	4	25
+Från	–	SO	SO	N	NV	S	N	NO	SV	S	NV	–	N	NV	NO	NO	–	SV	S	S	SV	S	–	NO	O	SO	S	O	NO	–	NV	SO	NO	–	–	NO	SO	–	NO	SO	N	V	V	O	–	SV	SV	SO	SO	SV	N	O	N	N	NO	–	N	–	–	SO	N	SV	SO	NV	–	N	–	N	V	SO	–	V	SV	–	NO	V	NO
+Himmel	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌧️	⛅	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌧️	🌧️	🌨️	🌨️	🌧️	🌨️	☁️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	🌧️	🌧️	⛅	🌨️	🌨️	🌧️	🌧️	🌨️	🌨️	🌨️	🌨️	⛅	🌨️	☀️	🌨️	🌨️	☁️	🌨️	⛅	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️
+Snö cm	10,0	1,0	0,3	1,1	0,8	0,3	1,1	–	–	0,1	0,5	6,2	0,9	0,3	0,6	0,5	1,1	0,9	0,9	1,2	1,1	1,0	9,5	0,4	0,5	0,1	–	–	0,7	0,5	–	0,7	0,1	9,9	–	1,2	0,4	0,6	0,4	0,9	0,7	0,2	0,1	1,1	9,5	0,9	–	0,1	0,1	0,3	0,2	0,1	–	1,1	0,5	12,4	0,6	–	1,0	–	1,0	1,1	0,1	1,0	0,1	1,1	6,9	0,4	0,1	0,8	1,0	0,6	0,9	–	0,3	1,2	0,2
+Regn mm	3,0	–	0,4	0,4	0,3	–	0,1	0,4	0,2	–	0,2	2,2	0,2	–	0,4	0,1	0,1	0,1	–	0,3	–	0,4	1,7	0,1	0,3	0,4	0,2	0,2	0,4	–	0,4	0,2	0,1	2,6	0,3	0,4	0,3	0,3	–	0,1	0,3	–	0,3	0,1	3,5	0,1	0,2	0,4	–	0,1	0,4	0,2	0,4	0,1	0,2	1,7	0,2	–	0,4	–	0,3	–	0,1	0,4	–	–	2,2	–	0,4	0,4	0,1	0,3	0,4	0,3	0,4	0,1	0,4
 Dalen (250 m)
-Temp	2°	2°	−1°	−10°	−9°	−6°	−14°	2°
-Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
+Temp	−14°	−9°	−2°	−6°	−7°	−14°	−12°	−13°	−9°	1°	−4°	−14°	−6°	−14°	−14°	−12°	0°	−10°	−11°	2°	−7°	−11°	−14°	−11°	−8°	−14°	−1°	−14°	2°	−13°	−13°	−14°	−3°	−14°	−2°	−14°	−14°	−13°	2°	−9°	−5°	−7°	−10°	2°	−13°	2°	2°	−1°	−10°	−9°	−6°	−14°	2°	−10°	−1°	−13°	1°	−4°	−4°	2°	−6°	−5°	1°	−4°	2°	1°	−14°	−13°	−12°	−4°	−5°	−13°	1°	−4°	−14°	−2°	−8°
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Natt: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Japan Avalanche Network (Central Hokkaido). Prognosen kommer tisdag, torsdag och lördag, i fjol från slutet av januari.

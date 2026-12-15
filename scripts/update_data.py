@@ -182,6 +182,38 @@ def add_history(d, day, row):
     d["history"] = sorted(hist, key=lambda h: h["date"])[-200:]
 
 
+def snow_of(d, ort):
+    """(nysnö senaste dygnet, mättid) för orten i data.json, på samma sätt som sidan (viewS/viewT/Hemsedal)."""
+    if ort == "hemsedal":
+        k = d.get("skistar") or {}
+        return k.get("new24"), k.get("updated")
+    t = d.get(ort) or {}
+    sn = t.get("snow") or {}
+    sa = (CFG[ort].get("sida") or {}).get("sa")
+    if sa:  # Trysil, Åre: nysnö i huvudområdet, mättid för orten
+        return (sn.get(sa["main"]) or {}).get("new24"), t.get("updated")
+    if ort in ("tanndalen", "contamines", "niseko", "furano"):
+        return sn.get("new24"), sn.get("updated")
+    return sn.get("new24"), t.get("updated")  # Kläppen anger ingen mättid
+
+
+def log_new_snow(data):
+    """Ortens uppmätta nysnö per mätdag i newSnow {datum: cm}, de senaste NEW_SNOW_DAYS mätdagarna (15 dec 2026).
+
+    Sidan behöver den för föret bakåt i dagväljaren: utan den blir gårdagens ”Nysnö …” ”Vanligt vinterföre” i efterhand
+    när modellen såg mindre snö än orten mätte. Orter utan mättid (Kläppen) hoppas över, som på sidan."""
+    for o in CFG:
+        n, upd = snow_of(data, o)
+        d = data if o == "hemsedal" else data.get(o)
+        if d is None or not isinstance(n, (int, float)) or not upd:
+            continue
+        log = {**d.get("newSnow", {}), upd[:10]: n}
+        d["newSnow"] = {k: log[k] for k in sorted(log)[-NEW_SNOW_DAYS:]}
+
+
+NEW_SNOW_DAYS = 7
+
+
 def meteo_into(d, url, ok, label):
     """Prognos och molnighet till d. Lägger till "open-meteo" i ok och svarar True om det gick."""
     try:
@@ -1406,6 +1438,8 @@ def main():
            "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines"),
            "niseko": (update_niseko(data), "niseko"), "furano": (update_furano(data), "furano"),
            "are": (update_are(data), "skistar-lists")}
+
+    log_new_snow(data)
 
     # 5. Larm (12 dec 2026): failSince = när ortens huvudkälla började fallera (tas bort när den fungerar igen).
     #    scripts/check_sources.py öppnar ett issue när den varit nere länge. Ändras bara vid växling, så det

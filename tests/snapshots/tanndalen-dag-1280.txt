@@ -34,27 +34,43 @@ Liftar, senaste rapport
 Nedfarter, senaste rapport
 0 cm
 Nysnö senaste 24 h
-ca 49 cm
+ca 57 cm
 Väntad snö 5 dygn
 Mätt av Tänndalen (SLAO) lör 12 dec kl. 13:00.
+Föret och vädret dag för dag
+Fre
+11
+Lör
+12
+Sön
+13
+I dag
+14
+Tis
+15
+Ons
+16
+Tor
+17
 Föret i dag (vår uppskattning)
 Toppen och dalen (1000 och 759 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i dag, kl. 11:00–15:00 (backen stängd)
 −14° till 2°, hård vind i växlande riktning (byar 24 m/s), växlande moln, ca 3 cm snö, under 1 mm regn. Känns som −20° i vinden.
-Timme för timme i dag
-Kl.	11	12	13	14
+Timme för timme
+	Fre 11 dec	Lör 12 dec	I går	I dag	I morgon	Ons 16 dec	Tor 17 dec
+Kl.	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17
 Toppen (1000 m)
-Temp	−14°	−10°	−14°	2°
-Vind	15	12	0	2
-Byar	24	19	17	14
-Från	N	V	–	SO
-Himmel	🌨️	⛅	🌨️	🌨️
-Snö cm	1,1	–	1,2	1,1
-Regn mm	0,4	0,1	0,4	–
+Temp	−14°	−11°	2°	−4°	1°	−3°	−3°	−4°	−14°	1°	−11°	−12°	−1°	−11°	−10°	−3°	−11°	−11°	−7°	−14°	1°	−14°	−14°	−13°	−11°	−13°	−12°	−14°	−12°	−6°	2°	2°	−6°	−13°	−7°	2°	1°	−14°	−10°	−14°	2°	−8°	2°	−7°	−14°	0°	−13°	−9°	−10°	−8°	−1°	−10°	2°	−2°	−3°	−14°	−1°	−13°	−3°	−14°	−2°	−8°	−14°	−13°	−14°	−9°	−14°	−1°	−2°	0°	−7°	−6°	−14°	−14°	−13°	2°	−12°
+Vind	16	14	0	10	7	16	12	1	2	6	16	16	15	6	3	13	0	3	11	0	4	7	16	5	3	16	10	15	10	16	13	10	13	16	5	4	2	15	12	0	2	15	15	0	16	15	8	4	3	16	2	3	15	16	13	15	0	14	4	14	16	1	6	16	5	13	16	14	14	1	16	8	9	7	0	2	15
+Byar	27	14	27	2	7	3	10	3	10	5	19	26	11	10	9	4	27	8	3	2	3	3	26	14	5	13	18	3	23	6	13	2	25	27	24	8	4	24	19	17	14	12	7	3	26	27	20	23	5	6	27	26	2	14	12	27	27	22	6	7	9	17	4	18	18	11	27	12	26	6	8	26	27	8	19	27	20
+Från	–	NO	–	V	V	O	N	–	N	N	S	–	NO	SV	NO	S	–	S	O	–	V	SV	–	S	N	O	V	N	N	V	SV	N	NO	–	N	N	SO	N	V	–	SO	N	NV	–	–	N	N	N	NO	SO	O	NV	NO	N	O	–	–	SV	V	NO	O	NO	NV	S	NO	SV	–	V	N	SV	N	V	NV	N	–	SO	NO
+Himmel	🌨️	⛅	🌧️	🌨️	🌨️	🌨️	🌧️	🌨️	🌧️	🌨️	☁️	🌨️	🌧️	🌨️	🌧️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌧️	🌨️	⛅	🌧️	🌨️	🌨️	🌧️	🌧️	🌨️	🌨️	🌨️	🌧️	🌨️	🌧️	🌨️	🌨️	🌨️	⛅	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	☀️	🌧️	🌨️	☀️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	☁️	🌨️	🌧️	🌨️	🌧️	⛅	🌨️	☁️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️
+Snö cm	7,9	–	–	1,1	1,0	0,6	0,1	1,0	0,1	1,1	0,1	7,1	0,1	0,3	0,1	1,2	0,9	0,2	0,1	0,7	0,3	–	4,2	–	0,1	0,2	0,7	–	0,1	1,1	0,5	0,5	–	7,8	–	0,5	0,6	1,1	–	1,2	1,1	1,0	1,0	0,4	6,8	–	–	0,7	0,1	0,1	1,1	1,1	1,2	0,9	0,9	5,3	0,7	1,2	0,8	0,2	0,1	0,9	0,9	–	0,6	–	8,6	–	–	0,2	–	0,9	1,2	1,2	1,2	0,4	0,7
+Regn mm	3,2	–	0,2	0,2	–	0,3	0,4	0,4	0,2	0,4	0,1	3,4	0,4	0,1	0,4	0,3	0,3	0,1	0,3	0,4	0,2	0,4	3,5	–	0,4	0,1	0,1	0,4	0,3	–	0,1	0,4	0,3	3,3	0,4	0,1	0,1	0,4	0,1	0,4	–	0,4	0,4	0,3	2,2	–	0,4	0,4	–	0,4	0,2	0,2	–	–	–	3,7	0,1	–	–	0,3	0,4	0,2	0,3	–	0,4	0,3	2,8	0,4	0,1	0,4	–	0,4	0,4	0,4	0,3	0,4	0,1
 Dalen (759 m)
-Temp	−4°	−12°	−10°	−12°
-Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
+Temp	−14°	−14°	−2°	−11°	0°	0°	−3°	−6°	2°	−2°	−7°	−14°	−9°	0°	−13°	−12°	−3°	−2°	−10°	−8°	−2°	−14°	−13°	−5°	−10°	−13°	−3°	1°	−8°	2°	−11°	1°	2°	−14°	1°	−5°	2°	−4°	−12°	−10°	−12°	−8°	1°	−14°	−14°	−14°	−9°	−13°	−5°	−12°	2°	−7°	−14°	−12°	2°	−12°	−2°	−2°	−4°	−14°	−6°	−14°	−2°	2°	−14°	−1°	−13°	−13°	−2°	2°	−2°	1°	−12°	−6°	−11°	1°	−11°
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Natt: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (västra Härjedalsfjällen).

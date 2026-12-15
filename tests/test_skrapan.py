@@ -155,6 +155,24 @@ class Huvudflodet(unittest.TestCase):
         self.assertNotIn("failSince", rj(self.data))
 
 
+class NysnoPerDag(unittest.TestCase):
+    def test_sparas_per_matdag(self):
+        data = {"skistar": {"new24": 2, "updated": "2026-12-14 09:59"}, "klappen": {"snow": {"new24": 5}},
+                "niseko": {"snow": {"new24": 10, "updated": "2026-12-15T07:00"}}, "trysil": {"snow": {}, "updated": None}}
+        ud.log_new_snow(data)
+        self.assertEqual(data["newSnow"], {"2026-12-14": 2})
+        self.assertEqual(data["niseko"]["newSnow"], {"2026-12-15": 10})
+        self.assertNotIn("newSnow", data["klappen"])  # ingen mättid
+        self.assertNotIn("newSnow", data["trysil"])
+        data["skistar"]["new24"] = 4  # senaste mätningen samma dag gäller
+        ud.log_new_snow(data)
+        self.assertEqual(data["newSnow"], {"2026-12-14": 4})
+        for i in range(1, 10):
+            data["skistar"]["updated"] = f"2027-01-{i:02d} 09:00"
+            ud.log_new_snow(data)
+        self.assertEqual(list(data["newSnow"]), [f"2027-01-{i:02d}" for i in range(3, 10)])
+
+
 class Larm(unittest.TestCase):
     def test_down(self):
         orter = [{"id": "hemsedal", "namn": "Hemsedal"}, {"id": "klappen", "namn": "Kläppen"}, {"id": "trysil", "namn": "Trysil"}]

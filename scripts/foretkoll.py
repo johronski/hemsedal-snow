@@ -31,6 +31,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import orter_cfg  # noqa: E402
+from update_data import snow_of  # noqa: E402
 
 JS = r"""
 const DAY=864e5,H=36e5,MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
@@ -70,21 +71,6 @@ def window(cfg, day):
 
 
 NEW24 = None  # {(ort, datum): nysnö}, fylls av ort_new24()
-
-
-def snow_of(d, ort):
-    """(nysnö, mättid) för orten i en version av data.json, på samma sätt som sidan (viewS/viewT/Hemsedal)."""
-    if ort == "hemsedal":
-        k = d.get("skistar") or {}
-        return k.get("new24"), k.get("updated")
-    t = d.get(ort) or {}
-    sn = t.get("snow") or {}
-    sa = (orter_cfg.load(ort).get("sida") or {}).get("sa")
-    if sa:  # Trysil, Åre: nysnö i huvudområdet, mättid för orten
-        return (sn.get(sa["main"]) or {}).get("new24"), t.get("updated")
-    if ort in ("tanndalen", "contamines", "niseko", "furano"):
-        return sn.get("new24"), sn.get("updated")
-    return sn.get("new24"), t.get("updated")
 
 
 def ort_new24():

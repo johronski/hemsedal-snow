@@ -33,28 +33,44 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 9 cm
 Nysnö senaste 24/72 h
-ca 41 cm
+ca 55 cm
 Väntad snö 5 dygn
 Nysnö vid Turistsenteret. Mätt av SkiStar lör 12 dec kl. 08:53.
+Föret och vädret dag för dag
+Fre
+11
+Lör
+12
+Sön
+13
+I dag
+14
+Tis
+15
+Ons
+16
+Tor
+17
 💨 Blåsigt på toppen resten av dagen (byar upp till 22 m/s). De övre liftarna kan stänga.
 Föret i dag (vår uppskattning)
 Toppen och dalen (1100 och 416 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:30)
 −10° till 2°, hård vind från norr (byar 22 m/s), mest sol, ca 2 cm snö, under 1 mm regn. Känns som −20° i vinden.
-Timme för timme resten av dagen
-Kl.	11	12	13	14	15
+Timme för timme
+	Fre 11 dec	Lör 12 dec	I går	I dag	I morgon	Ons 16 dec	Tor 17 dec
+Kl.	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17
 Toppen (1100 m)
-Temp	1°	−5°	−10°	−2°	2°
-Vind	7	9	16	8	3
-Byar	3	2	15	4	22
-Från	N	NV	N	N	N
-Himmel	🌧️	🌨️	🌨️	🌨️	🌨️
-Snö cm	–	0,4	0,4	0,5	0,6
-Regn mm	0,3	0,2	–	0,3	0,1
+Temp	−14°	−6°	2°	0°	−14°	1°	1°	0°	−12°	2°	−14°	−13°	−14°	−12°	−11°	−4°	2°	0°	−4°	−11°	2°	−12°	−13°	−11°	−7°	2°	−14°	−8°	−12°	2°	−11°	1°	−14°	−14°	−9°	−12°	−6°	1°	−5°	−10°	−2°	2°	−5°	−1°	−14°	−13°	−11°	−3°	1°	−3°	−6°	1°	−8°	−6°	−10°	−14°	0°	−5°	−3°	2°	−12°	−4°	−1°	−5°	2°	−10°	−14°	−7°	2°	0°	−14°	−14°	2°	−5°	−12°	−3°	−1°
+Vind	16	8	1	16	3	15	1	12	11	3	0	16	16	12	16	5	15	13	9	16	1	15	16	0	12	0	4	14	14	10	14	5	3	14	13	3	1	7	9	16	8	3	1	2	16	11	10	1	5	14	1	12	12	2	14	14	4	16	8	0	9	15	8	1	6	5	16	11	5	4	0	13	0	16	16	14	7
+Byar	27	27	10	26	25	12	9	14	27	27	23	27	26	27	27	26	3	5	10	3	2	8	27	3	26	16	26	5	21	19	24	2	3	26	26	9	24	3	2	15	4	22	24	16	27	23	2	26	24	27	27	26	2	2	17	27	26	4	24	22	14	22	27	18	5	6	27	27	22	7	3	11	21	7	23	15	26
+Från	–	SO	–	S	O	S	–	N	NO	S	–	–	NO	O	N	N	N	NO	S	N	NV	NV	–	–	N	–	NV	S	N	N	S	NO	N	–	SV	NO	–	N	NV	N	N	N	–	NO	–	N	S	–	N	O	SO	N	N	NV	N	–	V	NO	SO	–	V	SV	N	–	S	NV	–	NO	S	SO	–	SO	–	SV	N	NO	S
+Himmel	🌨️	⛅	🌨️	☁️	🌧️	⛅	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	☁️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌧️	🌨️	🌨️	🌨️	🌨️	⛅	🌨️	🌨️	🌧️	☁️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌧️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	☀️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌧️	🌨️	🌨️	🌨️
+Snö cm	6,4	0,1	0,3	–	0,1	0,1	0,3	1,1	0,1	1,2	1,2	6,5	1,0	0,5	0,2	0,2	1,2	1,1	1,1	1,0	–	1,2	7,6	1,2	0,2	0,5	0,1	–	1,2	1,2	1,2	1,1	0,1	7,1	0,4	0,1	–	–	0,4	0,4	0,5	0,6	1,2	–	9,9	–	–	0,4	0,5	0,2	1,1	1,0	1,1	–	0,5	8,4	1,1	0,5	1,2	0,6	0,6	1,2	0,4	0,1	1,2	0,4	6,9	0,3	1,2	0,9	0,6	0,9	0,1	–	0,3	0,2	1,0
+Regn mm	2,3	0,1	–	–	0,2	0,1	0,4	–	0,3	–	0,3	2,9	0,2	0,4	0,4	0,2	0,4	0,4	–	0,3	0,1	–	2,5	0,4	0,3	0,2	0,2	0,4	0,2	0,4	0,1	0,4	0,1	3,0	–	0,2	–	0,3	0,2	–	0,3	0,1	–	0,4	3,1	0,4	0,4	–	0,1	0,2	0,2	0,2	–	0,1	0,2	3,2	0,1	0,1	0,3	0,1	0,4	0,3	0,4	0,4	0,4	0,1	2,2	0,3	–	–	0,1	0,1	0,3	0,3	0,1	0,4	0,1
 Dalen (416 m)
-Temp	0°	−13°	2°	−14°	−2°
-Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
+Temp	−14°	−1°	1°	2°	−12°	−3°	−9°	−4°	−10°	−10°	−3°	−13°	2°	−9°	1°	−13°	−6°	2°	−10°	−8°	−7°	−5°	−14°	−9°	2°	−14°	2°	2°	−7°	−9°	1°	−9°	−1°	−14°	−10°	−4°	−7°	0°	−13°	2°	−14°	−2°	0°	−8°	−14°	−8°	−13°	2°	−5°	−8°	2°	1°	−13°	0°	−7°	−14°	−9°	−10°	2°	−2°	−6°	−3°	2°	−6°	−7°	−10°	−14°	−7°	−13°	−2°	−13°	−1°	0°	2°	−10°	−10°	−2°
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Natt: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Det finns ingen lavinprognos för Trysil: Varsom gör inga prognoser för området.
