@@ -127,8 +127,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hrs .hc{position:sticky;left:0;z-index:2;background:var(--card)}.hrs th.dayh{text-align:left}
 .hrs .ntt{border-left:2px solid var(--line);background:var(--off-bg);padding:2px 7px}
 .hrs .past{color:var(--mut)}.hrs .nu{box-shadow:inset 2px 0 var(--r)}
-/* Timtabellen får rulla i sidled på smal skärm; sidan blir inte bredare */
-.hrsw{overflow-x:auto;margin:8px -4px 0;padding-bottom:2px}
+/* Timtabellen får rulla i sidled; sidan blir inte bredare (relative: annars hamnar .sr i tabellen utanför rutan) */
+.hrsw{position:relative;overflow-x:auto;margin:8px -4px 0;padding-bottom:2px}
 .hrs{border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hrs th,.hrs td{padding:2px 5px;text-align:center;min-width:30px}
 .hrs th[scope=row]{text-align:left;font-weight:400;color:var(--mut);padding-left:4px}
@@ -477,7 +477,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-15 20:16';
+const VERSION='2026-12-15 20:23';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1685,14 +1685,14 @@ const renderDay=(td,op,cl)=>{
   const nMeas=RAW_O().newSnow&&RAW_O().newSnow[iso(sel)]!=null;
   setT($('foret-n'),sel<td?`Räknat i efterhand från modellens väder${nMeas?' och ortens uppmätta nysnö':''}, inte från ortens rapport om föret. Säger inget om pistning.`
     :(sel>=td+2*DAY?'Osäkrare än för i morgon, eftersom det bygger på en längre prognos. ':'')+'Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.');
-  // Kolumner: timmarna kring öppettiden, och natten före varje dag i en kolumn
+  // Kolumner: timmarna kring öppettiden, och natten före varje dag i en kolumn med timmarna som rubrik (”18–08”)
   const cols=[];let prevEnd=null;const n0=now1-now1%H;
   for(let d=td-(DAYS_BACK+1)*DAY;d<=td+DAYS_FWD*DAY;d+=DAY){
     const u=usual(d),ss=sessions(d),a=Math.min(d+8*H,u[0]-u[0]%H),z=Math.max(d+18*H,...ss.map(x=>Math.ceil(x.b/H)*H));
     if(prevEnd!=null){
       const g=M=>{const q=[];if(M)for(let t=prevEnd;t<a;t+=H)if(M[t]&&M[t].t!=null)q.push(M[t]);return q},q=g(m),l=g(mL);
       if(q.length){const mx=k=>Math.max(...q.map(x=>num(x[k]))),su=k=>q.reduce((n,x)=>n+(x[k]||0),0);
-        cols.push({d,t:prevEnd,n:1,nu:n0>=prevEnd&&n0<a,past:a<=n0,x:{t:Math.min(...q.map(x=>x.t)),w:mx('w'),g:mx('g'),s:su('s'),r:su('r')},l:l.length?Math.min(...l.map(x=>x.t)):null})}
+        cols.push({d,t:prevEnd,n:hm(prevEnd).slice(0,2)+'–'+hm(a).slice(0,2),nu:n0>=prevEnd&&n0<a,past:a<=n0,x:{t:Math.min(...q.map(x=>x.t)),w:mx('w'),g:mx('g'),s:su('s'),r:su('r')},l:l.length?Math.min(...l.map(x=>x.t)):null})}
       for(let t=a;t<z;t+=H)if(m[t]&&m[t].t!=null)cols.push({d,t,nu:t===n0,past:t<n0,x:m[t],l:mL&&mL[t]?mL[t].t:null})}
     prevEnd=z}
   const cls=c=>[c.n?'ntt':'',c.past?'past':'',c.nu?'nu':''].filter(Boolean).join(' ');
@@ -1700,7 +1700,7 @@ const renderDay=(td,op,cl)=>{
   const grp=n=>`<tr><th class="hgrp" scope="rowgroup" colspan="${cols.length+1}"><span class="gl">${n}</span></th></tr>`;
   const per={};cols.forEach(c=>per[c.d]=(per[c.d]||0)+1);
   // Tabellen är densamma för alla dagar: skriv bara om den när innehållet ändrats, så att ett svep inte avbryts
-  const html=`<thead><tr><td class="hc"></td>${Object.entries(per).map(([d,n])=>`<th class="dayh" scope="colgroup" colspan="${n}"><span class="dl">${dayW(+d,td).replace(/^./,c=>c.toUpperCase())}</span></th>`).join('')}</tr><tr><th scope="row">Kl.</th>${cols.map(c=>`<th scope="col" data-d="${c.d}" data-t="${c.t}" class="${cls(c)}">${c.n?'Natt':new Date(c.t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
+  const html=`<thead><tr><td class="hc"></td>${Object.entries(per).map(([d,n])=>`<th class="dayh" scope="colgroup" colspan="${n}"><span class="dl">${dayW(+d,td).replace(/^./,c=>c.toUpperCase())}</span></th>`).join('')}</tr><tr><th scope="row">Kl.</th>${cols.map(c=>`<th scope="col" data-d="${c.d}" data-t="${c.t}" class="${cls(c)}">${c.n?`<span class="sr">Natten </span>${c.n}`:new Date(c.t).getUTCHours()}</th>`).join('')}</tr></thead><tbody>`
     +(hasD?grp(`Toppen (${elev}${NB}m)`):'')+row('Temp',x=>deg(x.t))+row('Vind',x=>Math.round(num(x.w)))+row('Byar',x=>x.g==null?'–':Math.round(x.g))+row('Från',x=>x.d==null||(x.w??0)<1?'–':DIRS[dirIdx(x.d)])
     +row('Himmel',(x,c)=>c.n?(x.s>=0.5?'🌨️':x.r>=0.5?'🌧️':'–'):(x.s||0)>=0.2?'🌨️':(x.r||0)>=0.2?'🌧️':sky(x.c))
     +(cols.some(c=>(c.x.s||0)>=0.1)?row('Snö cm',x=>dec(x.s)):'')+(cols.some(c=>(c.x.r||0)>=0.1)?row('Regn mm',x=>dec(x.r)):'')
@@ -1714,7 +1714,7 @@ const renderDay=(td,op,cl)=>{
   if(sameOrt&&SEL&&SEL.by==='tab'?fresh&&home:key!==hrsKey||fresh&&home)hrsGo();
   hrsKey=key;
   $('hrs').setAttribute('aria-label',(hasD?'Timme för timme på toppen: temperatur,':'Timme för timme på toppen: temperatur,')+' vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller'+(hasD?'. Därefter temperaturen i dalen.':''));
-  setT($('hrs-n'),(hasD?'Väder från Open-Meteo':`Väder för toppen (${elev}${NB}m) från Open-Meteo`)+`. Vind och byar i m/s. ”Från” är varifrån det blåser. Natt: lägsta temperatur, högsta vind, summan av snö och regn.`)};
+  setT($('hrs-n'),(hasD?'Väder från Open-Meteo':`Väder för toppen (${elev}${NB}m) från Open-Meteo`)+`. Vind och byar i m/s. ”Från” är varifrån det blåser. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.`)};
 
 // Dagknapparna och tabellen visar alltid samma dag. Tabellen byter dag när den stannat och fingret släppt; höjdskillnaden
 // ovanför tas bort ur sidans läge, så att tabellen ligger kvar.

@@ -59,7 +59,21 @@ Väder på toppen i morgon, kl. 08:30–16:00 japansk tid
 Före öppning väntas ca 9 cm snö. −14° till 2°, hård vind i växlande riktning (byar 25 m/s), växlande moln, ca 2 cm snö, ca 2 mm regn. Känns som −20° i vinden.
 Timme för timme
 	Fre 11 dec	Lör 12 dec	I går	I dag	I morgon	Ons 16 dec	Tor 17 dec
-Kl.	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17	Natt	8	9	10	11	12	13	14	15	16	17
+Kl.
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
 Toppen (1050 m)
 Temp	−14°	−3°	−4°	−14°	−12°	−14°	2°	1°	−11°	−14°	−4°	−13°	−13°	−6°	−9°	−3°	1°	−5°	2°	−7°	−10°	−3°	−13°	−12°	−9°	−12°	2°	−4°	0°	−7°	−2°	−2°	−2°	−14°	−6°	−12°	−13°	−11°	−4°	−11°	−2°	−10°	−11°	−7°	−14°	2°	−3°	−11°	1°	−1°	−6°	−14°	−7°	−3°	−12°	−14°	−11°	−6°	−6°	−9°	−14°	−1°	−3°	−14°	−1°	−2°	−14°	−10°	−14°	−11°	2°	−3°	1°	−13°	−2°	1°	−13°
 Vind	16	15	15	9	10	15	12	10	9	8	8	16	11	3	7	2	1	3	14	16	8	7	16	14	15	4	12	4	13	0	11	14	16	16	0	6	14	0	4	4	12	10	1	8	11	7	8	13	15	15	10	15	2	15	16	16	5	1	1	1	5	14	9	8	0	16	16	13	13	15	1	16	6	0	12	3	11
@@ -70,7 +84,7 @@ Snö cm	10,0	1,0	0,3	1,1	0,8	0,3	1,1	–	–	0,1	0,5	6,2	0,9	0,3	0,6	0,5	1,1	0,9
 Regn mm	3,0	–	0,4	0,4	0,3	–	0,1	0,4	0,2	–	0,2	2,2	0,2	–	0,4	0,1	0,1	0,1	–	0,3	–	0,4	1,7	0,1	0,3	0,4	0,2	0,2	0,4	–	0,4	0,2	0,1	2,6	0,3	0,4	0,3	0,3	–	0,1	0,3	–	0,3	0,1	3,5	0,1	0,2	0,4	–	0,1	0,4	0,2	0,4	0,1	0,2	1,7	0,2	–	0,4	–	0,3	–	0,1	0,4	–	–	2,2	–	0,4	0,4	0,1	0,3	0,4	0,3	0,4	0,1	0,4
 Dalen (250 m)
 Temp	−14°	−9°	−2°	−6°	−7°	−14°	−12°	−13°	−9°	1°	−4°	−14°	−6°	−14°	−14°	−12°	0°	−10°	−11°	2°	−7°	−11°	−14°	−11°	−8°	−14°	−1°	−14°	2°	−13°	−13°	−14°	−3°	−14°	−2°	−14°	−14°	−13°	2°	−9°	−5°	−7°	−10°	2°	−13°	2°	2°	−1°	−10°	−9°	−6°	−14°	2°	−10°	−1°	−13°	1°	−4°	−4°	2°	−6°	−5°	1°	−4°	2°	1°	−14°	−13°	−12°	−4°	−5°	−13°	1°	−4°	−14°	−2°	−8°
-Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Natt: lägsta temperatur, högsta vind, summan av snö och regn.
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Japan Avalanche Network (Central Hokkaido). Prognosen kommer tisdag, torsdag och lördag, i fjol från slutet av januari.
