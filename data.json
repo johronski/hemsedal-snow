@@ -623,13 +623,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-16T12:01+01:00",
+ "fetched": "2026-12-16T13:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-16T12:01+01:00",
+ "forecastFetched": "2026-12-16T13:01+01:00",
  "hourly": {
   "time": [
    "2026-12-16T00:00",
@@ -766,10 +766,10 @@
    43,
    32,
    64,
-   100,
-   100,
-   100,
-   100,
+   96,
+   98,
+   99,
+   99,
    100,
    100,
    100,
@@ -1220,8 +1220,8 @@
     96,
     84,
     73,
-    93,
-    77,
+    92,
+    76,
     92,
     98,
     100,
@@ -1330,14 +1330,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T12:01+01:00",
+  "forecastFetched": "2026-12-16T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T12:01+01:00",
+  "fetched": "2026-12-16T13:02+01:00",
   "newSnow": {
    "2026-12-15": 0
   }
@@ -2371,7 +2371,7 @@
     100,
     100,
     100,
-    99,
+    100,
     100,
     100,
     100,
@@ -2481,7 +2481,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T12:01+01:00",
+  "forecastFetched": "2026-12-16T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2489,7 +2489,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T12:01+01:00",
+  "fetched": "2026-12-16T13:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 6
@@ -2896,7 +2896,7 @@
     "date": "2026-12-17",
     "snow": 0.2,
     "tmax": -1,
-    "tmin": -6,
+    "tmin": -5,
     "wind": 3,
     "gust": 7
    },
@@ -3171,13 +3171,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T12:01+01:00",
+  "forecastFetched": "2026-12-16T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T12:01+01:00"
+  "fetched": "2026-12-16T13:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3234,7 +3234,7 @@
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK Pierre Blanche",
@@ -3611,10 +3611,8 @@
    "Choton": "Open",
    "Les Prés": "Closed"
   },
-  "notes": {
-   "TK de Roselette": "FERMETURE 1H"
-  },
-  "liftsOpen": 17,
+  "notes": {},
+  "liftsOpen": 18,
   "liftsTotal": 25,
   "slopesOpen": 35,
   "slopesTotal": 50,
@@ -3623,15 +3621,15 @@
     "date": "2026-12-16",
     "snow": 0,
     "tmax": 6,
-    "tmin": 3,
+    "tmin": 2,
     "wind": 4,
     "gust": 8
    },
    {
     "date": "2026-12-17",
     "snow": 0,
-    "tmax": 3,
-    "tmin": -1,
+    "tmax": 2,
+    "tmin": 0,
     "wind": 4,
     "gust": 10
    },
@@ -3796,33 +3794,33 @@
     7,
     0,
     69,
-    0,
+    60,
     4,
-    13,
-    43,
-    57,
-    50,
-    87,
-    93,
-    17,
+    25,
+    75,
+    78,
+    39,
+    81,
+    100,
+    35,
     6,
-    9,
+    12,
     14,
-    13,
-    27,
+    24,
+    28,
     100,
     100,
     45,
-    68,
+    77,
     17,
-    25,
+    24,
     18,
-    97,
+    91,
     86,
     100,
     100,
-    92,
     96,
+    98,
     99,
     100,
     100,
@@ -3906,14 +3904,14 @@
     59
    ]
   },
-  "forecastFetched": "2026-12-16T12:01+01:00",
+  "forecastFetched": "2026-12-16T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T12:01+01:00",
+  "fetched": "2026-12-16T13:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3938,7 +3936,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-16 11:49"
+   "updated": "2026-12-16 12:49"
   },
   "history": [
    {
@@ -4749,14 +4747,14 @@
     92
    ]
   },
-  "forecastFetched": "2026-12-16T12:01+01:00",
+  "forecastFetched": "2026-12-16T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T12:01+01:00",
+  "fetched": "2026-12-16T13:02+01:00",
   "newSnow": {
    "2026-12-16": 0
   }
@@ -5353,7 +5351,7 @@
     92
    ]
   },
-  "forecastFetched": "2026-12-16T12:01+01:00",
+  "forecastFetched": "2026-12-16T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5361,7 +5359,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T12:01+01:00",
+  "fetched": "2026-12-16T13:02+01:00",
   "newSnow": {
    "2026-12-16": 0
   }
@@ -6572,7 +6570,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T12:01+01:00",
+  "forecastFetched": "2026-12-16T13:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6580,7 +6578,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T12:01+01:00",
+  "fetched": "2026-12-16T13:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0
