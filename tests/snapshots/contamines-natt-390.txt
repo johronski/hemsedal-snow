@@ -30,8 +30,8 @@ Kan vara inaktuellt. Senaste kontroll mot Les Contamines var lör 12 dec kl. 15:
 Liftar, senaste rapport
 26 / 50
 Nedfarter, senaste rapport
-0 cm
-Nysnö senaste 24 h
+–
+Nysnö: ingen ny rapport sedan 12 dec
 ca 68 cm
 Väntad snö 5 dygn
 Även Signal 82 cm, Ruelle 76 cm. Nysnö vid Signal. Mätt av Les Contamines lör 12 dec kl. 15:29.
@@ -52,7 +52,8 @@ Fre
 18
 💨 Hård vind på toppen i dag (byar upp till 27 m/s). Toppliftarna kan vara stängda.
 Föret i dag (vår uppskattning)
-Toppen och dalen (2000 och 1161 m): Nysnö, men blöt och tung när regnet kommer.
+Toppen (2000 m): Nysnö: ca 18 cm enligt vädermodellen. Blöt och tung när regnet kommer.
+Dalen (1161 m): Nysnö: ca 15 cm enligt vädermodellen. Blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i dag, kl. 09:00–16:00
 Före öppning väntas ca 6 cm snö. −10° till 1°, hård vind från norr (byar 27 m/s), växlande moln, ca 5 cm snö, ca 2 mm regn. Känns som −19° i vinden.

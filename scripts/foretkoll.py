@@ -37,6 +37,7 @@ JS = r"""
 const DAY=864e5,H=36e5,MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
 const dayOf=w=>w-((w%DAY)+DAY)%DAY,dm=w=>{const x=new Date(w);return x.getUTCDate()+' '+MON[x.getUTCMonth()]};
 const xday=()=>false,dname=dm;let NOW=0;const wall=()=>NOW;
+const NB="\u00a0";
 __FORET__
 const BASE=typeof FORET!=="undefined"?{...FORET}:{};
 const inp=JSON.parse(require('fs').readFileSync(0,'utf8'));
@@ -109,7 +110,7 @@ def cases(ort, level, days, log, keys):
         base = ms(d.isoformat() + "T00:00")
         w0 = base + int(a * 3600e3)
         hrs = [[t, m[t]] for t in range(w0 - w0 % 3600000, base + int(z * 3600e3), 3600000) if t in m and m[t]["t"] is not None]
-        nw = 0 if "--utan-nysno" in sys.argv else ort_new24().get((ort, d.isoformat()), 0)
+        nw = 0 if "--utan-nysno" in sys.argv or cfg.get("sida", {}).get("nysnoEjForet") else ort_new24().get((ort, d.isoformat()), 0)
         out.append({"w0": w0, "hrs": hrs, "lat": cfg["sol"]["lat"], "nw": nw} if hrs else None)
     return m, out
 

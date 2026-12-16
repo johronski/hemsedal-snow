@@ -18,7 +18,6 @@
     "elev": "1100",
     "full": false,
     "st": true,
-    "n72": true,
     "sa": {"main": "Turistsenteret", "at": "vid Turistsenteret", "second": "Fageråsen", "sites": ["Turistsenteret", "Fageråsen", "Skihytta", "Høgegga"]},
     "depthTxt": "Snödjup vid Turistsenteret enligt SkiStar."
   },

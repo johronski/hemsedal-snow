@@ -31,8 +31,8 @@ Kan vara inaktuellt. Senaste kontroll mot Grand Hirafu var lör 12 dec kl. 15:41
 Liftar, senaste rapport
 0 / 21
 Nedfarter, senaste rapport
-5 cm
-Nysnö senaste 24 h
+–
+Nysnö: ingen ny rapport sedan 12 dec
 ca 53 cm
 Väntad snö 5 dygn
 Snön: pudersnö. Mätt av Grand Hirafu lör 12 dec kl. 07:24 japansk tid.
@@ -53,7 +53,8 @@ Tor
 17
 💨 Hård vind på toppen i morgon (byar upp till 26 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
-Toppen och dalen (1150 och 275 m): Nysnö, men blöt och tung när regnet kommer.
+Toppen (1150 m): Nysnö: ca 18 cm enligt vädermodellen. Blöt och tung när regnet kommer.
+Dalen (275 m): Nysnö: ca 16 cm enligt vädermodellen. Blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 08:30–16:30 japansk tid
 Före öppning väntas ca 8 cm snö. −13° till 1°, hård vind i växlande riktning (byar 26 m/s), växlande moln, ca 5 cm snö, ca 2 mm regn. Känns som −20° i vinden.
