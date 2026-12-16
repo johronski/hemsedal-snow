@@ -164,8 +164,9 @@ class NysnoPerDag(unittest.TestCase):
         self.assertEqual(data["niseko"]["newSnow"], {"2026-12-15": 10})
         self.assertNotIn("newSnow", data["klappen"])  # ingen mättid
         self.assertNotIn("newSnow", data["trysil"])
-        data["skistar"]["new24"] = 4  # senaste mätningen samma dag gäller
-        ud.log_new_snow(data)
+        for n in (4, 0):  # dagens högsta gäller: SkiStar nollar värdet vid midnatt med gårdagens mättid kvar
+            data["skistar"]["new24"] = n
+            ud.log_new_snow(data)
         self.assertEqual(data["newSnow"], {"2026-12-14": 4})
         for i in range(1, 10):
             data["skistar"]["updated"] = f"2027-01-{i:02d} 09:00"

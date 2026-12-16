@@ -74,7 +74,7 @@ NEW24 = None  # {(ort, datum): nysnö}, fylls av ort_new24()
 
 
 def ort_new24():
-    """Ortens uppmätta nysnö per ort och dag ur git-historiken för data.json (senaste värdet med mättid den dagen)."""
+    """Ortens uppmätta nysnö per ort och dag ur git-historiken för data.json (dagens högsta värde, som newSnow)."""
     global NEW24
     if NEW24 is not None:
         return NEW24
@@ -90,7 +90,7 @@ def ort_new24():
         for o in orter_cfg.order():
             n, u = snow_of(d, o)
             if isinstance(n, (int, float)) and u:
-                NEW24[(o, u[:10])] = n
+                NEW24[(o, u[:10])] = max(n, NEW24.get((o, u[:10]), 0))
     return NEW24
 
 
