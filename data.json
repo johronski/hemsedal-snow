@@ -618,13 +618,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-16T02:02+01:00",
+ "fetched": "2026-12-16T02:11+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-16T02:01+01:00",
+ "forecastFetched": "2026-12-16T02:10+01:00",
  "hourly": {
   "time": [
    "2026-12-16T00:00",
@@ -1325,14 +1325,17 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T02:01+01:00",
+  "forecastFetched": "2026-12-16T02:10+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T02:02+01:00"
+  "fetched": "2026-12-16T02:11+01:00",
+  "newSnow": {
+   "2026-12-15": 0
+  }
  },
  "trysil": {
   "lifts": [
@@ -2466,7 +2469,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T02:01+01:00",
+  "forecastFetched": "2026-12-16T02:10+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2474,7 +2477,10 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T02:02+01:00"
+  "fetched": "2026-12-16T02:11+01:00",
+  "newSnow": {
+   "2026-12-15": 0
+  }
  },
  "klappen": {
   "lifts": [
@@ -3152,13 +3158,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T02:01+01:00",
+  "forecastFetched": "2026-12-16T02:10+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T02:02+01:00"
+  "fetched": "2026-12-16T02:11+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3902,14 +3908,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T02:01+01:00",
+  "forecastFetched": "2026-12-16T02:10+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T02:02+01:00",
+  "fetched": "2026-12-16T02:11+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3934,7 +3940,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-16 01:49"
+   "updated": "2026-12-16 01:59"
   },
   "history": [
    {
@@ -4033,7 +4039,10 @@
     "Étape": 28,
     "Village": 0
    }
-  ]
+  ],
+  "newSnow": {
+   "2026-12-16": 0
+  }
  },
  "slopeNr": {
   "Trolløypa": "1",
@@ -4742,14 +4751,17 @@
     86
    ]
   },
-  "forecastFetched": "2026-12-16T02:01+01:00",
+  "forecastFetched": "2026-12-16T02:10+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T02:02+01:00"
+  "fetched": "2026-12-16T02:11+01:00",
+  "newSnow": {
+   "2026-12-16": 0
+  }
  },
  "furano": {
   "lifts": [
@@ -5343,16 +5355,18 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-16T02:02+01:00",
+  "forecastFetched": "2026-12-16T02:10+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
-   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T02:02+01:00"
+  "fetched": "2026-12-16T02:11+01:00",
+  "newSnow": {
+   "2026-12-16": 0
+  }
  },
  "are": {
   "lifts": [
@@ -6553,7 +6567,7 @@
     89
    ]
   },
-  "forecastFetched": "2026-12-16T02:02+01:00",
+  "forecastFetched": "2026-12-16T02:11+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6561,6 +6575,12 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T02:02+01:00"
+  "fetched": "2026-12-16T02:11+01:00",
+  "newSnow": {
+   "2026-12-15": 0
+  }
+ },
+ "newSnow": {
+  "2026-12-15": 0
  }
 }
