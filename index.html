@@ -31,7 +31,7 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#F7F6F2,#11181D);--card:light-dark(#FFFFFF,#1A232A);--ink:light-dark(#1F2D38,#E8ECEE);--mut:light-dark(#5A6873,#A3B0B8);--line:light-dark(#E3E1DA,#2C3841);
  --hero:light-dark(#E4EEF3,#17222B);--hero-mut:light-dark(#4A5A66,#A3B0B8);
- --btn:light-dark(#3B6E8F,#2F5F7D);
+ --btn:light-dark(#3B6E8F,#2F5F7D); --link:light-dark(#3B6E8F,#7FB0CE); /* blå text, ramar och fokus; --btn är bara för ytor med vit text */
  --ok:light-dark(#2F6B4F,#7CC4A0);--ok-bg:light-dark(#E3EFE7,#1E3329);
  --off-bg:light-dark(#ECEAE4,#25303A);
  --warn-bg:light-dark(#F3E7C9,#3A3016);--warn-ink:light-dark(#5B4613,#F1DC9E);
@@ -47,7 +47,7 @@ h1{font-size:clamp(30px,5.5vw,48px);font-weight:750}h2{font-size:clamp(22px,3.4v
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1200px;margin:0 auto}
 .mut{color:var(--mut)}.small{font-size:13px}a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--btn);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* Rubrikytan: säsong, rubrik, faktarutor och (på dator) snödjup i ord */
@@ -121,7 +121,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .dgr button{min-height:48px;padding:2px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 13px/1.25 system-ui,sans-serif;cursor:pointer}
 .dgr b{display:block;font-size:16px;font-weight:700}.dgr .old{background:none;color:var(--hero-mut)}
 /* I dag har egen markering (blå ram och text), skild från vald dag (mörk fyllning) */
-.dgr .idag{border:2px solid light-dark(#3B6E8F,#7FB0CE);color:light-dark(#3B6E8F,#7FB0CE);font-weight:700;padding:1px 0}
+.dgr .idag{border:2px solid var(--link);color:var(--link);font-weight:700;padding:1px 0}
 .dgr [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:389px){.dgr{gap:2px}}
 #foret,#today{touch-action:pan-y pinch-zoom} /* vågräta svep byter dag */
@@ -129,7 +129,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hrs .dl{position:sticky;left:80px;display:inline-block}.hrs .gl{position:sticky;left:4px;display:inline-block}
 .hrs .hc{position:sticky;left:0;z-index:2;background:var(--card)}.hrs th.dayh{text-align:left}
 .hrs .ntt{border-left:2px solid var(--line);background:var(--off-bg);padding:2px 7px}
-.hrs .past{color:var(--mut)}.hrs .nu{display:inline-block;margin:0 -4px;padding:0 6px;border-radius:999px;background:light-dark(#3B6E8F,#7FB0CE);color:light-dark(#FFFFFF,#11181D)} /* klockslaget som pågår, samma blå som I dag */
+.hrs .past{color:var(--mut)}.hrs .nu{display:inline-block;margin:0 -4px;padding:0 6px;border-radius:999px;background:var(--link);color:light-dark(#FFFFFF,#11181D)} /* klockslaget som pågår, samma blå som I dag */
 /* Timtabellen får rulla i sidled; sidan blir inte bredare (relative: annars hamnar .sr i tabellen utanför rutan) */
 .hrsw{position:relative;overflow-x:auto;margin:8px -4px 0;padding-bottom:2px}
 .hrs{border-collapse:separate;border-spacing:0;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -140,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .aval{margin:8px 0 0;font-size:14px}
 /* Timtabellen fälls ihop på mobil (valet sparas, hs-hrs); på dator syns den alltid */
 .hrs-tog{display:none;width:100%;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer;align-items:center;justify-content:space-between;gap:8px}
-.hrs-tog .chev::after{content:"Visa ▾";font-weight:500;color:var(--btn);white-space:nowrap}
+.hrs-tog .chev::after{content:"Visa ▾";font-weight:500;color:var(--link);white-space:nowrap}
 #hrsbox:not(.shut) .hrs-tog .chev::after{content:"Dölj ▴"}
 @media(max-width:760px){#hrs-t{display:none}.hrs-tog{display:flex}#hrsbox.shut #hrs-body{display:none}#hrsbox:not(.shut) .hrs-tog{margin-bottom:0}}
 .windhint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
@@ -173,7 +173,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .list li:has(.pl){position:relative}
 /* Nedfartens namn länkar till pistkartan, och hela raden går att trycka på */
 .pl{color:inherit;text-decoration:none}.pl::after{content:"";position:absolute;inset:0;border-radius:10px}
-.pl:hover{text-decoration:underline}.list li:has(.pl:hover){border-color:var(--btn)}
+.pl:hover{text-decoration:underline}.list li:has(.pl:hover){border-color:var(--link)}
 .list li.open{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
 .list li>i{flex:none;width:14px;height:14px;border-radius:3px}
 .list li>i.ring{border-radius:50%}
@@ -189,12 +189,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .list li.sep::after{content:"";flex:1;border-top:1px solid var(--line)}
 .list li.grp:first-child{padding-top:0}
 .grpbtn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;min-height:44px;cursor:pointer;font-weight:650;font-size:15px;color:var(--ink)}
-.grpbtn:focus-visible{outline:2px solid var(--btn);outline-offset:2px;border-radius:6px}
+.grpbtn:focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:6px}
 .grpbtn .chev{width:1em;text-align:center;color:var(--mut)}
 .grpbtn .grpn{font-weight:400;font-size:13px;color:var(--mut)}
 .grpbtn.lsttog{font-size:inherit;font-weight:inherit}
 .grpbtn .gsun{color:light-dark(#7A5A12,#E5C46A);white-space:nowrap}
-.linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--btn);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.linkbtn{background:none;border:0;padding:10px 0;min-height:44px;color:var(--link);font:600 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}
 .more{margin-top:8px;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer;width:100%}
 .sun{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:1px}
 .sun.hi{color:light-dark(#7A5A12,#E5C46A);font-weight:600}.sun.mid{color:light-dark(#7A5A12,#E5C46A)}
@@ -223,7 +223,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media (max-width:420px){.fc th,.fc td{padding-inline:5px}} /* annars blev tabellen 7 px för bred på 390 px */
 @media (max-width:389px){.fc{font-size:14px}.fc th,.fc td{padding-inline:2px}} /* 360 px: annars 16–21 px för bred med tvåsiffriga byar */
 .sverdict{font-size:17px;margin:0 0 8px}.sverdict b{font-weight:700}
-.slink{margin:0}.slink a{display:inline-flex;align-items:center;min-height:44px;color:var(--btn);font-weight:600}
+.slink{margin:0}.slink a{display:inline-flex;align-items:center;min-height:44px;color:var(--link);font-weight:600}
 #schart{display:block;width:100%;max-width:560px;height:auto;margin:4px 0 6px}
 
 /* Pistkarta, webbkameror och källor */
@@ -480,7 +480,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-15 20:58';
+const VERSION='2026-12-16 02:05';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
