@@ -33,28 +33,60 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 7 cm
 Nysnö senaste 24/72 h
-ca 52 cm
+ca 55 cm
 Väntad snö 5 dygn
 Nysnö i Åre by. Mätt av SkiStar lör 12 dec kl. 11:35.
+Föret och vädret dag för dag
+Fre
+11
+Lör
+12
+Sön
+13
+I dag
+14
+Tis
+15
+Ons
+16
+Tor
+17
 💨 Blåsigt på toppen resten av dagen (byar upp till 23 m/s). De övre liftarna kan stänga.
 Föret i dag (vår uppskattning)
 Toppen och dalen (1300 och 396 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:00)
 −10° till 1°, hård vind från norr (byar 23 m/s), växlande moln, ca 2 cm snö, under 1 mm regn. Känns som −17° i vinden.
-Timme för timme resten av dagen
-Kl.	11	12	13	14
+Timme för timme
+		Fre 11 dec		Lör 12 dec		I går		I dag		I morgon		Ons 16 dec		Tor 17 dec
+Kl.
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17	18	19
+Natten
+20–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10
+Nu,
+11	12	13	14	15	16	17	18	19
+Natten
+20–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
+Natten
+18–08	8	9	10	11	12	13	14	15	16	17
 Toppen (1300 m)
-Temp	−1°	−8°	1°	−10°
-Vind	4	7	2	16
-Byar	15	23	12	2
-Från	NV	SO	N	N
-Himmel	🌨️	🌨️	🌧️	🌧️
-Snö cm	1,0	0,6	0,1	–
-Regn mm	–	0,2	0,3	0,2
+Temp	−14°	−6°	−2°	2°	2°	−8°	−14°	1°	−5°	−8°	−13°	−14°	−11°	−13°	1°	−10°	−1°	−13°	2°	−13°	−12°	−8°	−7°	−10°	−14°	−11°	−1°	−9°	−2°	−7°	−7°	2°	−2°	1°	−7°	−13°	−14°	−4°	2°	−1°	−8°	1°	−10°	−8°	2°	−8°	2°	−4°	−14°	−2°	−13°	0°	−14°	−9°	−6°	1°	−4°	−1°	0°	−14°	−1°	−13°	−6°	2°	−2°	2°	−5°	−7°	−14°	1°	−13°	−13°	−2°	−2°	−11°	−7°	−1°	0°	1°	2°	1°
+Vind	16	0	2	9	6	14	11	2	5	4	5	10	15	14	16	14	13	2	0	0	10	16	5	2	16	5	9	12	15	13	16	14	16	8	11	15	14	12	4	4	7	2	16	2	0	1	10	10	16	4	1	16	4	10	2	5	15	1	16	16	12	8	5	7	12	1	7	14	14	1	16	7	13	16	9	0	14	15	2	2	5
+Byar	27	9	12	10	18	2	6	7	10	9	27	2	15	27	27	7	6	26	8	26	16	22	22	4	27	27	23	6	27	2	27	5	18	3	21	27	24	27	4	15	23	12	2	8	6	22	3	17	27	8	5	4	27	17	2	27	2	9	5	27	26	27	26	26	27	10	21	22	21	11	24	19	21	10	23	26	27	4	27	3	11
+Från	–	–	O	S	N	N	SO	N	O	SV	O	SV	NO	–	V	O	O	NV	–	–	S	O	N	S	–	SV	N	S	SV	NO	V	SO	NV	NO	NV	–	NO	S	NO	NV	SO	N	N	SV	–	O	NV	NO	–	V	N	SO	SO	O	SO	NV	N	N	N	–	SV	SO	SV	S	V	–	NO	N	SV	N	–	NO	SO	NO	N	–	SV	V	NO	SO	O
+Himmel	🌨️	🌨️	☁️	🌨️	🌨️	🌨️	☁️	☁️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌧️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌧️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	☀️	🌨️	🌨️	🌧️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	☀️	🌧️	🌨️	☀️	🌧️	🌨️	🌨️	☁️	🌨️	🌨️	🌧️	🌨️	🌧️
+Snö cm	8,4	0,7	–	0,2	1,2	1,1	–	0,1	1,0	0,4	1,1	0,7	1,0	4,6	–	1,2	1,2	0,5	1,2	0,4	0,8	0,6	1,1	0,8	7,8	0,6	0,1	1,2	–	0,1	1,2	0,4	1,2	0,3	0,2	6,7	1,1	0,9	0,5	1,0	0,6	0,1	–	0,2	1,2	0,9	0,1	1,2	7,8	1,2	1,0	1,1	0,1	0,4	0,8	0,1	1,2	0,1	0,8	9,1	1,2	1,2	0,4	1,2	0,9	0,9	0,9	0,4	–	–	8,2	0,1	–	0,6	1,1	–	0,4	1,2	–	1,0	–
+Regn mm	2,2	0,3	–	0,2	0,2	0,4	–	0,1	0,2	0,4	0,3	0,1	0,4	2,4	0,4	0,1	0,1	0,4	0,4	0,2	0,4	–	–	0,4	2,2	0,1	0,2	0,4	0,4	0,4	–	0,1	0,4	0,3	0,3	4,1	0,4	–	0,3	–	0,2	0,3	0,2	0,1	–	0,2	0,3	–	3,2	0,4	0,4	0,1	0,1	0,3	0,1	0,4	–	0,3	0,4	2,3	0,4	0,2	0,3	0,2	–	–	–	0,4	–	0,3	2,0	0,1	0,4	0,2	–	–	0,4	0,2	0,4	0,4	0,4
 Dalen (396 m)
-Temp	2°	1°	−6°	−13°
-Prognos från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser.
+Temp	−14°	−1°	2°	−7°	1°	−12°	−11°	−10°	−14°	−2°	2°	−11°	−4°	−14°	2°	−5°	−4°	−12°	−12°	−10°	−3°	−5°	2°	−12°	−14°	0°	−14°	−1°	0°	−3°	2°	−13°	−1°	−14°	1°	−14°	2°	0°	−6°	2°	1°	−6°	−13°	0°	−13°	2°	0°	−13°	−14°	2°	−11°	0°	2°	−7°	−9°	−9°	2°	−8°	−13°	−14°	−12°	−11°	−7°	1°	−2°	−12°	−10°	−9°	0°	−10°	−14°	0°	−14°	−12°	−12°	−10°	1°	−7°	−4°	−14°	−10°
+Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (södra Jämtlandsfjällen).

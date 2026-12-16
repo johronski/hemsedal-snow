@@ -32,15 +32,30 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 7 cm
 Nysnö senaste 24/72 h
-ca 48 cm
+ca 50 cm
 Väntad snö 5 dygn
 Nysnö i Åre by. Mätt av SkiStar lör 12 dec kl. 11:35.
+Föret och vädret dag för dag
+Fre
+11
+Lör
+12
+Sön
+13
+I dag
+14
+Tis
+15
+Ons
+16
+Tor
+17
 Föret i kväll (vår uppskattning)
 Toppen och dalen (1300 och 396 m): Nysnö senaste dygnet, mjukt och fint. Isigt underlag möjligt (regn tidigare i dag).
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av kvällen (till kl. 20:00)
 −4°, frisk vind från nordost (byar 17 m/s), mest mulet, ca 1 cm snö.
-Timme för timme i kväll
+Timme för timme
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (södra Jämtlandsfjällen).

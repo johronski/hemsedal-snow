@@ -33,15 +33,30 @@ Liftar, senaste rapport
 Nedfarter, senaste rapport
 0 cm
 Nysnö senaste 24 h
-ca 42 cm
+ca 50 cm
 Väntad snö 5 dygn
 Mätt av Tänndalen (SLAO) lör 12 dec kl. 13:00.
+Föret och vädret dag för dag
+Fre
+11
+Lör
+12
+Sön
+13
+I dag
+14
+Tis
+15
+Ons
+16
+Tor
+17
 Föret i morgon (vår uppskattning)
 Toppen och dalen (1000 och 759 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 09:00–15:00 (backen stängd)
 Före öppning väntas ca 6 cm snö. −13° till −1°, hård vind i växlande riktning (byar 27 m/s), mest sol, ca 3 cm snö, ca 2 mm regn. Känns som −18° i vinden.
-Timme för timme i morgon
+Timme för timme
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (västra Härjedalsfjällen).

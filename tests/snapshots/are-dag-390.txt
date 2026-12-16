@@ -32,16 +32,31 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna nedfarter
 0 / 7 cm
 Nysnö senaste 24/72 h
-ca 52 cm
+ca 55 cm
 Väntad snö 5 dygn
 Nysnö i Åre by. Mätt av SkiStar lör 12 dec kl. 11:35.
+Föret och vädret dag för dag
+Fre
+11
+Lör
+12
+Sön
+13
+I dag
+14
+Tis
+15
+Ons
+16
+Tor
+17
 💨 Blåsigt på toppen resten av dagen (byar upp till 23 m/s). De övre liftarna kan stänga.
 Föret i dag (vår uppskattning)
 Toppen och dalen (1300 och 396 m): Nysnö, men blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:00)
 −10° till 1°, hård vind från norr (byar 23 m/s), växlande moln, ca 2 cm snö, under 1 mm regn. Känns som −17° i vinden.
-Timme för timme resten av dagen
+Timme för timme
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (södra Jämtlandsfjällen).
