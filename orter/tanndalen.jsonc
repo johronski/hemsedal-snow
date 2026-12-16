@@ -14,6 +14,9 @@
     "hoursUrl": "https://www.tanndalen.com/paa-plats/oeppettider/",
     "season": {"open": "2026-11-07", "close": "2027-05-03"},
     "elev": "ca 1000",
+    // SLAO:s nysnö stod kvar i flera dagar med nytt datum (1 cm 4-6 dec, 12 cm 7-11 dec 2026 medan djupet ökade 2 cm):
+    // den visas i faktarutan men räknas inte i föret (16 dec 2026)
+    "nysnoEjForet": true,
     "litOnly": "Tänndalens sida om kvällsåkning (delar av Santa Cruz)",
     "full": false
   },

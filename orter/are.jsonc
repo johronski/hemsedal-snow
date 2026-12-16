@@ -21,7 +21,6 @@
     "elev": "1300",
     "full": false,
     "st": true,
-    "n72": true,
     "earlyTxt": "tidig start i vissa liftar",
     "litSrc": "SkiStars pistkarta",
     "sa": {"main": "Åre by", "at": "i Åre by", "second": "Högzon", "sites": ["Åre by", "Högzon", "Björnen", "Duved"]},

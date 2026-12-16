@@ -9,7 +9,7 @@ Filens delar (se t.ex. orter/are.jsonc):
   dal {lat, lon, hojd}      sidans dalpunkt = väderloggens dal (lägsta punkten i terrängfilen)
   sol {lat, lon}            mittpunkt för solens läge
   sida {…}                  sidans inställningar med sidans egna namn (src, srcs, snow, url, hoursUrl, season, st,
-                            areas, sa, depthTxt, earlyTxt, litSrc, litOnly, jp, tzTxt …), se index.html avsnitt 1
+                            areas, sa, depthTxt, earlyTxt, nysnoEjForet, litSrc, litOnly, jp, tzTxt …), se index.html avsnitt 1
   karta {url, vem, kameror} pistkartan (vem/kameror ger kortet ”Pistkarta och webbkameror”; Hemsedal har eget)
   kallor {intro, lista, osm} källorna i sidfoten (lista: [adress, text, not])
   lavin {namn, url, not} eller {saknas: text}

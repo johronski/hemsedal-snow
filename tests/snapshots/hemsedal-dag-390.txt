@@ -30,8 +30,8 @@ Kan vara inaktuellt. Senaste kontroll mot SkiStar var lör 12 dec kl. 15:41. Se 
 Öppna liftar
 14 / 47
 Öppna nedfarter
-0 / 2 cm
-Nysnö senaste 24/72 h
+–
+Nysnö: ingen ny rapport sedan 12 dec
 ca 49 cm
 Väntad snö 5 dygn
 Mätt av SkiStar lör 12 dec kl. 09:06.
@@ -52,7 +52,8 @@ Tor
 17
 💨 Hård vind på toppen resten av dagen (byar upp till 25 m/s). Toppliftarna kan vara stängda.
 Föret i dag (vår uppskattning)
-Toppen och dalen (1450 och 634 m): Nysnö, men blöt och tung när regnet kommer.
+Toppen (1450 m): Nysnö: ca 10 cm enligt vädermodellen. Blöt och tung när regnet kommer.
+Dalen (634 m): Nysnö: ca 12 cm enligt vädermodellen. Blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen resten av dagen (till kl. 15:30)
 −14° till −4°, hård vind från norr (byar 25 m/s), mest sol, ca 4 cm snö, ca 1 mm regn. Känns som −19° i vinden.

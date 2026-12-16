@@ -31,7 +31,7 @@ Liftar, senaste rapport
 19 / 41
 Nedfarter, senaste rapport
 0 cm
-Nysnö senaste 24 h
+Nysnö enligt orten
 ca 55 cm
 Väntad snö 5 dygn
 Enligt Kläppen, hämtat lör 12 dec kl. 15:41.
@@ -52,7 +52,8 @@ Tor
 17
 💨 Hård vind på toppen i morgon (byar upp till 27 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
-Toppen och dalen (600 och 359 m): Nysnö, men blöt och tung när regnet kommer.
+Toppen (600 m): Nysnö: ca 12 cm enligt vädermodellen. Blöt och tung när regnet kommer.
+Dalen (359 m): Nysnö: ca 15 cm enligt vädermodellen. Blöt och tung när regnet kommer.
 Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
 Väder på toppen i morgon, kl. 09:00–15:30
 Före öppning väntas ca 8 cm snö. −14° till 2°, hård vind i växlande riktning (byar 27 m/s), mest sol, ca 4 cm snö, ca 1 mm regn. Känns som −20° i vinden.
