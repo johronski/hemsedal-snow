@@ -358,7 +358,7 @@
   "updated": "2026-12-15 09:59",
   "terrain": 9,
   "slope": 70,
-  "new24": 2,
+  "new24": 0,
   "new72": 6,
   "liftsOpen": 8,
   "liftsTotal": 22,
@@ -618,13 +618,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-16T01:01+01:00",
+ "fetched": "2026-12-16T02:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-16T01:01+01:00",
+ "forecastFetched": "2026-12-16T02:01+01:00",
  "hourly": {
   "time": [
    "2026-12-16T00:00",
@@ -1325,14 +1325,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T01:01+01:00",
+  "forecastFetched": "2026-12-16T02:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T01:01+01:00"
+  "fetched": "2026-12-16T02:02+01:00"
  },
  "trysil": {
   "lifts": [
@@ -2080,12 +2080,12 @@
   "snow": {
    "Turistsenteret": {
     "depth": 25,
-    "new24": 10,
+    "new24": 0,
     "new72": 10
    },
    "Fageråsen": {
     "depth": 23,
-    "new24": 10,
+    "new24": 0,
     "new72": 10
    },
    "Skihytta": {
@@ -2466,7 +2466,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T01:01+01:00",
+  "forecastFetched": "2026-12-16T02:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2474,7 +2474,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T01:01+01:00"
+  "fetched": "2026-12-16T02:02+01:00"
  },
  "klappen": {
   "lifts": [
@@ -3152,13 +3152,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T01:01+01:00",
+  "forecastFetched": "2026-12-16T02:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T01:01+01:00"
+  "fetched": "2026-12-16T02:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3621,7 +3621,7 @@
     "tmax": 6,
     "tmin": 2,
     "wind": 3,
-    "gust": 8
+    "gust": 7
    },
    {
     "date": "2026-12-17",
@@ -3788,26 +3788,26 @@
     0,
     0,
     0,
-    5,
-    0,
-    0,
-    10,
     0,
     0,
     0,
-    33,
-    20,
-    46,
-    46,
-    71,
-    21,
-    11,
-    15,
-    6,
-    7,
-    5,
-    35,
-    80,
+    0,
+    3,
+    3,
+    2,
+    41,
+    42,
+    57,
+    84,
+    83,
+    68,
+    24,
+    25,
+    0,
+    0,
+    28,
+    86,
+    91,
     100,
     100,
     79,
@@ -3902,14 +3902,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-16T01:01+01:00",
+  "forecastFetched": "2026-12-16T02:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T01:01+01:00",
+  "fetched": "2026-12-16T02:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3934,7 +3934,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-16 00:49"
+   "updated": "2026-12-16 01:49"
   },
   "history": [
    {
@@ -4219,6 +4219,12 @@
     "a": "Annupuri"
    },
    {
+    "n": "Dream Quad Lift #1",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Annupuri"
+   },
+   {
     "n": "Jumbo Hooded Quad Lift #1",
     "t": "Stollift",
     "s": "Open",
@@ -4391,11 +4397,12 @@
    "Community Chair": "08:30–19:00",
    "Banzai Chair": "08:30–16:00",
    "Annupuri Gondola": "08:30–15:15",
+   "Dream Quad Lift #1": "09:00–17:30",
    "Jumbo Hooded Quad Lift #1": "08:30–19:30",
    "Jumbo Pair Lift #2": "08:40–15:15"
   },
-  "liftsOpen": 19,
-  "liftsTotal": 26,
+  "liftsOpen": 20,
+  "liftsTotal": 27,
   "slopesOpen": 14,
   "slopesTotal": 22,
   "snow": {
@@ -4735,14 +4742,14 @@
     86
    ]
   },
-  "forecastFetched": "2026-12-16T01:01+01:00",
+  "forecastFetched": "2026-12-16T02:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T01:01+01:00"
+  "fetched": "2026-12-16T02:02+01:00"
  },
  "furano": {
   "lifts": [
@@ -5336,15 +5343,16 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-16T01:01+01:00",
+  "forecastFetched": "2026-12-16T02:02+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
+   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T01:01+01:00"
+  "fetched": "2026-12-16T02:02+01:00"
  },
  "are": {
   "lifts": [
@@ -6213,7 +6221,7 @@
    },
    "Högzon": {
     "depth": 36,
-    "new24": 2,
+    "new24": 0,
     "new72": 4
    },
    "Duved": {
@@ -6223,7 +6231,7 @@
    },
    "Björnen": {
     "depth": 35,
-    "new24": 2,
+    "new24": 0,
     "new72": 4
    }
   },
@@ -6545,7 +6553,7 @@
     89
    ]
   },
-  "forecastFetched": "2026-12-16T01:01+01:00",
+  "forecastFetched": "2026-12-16T02:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6553,6 +6561,6 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-16T01:01+01:00"
+  "fetched": "2026-12-16T02:02+01:00"
  }
 }
