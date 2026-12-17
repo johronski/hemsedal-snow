@@ -447,15 +447,15 @@
   },
   {
    "date": "2026-12-18",
-   "snow": 2.1,
-   "tmax": -6,
+   "snow": 2.0,
+   "tmax": -5,
    "tmin": -10,
-   "wind": 8,
-   "gust": 12
+   "wind": 9,
+   "gust": 14
   },
   {
    "date": "2026-12-19",
-   "snow": 2.7,
+   "snow": 3.1,
    "tmax": -4,
    "tmin": -6,
    "wind": 8,
@@ -466,8 +466,8 @@
    "snow": 2.7,
    "tmax": -5,
    "tmin": -6,
-   "wind": 2,
-   "gust": 6
+   "wind": 4,
+   "gust": 7
   },
   {
    "date": "2026-12-21",
@@ -623,13 +623,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-17T16:02+01:00",
+ "fetched": "2026-12-17T17:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-17T16:01+01:00",
+ "forecastFetched": "2026-12-17T17:01+01:00",
  "hourly": {
   "time": [
    "2026-12-17T00:00",
@@ -770,21 +770,21 @@
    37,
    21,
    47,
-   60,
-   48,
-   75,
-   50,
-   71,
-   71,
-   71,
-   75,
    82,
-   76,
+   72,
+   56,
+   83,
+   85,
    77,
-   71,
-   76,
-   80,
-   91,
+   77,
+   88,
+   86,
+   61,
+   63,
+   73,
+   94,
+   96,
+   94,
    99,
    100,
    100,
@@ -792,7 +792,7 @@
    100,
    100,
    100,
-   100,
+   99,
    100,
    100,
    100,
@@ -1059,23 +1059,23 @@
     "tmax": -5,
     "tmin": -11,
     "wind": 7,
-    "gust": 13
+    "gust": 12
    },
    {
     "date": "2026-12-18",
     "snow": 0,
     "tmax": -3,
-    "tmin": -9,
-    "wind": 12,
-    "gust": 20
+    "tmin": -8,
+    "wind": 10,
+    "gust": 17
    },
    {
     "date": "2026-12-19",
-    "snow": 1.8,
+    "snow": 1.3,
     "tmax": -2,
     "tmin": -4,
-    "wind": 8,
-    "gust": 15
+    "wind": 9,
+    "gust": 16
    },
    {
     "date": "2026-12-20",
@@ -1234,27 +1234,43 @@
     10,
     36,
     63,
-    54,
-    28,
-    9,
-    33,
-    44,
-    32,
-    2,
-    2,
-    36,
-    46,
+    23,
     40,
-    5,
-    17,
-    25,
-    68,
-    86,
-    96,
+    70,
+    56,
+    81,
+    90,
+    44,
+    48,
+    61,
+    58,
+    9,
+    3,
+    35,
+    78,
+    95,
+    100,
+    100,
+    100,
     98,
+    91,
+    97,
+    100,
+    100,
     99,
-    99,
+    100,
+    100,
     98,
+    100,
+    100,
+    100,
+    98,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
     100,
     100,
     100,
@@ -1262,32 +1278,16 @@
     100,
     100,
     97,
-    98,
-    100,
-    99,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    99,
-    98,
-    99,
-    99,
-    99,
     97,
-    100,
     99,
     100,
+    100,
     99,
     99,
     99,
     99,
-    99,
-    99,
+    100,
+    100,
     100,
     100,
     100,
@@ -1340,14 +1340,14 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-17T16:01+01:00",
+  "forecastFetched": "2026-12-17T17:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T16:02+01:00",
+  "fetched": "2026-12-17T17:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
@@ -2223,7 +2223,7 @@
    },
    {
     "date": "2026-12-18",
-    "snow": 1.8,
+    "snow": 1.6,
     "tmax": -4,
     "tmin": -9,
     "wind": 8,
@@ -2231,15 +2231,15 @@
    },
    {
     "date": "2026-12-19",
-    "snow": 10.1,
-    "tmax": -3,
+    "snow": 11.0,
+    "tmax": -4,
     "tmin": -5,
     "wind": 8,
-    "gust": 13
+    "gust": 14
    },
    {
     "date": "2026-12-20",
-    "snow": 2.8,
+    "snow": 3.1,
     "tmax": -3,
     "tmin": -5,
     "wind": 3,
@@ -2394,21 +2394,21 @@
     95,
     86,
     95,
-    80,
-    68,
-    58,
-    49,
-    54,
+    48,
+    46,
+    44,
+    41,
+    47,
+    38,
+    37,
+    39,
+    46,
     59,
-    64,
-    62,
-    60,
-    68,
+    72,
     86,
-    93,
-    96,
-    100,
-    100,
+    89,
+    98,
+    99,
     100,
     100,
     100,
@@ -2500,7 +2500,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-17T16:01+01:00",
+  "forecastFetched": "2026-12-17T17:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2508,7 +2508,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T16:02+01:00",
+  "fetched": "2026-12-17T17:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 6,
@@ -2919,23 +2919,23 @@
    },
    {
     "date": "2026-12-18",
-    "snow": 0.4,
-    "tmax": -1,
+    "snow": 0.1,
+    "tmax": 0,
     "tmin": -6,
-    "wind": 4,
-    "gust": 10
+    "wind": 5,
+    "gust": 11
    },
    {
     "date": "2026-12-19",
-    "snow": 3.1,
+    "snow": 4.7,
     "tmax": 0,
     "tmin": -1,
     "wind": 3,
-    "gust": 7
+    "gust": 8
    },
    {
     "date": "2026-12-20",
-    "snow": 2.2,
+    "snow": 2.3,
     "tmax": -1,
     "tmin": -1,
     "wind": 3,
@@ -3090,21 +3090,21 @@
     82,
     71,
     62,
-    61,
-    62,
-    67,
-    68,
-    69,
-    75,
-    75,
-    80,
+    58,
+    57,
+    58,
+    55,
+    57,
+    66,
+    73,
+    71,
+    65,
     76,
-    80,
-    87,
-    89,
-    89,
-    95,
-    99,
+    82,
+    83,
+    84,
+    94,
+    100,
     100,
     100,
     100,
@@ -3196,13 +3196,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-17T16:01+01:00",
+  "forecastFetched": "2026-12-17T17:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T16:02+01:00"
+  "fetched": "2026-12-17T17:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3229,12 +3229,12 @@
    {
     "n": "TC du Signal",
     "t": "Gondol",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD de Montjoie",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK des Foyères",
@@ -3244,27 +3244,27 @@
    {
     "n": "TSD Olympique",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD Bûche Croisée",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Signal",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK Pierre Blanche",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD des Tierces",
@@ -3274,22 +3274,22 @@
    {
     "n": "TSD de Nant Rouge",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TS de Jonction",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TS Aiguille Croche",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Monument",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de la Grevettaz",
@@ -3314,22 +3314,22 @@
    {
     "n": "TSD du Col",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de la Ruelle",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Choton",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Plan",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    }
   ],
   "slopes": [
@@ -3636,8 +3636,24 @@
    "Choton": "Open",
    "Les Prés": "Closed"
   },
-  "notes": {},
-  "liftsOpen": 20,
+  "notes": {
+   "TC du Signal": "Prévision d'ouverture",
+   "TSD de Montjoie": "Prévision d'ouverture",
+   "TSD Olympique": "Prévision d'ouverture",
+   "TSD Bûche Croisée": "Prévision d'ouverture",
+   "TK du Signal": "Prévision d'ouverture",
+   "TK de Roselette": "Prévision d'ouverture",
+   "TK Pierre Blanche": "Prévision d'ouverture",
+   "TSD de Nant Rouge": "Prévision d'ouverture",
+   "TS de Jonction": "Prévision d'ouverture",
+   "TS Aiguille Croche": "Prévision d'ouverture",
+   "TK du Monument": "Prévision d'ouverture",
+   "TSD du Col": "Prévision d'ouverture",
+   "TK de la Ruelle": "Prévision d'ouverture",
+   "TK du Choton": "Prévision d'ouverture",
+   "TK du Plan": "Prévision d'ouverture"
+  },
+  "liftsOpen": 5,
   "liftsTotal": 25,
   "slopesOpen": 37,
   "slopesTotal": 50,
@@ -3647,12 +3663,12 @@
     "snow": 0,
     "tmax": 3,
     "tmin": 0,
-    "wind": 5,
+    "wind": 4,
     "gust": 12
    },
    {
     "date": "2026-12-18",
-    "snow": 4.5,
+    "snow": 4.3,
     "tmax": 1,
     "tmin": -3,
     "wind": 7,
@@ -3660,7 +3676,7 @@
    },
    {
     "date": "2026-12-19",
-    "snow": 11.0,
+    "snow": 5.0,
     "tmax": 2,
     "tmin": -3,
     "wind": 5,
@@ -3668,19 +3684,19 @@
    },
    {
     "date": "2026-12-20",
-    "snow": 11.7,
-    "tmax": -1,
-    "tmin": -4,
-    "wind": 2,
-    "gust": 6
+    "snow": 13.2,
+    "tmax": 1,
+    "tmin": -3,
+    "wind": 3,
+    "gust": 9
    },
    {
     "date": "2026-12-21",
-    "snow": 2.1,
-    "tmax": -4,
-    "tmin": -5,
+    "snow": 4.2,
+    "tmax": -3,
+    "tmin": -4,
     "wind": 2,
-    "gust": 5
+    "gust": 6
    }
   ],
   "hourly": {
@@ -3823,7 +3839,6 @@
     63,
     79,
     100,
-    98,
     100,
     100,
     100,
@@ -3837,106 +3852,107 @@
     100,
     100,
     100,
-    77,
-    37,
+    92,
+    95,
+    100,
+    100,
     18,
     28,
-    47,
-    78,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    91,
     67,
     100,
     100,
     100,
     100,
+    96,
     100,
     100,
     100,
     100,
     100,
     100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    96,
+    100,
+    83,
+    100,
+    99,
+    91,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    99,
+    98,
+    97,
+    98,
+    99,
     100,
     100,
     100,
     100,
     90,
-    81,
-    71,
-    73,
-    76,
-    78,
-    82,
-    87,
-    91,
-    92,
-    92,
-    93,
-    89,
-    85,
-    81,
-    87,
-    94,
-    100,
-    95,
-    89,
-    84,
-    83,
-    81,
-    80,
-    87
+    79,
+    69,
+    79
    ]
   },
-  "forecastFetched": "2026-12-17T16:01+01:00",
+  "forecastFetched": "2026-12-17T17:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T16:02+01:00",
+  "fetched": "2026-12-17T17:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3961,7 +3977,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-17 15:49"
+   "updated": "2026-12-17 16:49"
   },
   "history": [
    {
@@ -4786,14 +4802,14 @@
     51
    ]
   },
-  "forecastFetched": "2026-12-17T16:01+01:00",
+  "forecastFetched": "2026-12-17T17:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T16:02+01:00",
+  "fetched": "2026-12-17T17:01+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0
@@ -5396,7 +5412,7 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-17T16:01+01:00",
+  "forecastFetched": "2026-12-17T17:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5404,7 +5420,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T16:02+01:00",
+  "fetched": "2026-12-17T17:01+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0
@@ -5667,7 +5683,7 @@
    {
     "n": "D10 Fjällvallsliften",
     "t": "Ankarlift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Tegefjäll"
    },
    {
@@ -6198,7 +6214,7 @@
    "75 Snobbrännan": "Open",
    "76 Tvättbrädan": "Closed",
    "77 Pelikansvängen": "Closed",
-   "102 Tottbacken": "Closed",
+   "102 Tottbacken": "Open",
    "103 Bibbos brant": "Closed",
    "56 Störtloppet Lågzon": "Closed",
    "71 Slalombacken": "Closed",
@@ -6264,9 +6280,9 @@
    "5 Skistar Snow Park": "Closed"
   },
   "notes": {},
-  "liftsOpen": 38,
+  "liftsOpen": 37,
   "liftsTotal": 48,
-  "slopesOpen": 39,
+  "slopesOpen": 40,
   "slopesTotal": 93,
   "updated": "2026-12-17 14:28",
   "snow": {
@@ -6347,8 +6363,8 @@
    {
     "date": "2026-12-18",
     "snow": 0,
-    "tmax": -1,
-    "tmin": -8,
+    "tmax": 0,
+    "tmin": -7,
     "wind": 10,
     "gust": 17
    },
@@ -6357,16 +6373,16 @@
     "snow": 0,
     "tmax": -4,
     "tmin": -7,
-    "wind": 10,
-    "gust": 14
+    "wind": 11,
+    "gust": 15
    },
    {
     "date": "2026-12-20",
     "snow": 0.1,
     "tmax": -5,
     "tmin": -8,
-    "wind": 2,
-    "gust": 5
+    "wind": 6,
+    "gust": 8
    },
    {
     "date": "2026-12-21",
@@ -6517,37 +6533,37 @@
     59,
     83,
     92,
-    97,
     90,
-    76,
-    98,
-    100,
-    98,
-    60,
-    3,
-    0,
-    0,
-    37,
-    44,
-    45,
-    91,
-    84,
-    22,
-    19,
-    33,
-    40,
+    97,
+    83,
     73,
-    93,
-    100,
-    100,
+    94,
+    98,
+    77,
+    51,
+    6,
+    21,
+    61,
+    55,
+    75,
+    99,
+    99,
+    83,
+    94,
+    46,
+    69,
+    97,
+    95,
     100,
     100,
     100,
     99,
+    98,
     100,
-    90,
-    71,
-    86,
+    88,
+    100,
+    100,
+    100,
     100,
     100,
     100,
@@ -6573,9 +6589,9 @@
     100,
     100,
     98,
-    84,
-    66,
-    73,
+    72,
+    63,
+    71,
     99,
     98,
     99,
@@ -6623,7 +6639,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-17T16:02+01:00",
+  "forecastFetched": "2026-12-17T17:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6631,7 +6647,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T16:02+01:00",
+  "fetched": "2026-12-17T17:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
