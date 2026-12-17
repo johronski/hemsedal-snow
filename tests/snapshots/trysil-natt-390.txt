@@ -54,7 +54,7 @@ Fre
 Föret i dag (vår uppskattning)
 Toppen (1100 m): Nysnö: ca 13 cm enligt vädermodellen. Blöt och tung när regnet kommer.
 Dalen (416 m): Nysnö: ca 14 cm enligt vädermodellen. Blöt och tung när regnet kommer.
-Räknat från vädret de senaste dygnen (regn upp till en vecka och upptining upp till tre veckor bakåt). Det är inte ortens rapport och säger inget om pistning.
+Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.
 Väder på toppen i dag, kl. 09:00–15:30
 Före öppning väntas ca 5 cm snö. −11° till 1°, hård vind i växlande riktning (byar 27 m/s), växlande moln, ca 4 cm snö, ca 1 mm regn. Känns som −20° i vinden.
 Timme för timme
@@ -130,7 +130,7 @@ Hos SkiStar: kartan visar var liftar och nedfarter ligger, och kamerorna visar h
 Pistkarta ↗
 Webbkameror ↗
 Källor
-Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras. Fageråsen öppnar 12 december, Skihytta och Høgegga 18 december.
+Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras. Områdena öppnar efter hand när det finns snö, och listorna visar vad som är öppet.
 SkiStar: liftar, nedfarter och väder i Trysil (officiell status per område och snödjup)
 SkiStar: öppettider i Trysil
 Open-Meteo (prognos och molnighet, CC BY 4.0)

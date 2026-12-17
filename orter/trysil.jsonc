@@ -23,7 +23,7 @@
   },
   "karta": {"url": "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/piste-maps/", "vem": "SkiStar", "kameror": "https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/webcams-trysil/"},
   "kallor": {
-    "intro": "Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras. Fageråsen öppnar 12 december, Skihytta och Høgegga 18 december.",
+    "intro": "Sidan hämtar ny data från SkiStar och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är SkiStars planerade tider och kan ändras. Områdena öppnar efter hand när det finns snö, och listorna visar vad som är öppet.",
     "lista": [
       ["https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/", "SkiStar: liftar, nedfarter och väder i Trysil", "officiell status per område och snödjup"],
       ["https://www.skistar.com/en/ski-destinations/trysil/winter-in-trysil/weather-and-slopes/opening-hours-lifts/", "SkiStar: öppettider i Trysil"]],
@@ -31,7 +31,7 @@
   // Varsoms regioner i södra Norge är bara västra högfjällen.
   "lavin": {"saknas": "Det finns ingen lavinprognos för Trysil: Varsom gör inga prognoser för området."},
   // Öppettider 2026/27 i Trysil enligt SkiStar (…/trysil/…/opening-hours-lifts/). Turistsenteret öppnar 27 nov
-  // (fre–sön, dagligen från 4 dec), Fageråsen 12 dec, Skihytta och Høgegga 18 dec. Kvällsåkning 09–19 mån, ons
+  // (fre–sön, dagligen från 4 dec), Fageråsen, Skihytta och Høgegga 18 dec (Fageråsen flyttat från 12 dec, läst 17 dec). Kvällsåkning 09–19 mån, ons
   // och fre 21 dec–2 apr (inte 24 och 26 mar), räknas som förlängd dag som non-stop i Hemsedal. Corduroy 07–09.
   "oppettider": {
     "base": [
