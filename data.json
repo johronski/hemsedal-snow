@@ -623,13 +623,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-17T03:01+01:00",
+ "fetched": "2026-12-17T04:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-17T03:01+01:00",
+ "forecastFetched": "2026-12-17T04:01+01:00",
  "hourly": {
   "time": [
    "2026-12-17T00:00",
@@ -1052,7 +1052,7 @@
     "date": "2026-12-17",
     "snow": 0,
     "tmax": -5,
-    "tmin": -11,
+    "tmin": -10,
     "wind": 7,
     "gust": 12
    },
@@ -1060,7 +1060,7 @@
     "date": "2026-12-18",
     "snow": 0.1,
     "tmax": -4,
-    "tmin": -10,
+    "tmin": -9,
     "wind": 11,
     "gust": 19
    },
@@ -1335,14 +1335,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-17T03:01+01:00",
+  "forecastFetched": "2026-12-17T04:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T03:01+01:00",
+  "fetched": "2026-12-17T04:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0
@@ -2211,8 +2211,8 @@
    {
     "date": "2026-12-18",
     "snow": 1.7,
-    "tmax": -4,
-    "tmin": -8,
+    "tmax": -5,
+    "tmin": -9,
     "wind": 7,
     "gust": 13
    },
@@ -2487,7 +2487,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-17T03:01+01:00",
+  "forecastFetched": "2026-12-17T04:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2495,7 +2495,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T03:01+01:00",
+  "fetched": "2026-12-17T04:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 6
@@ -2899,7 +2899,7 @@
     "date": "2026-12-17",
     "snow": 0.3,
     "tmax": 0,
-    "tmin": -8,
+    "tmin": -7,
     "wind": 3,
     "gust": 6
    },
@@ -2907,7 +2907,7 @@
     "date": "2026-12-18",
     "snow": 0.3,
     "tmax": -1,
-    "tmin": -8,
+    "tmin": -7,
     "wind": 4,
     "gust": 9
    },
@@ -3182,13 +3182,13 @@
     96
    ]
   },
-  "forecastFetched": "2026-12-17T03:01+01:00",
+  "forecastFetched": "2026-12-17T04:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T03:01+01:00"
+  "fetched": "2026-12-17T04:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3818,22 +3818,22 @@
     53,
     100,
     100,
-    47,
+    38,
     100,
     100,
-    59,
-    12,
-    25,
-    31,
+    100,
     32,
     32,
-    81,
-    69,
+    32,
+    32,
+    15,
+    76,
+    70,
     73,
     100,
     100,
-    90,
-    92,
+    95,
+    89,
     96,
     100,
     100,
@@ -3844,7 +3844,7 @@
     100,
     100,
     100,
-    100,
+    99,
     100,
     100,
     82,
@@ -3937,14 +3937,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-17T03:01+01:00",
+  "forecastFetched": "2026-12-17T04:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T03:01+01:00",
+  "fetched": "2026-12-17T04:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3969,7 +3969,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-17 02:49"
+   "updated": "2026-12-17 03:49"
   },
   "history": [
    {
@@ -4194,6 +4194,12 @@
     "a": "Hanazono"
    },
    {
+    "n": "Hanazono Hooded Lift #1",
+    "t": "Stollift",
+    "s": "Open",
+    "a": "Hanazono"
+   },
+   {
     "n": "Hanazono Quad Lift #2",
     "t": "Stollift",
     "s": "Open",
@@ -4413,6 +4419,9 @@
    ],
    "King Single Lift #4": [
     "Opening date TBD (depending on snow conditions and course conditions)"
+   ],
+   "Hanazono Hooded Lift #1": [
+    "southbound 15:45"
    ]
   },
   "hours": {
@@ -4426,6 +4435,7 @@
    "King Holiday Pair Lift": "08:30–19:00",
    "Swinging Monkey Lift": "08:40–15:15",
    "Hanazono Symphony Gondola": "08:30–20:00",
+   "Hanazono Hooded Lift #1": "08:30–14:45",
    "Hanazono Quad Lift #2": "08:40–15:15",
    "Hanazono Hooded Quad Lift #3": "08:40–15:15",
    "Niseko Gondola": "08:30–15:00",
@@ -4438,8 +4448,8 @@
    "Jumbo Hooded Quad Lift #1": "08:30–19:30",
    "Jumbo Pair Lift #2": "08:40–15:15"
   },
-  "liftsOpen": 19,
-  "liftsTotal": 26,
+  "liftsOpen": 20,
+  "liftsTotal": 27,
   "slopesOpen": 14,
   "slopesTotal": 22,
   "snow": {
@@ -4784,14 +4794,14 @@
     88
    ]
   },
-  "forecastFetched": "2026-12-17T03:01+01:00",
+  "forecastFetched": "2026-12-17T04:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T03:01+01:00",
+  "fetched": "2026-12-17T04:01+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0
@@ -5394,7 +5404,7 @@
     97
    ]
   },
-  "forecastFetched": "2026-12-17T03:01+01:00",
+  "forecastFetched": "2026-12-17T04:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5402,7 +5412,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T03:01+01:00",
+  "fetched": "2026-12-17T04:01+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0
@@ -6614,7 +6624,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-17T03:01+01:00",
+  "forecastFetched": "2026-12-17T04:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6622,7 +6632,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-17T03:01+01:00",
+  "fetched": "2026-12-17T04:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0
