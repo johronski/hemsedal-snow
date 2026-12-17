@@ -126,6 +126,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .dgr [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media(max-width:389px){.dgr{gap:2px}}
 #foret,#today{touch-action:pan-y pinch-zoom} /* vågräta svep byter dag */
+/* Hur var föret? (17 dec 2026): en rad som fälls ut */
+.sv .linkbtn{text-align:left}.sv-in{margin:2px 0 0}.sv .sv-in>*+*{margin-top:10px}.sv .sv-in>.sv-l{margin-top:14px}
+.sv-in .chips{margin-bottom:0}.sv-l{font-size:14px;color:var(--mut)}
+.sv-in input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 16px system-ui,sans-serif}
+.sv-in .btn{border:0;font:600 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}.sv-in .btn[disabled]{opacity:.6;cursor:default}
 .hrs th[scope=row]{position:sticky;left:0;background:var(--card);box-shadow:0 1px var(--card),0 -1px var(--card);z-index:1;min-width:74px}
 .hrs .dl{position:sticky;left:80px;display:inline-block}.hrs .gl{position:sticky;left:4px;display:inline-block}
 .hrs .hc{position:sticky;left:0;z-index:2;background:var(--card)}.hrs th.dayh{text-align:left}
@@ -322,6 +327,28 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <p id="foret-s"></p>
       <p class="mut small" id="foret-n" style="margin-top:6px">Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.</p>
     </div>
+    <!-- Hur var föret? Vännernas svar går till ett Google-ark (docs/foretsvar/README.md) -->
+    <div class="sv" id="sv" hidden>
+      <button class="linkbtn" id="sv-tog" type="button" aria-expanded="false" aria-controls="sv-box"></button>
+      <div class="today" id="sv-box" hidden>
+        <form class="sv-in" id="sv-form">
+          <p class="today-t" id="sv-t"></p>
+          <div class="chips" id="sv-fore" role="group" aria-labelledby="sv-t"></div>
+          <input id="sv-txt" type="text" maxlength="200" autocomplete="off" aria-label="Beskriv föret" placeholder="Beskriv med egna ord" hidden>
+          <p class="sv-l" id="sv-vl">Var åkte du mest? (frivilligt)</p>
+          <div class="chips" id="sv-var" role="group" aria-labelledby="sv-vl"></div>
+          <button class="btn" id="sv-send" type="submit">Skicka</button>
+          <p class="mut small">Sparas utan namn och används för att göra föret bättre.</p>
+        </form>
+        <div class="sv-in" id="sv-tack" tabindex="-1" hidden>
+          <p class="today-t">Tack!</p>
+          <p id="sv-sum"></p>
+          <div class="btns"><a class="btn" id="sv-wa" target="_blank" rel="noopener">Dela i WhatsApp</a></div>
+          <button class="linkbtn" id="sv-edit" type="button">Ändra svaret</button>
+        </div>
+        <p id="sv-st" role="status"></p>
+      </div>
+    </div>
     <div class="today" id="today" hidden>
       <p class="today-t" id="today-t"></p>
       <p id="today-s"></p>
@@ -481,7 +508,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-17 07:02';
+const VERSION='2026-12-17 15:39';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1638,6 +1665,7 @@ const renderDay=(td,op,cl)=>{
   const usual=d=>{const f=x=>x.k==='day',p=sessions(d).find(f);if(p)return[p.a,p.b];for(let i=1;i<15;i++)for(const e of [d+i*DAY,d-i*DAY]){const q=sessions(e).find(f);if(q)return[q.a-e+d,q.b-e+d]}return[d+9*H,d+15.5*H]};
   if(own)evn=null;
   const w=own?usual(sel):w1,shut=own?!sessions(sel).length:SUN.closed;
+  renderSvar(td,op,cl,sel,own,usual);
   const hrs=[];
   if(m&&w)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(m[t]&&m[t].t!=null)hrs.push([t,m[t]]);
   const need=w?Math.ceil((w[1]-(w[0]-w[0]%H))/H):1;
@@ -1738,6 +1766,67 @@ const renderDay=(td,op,cl)=>{
   hrsKey=key;
   $('hrs').setAttribute('aria-label',(hasD?'Timme för timme på toppen: temperatur,':'Timme för timme på toppen: temperatur,')+' vind och byar i m/s, vindriktning, himmel, och snö i cm och regn i mm när det faller'+(hasD?'. Därefter temperaturen i dalen.':''));
   setT($('hrs-n'),(hasD?'Väder från Open-Meteo':`Väder för toppen (${elev}${NB}m) från Open-Meteo`)+`. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta temperatur, högsta vind, summan av snö och regn.`)};
+
+// ---- Hur var föret? (17 dec 2026, användarens önskemål) ----
+// Vännerna svarar med ett par tryck. Svaret går till användarens Google-ark (skriptet i docs/foretsvar/Kod.gs, SVAR_URL är
+// dess adress) och kan sedan delas i WhatsApp. Utan SVAR_URL visas rutan bara i testversioner, och inget skickas.
+const SVAR_URL='';
+const SV_FORE=[['nysno','Nysnö'],['bra','Fint vinterföre'],['hart','Hårt'],['isigt','Isigt'],['mjukt','Mjukt'],['blott','Blött'],['annat','Annat…']],SV_VAR=[['uppe','Uppe'],['nere','Nere']];
+let SV=null; // {k:'ort|dag',d,w,fore,vr,txt,id,sent,open}
+const svRead=()=>{try{return JSON.parse(localStorage.getItem('hs-svar')||'{}')||{}}catch(e){return{}}};
+// Svaren sparas i telefonen i en vecka, så att ett misslyckat försök kan skickas igen och ett skickat kan ändras
+const svSave=()=>{try{const a=svRead(),lim=iso(Date.now()-7*DAY);for(const k in a)if(k.split('|')[1]<lim)delete a[k];
+  const {fore,vr,txt,id,sent}=SV;a[SV.k]={fore,vr,txt,id,sent};localStorage.setItem('hs-svar',JSON.stringify(a))}catch(e){}};
+const svNamn=(L,v)=>L.filter(([k])=>v.includes(k)).map(([,n])=>n.toLowerCase());
+const svFore=()=>svNamn(SV_FORE.slice(0,-1),SV.fore).concat(SV.fore.includes('annat')&&SV.txt?[SV.txt]:[]).join(', ');
+// Vilken dag frågan gäller: dagen som visas, eller i dag när sidan redan visar i morgon (kvällen efter åkdagen). Från kl. 11.
+const renderSvar=(td,op,cl,sel,own,usual)=>{
+  const d=sel<=td?sel:own?null:td,now=wall(new Date()),el=$('sv');
+  el.hidden=!((SVAR_URL||BRANCH)&&d!=null&&d>=op&&d<=cl&&sessions(d).length&&(d<td||now>=td+11*H));
+  if(el.hidden)return;
+  const k=ORT+'|'+iso(d);
+  if(!SV||SV.k!==k){SV={k,d,fore:[],vr:[],txt:'',id:'',sent:false,open:false,...svRead()[k]};$('sv-txt').value=SV.txt;setT($('sv-st'),'');$('sv-send').disabled=false}
+  SV.w=usual(d);
+  const n=dayW(d,td);
+  setT($('sv-tog'),SV.sent?`Tack för svaret om föret ${n}`:`Åkte du här ${n}? Berätta hur föret var`);
+  setT($('sv-t'),`Hur var föret ${n}? Välj det som stämmer.`);svDraw()};
+const svDraw=()=>{
+  $('sv-tog').setAttribute('aria-expanded',SV.open);$('sv-box').hidden=!SV.open;
+  for(const [id,L,v] of [['sv-fore',SV_FORE,SV.fore],['sv-var',SV_VAR,SV.vr]]){const b=$(id);
+    if(!b.children.length)b.innerHTML=L.map(([k,n])=>`<button type="button" class="chip" data-v="${k}">${n}</button>`).join('');
+    for(const c of b.children)c.setAttribute('aria-pressed',v.includes(c.dataset.v))}
+  $('sv-txt').hidden=!SV.fore.includes('annat');$('sv-form').hidden=SV.sent;$('sv-tack').hidden=!SV.sent;
+  if(SV.sent){setT($('sv-sum'),`Du svarade: ${svFore()}${SV.vr.length?` (${svNamn(SV_VAR,SV.vr).join(' och ')})`:''}.`);$('sv-wa').href='https://wa.me/?text='+encodeURIComponent(svMsg())}};
+// Sidans text om föret för hela den åkdagen, med datum i stället för ”i går”, så att den går att läsa senare
+const svGuess=()=>{const f=M=>{if(!M||!SV.w)return '';const [a,b]=SV.w,h=[];for(let t=a-a%H;t<b;t+=H)if(M[t]&&M[t].t!=null)h.push([t,M[t]]);
+    return h.length<Math.ceil((b-(a-a%H))/H)?'':foret(M,a,h,O.nysnoEjForet?0:ortSnow(SV.d)||0,SV.d,O.lat,true)||''};
+  return [f(HRS[ORT]),DAL[ORT]?f(HRSD[ORT]):'']};
+const svMsg=()=>{const [u,n]=svGuess(),up=SV.vr.includes('uppe'),ne=SV.vr.includes('nere');
+  const g=!u||!n||u===n?u||n:up&&!ne?u:ne&&!up?n:`uppe: ${u} Nere: ${n}`,vr=svNamn(SV_VAR,SV.vr).join(' och ');
+  return [`⛷️ ${O.name} ${dname(SV.d)}${vr?', '+vr:''}: ${svFore()}`,g?`Sidans gissning: ${g}`:'',`https://johronski.github.io/hemsedal-snow/?ort=${ORT}`].filter(Boolean).join('\n').replace(/\u00a0/g,' ')};
+$('sv-tog').addEventListener('click',()=>{SV.open=!SV.open;svDraw()});
+for(const [id,f] of [['sv-fore','fore'],['sv-var','vr']])$(id).addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  const v=b.dataset.v;SV[f]=SV[f].includes(v)?SV[f].filter(x=>x!==v):[...SV[f],v];setT($('sv-st'),'');svDraw();
+  if(v==='annat'&&SV.fore.includes(v))$('sv-txt').focus()});
+$('sv-txt').addEventListener('input',e=>{SV.txt=e.target.value.trim()});
+$('sv-edit').addEventListener('click',()=>{SV.sent=false;setT($('sv-st'),'');svDraw();$('sv-fore').firstChild.focus()});
+$('sv-form').addEventListener('submit',async e=>{
+  e.preventDefault();const s=SV,st=$('sv-st'),b=$('sv-send');if(b.disabled)return;
+  if(!svFore()){setT(st,s.fore.length?'Skriv några ord om föret.':'Välj minst ett alternativ.');return}
+  s.id=s.id||[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  svSave();b.disabled=true;setT(st,'Skickar…');
+  const [uppe,nere]=svGuess(),[ort,dag]=s.k.split('|');let msg='';
+  if(SVAR_URL)try{
+    // text/plain: annars frågar webbläsaren först om lov (CORS), och det svarar Apps Script inte på
+    const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
+    const r=await fetch(SVAR_URL,{method:'POST',credentials:'omit',signal:c.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({id:s.id,ort,dag,fore:s.fore,var:s.vr,text:s.fore.includes('annat')?s.txt:'',uppe,nere,version:VERSION})}).then(r=>r.json()).finally(()=>clearTimeout(t));
+    if(!r.ok)msg=r.fel==='fullt'?'Det har kommit ovanligt många svar i dag. Försök igen i morgon.':'Svaret togs inte emot. Ladda om sidan och försök igen.';
+  }catch(e){msg='Det gick inte att skicka. Svaret finns kvar här: försök igen när du har täckning.'}
+  if(SV!==s){if(!msg){const now=SV;SV=s;s.sent=true;svSave();SV=now}return} // dagen eller orten byttes medan svaret skickades
+  b.disabled=false;setT(st,msg||(SVAR_URL?'':'Testläge: inget skickades.'));
+  if(msg)return;
+  s.sent=true;svSave();renderDay(...selArgs);$('sv-tack').focus({preventScroll:true})});
 
 // Dagknapparna och tabellen visar alltid samma dag. Tabellen byter dag när den stannat och fingret släppt; höjdskillnaden
 // ovanför tas bort ur sidans läge, så att tabellen ligger kvar (hold = elementet som ska ligga still).
