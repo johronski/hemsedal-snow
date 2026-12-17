@@ -6,7 +6,7 @@
  * @OnlyCurrentDoc
  */
 var MAX_PER_DYGN = 100;   // skydd mot skräp: fler nya svar än så på ett dygn tas inte emot
-var KOLUMNER = ['Mottaget', 'Id', 'Ort', 'Dag', 'Tid', 'Område', 'Höjd', 'Före', 'Kommentar', 'Gissning toppen', 'Gissning dalen', 'Sidans version'];
+var KOLUMNER = ['Mottaget', 'Id', 'Ort', 'Dag', 'Tid', 'Område', 'Höjd', 'Före', 'Kommentar', 'E-post', 'Gissning toppen', 'Gissning dalen', 'Sidans version'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -38,7 +38,7 @@ function spara_(d, nu) {
   if (!rad && n >= ark.getMaxRows()) ark.insertRowsAfter(n, 100);
   ark.getRange(rad || n + 1, 1, 1, KOLUMNER.length).setValues([[
     nu.toISOString(), d.id, d.ort, d.dag, d.tid, text_(d.omrade, 40), d.hojd, d.fore.join(', '),
-    text_(d.text, 200), text_(d.toppen, 300), text_(d.dalen, 300), text_(d.version, 40)]]);
+    text_(d.text, 200), text_(d.epost, 100), text_(d.toppen, 300), text_(d.dalen, 300), text_(d.version, 40)]]);
   return { ok: true };
 }
 
@@ -54,6 +54,7 @@ function granska_(d, nu) {
   if (!Array.isArray(d.fore) || !d.fore.length || d.fore.length > 12 || !d.fore.every(function (x) { return ord.test(x); })) return 'fore';
   if (d.tid !== '' && !ord.test(d.tid)) return 'tid';
   if (d.hojd !== '' && !ord.test(d.hojd)) return 'hojd';
+  if (d.epost && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.epost)) return 'epost';
   return '';
 }
 
@@ -82,5 +83,5 @@ function svar_(o) {
 function prova() {
   var nu = new Date();
   Logger.log(spara_({ id: 'prov-0001', ort: 'trysil', dag: nu.toISOString().slice(0, 10), tid: 'fm', omrade: 'Høgegga', hojd: 'toppen',
-    fore: ['hart'], text: 'Provrad, ta bort', toppen: '', dalen: '', version: 'prov' }, nu));
+    fore: ['hart'], text: 'Provrad, ta bort', epost: '', toppen: '', dalen: '', version: 'prov' }, nu));
 }

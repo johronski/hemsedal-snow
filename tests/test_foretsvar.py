@@ -35,8 +35,8 @@ const nu=new Date(),dag=n=>new Date(nu-n*864e5).toISOString().slice(0,10);
 const bas={id:'abcdef123456',ort:'trysil',dag:dag(0),tid:'fm',omrade:'Høgegga',hojd:'toppen',fore:['hart','isigt'],text:'',toppen:'Hårt',dalen:'',version:'v'};
 const post=o=>doPost({postData:{contents:typeof o==='string'?o:JSON.stringify({...bas,...o})}});
 const ut={ok:post({}),rad:rader[1].slice(2,8).join('|').replace(dag(0),'D'),antal1:rader.length,andrat:post({fore:['bra']}),antal2:rader.length,fore:rader[1][7],
-  formel:post({id:'formel-0001',text:'=HYPERLINK("x")'}),cell:rader[2][8],
-  nej:[post({ort:'=A1'}),post({fore:[]}),post({fore:['=x']}),post({fore:'hart'}),post({tid:7}),post({hojd:'<b>'}),post({id:'x'}),post({dag:dag(9)}),post({dag:'2026'}),post('skräp'),post('null')].map(x=>x.ok),
+  formel:post({id:'formel-0001',text:'=HYPERLINK("x")'}),cell:rader[2][8],epost:(post({id:'epost-00001',epost:'a@b.se'}),rader.pop()[9]),
+  nej:[post({ort:'=A1'}),post({fore:[]}),post({fore:['=x']}),post({fore:'hart'}),post({tid:7}),post({hojd:'<b>'}),post({epost:'inte en adress'}),post({id:'x'}),post({dag:dag(9)}),post({dag:'2026'}),post('skräp'),post('null')].map(x=>x.ok),
   antal3:rader.length,get:doGet()};
 for(let i=0;i<120;i++)ut.sist=post({id:'mycket-'+String(i).padStart(4,'0')});
 ut.antal4=rader.length;ut.andraFullt=post({}).ok;console.log(JSON.stringify(ut));
@@ -59,6 +59,7 @@ def main():
         ok(u["rad"] == "trysil|D|fm|Høgegga|toppen|hart, isigt", f"Kod.gs: fel kolumner {u['rad']}")
         ok(u["andrat"]["ok"] and u["antal2"] == 2 and u["fore"] == "bra", "Kod.gs: ett ändrat svar ska skriva över raden")
         ok(u["cell"].startswith("'="), "Kod.gs: en formel stoppades inte")
+        ok(u["epost"] == "a@b.se", "Kod.gs: e-posten hamnade fel")
         ok(not any(u["nej"]) and u["antal3"] == 3, f"Kod.gs: skräp togs emot {u['nej']}")
         ok(u["sist"] == {"ok": False, "fel": "fullt"} and u["antal4"] == 101 and u["andraFullt"], "Kod.gs: taket per dygn")
 
@@ -137,6 +138,10 @@ def main():
                     g.evaluate("scrollTo(0,document.querySelector('#sv').getBoundingClientRect().top+scrollY-60)")
                     g.screenshot(path=os.path.join(bilder, f"svar-{namn}.png"))
 
+            g.fill("#sv-epost", "vän@")
+            g.click("#sv-send")
+            ok("ser inte rätt ut" in g.inner_text("#sv-st") and not fått, "en felaktig e-post skickades")
+            g.fill("#sv-epost", "van@exempel.se")
             bild("1")
             läge["svar"] = "nät"
             g.click("#sv-send")
@@ -168,6 +173,8 @@ def main():
                 return urllib.parse.parse_qs(u.query)["text"][0]
 
             m = msg()
+            ok(d["epost"] == "van@exempel.se", "e-posten skickades inte")
+            ok("@" not in m and "@" not in g.inner_text("#sv-sum"), "e-posten ska inte visas eller följa med till WhatsApp")
             ok(m.startswith("⛷️ Trysil mån 14 dec\nHøgegga, toppen, förmiddag: hårt packat, kornigt & <b>halt</b>\nSidans gissning, toppen (1100 m): ")
                and "dalen (" not in m and m.endswith("?ort=trysil"), f"fel meddelande: {m}")
             # Ett ställe till: ny rad i arket, båda i meddelandet
@@ -185,6 +192,9 @@ def main():
             g.reload()
             g.wait_for_timeout(600)
             ok("Tack" in rad(g), "svaret glömdes efter omladdning")
+            g.click("#sv-tog")
+            g.click("#sv-klar")
+            ok(not g.is_visible("#sv-box") and "Tack" in rad(g), "Klar ska dölja rutan men lämna raden")
             g.click("#sv-tog")
             # Ändra senaste svaret: samma id, ingen ny rad. Avbryt lämnar det orört
             senast = fått[-1][1]["id"]

@@ -127,7 +127,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(max-width:389px){.dgr{gap:2px}}
 #foret,#today{touch-action:pan-y pinch-zoom} /* vågräta svep byter dag */
 /* Hur var föret? (17 dec 2026): en rad som fälls ut */
-.sv .linkbtn{text-align:left}.sv-in{margin:2px 0 0}.sv .sv-in>*+*{margin-top:10px}.sv .sv-in>.sv-l{margin-top:14px}.sv-l2{display:flex;flex-wrap:wrap;column-gap:20px}#sv-st:empty{display:none}#sv-st{margin-top:10px}
+.sv .linkbtn{text-align:left}.sv label{display:block}#sv-tog[aria-expanded=true]::after{content:" Dölj ▴";font-weight:500;display:inline-block;margin-left:6px}.sv-in{margin:2px 0 0}.sv .sv-in>*+*{margin-top:10px}.sv .sv-in>.sv-l{margin-top:14px}.sv-l2{display:flex;flex-wrap:wrap;column-gap:20px}#sv-st:empty{display:none}#sv-st{margin-top:10px}
 .sv-in .chips{margin-bottom:0}.sv-l{font-size:14px;color:var(--mut)}
 .sv-in input{width:100%;box-sizing:border-box;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:400 16px system-ui,sans-serif}
 .sv-in .btn{border:0;font:600 16px system-ui,sans-serif;text-decoration:none;cursor:pointer}.sv-in .btn[disabled]{opacity:.6;cursor:default}
@@ -331,7 +331,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
     <div class="sv" id="sv" hidden>
       <button class="linkbtn" id="sv-tog" type="button" aria-expanded="false" aria-controls="sv-box"></button>
       <div class="today" id="sv-box" hidden>
-        <form class="sv-in" id="sv-form">
+        <form class="sv-in" id="sv-form" novalidate>
           <p class="today-t" id="sv-t"></p>
           <div class="chips" id="sv-fore" role="group" aria-labelledby="sv-t"></div>
           <input id="sv-txt" type="text" maxlength="200" autocomplete="off" aria-label="Beskriv föret" placeholder="Beskriv med egna ord" hidden>
@@ -341,8 +341,10 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
             <div class="chips" id="sv-hojd" role="group" aria-label="Höjd"></div>
             <p class="sv-l" id="sv-tl">När? (frivilligt)</p>
             <div class="chips" id="sv-tid" role="group" aria-labelledby="sv-tl"></div>
+            <label class="sv-l" for="sv-epost">E-post (frivilligt, om du vill kunna få svar)</label>
+            <input id="sv-epost" type="email" maxlength="100" autocomplete="email" inputmode="email" aria-describedby="sv-info">
             <button class="btn" id="sv-send" type="submit">Skicka</button>
-            <p class="mut small">Sparas utan namn och används för att göra föret bättre.</p>
+            <p class="mut small" id="sv-info">Svaret används för att göra föret bättre. E-posten ser bara den som sköter sidan. Den visas inte här och följer inte med till WhatsApp.</p>
           </div>
           <button class="linkbtn" id="sv-avbryt" type="button" hidden>Avbryt</button>
         </form>
@@ -350,7 +352,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
           <p class="today-t">Tack!</p>
           <p id="sv-sum"></p>
           <div class="btns"><a class="btn" id="sv-wa" target="_blank" rel="noopener">Dela i WhatsApp</a></div>
-          <div class="sv-l2"><button class="linkbtn" id="sv-ny" type="button">Svara för ett ställe till</button><button class="linkbtn" id="sv-edit" type="button">Ändra svaret</button></div>
+          <div class="sv-l2"><button class="linkbtn" id="sv-ny" type="button">Svara för ett ställe till</button><button class="linkbtn" id="sv-edit" type="button">Ändra svaret</button><button class="linkbtn" id="sv-klar" type="button">Klar, dölj rutan</button></div>
         </div>
         <p id="sv-st" role="status"></p>
       </div>
@@ -514,7 +516,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-17 16:05';
+const VERSION='2026-12-17 16:15';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1781,7 +1783,7 @@ const SVAR_URL='';
 const SV_FORE=[['nysno','Nysnö'],['bra','Fint vinterföre'],['hart','Hårt packat'],['isigt','Isigt'],['hartmjukt','Hårt först, sedan mjukt'],['mjukt','Mjukt'],['blott','Blött och tungt'],['annat','Annat…']];
 const SV_HOJD=[['toppen','Toppen'],['dalen','Dalen'],['bada','Både och','toppen och dalen']],SV_TID=[['fm','Förmiddag'],['em','Eftermiddag'],['kvall','Kväll'],['dag','Hela dagen']];
 let SV=null; // {k:'ort|dag', d, w, open, sv:[skickade svar], ut:utkastet, form:frågan visas}
-const svTom=()=>({id:'',fore:[],txt:'',omr:'',hojd:'',tid:''});
+const svTom=epost=>({id:'',fore:[],txt:'',omr:'',hojd:'',tid:'',epost:epost||''});
 const svRead=()=>{try{return JSON.parse(localStorage.getItem('hs-foresvar')||'{}')||{}}catch(e){return{}}};
 // Svaren sparas i telefonen i en vecka, så att ett misslyckat försök kan skickas igen och ett skickat kan ändras
 const svSave=S=>{try{const a=svRead(),lim=iso(Date.now()-7*DAY);for(const k in a)if(k.split('|')[1]<lim)delete a[k];
@@ -1796,7 +1798,7 @@ const renderSvar=(td,op,cl,sel,own,usual)=>{
   if(el.hidden)return;
   const k=ORT+'|'+iso(d);
   if(!SV||SV.k!==k){SV={k,d,open:false,sv:[],ut:svTom(),form:true,...svRead()[k]};setT($('sv-st'),'');$('sv-send').disabled=false;
-    for(const i of ['sv-omr','sv-tid'])$(i).textContent='';$('sv-txt').value=SV.ut.txt}
+    for(const i of ['sv-omr','sv-tid'])$(i).textContent='';$('sv-txt').value=SV.ut.txt;$('sv-epost').value=SV.ut.epost||''}
   SV.w=usual(d);SV.n=dayW(d,td);svDraw()};
 const svDraw=()=>{const u=SV.ut,n=SV.n,l=SV.sv.length;
   setT($('sv-tog'),l?`Tack för svaret om föret ${n}`:`Åkte du här ${n}? Berätta hur föret var`);
@@ -1825,13 +1827,17 @@ for(const f of ['fore','omr','hojd','tid'])$('sv-'+f).addEventListener('click',e
   const v=b.dataset.v,u=SV.ut;if(f==='fore')u.fore=u.fore.includes(v)?u.fore.filter(x=>x!==v):[...u.fore,v];else u[f]=u[f]===v?'':v;
   setT($('sv-st'),'');svDraw();if(v==='annat'&&u.fore.includes(v))$('sv-txt').focus()});
 $('sv-txt').addEventListener('input',e=>{SV.ut.txt=e.target.value.trim()});
-const svForm=u=>{SV.ut=u;SV.form=true;$('sv-txt').value=u.txt;setT($('sv-st'),'');svDraw();$('sv-fore').firstChild.focus()};
-$('sv-ny').addEventListener('click',()=>svForm(svTom()));
+$('sv-epost').addEventListener('input',e=>{SV.ut.epost=e.target.value.trim()});
+// Klar: rutan fälls ihop och raden står kvar, så att svaret går att ändra eller dela senare
+$('sv-klar').addEventListener('click',()=>{SV.open=false;svDraw();$('sv-tog').focus({preventScroll:true});$('sv-tog').scrollIntoView({block:'nearest'})});
+const svForm=u=>{SV.ut=u;SV.form=true;$('sv-txt').value=u.txt;$('sv-epost').value=u.epost||'';setT($('sv-st'),'');svDraw();$('sv-fore').firstChild.focus()};
+$('sv-ny').addEventListener('click',()=>svForm(svTom(SV.sv[SV.sv.length-1].epost)));
 $('sv-edit').addEventListener('click',()=>{const x=SV.sv[SV.sv.length-1];svForm({...x,fore:[...x.fore]})});
 $('sv-avbryt').addEventListener('click',()=>{SV.ut=svTom();SV.form=false;setT($('sv-st'),'');svSave(SV);svDraw();$('sv-tack').focus({preventScroll:true})});
 $('sv-form').addEventListener('submit',async e=>{
   e.preventDefault();const S=SV,u=S.ut,st=$('sv-st'),b=$('sv-send');if(b.disabled)return;
   if(!svFore(u)){setT(st,u.fore.length?'Skriv några ord om föret.':'Välj minst ett alternativ.');return}
+  if(u.epost&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(u.epost)){setT(st,'E-postadressen ser inte rätt ut. Rätta den eller lämna fältet tomt.');$('sv-epost').focus();return}
   u.id=u.id||[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
   const x={...u,fore:[...u.fore],txt:u.fore.includes('annat')?u.txt:''}; // det som skickas, även om något ändras under tiden
   svSave(S);b.disabled=true;setT(st,'Skickar…');
@@ -1840,7 +1846,7 @@ $('sv-form').addEventListener('submit',async e=>{
     // text/plain: annars frågar webbläsaren först om lov (CORS), och det svarar Apps Script inte på
     const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);
     const r=await fetch(SVAR_URL,{method:'POST',credentials:'omit',signal:c.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({id:x.id,ort,dag,tid:x.tid,omrade:x.omr,hojd:x.hojd,fore:x.fore,text:x.txt,toppen,dalen,version:VERSION})}).then(r=>r.json()).finally(()=>clearTimeout(t));
+      body:JSON.stringify({id:x.id,ort,dag,tid:x.tid,omrade:x.omr,hojd:x.hojd,fore:x.fore,text:x.txt,epost:x.epost||'',toppen,dalen,version:VERSION})}).then(r=>r.json()).finally(()=>clearTimeout(t));
     if(!r.ok)msg=r.fel==='fullt'?'Det har kommit ovanligt många svar i dag. Försök igen i morgon.':'Svaret togs inte emot. Ladda om sidan och försök igen.';
   }catch(e){msg='Det gick inte att skicka. Svaret finns kvar här: försök igen när du har täckning.'}
   if(!msg){const i=S.sv.findIndex(y=>y.id===x.id);if(i<0)S.sv.push(x);else S.sv[i]=x;S.ut=svTom();S.form=false;svSave(S)}
