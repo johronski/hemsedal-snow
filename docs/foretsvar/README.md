@@ -2,7 +2,7 @@
 
 Tar ungefär tio minuter. Gör det på en dator, med ditt privata Google-konto.
 
-1. Öppna https://sheets.new och döp arket till **Företsvar**.
+1. Öppna arket **Företsvar** i Google Drive, i en webbläsare på datorn (Apps Script finns inte i telefonens app). Finns det inte: https://sheets.new.
 2. Välj **Tillägg → Apps Script**. Ta bort koden som står där och klistra in hela `Kod.gs`. Spara.
 3. Välj funktionen **prova** i listan överst och tryck på **Kör**. Godkänn behörigheten.
    - Google varnar för att appen inte är verifierad. Det är väntat, eftersom det är ditt eget skript: välj **Avancerat** och fortsätt.

@@ -5,11 +5,8 @@
  * Raden nedan gör att skriptet bara får röra det här arket, inget annat i din Drive.
  * @OnlyCurrentDoc
  */
-var ORTER = ['hemsedal', 'tanndalen', 'are', 'klappen', 'trysil', 'contamines', 'niseko', 'furano'];
-var FORE = ['nysno', 'bra', 'hart', 'isigt', 'mjukt', 'blott', 'annat'];
-var VAR = ['uppe', 'nere'];
 var MAX_PER_DYGN = 100;   // skydd mot skräp: fler nya svar än så på ett dygn tas inte emot
-var KOLUMNER = ['Mottaget', 'Id', 'Ort', 'Dag', 'Före', 'Var', 'Kommentar', 'Sidans gissning uppe', 'Sidans gissning nere', 'Sidans version'];
+var KOLUMNER = ['Mottaget', 'Id', 'Ort', 'Dag', 'Tid', 'Område', 'Höjd', 'Före', 'Kommentar', 'Gissning toppen', 'Gissning dalen', 'Sidans version'];
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
@@ -40,25 +37,24 @@ function spara_(d, nu) {
   if (!rad && idag >= MAX_PER_DYGN) return { ok: false, fel: 'fullt' };
   if (!rad && n >= ark.getMaxRows()) ark.insertRowsAfter(n, 100);
   ark.getRange(rad || n + 1, 1, 1, KOLUMNER.length).setValues([[
-    nu.toISOString(), d.id, d.ort, d.dag, d.fore.join(', '), d.var.join(', '),
-    text_(d.text, 200), text_(d.uppe, 300), text_(d.nere, 300), text_(d.version, 40)]]);
+    nu.toISOString(), d.id, d.ort, d.dag, d.tid, text_(d.omrade, 40), d.hojd, d.fore.join(', '),
+    text_(d.text, 200), text_(d.toppen, 300), text_(d.dalen, 300), text_(d.version, 40)]]);
   return { ok: true };
 }
 
+/** Kontrollerar formen, inte orden: sidan kan då få nya orter, områden och val utan att skriptet klistras in på nytt. */
 function granska_(d, nu) {
+  var ord = /^[a-z]{2,20}$/;
   if (!d || typeof d !== 'object') return 'format';
   if (!/^[a-z0-9-]{8,40}$/.test(d.id)) return 'id';
-  if (ORTER.indexOf(d.ort) < 0) return 'ort';
+  if (!ord.test(d.ort)) return 'ort';
   if (!/^\d{4}-\d\d-\d\d$/.test(d.dag)) return 'dag';
   var ålder = (nu.getTime() - new Date(d.dag + 'T00:00:00Z').getTime()) / 864e5;
   if (!(ålder > -1 && ålder < 6)) return 'dag';
-  if (!lista_(d.fore, FORE) || !d.fore.length) return 'fore';
-  if (!lista_(d.var, VAR)) return 'var';
+  if (!Array.isArray(d.fore) || !d.fore.length || d.fore.length > 12 || !d.fore.every(function (x) { return ord.test(x); })) return 'fore';
+  if (d.tid !== '' && !ord.test(d.tid)) return 'tid';
+  if (d.hojd !== '' && !ord.test(d.hojd)) return 'hojd';
   return '';
-}
-
-function lista_(a, tillåtna) {
-  return Array.isArray(a) && a.length <= tillåtna.length && a.every(function (x) { return tillåtna.indexOf(x) >= 0; });
 }
 
 /** Kortar texten och hindrar att den tolkas som en formel i arket. */
@@ -85,6 +81,6 @@ function svar_(o) {
 /** Kör den här en gång från redigeraren: ger behörigheten och lägger in en provrad som du kan ta bort. */
 function prova() {
   var nu = new Date();
-  Logger.log(spara_({ id: 'prov-0001', ort: 'trysil', dag: nu.toISOString().slice(0, 10), fore: ['hart'], var: ['uppe'],
-    text: 'Provrad, ta bort', uppe: '', nere: '', version: 'prov' }, nu));
+  Logger.log(spara_({ id: 'prov-0001', ort: 'trysil', dag: nu.toISOString().slice(0, 10), tid: 'fm', omrade: 'Høgegga', hojd: 'toppen',
+    fore: ['hart'], text: 'Provrad, ta bort', toppen: '', dalen: '', version: 'prov' }, nu));
 }
