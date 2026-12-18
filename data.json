@@ -628,13 +628,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-18T09:02+01:00",
+ "fetched": "2026-12-18T10:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-18T09:01+01:00",
+ "forecastFetched": "2026-12-18T10:01+01:00",
  "hourly": {
   "time": [
    "2026-12-18T00:00",
@@ -1345,14 +1345,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T09:01+01:00",
+  "forecastFetched": "2026-12-18T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T09:02+01:00",
+  "fetched": "2026-12-18T10:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
@@ -1448,7 +1448,7 @@
    {
     "n": "F2 Toppekspressen",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Fageråsen"
    },
    {
@@ -1544,7 +1544,7 @@
    {
     "n": "S1 Skihytta Ekspress",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Skihytta"
    },
    {
@@ -2093,17 +2093,15 @@
    "82 Offpiste": "Closed"
   },
   "notes": {
-   "F2 Toppekspressen": "Closed due to technical issues",
-   "S1 Skihytta Ekspress": "Closed due to fog",
    "H2 Høgegga": "Closed due to competition/training",
    "17 Høgegga": "Open from Topstation Gondola",
    "63 Høgegga": "Closed due to competition/training"
   },
-  "liftsOpen": 11,
+  "liftsOpen": 13,
   "liftsTotal": 40,
   "slopesOpen": 19,
   "slopesTotal": 81,
-  "updated": "2026-12-18 08:15",
+  "updated": "2026-12-18 09:18",
   "snow": {
    "Turistsenteret": {
     "depth": 29,
@@ -2514,7 +2512,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T09:01+01:00",
+  "forecastFetched": "2026-12-18T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2522,7 +2520,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T09:02+01:00",
+  "fetched": "2026-12-18T10:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 6,
@@ -2939,9 +2937,9 @@
    },
    {
     "date": "2026-12-19",
-    "snow": 4.5,
+    "snow": 4.6,
     "tmax": 0,
-    "tmin": -1,
+    "tmin": -2,
     "wind": 3,
     "gust": 7
    },
@@ -3216,13 +3214,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T09:01+01:00",
+  "forecastFetched": "2026-12-18T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T09:02+01:00"
+  "fetched": "2026-12-18T10:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3254,22 +3252,22 @@
    {
     "n": "TSD de Montjoie",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK des Foyères",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD Olympique",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD Bûche Croisée",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Signal",
@@ -3284,32 +3282,32 @@
    {
     "n": "TK Pierre Blanche",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD des Tierces",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD de Nant Rouge",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TS de Jonction",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TS Aiguille Croche",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Monument",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de la Grevettaz",
@@ -3329,27 +3327,27 @@
    {
     "n": "TC de la Ruelle",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD du Col",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de la Ruelle",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Choton",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Plan",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    }
   ],
   "slopes": [
@@ -3616,7 +3614,7 @@
    "Jonction": "Open",
    "Chon Lay": "Closed",
    "Chon Gorge": "Closed",
-   "La Joux": "Closed",
+   "La Joux": "Open",
    "Signal": "Open",
    "Boulevard": "Open",
    "La Combe": "Open",
@@ -3657,28 +3655,15 @@
    "Les Prés": "Closed"
   },
   "notes": {
-   "TC du Signal": "Prévision d'ouverture",
-   "TSD de Montjoie": "Prévision d'ouverture",
-   "TK des Foyères": "Prévision d'ouverture",
-   "TSD Olympique": "Prévision d'ouverture",
-   "TSD Bûche Croisée": "Prévision d'ouverture",
-   "TK du Signal": "Prévision d'ouverture",
-   "TK de Roselette": "Prévision d'ouverture",
-   "TK Pierre Blanche": "Prévision d'ouverture",
-   "TSD des Tierces": "Prévision d'ouverture",
-   "TSD de Nant Rouge": "Prévision d'ouverture",
-   "TS de Jonction": "Prévision d'ouverture",
-   "TS Aiguille Croche": "Prévision d'ouverture",
-   "TK du Monument": "Prévision d'ouverture",
-   "TC de la Ruelle": "Prévision d'ouverture",
-   "TSD du Col": "Prévision d'ouverture",
-   "TK de la Ruelle": "Prévision d'ouverture",
-   "TK du Choton": "Prévision d'ouverture",
-   "TK du Plan": "Prévision d'ouverture"
+   "TC du Signal": "VENT FORT",
+   "TSD Olympique": "VITESSE REDUITE VENT FORT",
+   "TK du Signal": "VENT FORT",
+   "TK de Roselette": "VENT FORT",
+   "TSD des Tierces": "VITESSE REDUITE VENT FORT"
   },
-  "liftsOpen": 2,
+  "liftsOpen": 17,
   "liftsTotal": 25,
-  "slopesOpen": 37,
+  "slopesOpen": 38,
   "slopesTotal": 50,
   "forecast": [
    {
@@ -3691,7 +3676,7 @@
    },
    {
     "date": "2026-12-19",
-    "snow": 22.9,
+    "snow": 23.2,
     "tmax": 2,
     "tmin": -2,
     "wind": 6,
@@ -3855,30 +3840,30 @@
     100,
     100,
     100,
-    76,
-    21,
-    34,
-    74,
+    17,
+    0,
+    44,
+    56,
     100,
     100,
-    80,
+    88,
     100,
     100,
-    98,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
     100,
     96,
-    100,
-    100,
-    100,
-    100,
-    100,
-    97,
-    97,
+    98,
     100,
     100,
     100,
     98,
-    97,
+    93,
     100,
     100,
     100,
@@ -3968,14 +3953,14 @@
     95
    ]
   },
-  "forecastFetched": "2026-12-18T09:01+01:00",
+  "forecastFetched": "2026-12-18T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T09:02+01:00",
+  "fetched": "2026-12-18T10:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4000,7 +3985,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-18 08:49"
+   "updated": "2026-12-18 09:49"
   },
   "history": [
    {
@@ -4446,7 +4431,7 @@
   },
   "notes": {
    "Ace Pair Lift #4": [
-    "Scheduled to begin operation on Dec. 19 (Sat.), depending on snow and trail conditions"
+    "Opening date TBD (depending on snow conditions and course conditions)"
    ],
    "King Single Lift #4": [
     "Opening date TBD (depending on snow conditions and course conditions)"
@@ -4828,14 +4813,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T09:01+01:00",
+  "forecastFetched": "2026-12-18T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T09:02+01:00",
+  "fetched": "2026-12-18T10:01+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -4915,7 +4900,7 @@
    "A Furano Ropeway": "08:30–15:10",
    "B Furano Downhill Swift Lift No.1": "09:00–15:10",
    "D Downhill Romance Lift No.2": "08:40–15:10",
-   "E Downhill Romance Lift No.3": "09:00–16:00",
+   "E Downhill Romance Lift No.3": "09:00–15:10",
    "C Prince Romance Lift": "08:30–18:00",
    "Snow Escalator Furano Zone": "09:00–16:00",
    "K Kitanomine Gondola": "09:00–16:00",
@@ -5444,7 +5429,7 @@
     2
    ]
   },
-  "forecastFetched": "2026-12-18T09:01+01:00",
+  "forecastFetched": "2026-12-18T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5452,7 +5437,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T09:02+01:00",
+  "fetched": "2026-12-18T10:01+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -5704,13 +5689,13 @@
    {
     "n": "D6 Englandsliften",
     "t": "Ankarlift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Duved"
    },
    {
     "n": "D7 Gunnilliften",
     "t": "Ankarlift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Tegefjäll"
    },
    {
@@ -5734,7 +5719,7 @@
    {
     "n": "D8 Mini Tege",
     "t": "Knapplift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Tegefjäll"
    },
    {
@@ -6312,8 +6297,11 @@
    "6 Träningsbacken Puckeln": "Closed",
    "5 Skistar Snow Park": "Closed"
   },
-  "notes": {},
-  "liftsOpen": 36,
+  "notes": {
+   "D7 Gunnilliften": "Closed due to technical issues",
+   "D8 Mini Tege": "Closed due to technical issues"
+  },
+  "liftsOpen": 33,
   "liftsTotal": 48,
   "slopesOpen": 43,
   "slopesTotal": 93,
@@ -6679,7 +6667,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T09:02+01:00",
+  "forecastFetched": "2026-12-18T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6687,7 +6675,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T09:02+01:00",
+  "fetched": "2026-12-18T10:01+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
