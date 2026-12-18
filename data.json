@@ -456,7 +456,7 @@
   {
    "date": "2026-12-20",
    "snow": 2.8,
-   "tmax": -4,
+   "tmax": -5,
    "tmin": -6,
    "wind": 5,
    "gust": 8
@@ -628,13 +628,13 @@
    "terrain": 9
   }
  ],
- "fetched": "2026-12-18T11:01+01:00",
+ "fetched": "2026-12-18T12:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-18T11:01+01:00",
+ "forecastFetched": "2026-12-18T12:01+01:00",
  "hourly": {
   "time": [
    "2026-12-18T00:00",
@@ -1077,7 +1077,7 @@
    {
     "date": "2026-12-20",
     "snow": 0.7,
-    "tmax": -3,
+    "tmax": -2,
     "tmin": -4,
     "wind": 5,
     "gust": 8
@@ -1234,9 +1234,9 @@
     99,
     100,
     100,
-    100,
+    98,
+    98,
     99,
-    100,
     100,
     100,
     98,
@@ -1345,14 +1345,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T11:01+01:00",
+  "forecastFetched": "2026-12-18T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T11:01+01:00",
+  "fetched": "2026-12-18T12:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
@@ -2101,7 +2101,7 @@
   "liftsTotal": 40,
   "slopesOpen": 19,
   "slopesTotal": 81,
-  "updated": "2026-12-18 10:54",
+  "updated": "2026-12-18 11:37",
   "snow": {
    "Turistsenteret": {
     "depth": 29,
@@ -2512,7 +2512,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T11:01+01:00",
+  "forecastFetched": "2026-12-18T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2520,7 +2520,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T11:01+01:00",
+  "fetched": "2026-12-18T12:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 6,
@@ -2937,7 +2937,7 @@
    },
    {
     "date": "2026-12-19",
-    "snow": 4.5,
+    "snow": 4.9,
     "tmax": 0,
     "tmin": -2,
     "wind": 3,
@@ -3214,13 +3214,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T11:01+01:00",
+  "forecastFetched": "2026-12-18T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T11:01+01:00"
+  "fetched": "2026-12-18T12:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3675,19 +3675,19 @@
    },
    {
     "date": "2026-12-19",
-    "snow": 20.7,
+    "snow": 22.4,
     "tmax": 2,
     "tmin": -2,
     "wind": 6,
-    "gust": 15
+    "gust": 14
    },
    {
     "date": "2026-12-20",
-    "snow": 10.8,
+    "snow": 7.0,
     "tmax": 0,
     "tmin": -4,
-    "wind": 5,
-    "gust": 13
+    "wind": 4,
+    "gust": 11
    },
    {
     "date": "2026-12-21",
@@ -3870,7 +3870,7 @@
     100,
     100,
     100,
-    84,
+    78,
     100,
     100,
     100,
@@ -3888,7 +3888,7 @@
     100,
     100,
     100,
-    84,
+    88,
     64,
     45,
     84,
@@ -3952,14 +3952,14 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-18T11:01+01:00",
+  "forecastFetched": "2026-12-18T12:02+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T11:01+01:00",
+  "fetched": "2026-12-18T12:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -3984,7 +3984,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-18 10:49"
+   "updated": "2026-12-18 11:59"
   },
   "history": [
    {
@@ -4160,13 +4160,13 @@
    {
     "n": "King Gondola",
     "t": "Gondol",
-    "s": "Open",
+    "s": "Closed",
     "a": "Grand Hirafu"
    },
    {
     "n": "Ace Family Quad Lift",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Grand Hirafu"
    },
    {
@@ -4196,7 +4196,7 @@
    {
     "n": "King Holiday Pair Lift",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Grand Hirafu"
    },
    {
@@ -4238,19 +4238,19 @@
    {
     "n": "Upper Village Gondola",
     "t": "Gondol",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
     "n": "Village Express",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
     "n": "Community Chair",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
@@ -4286,7 +4286,7 @@
    {
     "n": "Dream Quad Lift #1",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Annupuri"
    },
    {
@@ -4405,22 +4405,22 @@
    }
   ],
   "status": {
-   "1 Family Course": "Open",
-   "2 Sennoki Course": "Open",
-   "3 Alpen Course": "Open",
+   "1 Family Course": "Closed",
+   "2 Sennoki Course": "Closed",
+   "3 Alpen Course": "Closed",
    "4 King/Ace Access Pass": "Closed",
    "5 Onsenzawa Course": "Closed",
    "6 Super Course": "Closed",
-   "7 Beginners Access": "Open",
+   "7 Beginners Access": "Closed",
    "8 Green Course": "Closed",
    "9 Furiko Course": "Closed",
    "10 Shirakaba Course": "Closed",
    "11 Center Course": "Closed",
    "12 Large Course": "Closed",
-   "13 Kogen Course": "Open",
-   "14 Boyo Course": "Open",
-   "15 Dai 2 no Kabe Course": "Open",
-   "16 Kokutai Course": "Open",
+   "13 Kogen Course": "Closed",
+   "14 Boyo Course": "Closed",
+   "15 Dai 2 no Kabe Course": "Closed",
+   "16 Kokutai Course": "Closed",
    "17 Konayuki Course": "Closed",
    "18 Holiday Course": "Closed",
    "19 Miharashi Course": "Closed",
@@ -4461,9 +4461,9 @@
    "Dream Quad Lift #1": "09:00–19:30",
    "Jumbo Pair Lift #2": "08:40–15:15"
   },
-  "liftsOpen": 8,
+  "liftsOpen": 1,
   "liftsTotal": 26,
-  "slopesOpen": 8,
+  "slopesOpen": 0,
   "slopesTotal": 22,
   "snow": {
    "updated": "2026-12-18 07:49",
@@ -4812,14 +4812,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T11:01+01:00",
+  "forecastFetched": "2026-12-18T12:02+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T11:01+01:00",
+  "fetched": "2026-12-18T12:02+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -5428,12 +5428,9 @@
     2
    ]
   },
-  "forecastFetched": "2026-12-18T11:01+01:00",
-  "failing": false,
+  "forecastFetched": "2026-12-18T12:02+01:00",
+  "failing": true,
   "sourcesOk": [
-   "furano",
-   "furano-snow",
-   "furano-slopes",
    "open-meteo"
   ],
   "fetched": "2026-12-18T11:01+01:00",
@@ -5441,7 +5438,8 @@
    "2026-12-16": 0,
    "2026-12-17": 0,
    "2026-12-18": 10
-  }
+  },
+  "failSince": "2026-12-18T12:02+01:00"
  },
  "are": {
   "lifts": [
@@ -6208,7 +6206,7 @@
    "39 Rödhaken": "Open",
    "32 Ullåhöa": "Closed",
    "33 Ullådraget": "Closed",
-   "34 Långsvängen Lågzon": "Open",
+   "34 Långsvängen Lågzon": "Partially open",
    "36 Ripleden": "Closed",
    "40 Röde orm": "Closed",
    "43 Liten Röd": "Closed",
@@ -6304,7 +6302,7 @@
   "liftsTotal": 48,
   "slopesOpen": 43,
   "slopesTotal": 93,
-  "updated": "2026-12-18 08:04",
+  "updated": "2026-12-18 11:00",
   "snow": {
    "Åre by": {
     "depth": 34,
@@ -6666,7 +6664,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-18T11:01+01:00",
+  "forecastFetched": "2026-12-18T12:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6674,7 +6672,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-18T11:01+01:00",
+  "fetched": "2026-12-18T12:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
