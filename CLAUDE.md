@@ -6,7 +6,19 @@ Hobbyprojekt. Sidan visar vänner vad som är öppet, hur mycket snö det är oc
 - Repo: github.com/johronski/hemsedal-snow (publikt).
 - Språk: svensk text på sidan, i commits och i kommentarer.
 
-Innehåll: 1 Arbetssätt · 2 Filer · 3 Skrapan och workflowen · 4 Sidan (gemensamt) · 5 Orterna och hur man lägger till en ort · 6 Designbeslut · 7 Erfarenheter · 8 Kvar att göra.
+Innehåll: 0 Läge och nästa steg · 1 Arbetssätt · 2 Filer · 3 Skrapan och workflowen · 4 Sidan (gemensamt) · 5 Orterna och hur man lägger till en ort · 6 Designbeslut · 7 Erfarenheter · 8 Kvar att göra.
+
+## 0. Läge och nästa steg
+
+Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 19 dec 2026: main publicerat, sidans version 2026-12-17 07:02.
+
+- **Vilande: grenen `foretsvar`** (gör inget utan att användaren ber om det): rutan ”Åkte du här i dag? Berätta hur föret var” är färdigbyggd. Vännen väljer före, område, höjd och tid och delar svaret i användarens WhatsApp-grupp. Testerna gick igenom 17 dec. Beslut och skäl står i CLAUDE.md på grenen (Google-ark, Apps Script och e-postfält valdes bort). Gruppen finns; **inbjudningslänken och telefonnummer får aldrig ligga i repot eller på sidan.** Kvar om arbetet fortsätter: hämta in main, prova delningen på riktiga telefoner, användarens godkännande, slå ihop.
+- **Föret, tumregel** (17 dec 2026): föret träffar rätt kategori i 20 av 44 rapporter från Les Contamines (slumpen ca 9). Ändra inte regeln förrän det finns ca 30 nya rapporter från flera orter.
+- **Nästa steg**:
+  1. Fråga användaren om föret syns på telefonen. I Claudes molnwebbläsare hämtades inte timprognosen 17 dec, och då visas inget före. Orsaken är inte utredd.
+  2. Fråga användaren hur svepen (föret, väderrutan, timtabellen) känns på telefonen. De är bara provade med simulerad pekskärm.
+  3. Kör `scripts/snokoll.py` i slutet av januari (ortens nysnö mot modellens).
+- **Möjligheter** (inget utan att användaren ber om det): utvärdera föret mot nya rapporter från användaren eller vännerna; skärp tolkningen av Riksgränsens snörapport när säsongen börjar där; hårt före i kyla utan föregående upptining, som regeln missar i dag; förslagen i avsnitt 8.
 
 ## 1. Arbetssätt för Claude-sessioner
 
