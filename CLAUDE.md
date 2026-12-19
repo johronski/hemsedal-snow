@@ -18,6 +18,7 @@ Innehåll: 1 Arbetssätt · 2 Filer · 3 Skrapan och workflowen · 4 Sidan (geme
 - **Efter ändring i `index.html`**: sätt `VERSION` (”ÅÅÅÅ-MM-DD hh:mm”, tid för ändringen) högst upp i skriptet. Sidfoten visar ”Sidans version: 8 dec 2026 kl. 19:30 · main” (`#ver`); via raw.githack står ”gren <namn>”, och raden överst (`#fetchbar`) får ”· Testversion: <gren>” (`BRANCH` läses ur adressen). Syfte (användaren 8 dec): se om det är cachen eller koden som laggar.
 - **Efter ändring i `orter/` eller `orter.json`**: kör `python3 scripts/orter.py` (bäddar in inställningarna i sidan och skriver väljaren m.m.), och sätt `VERSION` om `index.html` ändrats. Testerna fångar en sida som inte är i takt med ortfilerna.
 - Redigera inte `data.json` för hand.
+- **Samla beslut och lärdomar här** (användarens beslut 19 dec 2026): när användaren beslutar något, också att avstå från ett förslag, eller när sessionen lär sig något som nästa session behöver, skriv in det med datum och skäl i samma session. Gemensamt för sidan i den här filen (beslut om utseende och upplägg i avsnitt 6, erfarenheter i 7, idéer och sökningar i 8), ortfakta i `docs/orter/<ort>.md`. Startprompten är bara en sammanfattning; det som står här gäller. Fråga användaren om att pusha som vanligt.
 - **Spara algoritmer som ger nytta** (användarens beslut 12 dec 2026): när en kontroll, beräkning eller arbetsgång skrivs i en session och troligen behövs igen (vid nästa ort, omskrivning eller säsong), spara den som skript i `scripts/` (verktyg) eller `tests/` (kontroller) med en docstring om när och hur den används, peka på den här i CLAUDE.md och kör den en gång innan commit. Spara inte engångsjobb (t.ex. omvandlingen till ortfilerna). Skriv inte ”skriptet sparades inte; skriv ett likadant”: spara det i stället.
 
 ### Behörighet och nät
@@ -326,6 +327,7 @@ Bygg på en gren som användaren bett om, och slå ihop först när användaren 
 - **Ingen egen pistkarta**: officiella bilder får inte bäddas in, och en egen skiss vilseledde. Sidan länkar till ortens karta och webbkameror.
 - Snödjupet visas bara en gång på mobilens första skärm, i rubriken.
 - Hårt mellanslag mellan tal och enhet (i skriptet `' '`, konstanten `NB`, eftersom tecknet direkt i koden kan bli vanligt mellanslag när filen skrivs om), riktiga minustecken i temperaturer, ordet ”nedfarter” överallt.
+- **Lavinraden ligger kvar sist i blocket** (`#aval`, efter prognoslänken; användarens beslut 19 dec 2026): ingen flytt under föret, ingen offpist-länk i förets not och ingen not om att bulletinen kommenterar snön. Skäl: en ⚠️ under föret blir brus för dem som bara åker i pisten, och raden handlar i första hand om lavinfara. Kopplingen finns: föret räknas utan pistning och beskriver därför orörd snö ganska väl, och vissa bulletiner (Les Contamines, Niseko) säger något om snön offpist. Den bedömdes inte vara värd en ändring.
 - Systemtypsnitt, inga externa typsnitt. Svårighetsgraden finns som skärmläsartext. Klickytor minst 44 px.
 
 ## 7. Erfarenheter
