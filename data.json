@@ -448,7 +448,7 @@
   {
    "date": "2026-12-22",
    "snow": 1.1,
-   "tmax": -5,
+   "tmax": -6,
    "tmin": -11,
    "wind": 6,
    "gust": 9
@@ -638,13 +638,13 @@
    "terrain": 17
   }
  ],
- "fetched": "2026-12-21T12:01+01:00",
+ "fetched": "2026-12-21T13:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-21T12:01+01:00",
+ "forecastFetched": "2026-12-21T13:01+01:00",
  "hourly": {
   "time": [
    "2026-12-21T00:00",
@@ -781,10 +781,10 @@
    30,
    34,
    32,
-   23,
-   15,
-   7,
-   0,
+   41,
+   30,
+   20,
+   10,
    0,
    0,
    5,
@@ -1260,10 +1260,10 @@
     89,
     100,
     98,
-    98,
-    95,
+    96,
     94,
-    98,
+    93,
+    97,
     99,
     99,
     98,
@@ -1370,14 +1370,14 @@
     93
    ]
   },
-  "forecastFetched": "2026-12-21T12:01+01:00",
+  "forecastFetched": "2026-12-21T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-21T12:01+01:00",
+  "fetched": "2026-12-21T13:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
@@ -1572,7 +1572,7 @@
    {
     "n": "S1 Skihytta Ekspress",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Skihytta"
    },
    {
@@ -2121,10 +2121,9 @@
    "82 Offpiste": "Closed"
   },
   "notes": {
-   "S1 Skihytta Ekspress": "Closed due to icing",
    "64 Turistsenteret": "Upper part down to slope 23 is open"
   },
-  "liftsOpen": 18,
+  "liftsOpen": 19,
   "liftsTotal": 40,
   "slopesOpen": 31,
   "slopesTotal": 81,
@@ -2277,7 +2276,7 @@
     "date": "2026-12-21",
     "snow": 0,
     "tmax": -3,
-    "tmin": -9,
+    "tmin": -8,
     "wind": 3,
     "gust": 6
    },
@@ -2292,7 +2291,7 @@
    {
     "date": "2026-12-23",
     "snow": 5.8,
-    "tmax": -4,
+    "tmax": -3,
     "tmin": -4,
     "wind": 7,
     "gust": 12
@@ -2451,7 +2450,7 @@
     100,
     100,
     100,
-    98,
+    99,
     97,
     91,
     83,
@@ -2560,7 +2559,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-21T12:01+01:00",
+  "forecastFetched": "2026-12-21T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2568,7 +2567,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-21T12:01+01:00",
+  "fetched": "2026-12-21T13:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 6,
@@ -2996,8 +2995,8 @@
    {
     "date": "2026-12-21",
     "snow": 0.2,
-    "tmax": 0,
-    "tmin": -4,
+    "tmax": -1,
+    "tmin": -3,
     "wind": 1,
     "gust": 3
    },
@@ -3280,13 +3279,13 @@
     94
    ]
   },
-  "forecastFetched": "2026-12-21T12:01+01:00",
+  "forecastFetched": "2026-12-21T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-21T12:01+01:00"
+  "fetched": "2026-12-21T13:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3343,7 +3342,7 @@
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK Pierre Blanche",
@@ -3721,10 +3720,9 @@
    "Les Prés": "Closed"
   },
   "notes": {
-   "TK de Roselette": "OUVERTURE À 13H15",
    "Ludopark": "LIGNE BLEUE"
   },
-  "liftsOpen": 20,
+  "liftsOpen": 21,
   "liftsTotal": 25,
   "slopesOpen": 40,
   "slopesTotal": 50,
@@ -3733,13 +3731,13 @@
     "date": "2026-12-21",
     "snow": 3.9,
     "tmax": -5,
-    "tmin": -5,
+    "tmin": -6,
     "wind": 4,
     "gust": 6
    },
    {
     "date": "2026-12-22",
-    "snow": 3.8,
+    "snow": 3.6,
     "tmax": -4,
     "tmin": -6,
     "wind": 3,
@@ -3907,31 +3905,31 @@
     100,
     100,
     100,
-    98,
     100,
     100,
     96,
-    83,
     100,
-    99,
-    74,
-    21,
-    54,
-    76,
-    84,
-    94,
+    96,
     100,
-    91,
+    56,
+    72,
+    38,
+    0,
+    82,
+    88,
+    95,
     100,
-    100,
-    100,
+    96,
     100,
     100,
     100,
     100,
     100,
     100,
-    99,
+    100,
+    100,
+    100,
+    100,
     99,
     100,
     99,
@@ -4016,14 +4014,14 @@
     26
    ]
   },
-  "forecastFetched": "2026-12-21T12:01+01:00",
+  "forecastFetched": "2026-12-21T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-21T12:01+01:00",
+  "fetched": "2026-12-21T13:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4303,7 +4301,7 @@
    {
     "n": "Hanazono Symphony Gondola",
     "t": "Gondol",
-    "s": "Open",
+    "s": "Closed",
     "a": "Hanazono"
    },
    {
@@ -4557,7 +4555,7 @@
    "Jumbo Pair Lift #2": "08:40–15:15",
    "Jumbo Pair Lift #3": "08:45–15:15"
   },
-  "liftsOpen": 1,
+  "liftsOpen": 0,
   "liftsTotal": 27,
   "slopesOpen": 0,
   "slopesTotal": 22,
@@ -4923,14 +4921,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-21T12:01+01:00",
+  "forecastFetched": "2026-12-21T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-21T12:01+01:00",
+  "fetched": "2026-12-21T13:02+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -5557,7 +5555,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-21T12:01+01:00",
+  "forecastFetched": "2026-12-21T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5565,7 +5563,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-21T12:01+01:00",
+  "fetched": "2026-12-21T13:02+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -6818,7 +6816,7 @@
     28
    ]
   },
-  "forecastFetched": "2026-12-21T12:01+01:00",
+  "forecastFetched": "2026-12-21T13:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6826,7 +6824,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-21T12:01+01:00",
+  "fetched": "2026-12-21T13:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
