@@ -15,7 +15,7 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
 - **Vilande: grenen `foretsvar`** (gör inget utan att användaren ber om det): rutan ”Åkte du här i dag? Berätta hur föret var” är färdigbyggd. Vännen väljer före, område, höjd och tid och delar svaret i användarens WhatsApp-grupp. Testerna gick igenom 17 dec. Beslut och skäl står i CLAUDE.md på grenen (Google-ark, Apps Script och e-postfält valdes bort). Gruppen finns; **inbjudningslänken och telefonnummer får aldrig ligga i repot eller på sidan.** Kvar om arbetet fortsätter: hämta in main, prova delningen på riktiga telefoner, användarens godkännande, slå ihop.
 - **Föret, tumregel** (17 dec 2026): föret träffar rätt kategori i 20 av 44 rapporter från Les Contamines (slumpen ca 9). Ändra inte regeln förrän det finns ca 30 nya rapporter från flera orter.
 - **Provat på telefonen** (användaren 22 dec 2026): föret syns och svepen känns bra. Varför timprognosen inte hämtades i Claudes molnwebbläsare 17 dec (då visas inget före) är inte utrett.
-- **Besöksstatistik** med GoatCounter publicerad 22 dec 2026 (avsnitt 8). Kvar: användaren ser efter i GoatCounter att riktiga besök syns.
+- **Besöksstatistik** med GoatCounter publicerad 22 dec 2026 (avsnitt 8). Riktiga besök syns i GoatCounter (användarens skärmdump samma kväll: Hemsedal, Niseko och Furano ett besök var).
 - **Nästa steg**:
   1. Kör `scripts/snokoll.py` i slutet av januari (ortens nysnö mot modellens).
 - **Möjligheter** (inget utan att användaren ber om det): utvärdera föret mot nya rapporter från användaren eller vännerna; skärp tolkningen av Riksgränsens snörapport när säsongen börjar där; hårt före i kyla utan föregående upptining, som regeln missar i dag; förslagen i avsnitt 8.
