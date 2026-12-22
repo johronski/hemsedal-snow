@@ -643,13 +643,13 @@
    "terrain": 17
   }
  ],
- "fetched": "2026-12-22T11:01+01:00",
+ "fetched": "2026-12-22T12:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-22T11:01+01:00",
+ "forecastFetched": "2026-12-22T12:01+01:00",
  "hourly": {
   "time": [
    "2026-12-22T00:00",
@@ -785,8 +785,8 @@
    96,
    94,
    100,
+   96,
    99,
-   100,
    98,
    97,
    98,
@@ -1269,9 +1269,9 @@
     87,
     89,
     92,
-    91,
     89,
-    86,
+    88,
+    85,
     85,
     87,
     91,
@@ -1380,14 +1380,14 @@
     53
    ]
   },
-  "forecastFetched": "2026-12-22T11:01+01:00",
+  "forecastFetched": "2026-12-22T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-22T11:01+01:00",
+  "fetched": "2026-12-22T12:02+01:00",
   "newSnow": {
    "2026-12-15": 0,
    "2026-12-16": 0,
@@ -2577,7 +2577,7 @@
     69
    ]
   },
-  "forecastFetched": "2026-12-22T11:01+01:00",
+  "forecastFetched": "2026-12-22T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2585,7 +2585,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-22T11:01+01:00",
+  "fetched": "2026-12-22T12:02+01:00",
   "newSnow": {
    "2026-12-16": 6,
    "2026-12-17": 0,
@@ -3018,7 +3018,7 @@
    {
     "date": "2026-12-22",
     "snow": 0.5,
-    "tmax": 0,
+    "tmax": -1,
     "tmin": -5,
     "wind": 3,
     "gust": 8
@@ -3302,13 +3302,13 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-22T11:01+01:00",
+  "forecastFetched": "2026-12-22T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-22T11:01+01:00"
+  "fetched": "2026-12-22T12:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3365,7 +3365,7 @@
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK Pierre Blanche",
@@ -3743,9 +3743,10 @@
    "Les Prés": "Closed"
   },
   "notes": {
+   "TK de Roselette": "OUVERTURE À 13H15",
    "Ludopark": "LIGNE BLEUE"
   },
-  "liftsOpen": 21,
+  "liftsOpen": 20,
   "liftsTotal": 25,
   "slopesOpen": 40,
   "slopesTotal": 50,
@@ -3753,7 +3754,7 @@
    {
     "date": "2026-12-22",
     "snow": 0.2,
-    "tmax": -4,
+    "tmax": -3,
     "tmin": -5,
     "wind": 4,
     "gust": 8
@@ -3768,7 +3769,7 @@
    },
    {
     "date": "2026-12-24",
-    "snow": 0.6,
+    "snow": 0,
     "tmax": 2,
     "tmin": -3,
     "wind": 6,
@@ -3926,54 +3927,54 @@
     100,
     99,
     98,
-    85,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    85,
-    85,
-    27,
-    0,
-    3,
-    63,
-    68,
-    74,
-    90,
-    99,
-    100,
-    100,
     94,
-    91,
-    91,
-    59,
-    48,
-    37,
+    100,
+    100,
+    97,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    86,
+    82,
+    34,
+    0,
+    4,
+    7,
+    15,
+    67,
+    81,
+    87,
+    92,
+    97,
+    90,
+    87,
+    95,
+    64,
+    62,
+    41,
     33,
     85,
     78,
@@ -4037,14 +4038,14 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-22T11:01+01:00",
+  "forecastFetched": "2026-12-22T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-22T11:01+01:00",
+  "fetched": "2026-12-22T12:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4069,7 +4070,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-22 10:49"
+   "updated": "2026-12-22 11:49"
   },
   "history": [
    {
@@ -4417,7 +4418,7 @@
    {
     "n": "Jumbo Hooded Quad Lift #1",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Annupuri"
    },
    {
@@ -4587,7 +4588,7 @@
    "Jumbo Pair Lift #2": "08:40–15:15",
    "Jumbo Pair Lift #3": "08:45–15:15"
   },
-  "liftsOpen": 2,
+  "liftsOpen": 1,
   "liftsTotal": 27,
   "slopesOpen": 0,
   "slopesTotal": 22,
@@ -4958,14 +4959,14 @@
     81
    ]
   },
-  "forecastFetched": "2026-12-22T11:01+01:00",
+  "forecastFetched": "2026-12-22T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-22T11:01+01:00",
+  "fetched": "2026-12-22T12:02+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -5598,7 +5599,7 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-22T11:01+01:00",
+  "forecastFetched": "2026-12-22T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5606,7 +5607,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-22T11:01+01:00",
+  "fetched": "2026-12-22T12:02+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -5634,7 +5635,7 @@
    {
     "n": "Å31 VM6:an",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Åre by"
    },
    {
@@ -6471,10 +6472,9 @@
    "5 Skistar Snow Park": "Closed"
   },
   "notes": {
-   "Å31 VM6:an": "Closed due to technical issues",
    "Å32 Hummelliften": "Closed due to technical issues"
   },
-  "liftsOpen": 36,
+  "liftsOpen": 37,
   "liftsTotal": 48,
   "slopesOpen": 45,
   "slopesTotal": 93,
@@ -6868,7 +6868,7 @@
     44
    ]
   },
-  "forecastFetched": "2026-12-22T11:01+01:00",
+  "forecastFetched": "2026-12-22T12:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6876,7 +6876,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-22T11:01+01:00",
+  "fetched": "2026-12-22T12:02+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
