@@ -121,4 +121,5 @@ Prince Hotels: Furano Ski Resort (engelska) (pistkarta, liftar och biljetter)
 Panomax: webbkamera vid Shin Furano
 Open-Meteo (prognos och molnighet, CC BY 4.0)
 OpenStreetMap (nedfarternas lägen, © OpenStreetMap-bidragsgivare, ODbL) och Copernicus GLO-90 (höjdmodell för skugga, © DLR/Airbus, ESA)
+Besök räknas anonymt med GoatCounter, utan kakor.
 Sidans version: –

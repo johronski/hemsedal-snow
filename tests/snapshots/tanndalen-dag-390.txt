@@ -118,4 +118,5 @@ SLAO (snödjup och antal öppna nedfarter, via Tänndalens snörapport)
 Tänndalens pistkarta 2026/27 (nedfarternas nummer, namn och svårighetsgrad)
 Open-Meteo (prognos och molnighet, CC BY 4.0)
 OpenStreetMap (nedfarternas lägen, © OpenStreetMap-bidragsgivare, ODbL) och Copernicus GLO-90 (höjdmodell för skugga, © DLR/Airbus, ESA)
+Besök räknas anonymt med GoatCounter, utan kakor.
 Sidans version: –
