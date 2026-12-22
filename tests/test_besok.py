@@ -70,23 +70,23 @@ def main():
             page.evaluate("window.dold=false;document.dispatchEvent(new Event('visibilitychange'))")
 
         page = open_page(PUB + "?ort=trysil")
-        check("öppnar Trysil", page, ["/trysil"])
-        url = page.evaluate("window.skickat[0]")
+        check("öppnar Trysil", page, ["/alla", "/trysil"])
+        url = page.evaluate("window.skickat[1]")
         if url != "https://johronski.goatcounter.com/count?p=%2Ftrysil&t=Trysil":
             fails.append(f"fel adress: {url}")
         switch(page, "niseko")
-        check("byter till Niseko", page, ["/trysil", "/niseko"])
+        check("byter till Niseko", page, ["/alla", "/trysil", "/niseko"])
         switch(page, "trysil")
         page.locator(".grpbtn:visible").first.click()
-        check("tillbaka och ett klick i listan", page, ["/trysil", "/niseko"])
+        check("tillbaka och ett klick i listan", page, ["/alla", "/trysil", "/niseko"])
         reopen(page, 1)
-        check("öppnar appen igen efter 1 h", page, ["/trysil", "/niseko"])
+        check("öppnar appen igen efter 1 h", page, ["/alla", "/trysil", "/niseko"])
         reopen(page, 9)
-        check("öppnar appen igen efter 9 h", page, ["/trysil", "/niseko", "/trysil"])
+        check("öppnar appen igen efter 9 h", page, ["/alla", "/trysil", "/niseko", "/alla", "/trysil"])
 
         page = open_page(PUB + "?ort=are", throws=True)
         switch(page, "furano")
-        check("blockerat: sidan byter ort ändå", page, ["/are", "/furano"])
+        check("blockerat: sidan byter ort ändå", page, ["/alla", "/are", "/furano"])
         if page.title() != "Snö- och solläget: Furano":
             fails.append("blockerat: ortbytet fungerade inte")
 
@@ -94,7 +94,7 @@ def main():
         check("utan nät", page, [])
         page.evaluate("window.uppkopplad=true")
         reopen(page, 0.1)
-        check("nätet tillbaka när appen öppnas igen", page, ["/hemsedal"])
+        check("nätet tillbaka när appen öppnas igen", page, ["/alla", "/hemsedal"])
 
         check("testlänken", open_page(GREN + "index.html?ort=are"), [])
         check("automatisk webbläsare", open_page(PUB, robot=True), [])

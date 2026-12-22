@@ -10,7 +10,7 @@ Innehåll: 0 Läge och nästa steg · 1 Arbetssätt · 2 Filer · 3 Skrapan och 
 
 ## 0. Läge och nästa steg
 
-Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 22 dec 2026: main publicerat, sidans version 2026-12-22 19:03.
+Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 22 dec 2026: main publicerat, sidans version 2026-12-22 19:17.
 
 - **Vilande: grenen `foretsvar`** (gör inget utan att användaren ber om det): rutan ”Åkte du här i dag? Berätta hur föret var” är färdigbyggd. Vännen väljer före, område, höjd och tid och delar svaret i användarens WhatsApp-grupp. Testerna gick igenom 17 dec. Beslut och skäl står i CLAUDE.md på grenen (Google-ark, Apps Script och e-postfält valdes bort). Gruppen finns; **inbjudningslänken och telefonnummer får aldrig ligga i repot eller på sidan.** Kvar om arbetet fortsätter: hämta in main, prova delningen på riktiga telefoner, användarens godkännande, slå ihop.
 - **Föret, tumregel** (17 dec 2026): föret träffar rätt kategori i 20 av 44 rapporter från Les Contamines (slumpen ca 9). Ändra inte regeln förrän det finns ca 30 nya rapporter från flera orter.
@@ -363,6 +363,8 @@ Bygg på en gren som användaren bett om, och slå ihop först när användaren 
 - **Grenen `utan-nat` sammanslagen 13 dec 2026** (användarens godkännande): reservdatan borttagen, raden utan ny data, Open-Meteo-kontrollen i `test_sidan.py` och `dal` för Tänndalen och Furano (avsnitt 4, Hämtning). Följ de första dagarna att workflowens körningar lyckas utan steget för reservdatan. Från granskningen samma dag, inte byggt: dela `update_data.py` per källtyp först när den passerar ca 2 000 rader (tolkarna ska då anropa `common.get`, så att testernas `mock.patch.object` fortfarande träffar); Hemsedal på toppnivå i `data.json` får vara kvar; arkivera `wxlog.json` som `wxlog-2026-27.json` vid säsongsslut (skrapan börjar en ny fil och hämtar 30 dygn bakåt).
 - **Besöksstatistik** (byggd och sammanslagen 22 dec 2026 efter användarens godkännande): GoatCounter, kontot `johronski.goatcounter.com` (skapat av användaren).
   - `raknaBesok()` (före `setOrt` i `index.html`) skickar en träff per ort (`/niseko`), även vid ortbyte och när appen öppnas igen efter minst 8 h (GoatCounter räknar samma besökare och sida som ett besök i 8 h). Klick på knappar och filter mäts inte (ändrar inte vad som byggs).
+  - **Besökare per dag** (22 dec 2026, användarens önskemål, direkt på main): en gemensam träff `/alla` skickas när sidan öppnas, också högst en per 8 h, inte vid ortbyte. Raden `/alla` per dag är ungefär antalet besökare (morgon och kväll, eller wifi och mobilnät, kan ge två). ”Totals” räknar ihop `/alla` och orterna, så titta inte på den.
+  - **Valdes bort**: ett id sparat i varje telefon för att räkna unika personer över veckor (förslaget avrådde, användaren valde `/alla`). Då är räkningen inte lika anonym och samtycke kan behövas; för en vänkrets räcker dagssiffran.
   - Ingen `count.js`: adressen `/count` med `p` och `t` räcker (dokumenterad av GoatCounter), så inget främmande skript körs på sidan. Avstått från hänvisande sida och skärmbredd.
   - Räknas bara på `johronski.github.io`, inte i testlänkar, lokala tester eller automatiska webbläsare. Blockerat eller utan nät: inget händer, och besöket sparas inte till senare.
   - Sidfoten säger ”Besök räknas anonymt med GoatCounter, utan kakor.” med länk till deras integritetssida.
