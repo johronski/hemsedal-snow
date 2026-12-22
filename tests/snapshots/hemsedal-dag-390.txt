@@ -128,4 +128,5 @@ SkiStar: öppettider
 Open-Meteo (prognos, CC BY 4.0)
 Freeride.se: snödjup (förra säsongens jämförelsevärden)
 OpenStreetMap (nedfarternas lägen, © OpenStreetMap-bidragsgivare, ODbL) och Copernicus GLO-90 (höjdmodell för skugga, © DLR/Airbus, ESA)
+Besök räknas anonymt med GoatCounter, utan kakor.
 Sidans version: –
