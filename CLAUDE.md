@@ -10,7 +10,7 @@ Innehåll: 0 Läge och nästa steg · 1 Arbetssätt · 2 Filer · 3 Skrapan och 
 
 ## 0. Läge och nästa steg
 
-Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 22 dec 2026: main publicerat, sidans version 2026-12-22 19:17.
+Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 22 dec 2026: main publicerat, sidans version 2026-12-22 19:25.
 
 - **Vilande: grenen `foretsvar`** (gör inget utan att användaren ber om det): rutan ”Åkte du här i dag? Berätta hur föret var” är färdigbyggd. Vännen väljer före, område, höjd och tid och delar svaret i användarens WhatsApp-grupp. Testerna gick igenom 17 dec. Beslut och skäl står i CLAUDE.md på grenen (Google-ark, Apps Script och e-postfält valdes bort). Gruppen finns; **inbjudningslänken och telefonnummer får aldrig ligga i repot eller på sidan.** Kvar om arbetet fortsätter: hämta in main, prova delningen på riktiga telefoner, användarens godkännande, slå ihop.
 - **Föret, tumregel** (17 dec 2026): föret träffar rätt kategori i 20 av 44 rapporter från Les Contamines (slumpen ca 9). Ändra inte regeln förrän det finns ca 30 nya rapporter från flera orter.
@@ -368,7 +368,8 @@ Bygg på en gren som användaren bett om, och slå ihop först när användaren 
   - Ingen `count.js`: adressen `/count` med `p` och `t` räcker (dokumenterad av GoatCounter), så inget främmande skript körs på sidan. Avstått från hänvisande sida och skärmbredd.
   - Räknas bara på `johronski.github.io`, inte i testlänkar, lokala tester eller automatiska webbläsare. Blockerat eller utan nät: inget händer, och besöket sparas inte till senare.
   - Sidfoten säger ”Besök räknas anonymt med GoatCounter, utan kakor.” med länk till deras integritetssida.
-  - Siffrorna är en fingervisning: reklamblockerare och besök utan nät saknas, samma person på wifi och mobilnät kan bli två, och användarens egna besök räknas (egen IP-adress kan undantas under Settings → Tracking i GoatCounter). Trenden per ort är det intressanta.
+  - Siffrorna är en fingervisning: reklamblockerare och besök utan nät saknas, samma person på wifi och mobilnät kan bli två, och användarens egna besök räknas där de inte är avstängda (nästa punkt). Trenden per ort är det intressanta.
+  - **Egna enheter** (22 dec 2026, användarens önskemål, direkt på main): `?rakna=nej` stänger av räkningen i webbläsaren (`hs-rakna` i localStorage), `?rakna=ja` slår på den. Sidfoten säger då ”Besök från den här enheten räknas inte.”, och valet tas bort ur adressen så att en kopierad länk inte stänger av den hos andra. Görs en gång per enhet och webbläsare, och igen om webbläsardata rensas. IP-undantag i GoatCounter valdes bort: gäller bara hemma-wifi och slutar fungera när adressen byts.
   - Test: `PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 tests/test_besok.py` (kör vid ändring av `raknaBesok()` eller `setOrt()`). GitHubs trafik-API gäller bara repot, inte sidan.
 - Gruppera öppna nedfarter i Hemsedal efter område eller lift (kräver en egen tabell, SkiStars statussida grupperar inte).
 - Trysil: fråga SkiStar om SnowGraph per område visar pistmaskinens snitt eller terrängsensorn; gäller det pisterna kan rubriken säga ”i pisterna”.

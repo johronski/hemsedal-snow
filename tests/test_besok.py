@@ -96,6 +96,19 @@ def main():
         reopen(page, 0.1)
         check("nätet tillbaka när appen öppnas igen", page, ["/alla", "/hemsedal"])
 
+        page = open_page(PUB + "?ort=are&rakna=nej")
+        check("?rakna=nej", page, [])
+        if page.url != PUB + "?ort=are":
+            fails.append(f"valet ligger kvar i adressen: {page.url}")
+        if "räknas inte" not in page.inner_text("#besokrad"):
+            fails.append("sidfoten säger inte att räkningen är av")
+        page.goto(PUB)
+        check("avstängt även nästa gång", page, [])
+        page.goto(PUB + "?rakna=ja")
+        check("?rakna=ja slår på igen", page, ["/alla", "/are"])
+        if "GoatCounter" not in page.inner_text("#besokrad"):
+            fails.append("sidfoten säger inte att besök räknas igen")
+
         check("testlänken", open_page(GREN + "index.html?ort=are"), [])
         check("automatisk webbläsare", open_page(PUB, robot=True), [])
         b.close()
