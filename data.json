@@ -648,13 +648,13 @@
    "terrain": 19
   }
  ],
- "fetched": "2026-12-23T11:02+01:00",
+ "fetched": "2026-12-23T11:31+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-23T11:01+01:00",
+ "forecastFetched": "2026-12-23T11:30+01:00",
  "hourly": {
   "time": [
    "2026-12-23T00:00",
@@ -1390,14 +1390,14 @@
     55
    ]
   },
-  "forecastFetched": "2026-12-23T11:01+01:00",
+  "forecastFetched": "2026-12-23T11:31+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T11:02+01:00",
+  "fetched": "2026-12-23T11:31+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -1467,7 +1467,7 @@
    {
     "n": "T6 Eventyr 2",
     "t": "Knapplift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Turistsenteret"
    },
    {
@@ -1629,13 +1629,13 @@
    {
     "n": "SR4 Håvi 1",
     "t": "Rullband",
-    "s": "Closed",
+    "s": "Open",
     "a": "Skihytta"
    },
    {
     "n": "SR5 Håvi 2",
     "t": "Rullband",
-    "s": "Closed",
+    "s": "Open",
     "a": "Skihytta"
    },
    {
@@ -2069,7 +2069,7 @@
    "60 Turistsenteret": "Open",
    "65 Turistsenteret": "Closed",
    "13 Turistsenteret": "Open",
-   "25 Turistsenteret": "Closed",
+   "25 Turistsenteret": "Open",
    "26 Turistsenteret": "Open",
    "35 Turistsenteret": "Open",
    "61 Turistsenteret": "Closed",
@@ -2145,9 +2145,9 @@
    "S1 Skihytta Ekspress": "Closed due to icing",
    "64 Turistsenteret": "Upper part down to slope 23 is open"
   },
-  "liftsOpen": 21,
+  "liftsOpen": 24,
   "liftsTotal": 40,
-  "slopesOpen": 31,
+  "slopesOpen": 32,
   "slopesTotal": 81,
   "updated": "2026-12-23 08:05",
   "snow": {
@@ -2595,7 +2595,7 @@
     56
    ]
   },
-  "forecastFetched": "2026-12-23T11:01+01:00",
+  "forecastFetched": "2026-12-23T11:31+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2603,7 +2603,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T11:02+01:00",
+  "fetched": "2026-12-23T11:31+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 0,
@@ -3325,13 +3325,13 @@
     52
    ]
   },
-  "forecastFetched": "2026-12-23T11:01+01:00",
+  "forecastFetched": "2026-12-23T11:31+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T11:02+01:00"
+  "fetched": "2026-12-23T11:31+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3786,16 +3786,16 @@
     "snow": 0,
     "tmax": 2,
     "tmin": -3,
-    "wind": 6,
-    "gust": 12
+    "wind": 4,
+    "gust": 10
    },
    {
     "date": "2026-12-25",
-    "snow": 0.6,
+    "snow": 0.2,
     "tmax": 2,
-    "tmin": -2,
-    "wind": 3,
-    "gust": 14
+    "tmin": -3,
+    "wind": 5,
+    "gust": 12
    },
    {
     "date": "2026-12-26",
@@ -3973,30 +3973,30 @@
     2,
     0,
     32,
-    15,
-    39,
-    17,
-    10,
-    21,
-    41,
-    46,
-    38,
+    0,
+    22,
+    25,
+    6,
+    0,
+    13,
     82,
-    68,
-    70,
-    85,
-    84,
-    100,
-    100,
-    100,
-    100,
-    100,
+    46,
+    41,
+    63,
+    88,
     91,
-    54,
-    74,
-    72,
-    54,
-    58,
+    100,
+    75,
+    78,
+    97,
+    89,
+    93,
+    90,
+    59,
+    89,
+    71,
+    55,
+    64,
     57,
     62,
     75,
@@ -4060,14 +4060,14 @@
     87
    ]
   },
-  "forecastFetched": "2026-12-23T11:01+01:00",
+  "forecastFetched": "2026-12-23T11:31+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T11:02+01:00",
+  "fetched": "2026-12-23T11:31+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4092,7 +4092,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-23 10:49"
+   "updated": "2026-12-23 11:19"
   },
   "history": [
    {
@@ -4995,14 +4995,14 @@
     87
    ]
   },
-  "forecastFetched": "2026-12-23T11:01+01:00",
+  "forecastFetched": "2026-12-23T11:31+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T11:02+01:00",
+  "fetched": "2026-12-23T11:31+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 15,
@@ -5640,7 +5640,7 @@
     58
    ]
   },
-  "forecastFetched": "2026-12-23T11:01+01:00",
+  "forecastFetched": "2026-12-23T11:31+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5649,7 +5649,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T11:02+01:00",
+  "fetched": "2026-12-23T11:31+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 10,
@@ -5737,13 +5737,13 @@
    {
     "n": "Å17 Ripanliften 1",
     "t": "Knapplift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Åre by"
    },
    {
     "n": "Å17 Ripanliften 2",
     "t": "Knapplift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Åre by"
    },
    {
@@ -6514,7 +6514,7 @@
    "5 Skistar Snow Park": "Closed"
   },
   "notes": {
-   "Å17 Ripanliften 1": "Closed due to technical issues"
+   "Å17 Ripanliften 2": "Closed due to technical issues"
   },
   "liftsOpen": 37,
   "liftsTotal": 48,
@@ -6917,7 +6917,7 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-23T11:02+01:00",
+  "forecastFetched": "2026-12-23T11:31+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6925,7 +6925,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T11:02+01:00",
+  "fetched": "2026-12-23T11:31+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 0,
