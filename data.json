@@ -439,7 +439,7 @@
  "forecast": [
   {
    "date": "2026-12-23",
-   "snow": 2.9,
+   "snow": 2.8,
    "tmax": -3,
    "tmin": -5,
    "wind": 6,
@@ -447,23 +447,23 @@
   },
   {
    "date": "2026-12-24",
-   "snow": 1.8,
+   "snow": 1.2,
    "tmax": -5,
    "tmin": -10,
    "wind": 5,
-   "gust": 8
+   "gust": 7
   },
   {
    "date": "2026-12-25",
-   "snow": 0,
-   "tmax": -2,
+   "snow": 0.2,
+   "tmax": -1,
    "tmin": -7,
-   "wind": 7,
-   "gust": 11
+   "wind": 6,
+   "gust": 10
   },
   {
    "date": "2026-12-26",
-   "snow": 4.1,
+   "snow": 4.0,
    "tmax": 0,
    "tmin": -4,
    "wind": 5,
@@ -648,13 +648,13 @@
    "terrain": 19
   }
  ],
- "fetched": "2026-12-23T22:01+01:00",
+ "fetched": "2026-12-23T23:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-23T22:01+01:00",
+ "forecastFetched": "2026-12-23T23:01+01:00",
  "hourly": {
   "time": [
    "2026-12-23T00:00",
@@ -815,42 +815,42 @@
    100,
    100,
    99,
-   99,
    97,
-   89,
-   69,
-   51,
-   42,
-   27,
-   25,
-   27,
-   47,
-   62,
-   97,
-   99,
-   100,
-   100,
-   99,
-   97,
-   98,
-   99,
-   95,
-   93,
-   66,
-   44,
-   61,
-   86,
-   94,
-   97,
-   78,
-   48,
-   39,
-   34,
+   96,
+   88,
    57,
-   80,
-   90,
+   34,
+   26,
+   19,
+   15,
+   15,
+   20,
+   34,
+   82,
+   99,
+   100,
+   100,
+   99,
+   96,
+   94,
    95,
+   100,
+   100,
+   96,
+   98,
+   91,
+   100,
+   100,
+   100,
+   99,
    97,
+   88,
+   94,
+   96,
+   93,
+   93,
+   98,
+   100,
    100,
    100,
    100,
@@ -1112,33 +1112,33 @@
     "date": "2026-12-23",
     "snow": 0.3,
     "tmax": -1,
-    "tmin": -2,
+    "tmin": -3,
     "wind": 11,
     "gust": 19
    },
    {
     "date": "2026-12-24",
-    "snow": 1.1,
-    "tmax": -2,
+    "snow": 0.5,
+    "tmax": -3,
     "tmin": -3,
     "wind": 6,
-    "gust": 12
+    "gust": 11
    },
    {
     "date": "2026-12-25",
-    "snow": 3.2,
-    "tmax": -2,
-    "tmin": -4,
-    "wind": 11,
-    "gust": 19
+    "snow": 1.5,
+    "tmax": -1,
+    "tmin": -3,
+    "wind": 13,
+    "gust": 21
    },
    {
     "date": "2026-12-26",
     "snow": 0.3,
     "tmax": 0,
-    "tmin": -4,
-    "wind": 5,
-    "gust": 10
+    "tmin": -3,
+    "wind": 7,
+    "gust": 12
    },
    {
     "date": "2026-12-27",
@@ -1296,61 +1296,61 @@
     96,
     97,
     99,
+    99,
+    97,
+    98,
+    97,
     98,
     99,
     99,
-    97,
-    99,
+    100,
     99,
     100,
     100,
-    100,
-    100,
-    100,
-    99,
-    99,
-    99,
-    97,
-    97,
-    97,
-    97,
-    97,
-    97,
-    99,
     98,
     97,
+    95,
+    93,
+    93,
+    92,
+    87,
+    89,
+    90,
+    94,
+    94,
+    92,
+    97,
+    99,
+    99,
+    99,
+    99,
+    100,
+    100,
+    100,
+    100,
+    100,
     100,
     100,
     99,
-    100,
     99,
     100,
     100,
     100,
     100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    80,
-    49,
-    25,
-    18,
-    11,
-    6,
-    4,
-    4,
-    3,
-    1,
-    96,
-    100,
-    100,
-    86,
-    34,
+    83,
     62,
-    81,
+    60,
+    39,
+    36,
+    40,
+    86,
+    64,
+    79,
+    87,
+    91,
+    84,
     97,
+    99,
     100,
     100,
     100,
@@ -1395,14 +1395,14 @@
     93
    ]
   },
-  "forecastFetched": "2026-12-23T22:01+01:00",
+  "forecastFetched": "2026-12-23T23:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T22:01+01:00",
+  "fetched": "2026-12-23T23:02+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 1,
@@ -2316,7 +2316,7 @@
   "forecast": [
    {
     "date": "2026-12-23",
-    "snow": 9.2,
+    "snow": 9.1,
     "tmax": -3,
     "tmin": -4,
     "wind": 6,
@@ -2324,26 +2324,26 @@
    },
    {
     "date": "2026-12-24",
-    "snow": 2.8,
+    "snow": 2.0,
     "tmax": -4,
     "tmin": -4,
     "wind": 5,
-    "gust": 9
+    "gust": 8
    },
    {
     "date": "2026-12-25",
-    "snow": 1.8,
-    "tmax": -3,
-    "tmin": -8,
+    "snow": 3.8,
+    "tmax": -2,
+    "tmin": -4,
     "wind": 8,
-    "gust": 15
+    "gust": 14
    },
    {
     "date": "2026-12-26",
     "snow": 0,
     "tmax": 1,
-    "tmin": -6,
-    "wind": 4,
+    "tmin": -3,
+    "wind": 5,
     "gust": 12
    },
    {
@@ -2544,15 +2544,15 @@
     100,
     100,
     100,
-    90,
-    82,
-    79,
-    77,
-    77,
-    85,
-    91,
-    96,
-    98,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
     100,
     100,
     100,
@@ -2601,7 +2601,7 @@
     84
    ]
   },
-  "forecastFetched": "2026-12-23T22:01+01:00",
+  "forecastFetched": "2026-12-23T23:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2609,7 +2609,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T22:01+01:00",
+  "fetched": "2026-12-23T23:02+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 0,
@@ -3054,7 +3054,7 @@
    },
    {
     "date": "2026-12-24",
-    "snow": 0.5,
+    "snow": 0.8,
     "tmax": 0,
     "tmin": -1,
     "wind": 2,
@@ -3269,20 +3269,20 @@
     100,
     100,
     100,
-    99,
     100,
     100,
     100,
     100,
-    98,
-    93,
-    87,
-    85,
-    80,
-    80,
-    83,
-    89,
-    95,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
     100,
     100,
     100,
@@ -3331,13 +3331,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-23T22:01+01:00",
+  "forecastFetched": "2026-12-23T23:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T22:01+01:00"
+  "fetched": "2026-12-23T23:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -4088,14 +4088,14 @@
     58
    ]
   },
-  "forecastFetched": "2026-12-23T22:01+01:00",
+  "forecastFetched": "2026-12-23T23:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T22:01+01:00",
+  "fetched": "2026-12-23T23:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4120,7 +4120,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-23 21:49"
+   "updated": "2026-12-23 22:49"
   },
   "history": [
    {
@@ -4337,37 +4337,7 @@
  "niseko": {
   "lifts": [
    {
-    "n": "Ace Gondola",
-    "t": "Gondol",
-    "s": "Closed",
-    "a": "Grand Hirafu"
-   },
-   {
-    "n": "King Gondola",
-    "t": "Gondol",
-    "s": "Closed",
-    "a": "Grand Hirafu"
-   },
-   {
-    "n": "Ace Family Quad Lift",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Grand Hirafu"
-   },
-   {
-    "n": "Ace Quad Lift #3",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Grand Hirafu"
-   },
-   {
     "n": "Ace Pair Lift #4",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Grand Hirafu"
-   },
-   {
-    "n": "King Sixpack Lift #3",
     "t": "Stollift",
     "s": "Closed",
     "a": "Grand Hirafu"
@@ -4379,74 +4349,8 @@
     "a": "Grand Hirafu"
    },
    {
-    "n": "King Holiday Pair Lift",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Grand Hirafu"
-   },
-   {
-    "n": "Swinging Monkey Lift",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Grand Hirafu"
-   },
-   {
-    "n": "Hanazono Symphony Gondola",
-    "t": "Gondol",
-    "s": "Closed",
-    "a": "Hanazono"
-   },
-   {
-    "n": "Hanazono Hooded Lift #1",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Hanazono"
-   },
-   {
-    "n": "Hanazono Quad Lift #2",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Hanazono"
-   },
-   {
-    "n": "Hanazono Hooded Quad Lift #3",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Hanazono"
-   },
-   {
-    "n": "Niseko Gondola",
-    "t": "Gondol",
-    "s": "Closed",
-    "a": "Niseko Village"
-   },
-   {
-    "n": "Upper Village Gondola",
-    "t": "Gondol",
-    "s": "Closed",
-    "a": "Niseko Village"
-   },
-   {
     "n": "Village Express",
     "t": "Stollift",
-    "s": "Closed",
-    "a": "Niseko Village"
-   },
-   {
-    "n": "Community Chair",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Niseko Village"
-   },
-   {
-    "n": "Banzai Chair",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Niseko Village"
-   },
-   {
-    "n": "Shinmori Gondola",
-    "t": "Gondol",
     "s": "Closed",
     "a": "Niseko Village"
    },
@@ -4463,31 +4367,7 @@
     "a": "Niseko Village"
    },
    {
-    "n": "Annupuri Gondola",
-    "t": "Gondol",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
     "n": "Dream Quad Lift #1",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Jumbo Hooded Quad Lift #1",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Jumbo Pair Lift #2",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Jumbo Pair Lift #3",
     "t": "Stollift",
     "s": "Closed",
     "a": "Annupuri"
@@ -4622,33 +4502,13 @@
    ]
   },
   "hours": {
-   "Ace Gondola": "08:30–19:00",
-   "King Gondola": "08:30–19:00",
-   "Ace Family Quad Lift": "08:30–19:00",
-   "Ace Quad Lift #3": "08:40–15:15",
    "Ace Pair Lift #4": "09:00–15:00",
-   "King Sixpack Lift #3": "08:30–15:15",
    "King Single Lift #4": "08:50–15:00",
-   "King Holiday Pair Lift": "08:30–19:00",
-   "Swinging Monkey Lift": "08:40–15:15",
-   "Hanazono Symphony Gondola": "08:30–20:00",
-   "Hanazono Hooded Lift #1": "08:30–14:45",
-   "Hanazono Quad Lift #2": "08:40–15:15",
-   "Hanazono Hooded Quad Lift #3": "08:40–15:15",
-   "Niseko Gondola": "08:30–15:00",
-   "Upper Village Gondola": "08:30–19:00",
    "Village Express": "09:00–19:00",
-   "Community Chair": "08:30–19:00",
-   "Banzai Chair": "08:30–16:00",
-   "Shinmori Gondola": "08:30–15:30",
-   "Annupuri Gondola": "08:30–15:15",
-   "Dream Quad Lift #1": "09:00–17:30",
-   "Jumbo Hooded Quad Lift #1": "08:30–19:30",
-   "Jumbo Pair Lift #2": "08:40–15:15",
-   "Jumbo Pair Lift #3": "08:45–15:15"
+   "Dream Quad Lift #1": "09:00–17:30"
   },
   "liftsOpen": 0,
-  "liftsTotal": 27,
+  "liftsTotal": 7,
   "slopesOpen": 0,
   "slopesTotal": 22,
   "snow": {
@@ -5023,14 +4883,14 @@
     97
    ]
   },
-  "forecastFetched": "2026-12-23T22:01+01:00",
+  "forecastFetched": "2026-12-23T23:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T22:01+01:00",
+  "fetched": "2026-12-23T23:02+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 15,
@@ -5668,16 +5528,15 @@
     82
    ]
   },
-  "forecastFetched": "2026-12-23T22:01+01:00",
+  "forecastFetched": "2026-12-23T23:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
-   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T22:01+01:00",
+  "fetched": "2026-12-23T23:02+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 10,
@@ -6668,27 +6527,27 @@
    },
    {
     "date": "2026-12-24",
-    "snow": 0.1,
+    "snow": 0,
     "tmax": -6,
-    "tmin": -9,
+    "tmin": -8,
     "wind": 8,
-    "gust": 12
+    "gust": 11
    },
    {
     "date": "2026-12-25",
-    "snow": 2.6,
-    "tmax": -2,
+    "snow": 2.7,
+    "tmax": -1,
     "tmin": -8,
     "wind": 10,
-    "gust": 16
+    "gust": 15
    },
    {
     "date": "2026-12-26",
     "snow": 0.9,
-    "tmax": -2,
-    "tmin": -14,
-    "wind": 6,
-    "gust": 11
+    "tmax": 0,
+    "tmin": -12,
+    "wind": 7,
+    "gust": 12
    },
    {
     "date": "2026-12-27",
@@ -6845,65 +6704,65 @@
     16,
     17,
     19,
-    12,
-    11,
-    32,
-    32,
-    46,
-    75,
-    75,
-    80,
-    88,
-    94,
-    97,
-    97,
-    95,
-    89,
-    83,
-    77,
-    69,
-    77,
-    50,
-    24,
     21,
-    12,
-    14,
-    11,
-    15,
-    21,
-    14,
-    11,
-    34,
-    75,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    94,
-    55,
-    12,
-    23,
-    27,
-    16,
-    7,
-    2,
-    4,
-    4,
-    18,
-    28,
-    23,
     31,
-    91,
-    99,
-    97,
+    64,
+    53,
+    49,
+    65,
+    79,
+    81,
+    92,
+    95,
+    93,
     83,
     68,
-    82,
-    78,
-    99,
-    99,
+    56,
+    54,
+    51,
+    50,
+    59,
+    54,
+    42,
+    40,
+    36,
+    32,
+    28,
+    24,
+    30,
+    33,
+    30,
+    18,
+    66,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    66,
+    33,
+    18,
+    19,
+    25,
+    5,
+    2,
+    0,
+    74,
+    61,
+    41,
+    29,
+    93,
+    83,
+    76,
+    46,
+    94,
+    97,
     100,
     100,
     100,
@@ -6945,7 +6804,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-23T22:01+01:00",
+  "forecastFetched": "2026-12-23T23:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6953,7 +6812,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-23T22:01+01:00",
+  "fetched": "2026-12-23T23:02+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 0,
