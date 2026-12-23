@@ -648,11 +648,10 @@
    "terrain": 19
   }
  ],
- "fetched": "2026-12-23T13:01+01:00",
+ "fetched": "2026-12-23T14:01+01:00",
  "sourcesOk": [
   "skistar",
-  "skistar-numbers",
-  "open-meteo"
+  "skistar-numbers"
  ],
  "forecastFetched": "2026-12-23T13:01+01:00",
  "hourly": {
@@ -911,7 +910,7 @@
    {
     "n": "L2 TP Express",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "L3 Blåbärsliden 1",
@@ -986,7 +985,7 @@
    {
     "n": "S2 Stormlift 2",
     "t": "Ankarlift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "S3 Stormlift 3",
@@ -994,7 +993,7 @@
     "s": "Closed"
    }
   ],
-  "liftsUpdated": "2026-12-23 07:12",
+  "liftsUpdated": "2026-12-23 13:49",
   "liftsOpen": 14,
   "liftsTotal": 15,
   "slopesTotal": 57,
@@ -1394,10 +1393,9 @@
   "failing": false,
   "sourcesOk": [
    "tanndalen",
-   "slao",
-   "open-meteo"
+   "slao"
   ],
-  "fetched": "2026-12-23T13:01+01:00",
+  "fetched": "2026-12-23T14:01+01:00",
   "newSnow": {
    "2026-12-16": 0,
    "2026-12-17": 0,
@@ -2601,10 +2599,9 @@
   "sourcesOk": [
    "skistar-lists",
    "skistar-page",
-   "skistar-snow",
-   "open-meteo"
+   "skistar-snow"
   ],
-  "fetched": "2026-12-23T13:01+01:00",
+  "fetched": "2026-12-23T14:01+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 0,
@@ -3329,10 +3326,9 @@
   "forecastFetched": "2026-12-23T13:01+01:00",
   "failing": false,
   "sourcesOk": [
-   "klappen",
-   "open-meteo"
+   "klappen"
   ],
-  "fetched": "2026-12-23T13:01+01:00"
+  "fetched": "2026-12-23T14:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -4065,10 +4061,9 @@
   "failing": false,
   "sourcesOk": [
    "contamines",
-   "contamines-snow",
-   "open-meteo"
+   "contamines-snow"
   ],
-  "fetched": "2026-12-23T13:01+01:00",
+  "fetched": "2026-12-23T14:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4093,7 +4088,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-23 12:49"
+   "updated": "2026-12-23 13:49"
   },
   "history": [
    {
@@ -5000,10 +4995,9 @@
   "failing": false,
   "sourcesOk": [
    "niseko",
-   "niseko-snow",
-   "open-meteo"
+   "niseko-snow"
   ],
-  "fetched": "2026-12-23T13:01+01:00",
+  "fetched": "2026-12-23T14:01+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 15,
@@ -5646,10 +5640,9 @@
   "sourcesOk": [
    "furano",
    "furano-snow",
-   "furano-slopes",
-   "open-meteo"
+   "furano-slopes"
   ],
-  "fetched": "2026-12-23T13:01+01:00",
+  "fetched": "2026-12-23T14:01+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 10,
@@ -5767,7 +5760,7 @@
    {
     "n": "H23 Gondolen",
     "t": "Gondol",
-    "s": "Open",
+    "s": "Closed",
     "a": "Högzon"
    },
    {
@@ -6513,8 +6506,10 @@
    "6 Träningsbacken Puckeln": "Closed",
    "5 Skistar Snow Park": "Closed"
   },
-  "notes": {},
-  "liftsOpen": 38,
+  "notes": {
+   "H23 Gondolen": "Closed due to wind"
+  },
+  "liftsOpen": 37,
   "liftsTotal": 48,
   "slopesOpen": 47,
   "slopesTotal": 93,
@@ -6920,10 +6915,9 @@
   "sourcesOk": [
    "skistar-lists",
    "skistar-page",
-   "skistar-snow",
-   "open-meteo"
+   "skistar-snow"
   ],
-  "fetched": "2026-12-23T13:01+01:00",
+  "fetched": "2026-12-23T14:01+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 0,
