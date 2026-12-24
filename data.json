@@ -360,7 +360,7 @@
   "slope": 76,
   "new24": 5,
   "new72": 10,
-  "liftsOpen": 19,
+  "liftsOpen": 20,
   "liftsTotal": 22,
   "slopesOpen": 24,
   "slopesTotal": 47,
@@ -429,7 +429,7 @@
    "Ulven": "Open",
    "Elgen": "Open",
    "Totteskogheisen": "Open",
-   "Jerven": "Closed",
+   "Jerven": "Open",
    "Gaupa": "Open",
    "Lille-Olav": "Open",
    "Fjellnest 1": "Open",
@@ -653,13 +653,13 @@
    "terrain": 27
   }
  ],
- "fetched": "2026-12-24T11:02+01:00",
+ "fetched": "2026-12-24T12:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-24T11:01+01:00",
+ "forecastFetched": "2026-12-24T12:01+01:00",
  "hourly": {
   "time": [
    "2026-12-24T00:00",
@@ -795,8 +795,8 @@
    100,
    100,
    100,
-   100,
-   91,
+   98,
+   90,
    85,
    65,
    32,
@@ -1289,10 +1289,10 @@
     100,
     100,
     99,
-    98,
-    96,
-    91,
-    89,
+    99,
+    97,
+    92,
+    90,
     90,
     88,
     91,
@@ -1400,14 +1400,14 @@
     68
    ]
   },
-  "forecastFetched": "2026-12-24T11:01+01:00",
+  "forecastFetched": "2026-12-24T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T11:02+01:00",
+  "fetched": "2026-12-24T12:02+01:00",
   "newSnow": {
    "2026-12-17": 0,
    "2026-12-18": 1,
@@ -1513,7 +1513,7 @@
    {
     "n": "F1 Brynbekken",
     "t": "Ankarlift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Fageråsen"
    },
    {
@@ -2152,12 +2152,13 @@
    "82 Offpiste": "Closed"
   },
   "notes": {
+   "F1 Brynbekken": "Closed due to technical issues",
    "FR5 Rullebånd Hytteheis 2": "Closed due to technical issues",
    "S1 Skihytta Ekspress": "Closed due to icing",
    "64 Turistsenteret": "Upper part down to slope 23 is open",
    "79 Snowpark black, red and blue": "Only blue line is open"
   },
-  "liftsOpen": 26,
+  "liftsOpen": 25,
   "liftsTotal": 40,
   "slopesOpen": 35,
   "slopesTotal": 81,
@@ -2338,7 +2339,7 @@
    {
     "date": "2026-12-25",
     "snow": 2.6,
-    "tmax": -3,
+    "tmax": -2,
     "tmin": -4,
     "wind": 8,
     "gust": 15
@@ -2614,7 +2615,7 @@
     36
    ]
   },
-  "forecastFetched": "2026-12-24T11:01+01:00",
+  "forecastFetched": "2026-12-24T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2622,7 +2623,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T11:02+01:00",
+  "fetched": "2026-12-24T12:02+01:00",
   "newSnow": {
    "2026-12-18": 0,
    "2026-12-19": 7,
@@ -3349,13 +3350,13 @@
     35
    ]
   },
-  "forecastFetched": "2026-12-24T11:01+01:00",
+  "forecastFetched": "2026-12-24T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T11:02+01:00"
+  "fetched": "2026-12-24T12:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3412,7 +3413,7 @@
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK Pierre Blanche",
@@ -3442,7 +3443,7 @@
    {
     "n": "TK du Monument",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de la Grevettaz",
@@ -3787,56 +3788,58 @@
    "Les Marmottes": "Open",
    "Les Plans": "Open",
    "Choton": "Open",
-   "Les Prés": "Closed"
+   "Les Prés": "Open"
   },
   "notes": {
+   "TK de Roselette": "FERME 1 HEURE",
    "TSD de Nant Rouge": "VITESSE RÉDUITE VENT",
+   "TK du Monument": "VENT FORT",
    "Ludopark": "LIGNE BLEUE"
   },
-  "liftsOpen": 21,
+  "liftsOpen": 19,
   "liftsTotal": 25,
-  "slopesOpen": 40,
+  "slopesOpen": 41,
   "slopesTotal": 50,
   "forecast": [
    {
     "date": "2026-12-24",
     "snow": 0,
-    "tmax": 2,
+    "tmax": 3,
     "tmin": -3,
-    "wind": 5,
-    "gust": 11
-   },
-   {
-    "date": "2026-12-25",
-    "snow": 0.8,
-    "tmax": 4,
-    "tmin": -2,
     "wind": 5,
     "gust": 12
    },
    {
+    "date": "2026-12-25",
+    "snow": 0.5,
+    "tmax": 4,
+    "tmin": -2,
+    "wind": 5,
+    "gust": 11
+   },
+   {
     "date": "2026-12-26",
     "snow": 0,
-    "tmax": 7,
-    "tmin": 3,
-    "wind": 2,
-    "gust": 7
+    "tmax": 8,
+    "tmin": 4,
+    "wind": 3,
+    "gust": 8
    },
    {
     "date": "2026-12-27",
-    "snow": 14.1,
-    "tmax": 4,
-    "tmin": -6,
-    "wind": 4,
-    "gust": 10
+    "snow": 6.6,
+    "tmax": 5,
+    "tmin": -5,
+    "wind": 3,
+    "gust": 8
    },
    {
     "date": "2026-12-28",
     "snow": 0,
-    "tmax": 2,
-    "tmin": -3,
-    "wind": 3,
-    "gust": 6
+    "tmax": 1,
+    "tmin": -4,
+    "wind": 2,
+    "gust": 7
    }
   ],
   "hourly": {
@@ -3973,126 +3976,126 @@
     43,
     25,
     5,
-    32,
-    30,
-    21,
-    6,
+    33,
+    58,
+    86,
+    5,
     0,
     0,
-    60,
-    59,
-    70,
-    90,
-    85,
-    81,
+    0,
+    40,
     44,
-    74,
-    69,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    96,
-    93,
-    95,
-    91,
-    89,
-    95,
+    55,
     73,
-    11,
-    10,
-    11,
-    7,
-    11,
-    11,
-    6,
-    4,
-    3,
-    2,
-    0,
-    0,
-    0,
-    1,
-    0,
-    0,
-    4,
-    7,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    57,
-    0,
+    98,
     100,
-    28,
-    84,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
+    88,
     96,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    97,
+    98,
+    90,
+    90,
     92,
     88,
+    80,
+    84,
+    74,
+    28,
+    17,
+    16,
+    10,
+    7,
+    4,
+    4,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    21,
+    41,
+    3,
+    10,
+    32,
+    96,
+    98,
     73,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    92,
+    83,
+    75,
     59,
     44,
-    31,
-    17,
-    4,
-    3,
+    28,
+    19,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
     1,
     0,
-    2,
+    0,
+    1,
     3,
-    5,
-    10,
-    15,
-    20,
-    13,
-    7,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    4,
+    36,
+    68,
+    100,
+    90
    ]
   },
-  "forecastFetched": "2026-12-24T11:01+01:00",
+  "forecastFetched": "2026-12-24T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T11:02+01:00",
+  "fetched": "2026-12-24T12:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4117,7 +4120,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-24 10:49"
+   "updated": "2026-12-24 11:49"
   },
   "history": [
    {
@@ -5034,11 +5037,9 @@
     76
    ]
   },
-  "forecastFetched": "2026-12-24T11:01+01:00",
-  "failing": false,
+  "forecastFetched": "2026-12-24T12:01+01:00",
+  "failing": true,
   "sourcesOk": [
-   "niseko",
-   "niseko-snow",
    "open-meteo"
   ],
   "fetched": "2026-12-24T11:02+01:00",
@@ -5050,7 +5051,8 @@
    "2026-12-22": 15,
    "2026-12-23": 0,
    "2026-12-24": 10
-  }
+  },
+  "failSince": "2026-12-24T12:02+01:00"
  },
  "furano": {
   "lifts": [
@@ -5688,7 +5690,7 @@
     88
    ]
   },
-  "forecastFetched": "2026-12-24T11:01+01:00",
+  "forecastFetched": "2026-12-24T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5696,7 +5698,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T11:02+01:00",
+  "fetched": "2026-12-24T12:02+01:00",
   "newSnow": {
    "2026-12-18": 10,
    "2026-12-19": 25,
@@ -6969,7 +6971,7 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-24T11:02+01:00",
+  "forecastFetched": "2026-12-24T12:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6977,7 +6979,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T11:02+01:00",
+  "fetched": "2026-12-24T12:02+01:00",
   "newSnow": {
    "2026-12-18": 0,
    "2026-12-19": 0,
