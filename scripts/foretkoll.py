@@ -37,7 +37,7 @@ JS = r"""
 const DAY=864e5,H=36e5,MON=['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
 const dayOf=w=>w-((w%DAY)+DAY)%DAY,dm=w=>{const x=new Date(w);return x.getUTCDate()+' '+MON[x.getUTCMonth()]};
 const xday=()=>false,dname=dm;let NOW=0;const wall=()=>NOW;
-const NB="\u00a0";
+const NB="\u00a0",num=Number,deg=v=>{const n=Math.round(v);return (n<0?"\u2212":"")+Math.abs(n)+"\u00b0"};
 __FORET__
 const BASE=typeof FORET!=="undefined"?{...FORET}:{};
 const inp=JSON.parse(require('fs').readFileSync(0,'utf8'));

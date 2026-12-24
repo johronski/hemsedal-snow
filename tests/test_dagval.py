@@ -4,7 +4,7 @@
 Trycker på alla sju dagar, rullar timtabellen i sidled och sveper i föret och väderrutan (ett svep = en dag), med samma fasta klocka, fixtur och påhittade väder som
 test_sidan.py (ca 15 s). Kontrollerar skriptfel, sidans bredd, att knapparna ligger still när en dag väljs, att
 tabellen ligger still när den rullas till en annan dag, att valet följer med vid ortbyte, och att ortens uppmätta
-nysnö (newSnow i data.json) räknas i föret bakåt. Kör vid ändring av dagväljaren, timtabellen eller renderDay().
+nysnö (newSnow i data.json) räknas i föret bakåt, och att föret är detsamma hela dagen. Kör vid ändring av dagväljaren, timtabellen eller renderDay().
 
   PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers python3 tests/test_dagval.py
 """
@@ -156,6 +156,32 @@ def main():
                     s = g.evaluate(LAGE)
                     ok(s["dag"] == g.get_attribute("#dgr button:nth-child(2)", "data-d") == s["kol"], f"{namn}: valet följde inte med till Trysil")
                 ctx.close()
+            # Föret är detsamma hela dagen (24 dec 2026): töväder på dagen och frost på natten, läst vid olika klockslag
+            for ort in ("contamines", "trysil"):
+                texter = set()
+                for kl in ((6, 30), (10, 10), (12, 30), (14, 40)):
+                    now = dt.datetime(2026, 12, 14, *kl, tzinfo=T.SE)
+                    ctx = b.new_context(viewport={"width": 390, "height": 800}, timezone_id="Europe/Stockholm",
+                                        locale="sv-SE", service_workers="block")
+                    g = ctx.new_page()
+
+                    def om2(route, request, now=now):
+                        m = T.meteo(request.url, now)
+                        h = m["hourly"]
+                        for k in ("snowfall", "rain"):
+                            if k in h:
+                                h[k] = [0] * len(h[k])
+                        if "temperature_2m" in h:
+                            h["temperature_2m"] = [3 if 10 <= int(t[11:13]) < 17 else -4 for t in h["time"]]
+                        route.fulfill(status=200, content_type="application/json", body=json.dumps(m))
+                    g.route("https://api.open-meteo.com/**", lambda route, request, om2=om2: om2(route, request))
+                    g.route("https://api.github.com/**", lambda route, request: route.abort())
+                    g.clock.set_fixed_time(now)
+                    g.goto(f"http://127.0.0.1:{T.PORT}/index.html?ort={ort}")
+                    g.wait_for_selector("#foret:not([hidden])")
+                    texter.add(g.inner_text("#foret"))
+                    ctx.close()
+                ok(len(texter) == 1 and "Hårt på morgonen" in "".join(texter), f"{ort}: föret ändras under dagen: {texter}")
             b.close()
     finally:
         srv.shutdown()
