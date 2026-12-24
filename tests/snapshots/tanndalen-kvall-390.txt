@@ -52,8 +52,10 @@ Ons
 Tor
 17
 Föret i morgon (vår uppskattning)
-Toppen (1000 m): Mjukt eller fuktigt efter regn i natt.
-Dalen (759 m): Hårt och isigt efter regn i natt, sedan frost. Kan bli kornigt och halt nära nollan.
+Toppen (1000 m): Mjukt eller fuktigt
+Regn i natt, ingen frost sedan dess.
+Dalen (759 m): Hårt och isigt
+Regn i natt, därefter frost. Kan bli kornigt och halt nära nollan.
 Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.
 Väder på toppen i morgon, kl. 09:00–15:00 (backen stängd)
 Före öppning väntas ca 6 cm snö. −13° till −1°, hård vind i växlande riktning (byar 27 m/s), mest sol, ca 3 cm snö, ca 2 mm regn. Känns som −18° i vinden.

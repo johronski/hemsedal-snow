@@ -34,8 +34,8 @@ def varm_dag(t):
 class Foret(unittest.TestCase):
     def test_varm_dag_efter_kyla_ar_inte_hart(self):
         x = foret(varm_dag)
-        self.assertTrue(x.startswith("Vanligt vinterföre på morgonen: inga plusgrader"), x)
-        self.assertIn("upp till +2°", x)
+        self.assertTrue(x.startswith("Vanligt vinterföre, mjukare senare. Inga plusgrader på tre dygn."), x)
+        self.assertIn("Upp till +2°", x)
         self.assertNotIn("Isigt", x)
 
     def test_plusgrader_samma_morgon_gor_inte_snon_hard(self):
@@ -44,22 +44,26 @@ class Foret(unittest.TestCase):
 
     def test_tining_och_frost_ar_hart(self):
         x = foret(lambda t: 3 if -14 <= t < -8 else varm_dag(t))
-        self.assertTrue(x.startswith("Hårt på morgonen efter plusgrader i går, sedan frost."), x)
+        self.assertTrue(x.startswith("Hårt på morgonen, mjukare senare. Plusgrader i går, därefter frost."), x)
+
+    def test_skalet_ar_den_varma_dagen_inte_en_enstaka_timme(self):
+        x = foret(lambda t: 3 if -14 <= t < -8 else 0.5 if t == 6 else varm_dag(t))
+        self.assertIn("Plusgrader i går, därefter frost.", x)
 
     def test_ingen_nattfrost_ar_mjukt(self):
-        self.assertIn("ingen nattfrost", foret(lambda t: 3 if t >= -14 else -4))
+        self.assertIn("Ingen nattfrost", foret(lambda t: 3 if t >= -14 else -4))
 
     def test_sno_ovanpa_tacker_den_harda_ytan(self):
         tinat = lambda t: 3 if -62 <= t < -56 else -4  # 21 dec på dagen
-        self.assertTrue(foret(tinat).startswith("Hårt och isigt efter plusgrader för tre dagar sedan"))
+        self.assertTrue(foret(tinat).startswith("Hårt och isigt. Plusgrader för tre dagar sedan"))
         x = foret(tinat, snow={-40 + i: 2 for i in range(6)})
-        self.assertTrue(x.startswith("Vanligt vinterföre: ca 12\u00a0cm snö efter plusgraderna"), x)
+        self.assertTrue(x.startswith("Vanligt vinterföre. Ca 12\u00a0cm snö efter plusgraderna"), x)
 
     def test_regn_anges_med_regnets_dag(self):
         varmt = lambda t: 3 if -62 <= t < -56 or -14 <= t < -8 else -4
         x = foret(varmt, rain={-60: 3})
-        self.assertTrue(x.startswith("Hårt och isigt efter plusgrader i går"), x)
-        self.assertTrue(foret(varmt, rain={-12: 3}).startswith("Hårt och isigt efter regn i går"))
+        self.assertTrue(x.startswith("Hårt och isigt. Plusgrader i går"), x)
+        self.assertTrue(foret(varmt, rain={-12: 3}).startswith("Hårt och isigt. Regn i går"))
 
     def test_ortens_nysno_galler_inte_dar_det_regnat(self):
         self.assertIn("10\u00a0cm enligt orten", foret(lambda t: -4, nw=10))

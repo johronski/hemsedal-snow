@@ -52,8 +52,10 @@ Tor
 17
 💨 Hård vind på toppen i morgon (byar upp till 26 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
-Toppen (1150 m): Nysnö: ca 6 cm enligt vädermodellen. Blöt och tung när regnet kommer.
-Dalen (275 m): Blött och tungt: regn eller blötsnö under dagen.
+Toppen (1150 m): Nysnö, blöt och tung i regnet
+Ca 6 cm enligt vädermodellen. Regn eller blötsnö under dagen.
+Dalen (275 m): Blött och tungt
+Regn eller blötsnö under dagen.
 Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.
 Väder på toppen i morgon, kl. 08:30–16:30 japansk tid
 Före öppning väntas ca 8 cm snö. −13° till 1°, hård vind i växlande riktning (byar 26 m/s), växlande moln, ca 5 cm snö, ca 2 mm regn. Känns som −20° i vinden.
