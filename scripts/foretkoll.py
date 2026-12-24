@@ -132,8 +132,7 @@ def run_many(src, series, variants=({},)):
     for texts in json.loads(res.stdout):
         it, per = iter(texts), []
         for _, cs in series:
-            # omdöme och skäl är två rader på sidan, här en: ”Hårt och isigt. Regn i går, sedan frost.”
-            per.append([next(it).replace("\n", ". ") if c else "(saknar timvärden)" for c in cs])
+            per.append([next(it) if c else "(saknar timvärden)" for c in cs])
         out.append(per)
     return out
 

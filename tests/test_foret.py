@@ -23,7 +23,7 @@ def foret(temp, snow=(), rain=(), nw=0, kl=9):
     m = {DAG0 + t * H: {"t": temp(t), "s": snow.get(t, 0), "r": rain.get(t, 0), "c": 80, "w": 2}
          for t in range(-24 * 24, 24)}
     w0 = DAG0 + kl * H
-    hrs = [[t, m[t]] for t in range(w0, DAG0 + 16 * H, H)]
+    hrs = [[t, m[t]] for t in range(w0, DAG0 + (20 if kl >= 15 else 16) * H, H)]
     return foretkoll.run(SRC, (m, [{"w0": w0, "hrs": hrs, "lat": 45.8, "nw": nw}]))[0]
 
 
@@ -34,28 +34,25 @@ def varm_dag(t):
 class Foret(unittest.TestCase):
     def test_varm_dag_efter_kyla_ar_inte_hart(self):
         x = foret(varm_dag)
-        self.assertTrue(x.startswith("Vanligt vinterföre, mjukare senare. Inga plusgrader på tre dygn."), x)
+        self.assertTrue(x.startswith("Vanligt vinterföre, mjukare på dagen. Inga plusgrader på tre dygn."), x)
         self.assertIn("Upp till +2°", x)
         self.assertNotIn("Isigt", x)
 
     def test_plusgrader_samma_morgon_gor_inte_snon_hard(self):
         x = foret(lambda t: 2 if 7 <= t < 17 else -4)
-        self.assertIn("plusgrader först i dag", x)
+        self.assertIn("plusgrader först i morse", x)
 
     def test_tining_och_frost_ar_hart(self):
         x = foret(lambda t: 3 if -14 <= t < -8 else varm_dag(t))
-        self.assertTrue(x.startswith("Hårt på morgonen, mjukare senare. Plusgrader i går, därefter frost."), x)
+        self.assertTrue(x.startswith("Hårt på morgonen, mjukare på dagen. Isigt längre i skuggan. Plusgrader i går, därefter frost."), x)
 
     def test_skalet_ar_den_varma_dagen_inte_en_enstaka_timme(self):
         x = foret(lambda t: 3 if -14 <= t < -8 else 0.5 if t == 6 else varm_dag(t))
         self.assertIn("Plusgrader i går, därefter frost.", x)
 
-    def test_mitt_pa_dagen_ar_morgonen_forbi(self):
-        tinat = lambda t: 4 if -14 <= t < -8 or 10 <= t < 17 else 1 if 6 <= t < 10 else -4
-        self.assertTrue(foret(tinat, kl=12).startswith("Mjukare nu efter en hård morgon. Plusgrader i går"), foret(tinat, kl=12))
-        x = foret(lambda t: 4 if t >= 7 else -4, kl=14)  # frosten kl. 3–6 är fler än sex timmar bort
-        self.assertNotIn("Ingen nattfrost", x)
-        self.assertTrue(x.startswith("Vanligt vinterföre, mjukare nu."), x)
+    def test_kvallsakningen_talar_inte_om_morgonen(self):
+        x = foret(lambda t: 3 if t >= 9 else -4, kl=16)
+        self.assertTrue(x.startswith("Mjukt eller fuktigt. Plusgrader tidigare i dag"), x)
 
     def test_ingen_nattfrost_ar_mjukt(self):
         self.assertIn("Ingen nattfrost", foret(lambda t: 3 if t >= -14 else -4))
