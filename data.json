@@ -456,7 +456,7 @@
   {
    "date": "2026-12-26",
    "snow": 2.9,
-   "tmax": -2,
+   "tmax": -1,
    "tmin": -4,
    "wind": 6,
    "gust": 12
@@ -653,13 +653,13 @@
    "terrain": 27
   }
  ],
- "fetched": "2026-12-24T14:02+01:00",
+ "fetched": "2026-12-24T15:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-24T14:01+01:00",
+ "forecastFetched": "2026-12-24T15:01+01:00",
  "hourly": {
   "time": [
    "2026-12-24T00:00",
@@ -798,10 +798,10 @@
    98,
    84,
    83,
-   78,
-   44,
-   38,
-   54,
+   66,
+   35,
+   30,
+   50,
    63,
    36,
    45,
@@ -1008,7 +1008,7 @@
    "terrain": 25,
    "new24": 1,
    "slopesOpen": 23,
-   "updated": "2026-12-23 13:00"
+   "updated": "2026-12-24 13:00"
   },
   "history": [
    {
@@ -1108,6 +1108,11 @@
    },
    {
     "date": "2026-12-23",
+    "slope": 55,
+    "terrain": 25
+   },
+   {
+    "date": "2026-12-24",
     "slope": 55,
     "terrain": 25
    }
@@ -1400,22 +1405,22 @@
     45
    ]
   },
-  "forecastFetched": "2026-12-24T14:01+01:00",
+  "forecastFetched": "2026-12-24T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T14:02+01:00",
+  "fetched": "2026-12-24T15:01+01:00",
   "newSnow": {
-   "2026-12-17": 0,
    "2026-12-18": 1,
    "2026-12-19": 3,
    "2026-12-20": 3,
    "2026-12-21": 0,
    "2026-12-22": 1,
-   "2026-12-23": 1
+   "2026-12-23": 1,
+   "2026-12-24": 1
   }
  },
  "trysil": {
@@ -1447,7 +1452,7 @@
    {
     "n": "T3 Hygglo",
     "t": "Knapplift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Turistsenteret"
    },
    {
@@ -1489,7 +1494,7 @@
    {
     "n": "TR1 Rullebånd Eventyr",
     "t": "Rullband",
-    "s": "Open",
+    "s": "Closed",
     "a": "Turistsenteret"
    },
    {
@@ -1585,7 +1590,7 @@
    {
     "n": "FR5 Rullebånd Hytteheis 2",
     "t": "Rullband",
-    "s": "Closed",
+    "s": "Open",
     "a": "Fageråsen"
    },
    {
@@ -1603,7 +1608,7 @@
    {
     "n": "S1 Skihytta Ekspress",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Skihytta"
    },
    {
@@ -2152,18 +2157,15 @@
    "82 Offpiste": "Closed"
   },
   "notes": {
-   "T3 Hygglo": "Closed due to technical issues",
    "F1 Brynbekken": "Closed due to technical issues",
-   "FR5 Rullebånd Hytteheis 2": "Closed due to technical issues",
-   "S1 Skihytta Ekspress": "Closed due to icing",
    "64 Turistsenteret": "Upper part down to slope 23 is open",
    "79 Snowpark black, red and blue": "Only blue line is open"
   },
-  "liftsOpen": 24,
+  "liftsOpen": 26,
   "liftsTotal": 40,
   "slopesOpen": 35,
   "slopesTotal": 81,
-  "updated": "2026-12-24 08:50",
+  "updated": "2026-12-24 14:17",
   "snow": {
    "Turistsenteret": {
     "depth": 36,
@@ -2616,7 +2618,7 @@
     24
    ]
   },
-  "forecastFetched": "2026-12-24T14:01+01:00",
+  "forecastFetched": "2026-12-24T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2624,7 +2626,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T14:02+01:00",
+  "fetched": "2026-12-24T15:01+01:00",
   "newSnow": {
    "2026-12-18": 0,
    "2026-12-19": 7,
@@ -3074,7 +3076,7 @@
    },
    {
     "date": "2026-12-25",
-    "snow": 0.1,
+    "snow": 0.3,
     "tmax": 1,
     "tmin": -2,
     "wind": 4,
@@ -3351,13 +3353,13 @@
     25
    ]
   },
-  "forecastFetched": "2026-12-24T14:01+01:00",
+  "forecastFetched": "2026-12-24T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T14:02+01:00"
+  "fetched": "2026-12-24T15:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3804,10 +3806,10 @@
    {
     "date": "2026-12-24",
     "snow": 0,
-    "tmax": 3,
+    "tmax": 2,
     "tmin": -3,
-    "wind": 6,
-    "gust": 13
+    "wind": 5,
+    "gust": 12
    },
    {
     "date": "2026-12-25",
@@ -3980,43 +3982,43 @@
     58,
     100,
     48,
-    10,
-    31,
-    12,
-    39,
-    20,
-    25,
-    100,
-    100,
-    100,
-    69,
-    91,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    99,
-    95,
-    79,
-    61,
-    44,
-    54,
-    49,
     71,
-    74,
-    28,
-    17,
-    16,
-    10,
-    7,
-    4,
-    4,
-    2,
+    29,
+    22,
     0,
+    22,
+    48,
+    100,
+    100,
+    100,
+    94,
+    92,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    98,
+    88,
+    77,
+    62,
+    49,
+    45,
+    31,
+    43,
+    47,
+    27,
+    12,
+    9,
+    10,
+    5,
+    4,
+    1,
+    0,
+    5,
     0,
     0,
     0,
@@ -4088,14 +4090,14 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-24T14:01+01:00",
+  "forecastFetched": "2026-12-24T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T14:02+01:00",
+  "fetched": "2026-12-24T15:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4120,7 +4122,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-24 13:49"
+   "updated": "2026-12-24 14:49"
   },
   "history": [
    {
@@ -5037,14 +5039,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-24T14:01+01:00",
+  "forecastFetched": "2026-12-24T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T14:02+01:00",
+  "fetched": "2026-12-24T15:01+01:00",
   "newSnow": {
    "2026-12-18": 15,
    "2026-12-19": 20,
@@ -5691,7 +5693,7 @@
     58
    ]
   },
-  "forecastFetched": "2026-12-24T14:01+01:00",
+  "forecastFetched": "2026-12-24T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5699,7 +5701,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T14:02+01:00",
+  "fetched": "2026-12-24T15:01+01:00",
   "newSnow": {
    "2026-12-18": 10,
    "2026-12-19": 25,
@@ -5865,7 +5867,7 @@
    {
     "n": "B38 Hermelinenliften",
     "t": "Ankarlift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Björnen"
    },
    {
@@ -6563,8 +6565,10 @@
    "6 Träningsbacken Puckeln": "Closed",
    "5 Skistar Snow Park": "Closed"
   },
-  "notes": {},
-  "liftsOpen": 39,
+  "notes": {
+   "B38 Hermelinenliften": "Closed due to technical issues"
+  },
+  "liftsOpen": 38,
   "liftsTotal": 48,
   "slopesOpen": 50,
   "slopesTotal": 93,
@@ -6972,7 +6976,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-24T14:02+01:00",
+  "forecastFetched": "2026-12-24T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6980,7 +6984,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-24T14:02+01:00",
+  "fetched": "2026-12-24T15:01+01:00",
   "newSnow": {
    "2026-12-18": 0,
    "2026-12-19": 0,
