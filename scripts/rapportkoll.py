@@ -78,7 +78,7 @@ def foret(ort, a, b, wx=None):
     return out
 
 
-KLASS = (("nysno", r"^Nysnö"), ("blott", r"^Blött"), ("mjukt", r"mjukare|^Mjuk"),
+KLASS = (("nysno", r"^Nysnö"), ("blott", r"^Blött"), ("mjukt", r"[Mm]jukare|^Mjuk"),
          ("hart", r"^Hårt|skare"), ("bra", r"^Vanligt vinterföre|^Kallt och torrt"))
 
 

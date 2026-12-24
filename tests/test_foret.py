@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Förets logik på påhittat väder (24 dec 2026): python3 tests/test_foret.py (kräver node, under en sekund).
+
+Kontrollerar resonemanget, inte gränserna: hårt före kräver att snön tinat och sedan frusit om, snö ovanpå
+räknas, regn anges med regnets dag, och ortens nysnö gäller inte där det regnat. Kör vid varje ändring av
+foret() i index.html, tillsammans med scripts/foretkoll.py och scripts/rapportkoll.py.
+"""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "scripts"))
+import foretkoll  # noqa: E402
+
+H = 3600000
+DAG0 = 1798070400000  # 24 dec 2026 kl. 00 i ortens tid
+W0 = DAG0 + 9 * H
+SRC = foretkoll.foret_src()
+
+
+def foret(temp, snow=(), rain=(), nw=0):
+    """temp(t) = temperaturen t timmar från 24 dec kl. 00; snow och rain = {timme: mängd}."""
+    snow, rain = dict(snow), dict(rain)
+    m = {DAG0 + t * H: {"t": temp(t), "s": snow.get(t, 0), "r": rain.get(t, 0), "c": 80, "w": 2}
+         for t in range(-24 * 24, 24)}
+    hrs = [[t, m[t]] for t in range(W0, DAG0 + 16 * H, H)]
+    return foretkoll.run(SRC, (m, [{"w0": W0, "hrs": hrs, "lat": 45.8, "nw": nw}]))[0]
+
+
+def varm_dag(t):
+    return 2 if 10 <= t < 17 else -4
+
+
+class Foret(unittest.TestCase):
+    def test_varm_dag_efter_kyla_ar_inte_hart(self):
+        x = foret(varm_dag)
+        self.assertTrue(x.startswith("Vanligt vinterföre på morgonen: inga plusgrader"), x)
+        self.assertIn("upp till +2°", x)
+        self.assertNotIn("Isigt", x)
+
+    def test_plusgrader_samma_morgon_gor_inte_snon_hard(self):
+        x = foret(lambda t: 2 if 7 <= t < 17 else -4)
+        self.assertIn("plusgrader först i morse", x)
+
+    def test_tining_och_frost_ar_hart(self):
+        x = foret(lambda t: 3 if -14 <= t < -8 else varm_dag(t))
+        self.assertTrue(x.startswith("Hårt på morgonen efter plusgrader i går, sedan frost."), x)
+
+    def test_ingen_nattfrost_ar_mjukt(self):
+        self.assertIn("ingen nattfrost", foret(lambda t: 3 if t >= -14 else -4))
+
+    def test_sno_ovanpa_tacker_den_harda_ytan(self):
+        tinat = lambda t: 3 if -62 <= t < -56 else -4  # 21 dec på dagen
+        self.assertTrue(foret(tinat).startswith("Hårt och isigt efter plusgrader för tre dagar sedan"))
+        x = foret(tinat, snow={-40 + i: 2 for i in range(6)})
+        self.assertTrue(x.startswith("Vanligt vinterföre: ca 12\u00a0cm snö efter plusgraderna"), x)
+
+    def test_regn_anges_med_regnets_dag(self):
+        varmt = lambda t: 3 if -62 <= t < -56 or -14 <= t < -8 else -4
+        x = foret(varmt, rain={-60: 3})
+        self.assertTrue(x.startswith("Hårt och isigt efter plusgrader i går"), x)
+        self.assertTrue(foret(varmt, rain={-12: 3}).startswith("Hårt och isigt efter regn i går"))
+
+    def test_ortens_nysno_galler_inte_dar_det_regnat(self):
+        self.assertIn("10\u00a0cm enligt orten", foret(lambda t: -4, nw=10))
+        x = foret(lambda t: 3 if -14 <= t < 0 else -4, rain={-12: 2}, nw=10)
+        self.assertNotIn("Nysnö", x)
+
+
+if __name__ == "__main__":
+    unittest.main()
