@@ -53,9 +53,11 @@ Tor
 17
 💨 Blåsigt på toppen resten av dagen (byar upp till 23 m/s). De övre liftarna kan stänga.
 Föret i dag (vår uppskattning)
-Toppen (1300 m): Mjukt eller fuktigt
+Toppen (1300 m)
+Mjukt eller fuktigt
 Regn tidigare i dag, ingen frost sedan dess.
-Dalen (396 m): Hårt och isigt
+Dalen (396 m)
+Hårt och isigt
 Regn tidigare i dag, därefter frost. Kan bli kornigt och halt nära nollan.
 Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.
 Väder på toppen resten av dagen (till kl. 15:00)

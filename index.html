@@ -114,7 +114,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .snowsub .nw{white-space:nowrap}
 .wxmore{margin:2px 0 0;font-size:15px}.wxmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 .today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
-.today p{margin:0}.today .fl{display:block}.today .fl+.fl{margin-top:10px}
+.today p{margin:0}.today .fl{display:block}.today .fl{margin-top:6px}.today .fl+.fl{margin-top:10px}.today .flp{display:block;font-size:13px;color:var(--mut)}
 .today-t{font-weight:700}
 /* Dagväljaren (15 dec 2026): sju dagar, styr vindvarningen, föret, vädret och timtabellen */
 .dgr-t{margin:14px 0 -6px;font-size:14px;font-weight:600}
@@ -482,7 +482,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-24 07:26';
+const VERSION='2026-12-24 07:31';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1595,11 +1595,15 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs)=>{
   const dh=a=>a.reduce((n,[,x])=>n+Math.max(0,x.t),0);
   const brief=!rain&&dh(warm)<=F.briefDH;
   const tmax=Math.max(...hrs.map(([,x])=>x.t));
-  // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen
-  const pre6=back.filter(([t])=>t>=hrs[0][0]-6*H);
+  // Frost natten före: lägsta temperaturen de sex timmarna före första åktimmen, och den timmen. Läser man mitt på
+  // dagen räknas ändå från kl. 3 (24 dec 2026: kl. 14 letade regeln bara från kl. 8 och kunde säga ”ingen nattfrost”)
+  const pre6=back.filter(([t])=>t>=Math.min(hrs[0][0]-6*H,dayOf(w0)+3*H));
   const t0=Math.min(hrs[0][1].t,...pre6.map(([,x])=>x.t)),nightFrost=t0<0||pre6.some(([t,x])=>frz(t,x));
   const now=wall(new Date());
-  const whenOf=w=>{if(abs)return dname(w);const dd=(td-dayOf(w))/DAY,lh=new Date(w).getUTCHours();
+  // En annan dag vald: räkna från den dagen (”Föret mån 21 dec … Regn mån 21 dec” upprepade datumet, 24 dec 2026)
+  const whenOf=w=>{if(abs){const n=(dayOf(w0)-dayOf(w))/DAY,h=new Date(w).getUTCHours();
+      return n===0?(h<6?'natten före':'samma dag'):n===1?(h>=21?'natten före':'dagen före'):dname(w)}
+    const dd=(td-dayOf(w))/DAY,lh=new Date(w).getUTCHours();
     return xday()&&dd<7?dname(w):w>now?(dd===0?(lh>=18?'i kväll':'senare i dag'):'i natt'):dd===0?(lh<6?'i natt':'tidigare i dag'):dd===1?'i går':dd===2?'i förrgår':dd===3?'för tre dagar sedan':dm(w)};
   const when=last==null?'':whenOf(last);
   // Is underst (13 dec 2026, efter användarens helg i Hemsedal: söndag ”hård skorpa, mjukt, isigt underst” både
@@ -1637,7 +1641,10 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs)=>{
   // molnprognos, så tillägget är robust; i Skandinavien från ungefär mitten av februari, i Alperna och Japan tidigare.
   const doy=Math.floor((dayOf(w0)-Date.UTC(new Date(w0).getUTCFullYear(),0,1))/DAY)+1;
   const noonSun=lat==null?0:90-lat-23.44*Math.cos(2*Math.PI*(doy+10)/365);
-  const soft=dh(hrs)>=F.softDH,later=soft?', mjukare senare':'',warmer=soft?upTo:'',shade=noonSun>=F.spring?'Isigt längre i skuggan.':'';
+  const soft=dh(hrs)>=F.softDH,
+    // Läser man från kl. 11 och framåt är morgonen förbi: ”Hårt på morgonen, mjukare senare” stod kvar kl. 14.40 (24 dec 2026)
+    noon=new Date(w0).getUTCHours()>=11,mild=noon&&hrs[0][1].t>=F.plus,mor=noon?'':' på morgonen',later=soft?(mild?', mjukare nu':', mjukare senare'):'',
+    hard=mild?'Mjukare nu efter en hård morgon':'Hårt'+mor+later,warmer=soft?upTo:'',shade=noonSun>=F.spring?'Isigt längre i skuggan.':'';
   if(soft&&!nightFrost)return say('Mjukt och blött redan från morgonen','ingen nattfrost.',upTo,iceTxt);
   // Hårt kräver att snön har tinat och sedan frusit om (24 dec 2026: Les Contamines topp fick ”hårt på morgonen” efter
   // 20 cm snö och tre dygn i kyla, bara för att dagen skulle bli varm). Inför en varm dag räknas därför upptiningen
@@ -1652,7 +1659,7 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs)=>{
   // Regn anges bara om det regnade högst ett dygn före den plustimmen, och då med regnets dag (24 dec 2026:
   // förut kunde det stå ”regn i går” när regnet kom två dagar tidigare och gårdagen bara var varm)
   const wetB=thaws.filter(([,x])=>wet(x)),lastR=wetB.length?wetB[wetB.length-1][0]:null,byRain=lastR!=null&&lbl-lastR<=24*H;
-  const morse=x=>soft&&x==='tidigare i dag'?'i morse':x;
+  const morse=x=>soft&&!noon&&x==='tidigare i dag'?'i morse':x;
   const thW=th==null?'':morse(whenOf(byRain?lastR:lbl)),why=`${byRain?'regn':'plusgrader'} ${thW}`;
   // Har det snöat minst F.iceSnow cm sedan upptiningen ligger den hårda ytan under snön
   const onTop=th==null?0:sum(after(th),'s');
@@ -1660,21 +1667,21 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs)=>{
   // 4–6. Upptining de senaste tre dygnen
   // Samma skäl ska inte stå två gånger
   const ice2=byRain&&iceW&&thW===whenOf(lastW)?'':iceTxt;
-  if(th!=null&&(soft||froze)&&brief)return say('Kan vara skare'+(soft?' på morgonen':'')+later,`en kort stund med plusgrader ${thW}, därefter frost.`,warmer,iceTxt);
+  if(th!=null&&(soft||froze)&&brief)return say('Kan vara skare'+(soft?mor:'')+later,`en kort stund med plusgrader ${thW}, därefter frost.`,warmer,iceTxt);
   // Upptining och frost: hårt och isigt, och nära nollan kornigt och halt (13 dec 2026: fredag 4 dec i Hemsedal,
   // −2° på toppen: ”hårt på morgonen, kornigt från lunch på isig yta, lurigt och halkigt”). En text i stället för
   // två med en gräns på −2° (den flyttade 44 → 28 kornigdagar med ett steg): läsaren ser temperaturen i
   // väderkortet. Inte knutet till solen: det blev kornigt med solen 7° över horisonten.
   // Is underst nämns inte när omdömet redan är hårt på morgonen: skälet och skuggan räcker (24 dec 2026)
-  if(th!=null&&soft)return say('Hårt på morgonen'+later,`${why}, därefter frost.`,warmer,shade);
+  if(th!=null&&soft)return say(hard,`${why}, därefter frost.`,warmer,shade);
   if(froze)return say('Hårt och isigt',`${why}, därefter frost.`,'Kan bli kornigt och halt nära nollan.');
   if(th!=null)return say('Mjukt eller fuktigt',`${why}, ingen frost sedan dess.`,ice2);
   // Skorpa efter en rejäl upptining som inte längre syns de tre senaste dygnen
   if(crust!=null){const n=Math.round((td-dayOf(crust))/DAY),old=n>F.crustNew;
-    if(soft)return say('Hårt på morgonen'+later,`lite eller ingen nysnö sedan upptiningen ${dm(crust)}.`,warmer,shade);
+    if(soft)return say(hard,`lite eller ingen nysnö sedan upptiningen ${dm(crust)}.`,warmer,shade);
     return old?say('Hårt packat',`lite eller ingen nysnö sedan upptiningen ${dm(crust)} (${n} dagar).`)
       :say('Hårt och isigt',`plusgrader ${whenOf(crust)}, därefter frost.`)}
-  if(soft)return say('Vanligt vinterföre'+later,warm.length?`kallt de senaste dygnen, plusgrader först ${morse(whenOf(warm[0][0]))}.`:'inga plusgrader på tre dygn.',warmer,iceTxt);
+  if(soft)return say('Vanligt vinterföre'+later,warm.length?`kallt de senaste dygnen, plusgrader först ${!abs&&!xday()&&dayOf(warm[0][0])===td?'i dag':whenOf(warm[0][0])}.`:'inga plusgrader på tre dygn.',warmer,iceTxt);
   // 7. Is underst efter regn längre bak, annars vanligt före ovanpå (lördag 5 dec: ”fint vinterföre”)
   if(iceW)return say('Vanligt vinterföre','inga plusgrader på tre dygn.',iceTxt);
   // 8–9. Kyla eller vanligt
@@ -1730,7 +1737,7 @@ const renderDay=(td,op,cl)=>{
   const elev=new URL(O.meteo).searchParams.get('elevation');
   // Dalens timvärden för samma fönster (DAL, användarens önskemål 8 dec 2026). Saknas de visas bara toppen, som förut.
   const mL=HRSD[ORT],hrsD=[];if(mL)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(mL[t]&&mL[t].t!=null)hrsD.push([t,mL[t]]);
-  const low=DAL[ORT]&&DAL[ORT][2],hasD=hrsD.length>=need,line=(n,v)=>{const [h,y]=v.split('\n');return `<span class="fl"><b>${n} ${esc(h)}</b><br>${esc(y)}</span>`};
+  const low=DAL[ORT]&&DAL[ORT][2],hasD=hrsD.length>=need,line=(n,v)=>{const [h,y]=v.split('\n');return `<span class="fl"><span class="flp">${n}</span><b>${esc(h)}</b><br>${esc(y)}</span>`};
   // Vädret i ord: temperatur, vind, himmel, snö och regn under åkfönstret
   const words=hs=>{const xs=k=>hs.map(([,x])=>x[k]).filter(v=>v!=null);
     const T0=xs('t'),tmin=Math.round(Math.min(...T0)),tmax=Math.round(Math.max(...T0));
@@ -1759,8 +1766,8 @@ const renderDay=(td,op,cl)=>{
   $('foret').hidden=!f;
   if(f){setT($('foret-t'),`Föret ${rest?tdw:when} (vår uppskattning)`);
     const top=elev;
-    $('foret-s').innerHTML=!fD?line(`Toppen (${top}${NB}m):`,f):fD===f?line(`Toppen och dalen (${top} och ${low}${NB}m):`,f)
-      :line(`Toppen (${top}${NB}m):`,f)+line(`Dalen (${low}${NB}m):`,fD)}
+    $('foret-s').innerHTML=!fD?line(`Toppen (${top}${NB}m)`,f):fD===f?line(`Toppen och dalen (${top} och ${low}${NB}m)`,f)
+      :line(`Toppen (${top}${NB}m)`,f)+line(`Dalen (${low}${NB}m)`,fD)}
   // Not under föret: i efterhand och längre fram säger vi hur säkert det är
   const nMeas=ow!=null;
   setT($('foret-n'),sel<td?`Grov fingervisning, räknad i efterhand från modellens väder${nMeas?' och ortens uppmätta nysnö':''}. Inte ortens rapport om föret. Pistning och konstsnö räknas inte in.`

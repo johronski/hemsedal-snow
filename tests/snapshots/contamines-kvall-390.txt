@@ -52,9 +52,11 @@ Tor
 17
 💨 Hård vind på toppen i morgon (byar upp till 27 m/s). Toppliftarna kan vara stängda.
 Föret i morgon (vår uppskattning)
-Toppen (2000 m): Blött och tungt
+Toppen (2000 m)
+Blött och tungt
 Regn eller blötsnö under dagen.
-Dalen (1161 m): Nysnö, blöt och tung i regnet
+Dalen (1161 m)
+Nysnö, blöt och tung i regnet
 Ca 15 cm enligt vädermodellen. Regn eller blötsnö under dagen.
 Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.
 Väder på toppen i morgon, kl. 09:00–16:00

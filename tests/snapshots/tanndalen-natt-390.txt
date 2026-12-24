@@ -52,9 +52,11 @@ Tor
 Fre
 18
 Föret i dag (vår uppskattning)
-Toppen (1000 m): Mjukt eller fuktigt
+Toppen (1000 m)
+Mjukt eller fuktigt
 Regn senare i dag, ingen frost sedan dess.
-Dalen (759 m): Hårt och isigt
+Dalen (759 m)
+Hårt och isigt
 Regn senare i dag, därefter frost. Kan bli kornigt och halt nära nollan.
 Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.
 Väder på toppen i dag, kl. 09:00–15:00 (backen stängd)
