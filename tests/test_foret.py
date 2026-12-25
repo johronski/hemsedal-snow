@@ -21,10 +21,10 @@ DAG0 = 1798070400000  # 24 dec 2026 kl. 00 i ortens tid
 SRC = foretkoll.foret_src()
 
 
-def foret(temp, snow=(), rain=(), nw=0, kl=9):
+def foret(temp, snow=(), rain=(), nw=0, kl=9, moln=80):
     """temp(t) = temperaturen t timmar från 24 dec kl. 00; snow och rain = {timme: mängd}."""
     snow, rain = dict(snow), dict(rain)
-    m = {DAG0 + t * H: {"t": temp(t), "s": snow.get(t, 0), "r": rain.get(t, 0), "c": 80, "w": 2}
+    m = {DAG0 + t * H: {"t": temp(t), "s": snow.get(t, 0), "r": rain.get(t, 0), "c": moln, "w": 2}
          for t in range(-24 * 24, 24)}
     w0 = DAG0 + kl * H
     hrs = [[t, m[t]] for t in range(w0, DAG0 + (20 if kl >= 15 else 16) * H, H)]
@@ -39,7 +39,7 @@ class Foret(unittest.TestCase):
     def test_varm_dag_efter_kyla_ar_inte_hart(self):
         x = foret(varm_dag)
         self.assertTrue(x.startswith("Vanligt vinterföre, mjukare på dagen. Inget töväder på tre dygn."), x)
-        self.assertIn("Upp till +2°", x)
+        self.assertIn("Upp till +2° under dagen.", x)
         self.assertNotIn("Isigt", x)
 
     def test_plusgrader_samma_morgon_gor_inte_snon_hard(self):
@@ -82,6 +82,10 @@ class Foret(unittest.TestCase):
         x = foret(lambda t: -4 if t < -2 or t >= 13 else -0.2, rain={3: 1, 4: 1})
         self.assertTrue(x.startswith("Mjukt eller fuktigt på morgonen, hårdnar under dagen. Regn i natt, frost från eftermiddagen."), x)
         self.assertIn("Regn i natt, knappt någon frost sedan dess.", foret(lambda t: -4 if t < -2 else -0.2, rain={3: 1, 4: 1}))
+
+    def test_klar_natt_i_plusgrader_kallas_inte_frost(self):  # Les Contamines dal 26 dec 2026: +8° på kvällen, +2° i gryningen
+        x = foret(lambda t: 8 if t < 4 else 1.5 if t < 8 else 6, moln=0)
+        self.assertTrue(x.startswith("Hårt på morgonen, mjukare på dagen. Isigt längre i skuggan. Plusgrader i natt, men klar himmel kan ha fryst ytan. Upp till +6° under dagen."), x)
 
     def test_under_1_mm_regn_raknas_inte(self):  # 25 dec 2026: 0,2 mm på en timme gav ”regn i går, därefter frost”
         x = foret(lambda t: 0 if -14 <= t < -10 else -4, rain={-12: 0.5})
@@ -126,7 +130,7 @@ class Vaderloggen(unittest.TestCase):
                     (re.search("knappt någon frost sedan", x) and kallast <= -1, "knappt någon frost, men minst −1° under dagen"),
                     ("Ingen nattfrost" in x and natt < 0, "ingen nattfrost, men minusgrader på natten"),
                     ("hårdnar" in x and kallast > 2, "hårdnar utan frost"),
-                    ("därefter frost" in x and min(v["t"] for v in bak) > 2, "frost som inte fanns"),
+                    ("därefter frost" in x and min(v["t"] for v in bak) > -1, "frost som inte fanns"),
                     ("Inget töväder" in x and max(v["t"] for v in bak) >= 0.5, "inget töväder, men plusgrader"),
                     ("mjukare på dagen" in x and varmast < 0.5, "mjukare utan plusgrader"),
                     (re.search("Isigt underlag|^Hårt", x) and c["nw"] >= 10 and regn24 < 1, "is trots minst 10 cm enligt orten"),

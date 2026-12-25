@@ -482,7 +482,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-25 08:52';
+const VERSION='2026-12-25 09:03';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1624,7 +1624,7 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs,orts)=>{
   // ---- DAGEN ----
   const tmax=Math.max(...hrs.map(([,x])=>x.t));
   const rainy=hrs.reduce((a,[,x])=>a+(x.t>=F.wetT?x.r||0:0),0)>=F.dayRain,soft=!kvall&&dh(hrs)>=F.softDH;
-  const fr=hrs.find(([t,x])=>frz(t,x)),upTo=tmax>=0.5?`Upp till +${deg(tmax)}.`:`Högst ${deg(tmax)}.`;
+  const fr=hrs.find(([t,x])=>frz(t,x)),upTo=`${tmax>=0.5?'Upp till +':'Högst '}${deg(tmax)} under ${kvall?'kvällen':'dagen'}.`;
   const later=soft?', mjukare på dagen':'',warmer=soft?upTo:'';
 
   // ---- ORDEN ----
@@ -1636,6 +1636,9 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs,orts)=>{
     if(!xday()&&dd===0&&dayOf(w0)===td&&!kvall)return lh<6?'i natt':'i morse';
     return xday()&&dd<7?dname(w):w>now?(dd===0?(lh>=18?'i kväll':'senare i dag'):'i natt'):dd===0?(lh<6?'i natt':'tidigare i dag'):dd===1?'i går':dd===2?'i förrgår':dd===3?'för tre dagar sedan':dm(w)};
   const why=p=>`${p.rain?'regn':'plusgrader'} ${whenOf(p.at)}`;
+  // Frös ytan bara för att natten var klar (luften aldrig ner till F.frost) säger skälet det: ”därefter frost” såg fel ut när
+  // timtabellen bara visar plusgrader (Les Contamines dal 26 dec 2026, användaren)
+  const froze=p=>back.some(([t,x])=>t>p.end&&x.t<=F.frost)?', därefter frost.':', men klar himmel kan ha fryst ytan.';
   const iceTxt=ice?`Isigt underlag möjligt (regn ${whenOf(lastW)}).`:'';
   // Vårföre: när solen står minst F.spring° högt mitt på dagen mjuknar solsidan medan skuggiga backar förblir isiga
   // (ren geometri, ingen molnprognos; i Skandinavien från mitten av februari, i Alperna och Japan tidigare)
@@ -1659,14 +1662,14 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs,orts)=>{
     const min=Math.min(...[...back,...hrs].filter(([t])=>t>(open.wet?open.at:open.h[0][0])).map(([,x])=>x.t)),no=fr?'lite frost sedan dess':min<0?'knappt någon frost sedan dess':'ingen frost sedan dess';
     if(soft)return say('Mjukt och blött redan från morgonen',open.wet?`${why(open)}, ${no}.`:`${min<0?'knappt någon':'ingen'} nattfrost.`,upTo,iceTxt);
     if(fr)return say(kvall?'Mjukt eller fuktigt, hårdnar under kvällen':'Mjukt eller fuktigt på morgonen, hårdnar under dagen',
-      `${why(open)}, frost ${kvall?'i kväll':new Date(fr[0]).getUTCHours()<12?'från förmiddagen':'från eftermiddagen'}.`,iceTxt);
+      `${why(open)}, ${fr[1].t>F.frost?'klar himmel kan frysa ytan':'frost '+(kvall?'i kväll':new Date(fr[0]).getUTCHours()<12?'från förmiddagen':'från eftermiddagen')}.`,iceTxt);
     return say('Mjukt eller fuktigt',`${why(open)}, ${no}.`,iceTxt)}
   // 3. Tö och sedan frost: hårt, om det inte snöat minst F.iceSnow cm ovanpå
   const c=hard||thin,top=c?cover(c.end):0;
   if(c&&top>=F.iceSnow)return say('Vanligt vinterföre'+later,`ca ${Math.round(top)}${NB}cm snö efter ${c.rain?'regnet':'plusgraderna'} ${whenOf(c.at)}.`,warmer);
-  if(hard)return soft?say('Hårt på morgonen'+later,shade,`${why(hard)}, därefter frost.`,warmer)
-    :say('Hårt och isigt',`${why(hard)}, därefter frost.`,'Kan bli kornigt och halt nära nollan.');
-  if(thin)return say('Kan vara skare'+(soft?' på morgonen':'')+later,`en kort stund med plusgrader ${whenOf(thin.at)}, därefter frost.`,warmer,iceTxt);
+  if(hard)return soft?say('Hårt på morgonen'+later,shade,why(hard)+froze(hard),warmer)
+    :say('Hårt och isigt',why(hard)+froze(hard),'Kan bli kornigt och halt nära nollan.');
+  if(thin)return say('Kan vara skare'+(soft?' på morgonen':'')+later,`en kort stund med plusgrader ${whenOf(thin.at)}`+froze(thin),warmer,iceTxt);
   if(crust!=null){const n=Math.round((td-dayOf(crust))/DAY);
     return soft?say('Hårt på morgonen'+later,shade,`lite eller ingen nysnö sedan upptiningen ${dm(crust)}.`,warmer)
       :say('Hårt packat',`lite eller ingen nysnö sedan upptiningen ${dm(crust)} (${n} dagar).`)}
