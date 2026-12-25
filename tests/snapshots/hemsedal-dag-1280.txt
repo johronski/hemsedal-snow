@@ -53,8 +53,8 @@ Tor
 17
 💨 Hård vind på toppen resten av dagen (byar upp till 25 m/s). Toppliftarna kan vara stängda.
 Föret i dag (vår uppskattning)
-Toppen (1450 m): Hårt och isigt. Regn i natt, därefter frost. Kan bli kornigt och halt nära nollan.
-Dalen (634 m): Hårt och isigt. Regn i morse, därefter frost. Kan bli kornigt och halt nära nollan.
+Toppen (1450 m): Hårt och isigt. Plusgrader i går, därefter frost. Kan bli kornigt och halt nära nollan.
+Dalen (634 m): Hårt och isigt. Plusgrader i natt, därefter frost. Kan bli kornigt och halt nära nollan.
 Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.
 Väder på toppen resten av dagen (till kl. 15:30)
 −14° till −4°, hård vind från norr (byar 25 m/s), mest sol, ca 4 cm snö, ca 1 mm regn. Känns som −19° i vinden.
@@ -85,7 +85,7 @@ Från	–	N	NO	NO	N	N	N	SO	–	N	N	N	N	–	O	–	O	S	N	NO	NO	N	S	–	–	O	NV	V	
 Himmel	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	⛅	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	☁️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	☀️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	☀️	🌨️	🌧️	🌧️	🌨️	☀️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌧️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	☁️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	🌨️	⛅	🌨️	🌨️	🌧️	🌨️	⛅	🌨️	🌨️	🌨️	🌧️	🌧️	☁️	🌨️	🌧️	🌨️	⛅	🌨️	🌨️	🌨️
 Snö cm	10,0	1,0	1,0	1,0	0,5	0,3	0,1	0,3	0,5	0,3	–	0,9	1,0	5,2	–	0,3	1,2	–	0,5	1,1	0,7	–	1,0	0,4	7,3	1,2	0,5	0,4	–	0,5	–	–	0,4	–	–	6,6	0,6	1,2	1,2	1,2	0,3	1,0	1,0	0,5	1,1	–	4,3	0,2	0,7	0,8	0,9	1,2	0,1	1,2	0,9	1,1	0,2	7,4	1,2	1,2	–	1,0	1,0	0,1	0,8	0,1	0,6	1,0	8,2	0,1	–	0,1	0,2	0,1	1,1	–	1,2	1,1	1,0
 Regn mm	2,4	0,2	0,4	0,3	–	0,1	–	0,4	–	0,4	0,2	0,1	0,3	3,4	–	0,1	–	0,2	0,3	–	–	–	0,1	0,2	2,6	0,1	–	0,1	–	0,1	0,4	0,2	–	0,1	0,4	2,9	–	0,1	0,1	0,3	0,3	0,1	0,3	0,4	–	0,4	3,6	0,4	0,2	0,1	–	–	–	0,1	0,1	0,1	–	2,8	0,3	–	–	0,2	0,4	0,4	–	–	0,2	0,2	3,2	0,4	0,2	0,1	–	0,4	0,4	–	0,2	0,4	0,2
-Dalen (634 m):
+Dalen (634 m)
 Temp	−13/+2°	−13°	−1°	−8°	−6°	−10°	−7°	+2°	−14°	−2°	+1°	−2°	−12°	−14/0°	−8°	−4°	−13°	−7°	0°	−13°	−2°	−12°	−10°	−2°	−14/+2°	−13°	+2°	−12°	+1°	+2°	+1°	−14°	−14°	+1°	+2°	−14/+2°	−14°	+2°	−3°	−8°	−5°	+1°	−14°	−9°	+2°	+1°	−12/+2°	+1°	+1°	−11°	+1°	−10°	+2°	−2°	+2°	+1°	+1°	−14/+2°	−13°	−4°	−9°	+1°	+1°	−3°	+2°	−12°	−1°	−12°	−14/+2°	−7°	−1°	−10°	−13°	−4°	+1°	−12°	−6°	−8°	−10°
 Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta/högsta temperatur, summan av snö och regn.
 Prognos för kommande dagar

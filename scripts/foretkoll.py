@@ -41,7 +41,7 @@ const NB="\u00a0",num=Number,deg=v=>{const n=Math.round(v);return (n<0?"\u2212":
 __FORET__
 const BASE=typeof FORET!=="undefined"?{...FORET}:{};
 const inp=JSON.parse(require('fs').readFileSync(0,'utf8'));
-const run=()=>inp.cases.map(c=>{NOW=c.w0-1;return foret(inp.ms[c.mi],c.w0,c.hrs,c.nw||0,dayOf(c.w0),c.lat)});
+const run=()=>inp.cases.map(c=>{NOW=c.w0-1;return foret(inp.ms[c.mi],c.w0,c.hrs,c.nw||0,dayOf(c.w0),c.lat,false,d=>(c.ns||{})[d]||0)});
 const res=[];for(const v of inp.variants){for(const k in v)FORET[k]=v[k];res.push(run());for(const k in v)FORET[k]=BASE[k]}
 console.log(JSON.stringify(res));
 """
@@ -92,6 +92,9 @@ def ort_new24():
             n, u = snow_of(d, o)
             if isinstance(n, (int, float)) and u:
                 NEW24[(o, u[:10])] = max(n, NEW24.get((o, u[:10]), 0))
+            # skrapans egen dagslista, som också sidan läser (täcker dagar som fattas i en grund klon, 25 dec 2026)
+            for k, v in ((d if o == "hemsedal" else d.get(o) or {}).get("newSnow") or {}).items():
+                NEW24[(o, k)] = max(v, NEW24.get((o, k), 0))
     return NEW24
 
 
@@ -110,8 +113,11 @@ def cases(ort, level, days, log, keys):
         base = ms(d.isoformat() + "T00:00")
         w0 = base + int(a * 3600e3)
         hrs = [[t, m[t]] for t in range(w0 - w0 % 3600000, base + int(z * 3600e3), 3600000) if t in m and m[t]["t"] is not None]
-        nw = 0 if "--utan-nysno" in sys.argv or cfg.get("sida", {}).get("nysnoEjForet") else ort_new24().get((ort, d.isoformat()), 0)
-        out.append({"w0": w0, "hrs": hrs, "lat": cfg["sol"]["lat"], "nw": nw} if hrs else None)
+        utan = "--utan-nysno" in sys.argv or cfg.get("sida", {}).get("nysnoEjForet")
+        nysno = lambda i: 0 if utan else ort_new24().get((ort, (d - dt.timedelta(days=i)).isoformat()), 0)
+        # ns: ortens nysnö de sju senaste dagarna, som newSnow i data.json (snön ovanpå en skorpa, 25 dec 2026)
+        ns = {base - i * 86400000: nysno(i) for i in range(7) if nysno(i)}
+        out.append({"w0": w0, "hrs": hrs, "lat": cfg["sol"]["lat"], "nw": nysno(0), "ns": ns} if hrs else None)
     return m, out
 
 
@@ -145,7 +151,7 @@ def run(src, mc):
 # Steg för känslighetstestet: ett rimligt steg åt varje håll för varje gräns i FORET
 STEG = {"plus": 0.5, "wetT": 1, "wetMm": 0.1, "frost": 1, "wind": 2, "iceMm": 0.5, "iceSnow": 5,
         "snow": 2, "mild": 1, "cold": 3, "dayRain": 0.3, "spring": 5,
-        "crustDays": 7, "crustDH": 4, "crustSnow": 5, "crustNew": 1, "clearCloud": 10, "clearT": 1,
+        "crustDays": 7, "crustDH": 4, "crustSnow": 5, "clearCloud": 10, "clearT": 1,
         "briefDH": 1, "softDH": 2, "iceDays": 7}
 
 
@@ -154,7 +160,7 @@ def kanslighet(src, days, log, keys):
                                           capture_output=True, text=True, check=True).stdout)
     series = [cases(o, lv, days, log, keys) for o in orter_cfg.order() for lv in ("topp", "dal")
               if lv in log["orts"].get(o, {})]
-    variants = [{}] + [{k: base_vals[k] + sgn * st} for k, st in STEG.items() if k in base_vals for sgn in (-1, 1)]
+    variants = [{}] + [{k: round(base_vals[k] + sgn * st, 6)} for k, st in STEG.items() if k in base_vals for sgn in (-1, 1)]
     res = run_many(src, series, variants)
     base = [t for per in res[0] for t in per]
     n = len(base)
