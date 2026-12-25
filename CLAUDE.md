@@ -26,6 +26,7 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
 ### Regler
 
 - **Utvecklingspaus 7–13 dec 2026** (användarens beslut 6 dec kväll): gör inga ändringar i repot om inte användaren uttryckligen ber om det. Svara på frågor som vanligt.
+- **Bygg inget förrän användaren uttryckligen säger till** (användarens beslut 25 dec 2026), inte heller på en gren. Frågor som ”granska”, ”justera” och ”vad kan vi göra” besvaras med ett förslag i text. Skäl: en granskning av företmodellen ledde till att koden skrevs om innan användaren sagt ja. Ändringar i CLAUDE.md görs som förut.
 - **Nya funktioner byggs på en gren** tills användaren godkänner (beslut 6 dec 2026, efter ett kort försök med en `/beta/`-mapp på main). Skapa grenar bara när användaren ber om det. Visa skärmdumpar och ge testlänk (se Git).
 - **Hämta alltid (`git pull`) före ändringar**: workflowen committar `data.json` och `wxlog.json` på main varje timme (sedan 13 dec 2026 inte längre `index.html`: reservdatan är borttagen).
 - **Efter ändring i `index.html`**: sätt `VERSION` (”ÅÅÅÅ-MM-DD hh:mm”, tid för ändringen) högst upp i skriptet. Sidfoten visar ”Sidans version: 8 dec 2026 kl. 19:30 · main” (`#ver`); via raw.githack står ”gren <namn>”, och raden överst (`#fetchbar`) får ”· Testversion: <gren>” (`BRANCH` läses ur adressen). Syfte (användaren 8 dec): se om det är cachen eller koden som laggar.
