@@ -658,13 +658,13 @@
    "terrain": 24
   }
  ],
- "fetched": "2026-12-25T15:01+01:00",
+ "fetched": "2026-12-25T15:56+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-25T15:01+01:00",
+ "forecastFetched": "2026-12-25T15:56+01:00",
  "hourly": {
   "time": [
    "2026-12-25T00:00",
@@ -804,8 +804,8 @@
    93,
    87,
    86,
-   77,
-   50,
+   75,
+   49,
    52,
    34,
    43,
@@ -1147,7 +1147,7 @@
    {
     "date": "2026-12-27",
     "snow": 0.7,
-    "tmax": 2,
+    "tmax": 1,
     "tmin": -11,
     "wind": 10,
     "gust": 17
@@ -1308,9 +1308,9 @@
     95,
     43,
     28,
-    23,
-    18,
-    16,
+    22,
+    17,
+    15,
     14,
     15,
     13,
@@ -1415,14 +1415,14 @@
     11
    ]
   },
-  "forecastFetched": "2026-12-25T15:01+01:00",
+  "forecastFetched": "2026-12-25T15:56+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-25T15:01+01:00",
+  "fetched": "2026-12-25T15:56+01:00",
   "newSnow": {
    "2026-12-19": 3,
    "2026-12-20": 3,
@@ -1462,7 +1462,7 @@
    {
     "n": "T3 Hygglo",
     "t": "Knapplift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Turistsenteret"
    },
    {
@@ -1522,7 +1522,7 @@
    {
     "n": "F2 Toppekspressen",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Fageråsen"
    },
    {
@@ -1600,7 +1600,7 @@
    {
     "n": "FR5 Rullebånd Hytteheis 2",
     "t": "Rullband",
-    "s": "Closed",
+    "s": "Open",
     "a": "Fageråsen"
    },
    {
@@ -1618,7 +1618,7 @@
    {
     "n": "S1 Skihytta Ekspress",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Skihytta"
    },
    {
@@ -2167,18 +2167,14 @@
    "82 Offpiste": "Closed"
   },
   "notes": {
-   "T3 Hygglo": "Closed due to technical issues",
-   "F2 Toppekspressen": "Closed due to icing",
-   "FR5 Rullebånd Hytteheis 2": "Closed due to technical issues",
-   "S1 Skihytta Ekspress": "Closed due to icing",
    "64 Turistsenteret": "Upper part down to slope 23 is open",
    "79 Snowpark black, red and blue": "Only blue line is open"
   },
-  "liftsOpen": 24,
+  "liftsOpen": 28,
   "liftsTotal": 40,
   "slopesOpen": 35,
   "slopesTotal": 81,
-  "updated": "2026-12-25 11:53",
+  "updated": "2026-12-25 15:05",
   "snow": {
    "Turistsenteret": {
     "depth": 38,
@@ -2638,7 +2634,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-25T15:01+01:00",
+  "forecastFetched": "2026-12-25T15:56+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2646,7 +2642,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-25T15:01+01:00",
+  "fetched": "2026-12-25T15:56+01:00",
   "newSnow": {
    "2026-12-19": 7,
    "2026-12-20": 6,
@@ -3378,13 +3374,13 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-25T15:01+01:00",
+  "forecastFetched": "2026-12-25T15:56+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-25T15:01+01:00"
+  "fetched": "2026-12-25T15:56+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3466,7 +3462,7 @@
    {
     "n": "TS Aiguille Croche",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Monument",
@@ -3799,7 +3795,7 @@
    "Nant Rouge": "Open",
    "Les Besoens": "Open",
    "Bartavelle": "Open",
-   "Les Rhodos": "Open",
+   "Les Rhodos": "Closed",
    "Aiguille": "Open",
    "La Grevettaz": "Closed",
    "La Croche": "Open",
@@ -3819,21 +3815,23 @@
    "Les Prés": "Closed"
   },
   "notes": {
+   "TS Aiguille Croche": "VITESSE REDUITE VENT FORT",
    "Ludopark": "LIGNE BLEUE",
+   "Les Rhodos": "Prévision d'ouverture",
    "Les Prés": "RISQUE AVALANCHE"
   },
-  "liftsOpen": 21,
+  "liftsOpen": 20,
   "liftsTotal": 25,
-  "slopesOpen": 40,
+  "slopesOpen": 39,
   "slopesTotal": 50,
   "forecast": [
    {
     "date": "2026-12-25",
     "snow": 0.2,
-    "tmax": 6,
+    "tmax": 5,
     "tmin": -1,
     "wind": 6,
-    "gust": 14
+    "gust": 15
    },
    {
     "date": "2026-12-26",
@@ -4007,12 +4005,12 @@
     73,
     63,
     54,
-    76,
-    34,
-    34,
-    35,
-    18,
-    2,
+    68,
+    24,
+    38,
+    48,
+    29,
+    5,
     1,
     0,
     0,
@@ -4114,14 +4112,14 @@
     88
    ]
   },
-  "forecastFetched": "2026-12-25T15:01+01:00",
+  "forecastFetched": "2026-12-25T15:56+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-25T15:01+01:00",
+  "fetched": "2026-12-25T15:56+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4146,7 +4144,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-25 14:49"
+   "updated": "2026-12-25 15:49"
   },
   "history": [
    {
@@ -5076,14 +5074,14 @@
     89
    ]
   },
-  "forecastFetched": "2026-12-25T15:01+01:00",
+  "forecastFetched": "2026-12-25T15:56+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-25T15:01+01:00",
+  "fetched": "2026-12-25T15:56+01:00",
   "newSnow": {
    "2026-12-19": 20,
    "2026-12-20": 20,
@@ -5735,7 +5733,7 @@
     97
    ]
   },
-  "forecastFetched": "2026-12-25T15:01+01:00",
+  "forecastFetched": "2026-12-25T15:56+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5743,7 +5741,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-25T15:01+01:00",
+  "fetched": "2026-12-25T15:56+01:00",
   "newSnow": {
    "2026-12-19": 25,
    "2026-12-20": 40,
@@ -7026,7 +7024,7 @@
     70
    ]
   },
-  "forecastFetched": "2026-12-25T15:01+01:00",
+  "forecastFetched": "2026-12-25T15:56+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7034,7 +7032,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-25T15:01+01:00",
+  "fetched": "2026-12-25T15:56+01:00",
   "newSnow": {
    "2026-12-19": 0,
    "2026-12-20": 0,
