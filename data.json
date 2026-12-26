@@ -457,7 +457,7 @@
    "date": "2026-12-28",
    "snow": 1.6,
    "tmax": -3,
-   "tmin": -6,
+   "tmin": -7,
    "wind": 15,
    "gust": 25
   },
@@ -658,13 +658,13 @@
    "terrain": 24
   }
  ],
- "fetched": "2026-12-26T12:02+01:00",
+ "fetched": "2026-12-26T13:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-26T12:01+01:00",
+ "forecastFetched": "2026-12-26T13:01+01:00",
  "hourly": {
   "time": [
    "2026-12-26T00:00",
@@ -1415,14 +1415,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-26T12:01+01:00",
+  "forecastFetched": "2026-12-26T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-26T12:02+01:00",
+  "fetched": "2026-12-26T13:02+01:00",
   "newSnow": {
    "2026-12-19": 3,
    "2026-12-20": 3,
@@ -1444,7 +1444,7 @@
    {
     "n": "T1 Liekspressen",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Turistsenteret"
    },
    {
@@ -2173,7 +2173,7 @@
    "64 Turistsenteret": "Upper part down to slope 23 is open",
    "79 Snowpark black, red and blue": "Only blue line is open"
   },
-  "liftsOpen": 27,
+  "liftsOpen": 28,
   "liftsTotal": 40,
   "slopesOpen": 38,
   "slopesTotal": 81,
@@ -2644,7 +2644,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-26T12:02+01:00",
+  "forecastFetched": "2026-12-26T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2652,7 +2652,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-26T12:02+01:00",
+  "fetched": "2026-12-26T13:02+01:00",
   "newSnow": {
    "2026-12-20": 6,
    "2026-12-21": 0,
@@ -3389,13 +3389,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-26T12:02+01:00",
+  "forecastFetched": "2026-12-26T13:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-26T12:02+01:00"
+  "fetched": "2026-12-26T13:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3830,7 +3830,6 @@
    "Les Prés": "Closed"
   },
   "notes": {
-   "Ludopark": "LIGNE BLEUE",
    "Les Prés": "RISQUE AVALANCHE"
   },
   "liftsOpen": 21,
@@ -3841,14 +3840,14 @@
    {
     "date": "2026-12-26",
     "snow": 0,
-    "tmax": 8,
+    "tmax": 7,
     "tmin": 3,
     "wind": 3,
     "gust": 11
    },
    {
     "date": "2026-12-27",
-    "snow": 1.0,
+    "snow": 0.9,
     "tmax": 3,
     "tmin": -5,
     "wind": 4,
@@ -4020,28 +4019,28 @@
     0,
     0,
     0,
-    5,
+    4,
     10,
+    11,
+    11,
+    0,
+    0,
+    0,
+    0,
+    2,
+    100,
+    100,
     14,
-    13,
-    0,
-    0,
-    0,
-    0,
-    14,
-    100,
-    100,
-    7,
-    49,
-    67,
+    56,
+    74,
     100,
     100,
     100,
     100,
-    87,
+    88,
     79,
-    84,
-    90,
+    82,
+    94,
     100,
     100,
     98,
@@ -4125,14 +4124,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-26T12:02+01:00",
+  "forecastFetched": "2026-12-26T13:02+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-26T12:02+01:00",
+  "fetched": "2026-12-26T13:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4157,7 +4156,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-26 11:59"
+   "updated": "2026-12-26 12:59"
   },
   "history": [
    {
@@ -4399,28 +4398,58 @@
  "niseko": {
   "lifts": [
    {
-    "n": "Hanazono Symphony Gondola",
+    "n": "Ace Gondola",
     "t": "Gondol",
-    "s": "Open",
-    "a": "Hanazono"
+    "s": "Closed",
+    "a": "Grand Hirafu"
    },
    {
-    "n": "Hanazono Hooded Lift #1",
-    "t": "Stollift",
+    "n": "King Gondola",
+    "t": "Gondol",
     "s": "Closed",
-    "a": "Hanazono"
+    "a": "Grand Hirafu"
    },
    {
-    "n": "Hanazono Quad Lift #2",
+    "n": "Ace Family Quad Lift",
     "t": "Stollift",
     "s": "Closed",
-    "a": "Hanazono"
+    "a": "Grand Hirafu"
    },
    {
-    "n": "Hanazono Hooded Quad Lift #3",
+    "n": "Ace Quad Lift #3",
     "t": "Stollift",
     "s": "Closed",
-    "a": "Hanazono"
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "Ace Pair Lift #4",
+    "t": "Stollift",
+    "s": "Closed",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "King Sixpack Lift #3",
+    "t": "Stollift",
+    "s": "Closed",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "King Single Lift #4",
+    "t": "Stollift",
+    "s": "Closed",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "King Holiday Pair Lift",
+    "t": "Stollift",
+    "s": "Closed",
+    "a": "Grand Hirafu"
+   },
+   {
+    "n": "Swinging Monkey Lift",
+    "t": "Stollift",
+    "s": "Closed",
+    "a": "Grand Hirafu"
    },
    {
     "n": "Niseko Gondola",
@@ -4469,42 +4498,6 @@
     "t": "Stollift",
     "s": "Closed",
     "a": "Niseko Village"
-   },
-   {
-    "n": "Annupuri Gondola",
-    "t": "Gondol",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Dream Quad Lift #1",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Jumbo Hooded Quad Lift #1",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Jumbo Pair Lift #2",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Jumbo Pair Lift #3",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
-   },
-   {
-    "n": "Jumbo Pair Lift #4",
-    "t": "Stollift",
-    "s": "Closed",
-    "a": "Annupuri"
    }
   ],
   "slopes": [
@@ -4621,26 +4614,33 @@
    "21 Jumbo Course": "Closed",
    "22 Dynamic Course": "Closed"
   },
-  "notes": {},
+  "notes": {
+   "Ace Pair Lift #4": [
+    "Opening date TBD (depending on snow conditions and course conditions)"
+   ],
+   "King Single Lift #4": [
+    "Opening date TBD (depending on snow conditions and course conditions)"
+   ]
+  },
   "hours": {
-   "Hanazono Symphony Gondola": "08:30–20:00",
-   "Hanazono Hooded Lift #1": "08:30–14:45",
-   "Hanazono Quad Lift #2": "08:40–15:15",
-   "Hanazono Hooded Quad Lift #3": "08:40–15:15",
+   "Ace Gondola": "08:30–19:00",
+   "King Gondola": "08:30–19:00",
+   "Ace Family Quad Lift": "08:30–19:00",
+   "Ace Quad Lift #3": "08:40–15:15",
+   "Ace Pair Lift #4": "09:00–15:00",
+   "King Sixpack Lift #3": "08:30–15:15",
+   "King Single Lift #4": "08:50–15:00",
+   "King Holiday Pair Lift": "08:30–19:00",
+   "Swinging Monkey Lift": "08:40–15:15",
    "Niseko Gondola": "08:30–15:15",
    "Upper Village Gondola": "08:30–19:00",
    "Village Express": "09:00–19:00",
    "Community Chair": "08:30–19:00",
    "Banzai Chair": "08:30–16:15",
-   "Shinmori Gondola": "08:30–15:45",
-   "Annupuri Gondola": "08:30–15:15",
-   "Dream Quad Lift #1": "08:30–19:30",
-   "Jumbo Hooded Quad Lift #1": "08:30–19:30",
-   "Jumbo Pair Lift #2": "08:40–15:15",
-   "Jumbo Pair Lift #3": "08:45–15:15"
+   "Shinmori Gondola": "08:30–15:45"
   },
-  "liftsOpen": 1,
-  "liftsTotal": 18,
+  "liftsOpen": 0,
+  "liftsTotal": 17,
   "slopesOpen": 0,
   "slopesTotal": 22,
   "snow": {
@@ -5025,14 +5025,13 @@
     46
    ]
   },
-  "forecastFetched": "2026-12-26T12:02+01:00",
+  "forecastFetched": "2026-12-26T13:02+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
-   "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-26T12:02+01:00",
+  "fetched": "2026-12-26T13:02+01:00",
   "newSnow": {
    "2026-12-19": 20,
    "2026-12-20": 20,
@@ -5689,7 +5688,7 @@
     61
    ]
   },
-  "forecastFetched": "2026-12-26T12:02+01:00",
+  "forecastFetched": "2026-12-26T13:02+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5697,7 +5696,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-26T12:02+01:00",
+  "fetched": "2026-12-26T13:02+01:00",
   "newSnow": {
    "2026-12-20": 40,
    "2026-12-21": 0,
@@ -6984,7 +6983,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-26T12:02+01:00",
+  "forecastFetched": "2026-12-26T13:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -6992,7 +6991,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-26T12:02+01:00",
+  "fetched": "2026-12-26T13:02+01:00",
   "newSnow": {
    "2026-12-20": 0,
    "2026-12-21": 0,
