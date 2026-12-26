@@ -21,14 +21,14 @@ DAG0 = 1798070400000  # 24 dec 2026 kl. 00 i ortens tid
 SRC = foretkoll.foret_src()
 
 
-def foret(temp, snow=(), rain=(), nw=0, kl=9, moln=80):
+def foret(temp, snow=(), rain=(), nw=0, kl=9, moln=80, igar=0):
     """temp(t) = temperaturen t timmar från 24 dec kl. 00; snow och rain = {timme: mängd}."""
     snow, rain = dict(snow), dict(rain)
     m = {DAG0 + t * H: {"t": temp(t), "s": snow.get(t, 0), "r": rain.get(t, 0), "c": moln, "w": 2}
          for t in range(-24 * 24, 24)}
     w0 = DAG0 + kl * H
     hrs = [[t, m[t]] for t in range(w0, DAG0 + (20 if kl >= 15 else 16) * H, H)]
-    return foretkoll.run(SRC, (m, [{"w0": w0, "hrs": hrs, "lat": 45.8, "nw": nw}]))[0]
+    return foretkoll.run(SRC, (m, [{"w0": w0, "hrs": hrs, "lat": 45.8, "nw": nw, "ns": {DAG0 - 24 * H: igar}}]))[0]
 
 
 def varm_dag(t):
@@ -64,7 +64,7 @@ class Foret(unittest.TestCase):
     def test_sno_ovanpa_tacker_den_harda_ytan(self):
         tinat = lambda t: 3 if -62 <= t < -56 else -4  # 21 dec på dagen
         self.assertTrue(foret(tinat).startswith("Hårt och isigt. Plusgrader för tre dagar sedan"))
-        x = foret(tinat, snow={-40 + i: 2 for i in range(6)})
+        x = foret(tinat, snow={-50 + i: 2 for i in range(6)})  # i förrgår: gårdagens snö nämns med mängd
         self.assertTrue(x.startswith("Vanligt vinterföre. Det har snöat efter plusgraderna"), x)
 
     def test_regn_anges_med_regnets_dag(self):
@@ -96,6 +96,15 @@ class Foret(unittest.TestCase):
         regn = lambda t: 1 if -30 <= t < -26 else -4
         self.assertIn("Isigt underlag möjligt", foret(regn, rain={-28: 2}, nw=6))
         self.assertNotIn("Isigt", foret(regn, rain={-28: 2}, nw=18))
+
+    def test_gardagens_snofall_namns_dagen_efter(self):  # Furanos topp 27 dec 2026: 50 cm dagen före, bara ”Kallt och torrt”
+        self.assertEqual(foret(lambda t: -14, igar=50), "Kallt och torrt, kan kännas trögt. 50\u00a0cm nysnö i går enligt orten. Högst −14° under dagen.")
+        self.assertEqual(foret(lambda t: -4, igar=12), "Vanligt vinterföre. 12\u00a0cm nysnö i går enligt orten.")
+        self.assertEqual(foret(lambda t: -4, snow={-30: 11}), "Vanligt vinterföre. Ca 11\u00a0cm nysnö i går enligt vädermodellen.")
+        self.assertNotIn("nysnö", foret(lambda t: -4, igar=9))
+        self.assertNotIn("nysnö", foret(lambda t: -4, snow={-60: 11}))  # bara en dag efteråt
+        self.assertNotIn("nysnö", foret(lambda t: 3 if -14 <= t < -8 else -4, igar=30))  # tinat och fruset sedan dess
+        self.assertTrue(foret(lambda t: -4, igar=30, nw=6).startswith("Nysnö, mjukt och fint. 6"))  # dagens nysnö går före
 
 
 class Vaderloggen(unittest.TestCase):
@@ -131,6 +140,7 @@ class Vaderloggen(unittest.TestCase):
                     ("Ingen nattfrost" in x and natt < 0, "ingen nattfrost, men minusgrader på natten"),
                     ("hårdnar" in x and kallast > 2, "hårdnar utan frost"),
                     ("därefter frost" in x and min(v["t"] for v in bak) > -1, "frost som inte fanns"),
+                    ("nysnö i går" in x and max(v["t"] for v in bak[-24:]) >= 0.5, "gårdagens nysnö, men plusgrader sedan dess"),
                     ("Inget töväder" in x and max(v["t"] for v in bak) >= 0.5, "inget töväder, men plusgrader"),
                     ("mjukare på dagen" in x and varmast < 0.5, "mjukare utan plusgrader"),
                     (re.search("Isigt underlag|^Hårt", x) and c["nw"] >= 10 and regn24 < 1, "is trots minst 10 cm enligt orten"),

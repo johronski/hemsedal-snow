@@ -208,6 +208,9 @@ def main():
                 ok(all(v in x for v in vantat), f"furano: fel rad med {dal} cm i dalen: {x}")
                 g.click("#dgr button:nth-child(5)")
                 ok("ortens nysnö" in g.inner_text("#foret-n"), "furano: noten nämner inte ortens nysnö för i morgon")
+                # Dagen efter nämns gårdagens stora snöfall, också där en rad med spannet när bara mängden skiljer
+                y = g.inner_text("#foret")
+                ok(("45–50" if dal else "50") + "\u00a0cm nysnö dagen före enligt orten." in y, f"furano: gårdagens snö saknas med {dal} cm i dalen: {y}")
                 ctx.close()
             b.close()
     finally:
