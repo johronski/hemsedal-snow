@@ -202,15 +202,18 @@ def log_new_snow(data):
 
     Sidan behöver den för föret bakåt i dagväljaren: utan den blir gårdagens ”Nysnö …” ”Vanligt vinterföre” i efterhand
     när modellen såg mindre snö än orten mätte. Dagens högsta värde gäller: SkiStar nollar sitt vid midnatt medan
-    mättiden står kvar på gårdagen (16 dec 2026). Orter utan mättid (Kläppen) hoppas över, som på sidan."""
+    mättiden står kvar på gårdagen (16 dec 2026). Dalens egen siffra (Furano, new24b) sparas
+    likadant i newSnowB (26 dec 2026). Orter utan mättid (Kläppen) hoppas över, som på sidan."""
     for o in CFG:
         n, upd = snow_of(data, o)
         d = data if o == "hemsedal" else data.get(o)
         if d is None or not isinstance(n, (int, float)) or not upd:
             continue
-        log = dict(d.get("newSnow", {}))
-        log[upd[:10]] = max(n, log.get(upd[:10], 0))
-        d["newSnow"] = {k: log[k] for k in sorted(log)[-NEW_SNOW_DAYS:]}
+        for falt, cm in (("newSnow", n), ("newSnowB", (d.get("snow") or {}).get("new24b"))):
+            if isinstance(cm, (int, float)):
+                log = dict(d.get(falt, {}))
+                log[upd[:10]] = max(cm, log.get(upd[:10], 0))
+                d[falt] = {k: log[k] for k in sorted(log)[-NEW_SNOW_DAYS:]}
 
 
 NEW_SNOW_DAYS = 7

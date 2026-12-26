@@ -163,6 +163,10 @@ class NysnoPerDag(unittest.TestCase):
         self.assertEqual(data["newSnow"], {"2026-12-14": 2})
         self.assertEqual(data["niseko"]["newSnow"], {"2026-12-15": 10})
         self.assertNotIn("newSnow", data["klappen"])  # ingen mättid
+        self.assertNotIn("newSnowB", data["niseko"])
+        fu = {"furano": {"snow": {"new24": 50, "new24b": 45, "updated": "2026-12-26 07:30"}}}
+        ud.log_new_snow(fu)  # dalens egen siffra
+        self.assertEqual((fu["furano"]["newSnow"], fu["furano"]["newSnowB"]), ({"2026-12-26": 50}, {"2026-12-26": 45}))
         self.assertNotIn("newSnow", data["trysil"])
         for n in (4, 0):  # dagens högsta gäller: SkiStar nollar värdet vid midnatt med gårdagens mättid kvar
             data["skistar"]["new24"] = n

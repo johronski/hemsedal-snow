@@ -320,7 +320,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
     <div class="today" id="foret" hidden>
       <p class="today-t" id="foret-t"></p>
       <p id="foret-s"></p>
-      <p class="mut small" id="foret-n" style="margin-top:6px">Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.</p>
+      <p class="mut small" id="foret-n" style="margin-top:6px">Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.</p>
     </div>
     <div class="today" id="today" hidden>
       <p class="today-t" id="today-t"></p>
@@ -482,7 +482,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2026-12-25 20:49';
+const VERSION='2026-12-26 14:43';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1503,7 +1503,9 @@ const hrsGo=()=>{const sw=$('hrs').parentNode,c=hrsTo&&$('hrs').querySelector(hr
 const RAW_O=()=>(ORT==='hemsedal'?RAW:RAW[ORT])||{};
 // Ortens nysnö för en dag: dagens högsta rapporterade värde (newSnow ur skrapan och det aktuella), eller null.
 // SkiStar lägger in siffran på morgonen och nollar den vid midnatt med gårdagens tid kvar (16 dec 2026).
-const ortSnow=d=>{const k=(D&&D.skistar)||{},u=wallLocal(k.updated),a=[(RAW_O().newSnow||{})[iso(d)]];
+// dal: dalens egen siffra där orten rapporterar en (Furano, newSnowB; 26 dec 2026), annars ortens vanliga.
+const ortSnow=(d,dal)=>{const k=(D&&D.skistar)||{},u=wallLocal(k.updated),a=[(RAW_O().newSnow||{})[iso(d)]];
+  const b0=dal?(RAW_O().newSnowB||{})[iso(d)]:null;if(typeof b0==='number')return b0;
   if(Number.isFinite(u)&&dayOf(u)===d)a.push(k.new24);
   const b=a.filter(x=>typeof x==='number');return b.length?Math.max(...b):null};
 // Senaste rapporten {day, cm}. Orter utan mättid (Kläppen): day null.
@@ -1666,7 +1668,8 @@ const foret=(m,w0,hrs,newSnow,td,lat,abs,orts)=>{
     return say('Mjukt eller fuktigt',`${why(open)}, ${no}.`,iceTxt)}
   // 3. Tö och sedan frost: hårt, om det inte snöat minst F.iceSnow cm ovanpå
   const c=hard||thin,top=c?cover(c.end):0;
-  if(c&&top>=F.iceSnow)return say('Vanligt vinterföre'+later,`ca ${Math.round(top)}${NB}cm snö efter ${c.rain?'regnet':'plusgraderna'} ${whenOf(c.at)}.`,warmer);
+  // Ingen mängd: snön packas, så summan blev för hög (Furanos dal 27 dec 2026: ”ca 56 cm”, men djupet ökade 40)
+  if(c&&top>=F.iceSnow)return say('Vanligt vinterföre'+later,`det har snöat efter ${c.rain?'regnet':'plusgraderna'} ${whenOf(c.at)}.`,warmer);
   if(hard)return soft?say('Hårt på morgonen'+later,shade,why(hard)+froze(hard),warmer)
     :say('Hårt och isigt',why(hard)+froze(hard),'Kan bli kornigt och halt.');
   if(thin)return say('Kan vara skare'+(soft?' på morgonen':'')+later,`en kort stund med plusgrader ${whenOf(thin.at)}`+froze(thin),warmer,iceTxt);
@@ -1747,23 +1750,26 @@ const renderDay=(td,op,cl)=>{
   // Texten gäller toppen; dalen syns i föret och i timtabellen (användarens val 8 dec 2026)
   setT($('today-s'),(pre>=1?`Före öppning väntas ${amt(pre,'cm')} snö. `:'')+words(hrs));
   // Tänndalens siffra (SLAO) kan stå kvar i flera dagar med nytt datum: där räknar föret bara modellens snö
-  const ns=d=>O.nysnoEjForet?null:ortSnow(d),ow=ns(dayOf(w[0])),nw=ow||0;
+  const ns=d=>O.nysnoEjForet?null:ortSnow(d),nw=ns(dayOf(w[0]))||0,nsD=d=>O.nysnoEjForet?null:ortSnow(d,true);
   // Hela dagens ordinarie pass, så att texten är densamma på morgonen och eftermiddagen; under kvällsåkning resten av kvällen
   const fw=evn?w:usual(sel),span1=o=>{const a=[];for(let t=fw[0]-fw[0]%H;t<fw[1];t+=H)if(o[t]&&o[t].t!=null)a.push([t,o[t]]);return a};
   const fh=span1(m),fhD=mL?span1(mL):[];
   const f=!fh.length?'':foret(m,fw[0],fh,nw,own?sel:td,O.lat,own,ns);
   // Föret i egen ruta före vädret (användarens önskemål 6 dec 2026)
   // Samma regel nere i backen (DAL). Saknas dalens timvärden visas bara toppen, som förut.
-  const fD=f&&hasD&&fhD.length?foret(mL,fw[0],fhD,nw,own?sel:td,O.lat,own,ns):'';
+  const fD=f&&hasD&&fhD.length?foret(mL,fw[0],fhD,nsD(dayOf(w[0]))||0,own?sel:td,O.lat,own,nsD):'';
   $('foret').hidden=!f;
   if(f){setT($('foret-t'),`Föret ${rest?tdw:when} (vår uppskattning)`);
     const top=elev;
-    $('foret-s').innerHTML=!fD?line(`Toppen (${top}${NB}m):`,f):fD===f?line(`Toppen och dalen (${top} och ${low}${NB}m):`,f)
+    // Skiljer bara ortens snömängd blir det en rad med spannet: ”45–50 cm enligt orten” (Furano, användarens ja 26 dec 2026)
+    const cmO=/(\d+)(?=\u00a0cm enligt orten\.)/,a=f.match(cmO),b=fD.match(cmO);
+    const both=fD===f?f:a&&b&&f.replace(cmO,'')===fD.replace(cmO,'')?f.replace(cmO,[+a[1],+b[1]].sort((x,y)=>x-y).join('–')):'';
+    $('foret-s').innerHTML=!fD?line(`Toppen (${top}${NB}m):`,f):both?line(`Toppen och dalen (${top} och ${low}${NB}m):`,both)
       :line(`Toppen (${top}${NB}m):`,f)+line(`Dalen (${low}${NB}m):`,fD)}
   // Not under föret: i efterhand och längre fram säger vi hur säkert det är
-  const nMeas=ow!=null;
-  setT($('foret-n'),sel<td?`Grov fingervisning, räknad i efterhand från modellens väder${nMeas?' och ortens uppmätta nysnö':''}. Inte ortens rapport om föret. Pistning och konstsnö räknas inte in.`
-    :(sel>=td+2*DAY?'Osäkrare än för i morgon, eftersom det bygger på en längre prognos. ':'')+'Grov fingervisning, räknad från vädret. Inte ortens rapport. Pistning och konstsnö räknas inte in.');
+  const nMeas=!O.nysnoEjForet&&Object.keys(RAW_O().newSnow||{}).length>0; // inte bara dagens siffra: gårdagens räknas också för i morgon
+  setT($('foret-n'),(sel>=td+2*DAY?'Osäkrare än för i morgon, eftersom det bygger på en längre prognos. ':'')
+    +`Grov fingervisning ${sel<td?'i efterhand ':''}från vädret${nMeas?' och ortens nysnö':''}. Pistning och konstsnö räknas inte in.`);
   // Kolumner: timmarna kring öppettiden, och natten före varje dag i en kolumn med timmarna som rubrik (”18–08”)
   const cols=[];let prevEnd=null;const n0=now1-now1%H;
   for(let d=td-(DAYS_BACK+1)*DAY;d<=td+DAYS_FWD*DAY;d+=DAY){

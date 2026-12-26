@@ -84,7 +84,7 @@ def main():
                         ok(ord_ in s["vader"] and (s["foret"] is None or ord_ in s["foret"]),
                            f"{namn}: rubrikerna säger inte {ord_}: {s['vader']} / {s['foret']}")
                     if (ort, when, d.day) == ("hemsedal", "dag", 13):
-                        ok("Nysnö" in g.inner_text("#foret-s") and "uppmätta" in s["not"], f"{namn}: uppmätt nysnö räknades inte i går")
+                        ok("Nysnö" in g.inner_text("#foret-s") and "ortens nysnö" in s["not"], f"{namn}: uppmätt nysnö räknades inte i går")
                 # Klockslaget som pågår är markerat, en gång, och natten har rubriken ”I natt”
                 nu = g.evaluate("""()=>{const e=[...document.querySelectorAll('#hrs .nu')];if(e.length!==1)return e.length;
                   const t=e[0].closest('th'),r=document.querySelector('#hrs thead tr'),x=t.offsetLeft+t.offsetWidth/2;
@@ -182,6 +182,33 @@ def main():
                     texter.add(g.inner_text("#foret"))
                     ctx.close()
                 ok(len(texter) == 1 and "Hårt på morgonen" in "".join(texter), f"{ort}: föret ändras under dagen: {texter}")
+            # Furano rapporterar dalen själv (26 dec 2026): skiljer bara snömängden blir det en rad med spannet, annars två.
+            # Dagen efter finns ingen siffra än, men noten säger ändå att ortens nysnö räknas.
+            for dal, vantat in ((45, ["Toppen och dalen", "45–50\u00a0cm enligt orten."]), (0, ["Dalen (250", "50\u00a0cm enligt orten."])):
+                fix = json.loads(json.dumps(fixture))
+                fix["furano"].update(newSnow={"2026-12-15": 50}, newSnowB={"2026-12-15": dal})
+                ctx = b.new_context(viewport={"width": 390, "height": 800}, timezone_id="Europe/Stockholm", locale="sv-SE", service_workers="block")
+                g = ctx.new_page()
+
+                def om3(route, request):
+                    m = T.meteo(request.url, T.TIMES["natt"])
+                    for k, v in (("snowfall", 0), ("rain", 0), ("temperature_2m", -5)):
+                        if k in m["hourly"]:
+                            m["hourly"][k] = [v] * len(m["hourly"][k])
+                    route.fulfill(status=200, content_type="application/json", body=json.dumps(m))
+                g.route("https://api.open-meteo.com/**", om3)
+                g.route("https://api.github.com/**", lambda route, request: route.abort())
+                svar = json.dumps(fix)
+                g.route(f"http://127.0.0.1:{T.PORT}/data.json*", lambda route, request: route.fulfill(
+                    status=200, content_type="application/json", body=svar))
+                g.clock.set_fixed_time(T.TIMES["natt"])
+                g.goto(f"http://127.0.0.1:{T.PORT}/index.html?ort=furano")
+                g.wait_for_selector("#foret:not([hidden])")
+                x = g.inner_text("#foret")
+                ok(all(v in x for v in vantat), f"furano: fel rad med {dal} cm i dalen: {x}")
+                g.click("#dgr button:nth-child(5)")
+                ok("ortens nysnö" in g.inner_text("#foret-n"), "furano: noten nämner inte ortens nysnö för i morgon")
+                ctx.close()
             b.close()
     finally:
         srv.shutdown()
