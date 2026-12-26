@@ -72,6 +72,7 @@ def window(cfg, day):
 
 
 NEW24 = None  # {(ort, datum): nysnö}, fylls av ort_new24()
+NEW24B = {}  # samma för dalen, där orten rapporterar den (Furano; 26 dec 2026)
 
 
 def ort_new24():
@@ -92,10 +93,19 @@ def ort_new24():
             n, u = snow_of(d, o)
             if isinstance(n, (int, float)) and u:
                 NEW24[(o, u[:10])] = max(n, NEW24.get((o, u[:10]), 0))
+            b = (((d if o == "hemsedal" else d.get(o)) or {}).get("snow") or {}).get("new24b")
+            if isinstance(b, (int, float)) and u:
+                NEW24B[(o, u[:10])] = max(b, NEW24B.get((o, u[:10]), 0))
             # skrapans egen dagslista, som också sidan läser (täcker dagar som fattas i en grund klon, 25 dec 2026)
             for k, v in ((d if o == "hemsedal" else d.get(o) or {}).get("newSnow") or {}).items():
                 NEW24[(o, k)] = max(v, NEW24.get((o, k), 0))
     return NEW24
+
+
+def nysno_for(ort, level, dag):
+    """Ortens nysnö den dagen som på sidan (ortSnow): dalens egen siffra i dalen om den finns, annars ortens."""
+    alla, key = ort_new24(), (ort, dag.isoformat())
+    return NEW24B[key] if level == "dal" and key in NEW24B else alla.get(key, 0)
 
 
 def cases(ort, level, days, log, keys):
@@ -114,7 +124,7 @@ def cases(ort, level, days, log, keys):
         w0 = base + int(a * 3600e3)
         hrs = [[t, m[t]] for t in range(w0 - w0 % 3600000, base + int(z * 3600e3), 3600000) if t in m and m[t]["t"] is not None]
         utan = "--utan-nysno" in sys.argv or cfg.get("sida", {}).get("nysnoEjForet")
-        nysno = lambda i: 0 if utan else ort_new24().get((ort, (d - dt.timedelta(days=i)).isoformat()), 0)
+        nysno = lambda i: 0 if utan else nysno_for(ort, level, d - dt.timedelta(days=i))
         # ns: ortens nysnö de sju senaste dagarna, som newSnow i data.json (snön ovanpå en skorpa, 25 dec 2026)
         ns = {base - i * 86400000: nysno(i) for i in range(7) if nysno(i)}
         out.append({"w0": w0, "hrs": hrs, "lat": cfg["sol"]["lat"], "nw": nysno(0), "ns": ns} if hrs else None)
@@ -216,7 +226,7 @@ def main():
                 continue
             print(f"\n{ort} {level} ({log['orts'][ort][level]['elev']} m)")
             for d, x, y in rows:
-                nw = NEW24.get((ort, d.isoformat())) if NEW24 else None
+                nw = nysno_for(ort, level, d) if NEW24 else None
                 print(f"  {d:%a %d/%m}  {x}" + (f"  [ortens nysnö {nw} cm]" if nw else ""))
                 if y is not None and y != x:
                     print(f"  {'':9}  förut: {y}")

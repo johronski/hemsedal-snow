@@ -65,7 +65,7 @@ class Foret(unittest.TestCase):
         tinat = lambda t: 3 if -62 <= t < -56 else -4  # 21 dec på dagen
         self.assertTrue(foret(tinat).startswith("Hårt och isigt. Plusgrader för tre dagar sedan"))
         x = foret(tinat, snow={-40 + i: 2 for i in range(6)})
-        self.assertTrue(x.startswith("Vanligt vinterföre. Ca 12\u00a0cm snö efter plusgraderna"), x)
+        self.assertTrue(x.startswith("Vanligt vinterföre. Det har snöat efter plusgraderna"), x)
 
     def test_regn_anges_med_regnets_dag(self):
         varmt = lambda t: 3 if -62 <= t < -56 or -14 <= t < -8 else -4
