@@ -22,6 +22,8 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
   - *Noten säger ”räknad från vädret”* också när ortens siffra ingår.
   - *Låt vara tills det finns rapporter*: räknas snön ovanpå som 30 % packad ändras 26 av 592 texter. Dagen efter ett stort snöfall nämns snön inte (Furano topp 20 och 27 dec: ”Kallt och torrt”).
   - *Ingen brist*: att ortens nysnö räknas i dalen dygn då det regnat där ändrar ingen text i perioden.
+  - **Förslaget efter en andra granskning samma dag** (provkört utanför repot, `snomangder-forslag.patch` i projektets filer; väntar på användarens ja): (1) Furanos dal använder dalens siffra (`newSnowB` i skrapan, toppens siffra för dagar som saknas; `foretkoll.py` ska läsa samma sak); övriga orter oförändrade. (2) ”Det har snöat efter plusgraderna i förrgår.” utan mängd. (3) Noten säger ”räknad från vädret och ortens nysnö. Inte ortens rapport om föret.” för alla orter vars nysnö räknas (inte Kläppen och Tänndalen).
+  - *Rättat i förslaget*: ”troligen mindre här nere” ströks, eftersom Trysil och Åre mäter nysnön nere (Turistsenteret, Åre by) och Hemsedal och Niseko inte säger var. Noten får inte hänga på om dagens siffra finns: för i morgon finns den aldrig, men gårdagens räknas ändå (17 av 592 texter). ”Ny snö” förväxlas med ”Nysnö” (senaste dygnet).
 - **Provat på telefonen** (användaren 22 dec 2026): föret syns och svepen känns bra. Varför timprognosen inte hämtades i Claudes molnwebbläsare 17 dec (då visas inget före) är inte utrett.
 - **Besöksstatistik** med GoatCounter publicerad 22 dec 2026 (avsnitt 8). Riktiga besök syns i GoatCounter (användarens skärmdump samma kväll: Hemsedal, Niseko och Furano ett besök var).
 - **Nästa steg**:
