@@ -30,7 +30,7 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
   - *Utfall* 20 nov–26 dec: 16 av 592 texter ändrades. `iceSnow` −5 cm ändrar nu 6 % (förut 2–3 %), bara vilka dagar som nämns.
   - *Bortvalt*: ”mjukt” dagen efter. Fyra dagar med minst 10 cm dagen före har ortens egen snöbeskrivning: puder två (Niseko 16 dec, Furano 21 dec), packad två (Furano 11 dec, Niseko 23 dec).
   - *Bortvalt* (användaren): att flytta upp lavinraden under föret dagar med mycket snö. Raden ska inte hoppa, och de flesta vänner åker i pisten; beslutet 19 dec (avsnitt 6) gäller.
-- **Arbetssättet, förslag 26 dec 2026, väntar på användarens svar** (användaren: ”vi gör ganska mycket ändringar och letar oss fram”): (1) rätta fel direkt, samla resten till en genomgång; (2) före varje ändring: vem har nytta, vad gör den personen annorlunda, hur ofta; (3) granska alla företexter på en gång i en lista med hur ofta de visas. Till dess: inga fler ändringar i företexten och inga nya förslag om den på eget initiativ.
+- **Samlat till nästa genomgång** (arbetssättet i avsnitt 1, Regler; ta den i slutet av januari tillsammans med `snokoll.py`, eller när användaren säger till): en lista över alla företexter som visats i vinter, med hur ofta de visas, som användaren stryker och ändrar i. Till dess ändras företexten bara om den är fel. Skriv nya önskemål här: (inga än).
 - **Provat på telefonen** (användaren 22 dec 2026): föret syns och svepen känns bra. Varför timprognosen inte hämtades i Claudes molnwebbläsare 17 dec (då visas inget före) är inte utrett.
 - **Besöksstatistik** med GoatCounter publicerad 22 dec 2026 (avsnitt 8). Riktiga besök syns i GoatCounter (användarens skärmdump samma kväll: Hemsedal, Niseko och Furano ett besök var).
 - **Nästa steg**:
@@ -43,6 +43,11 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
 
 - **Utvecklingspaus 7–13 dec 2026** (användarens beslut 6 dec kväll): gör inga ändringar i repot om inte användaren uttryckligen ber om det. Svara på frågor som vanligt.
 - **Bygg inget förrän användaren uttryckligen säger till** (användarens beslut 25 dec 2026), inte heller på en gren. Frågor som ”granska”, ”justera” och ”vad kan vi göra” besvaras med ett förslag i text. Skäl: en granskning av företmodellen ledde till att koden skrevs om innan användaren sagt ja. Ändringar i CLAUDE.md görs som förut.
+- **Färre och säkrare ändringar** (användarens beslut 26 dec 2026, efter att företexten ändrats 13, 16, 24, 25 och 26 dec: ”vi gör ganska mycket ändringar och letar oss fram”):
+  1. *Rätta fel direkt, samla resten.* Fel = texten säger emot vädret eller vilseleder. Allt annat skrivs på listan i avsnitt 0 och tas i en samlad genomgång, ungefär en gång i månaden.
+  2. *Tre frågor före varje ändring*, med svaren i förslaget: Vem har nytta av den? Vad gör den personen annorlunda? Hur ofta händer det? Är svaren svaga: avstå.
+  3. *Granska helheten, inte en skärmbild i taget*: visa alla texter eller lägen på en gång, med hur ofta de visas.
+  - Avsluta inte leveranser med att föreslå nästa ändring.
 - **Nya funktioner byggs på en gren** tills användaren godkänner (beslut 6 dec 2026, efter ett kort försök med en `/beta/`-mapp på main). Skapa grenar bara när användaren ber om det. Visa skärmdumpar och ge testlänk (se Git).
 - **Hämta alltid (`git pull`) före ändringar**: workflowen committar `data.json` och `wxlog.json` på main varje timme (sedan 13 dec 2026 inte längre `index.html`: reservdatan är borttagen).
 - **Efter ändring i `index.html`**: sätt `VERSION` (”ÅÅÅÅ-MM-DD hh:mm”, tid för ändringen) högst upp i skriptet. Sidfoten visar ”Sidans version: 8 dec 2026 kl. 19:30 · main” (`#ver`); via raw.githack står ”gren <namn>”, och raden överst (`#fetchbar`) får ”· Testversion: <gren>” (`BRANCH` läses ur adressen). Syfte (användaren 8 dec): se om det är cachen eller koden som laggar.
