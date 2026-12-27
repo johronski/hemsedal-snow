@@ -35,8 +35,8 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
 - **Besöksstatistik** med GoatCounter publicerad 22 dec 2026 (avsnitt 8). Riktiga besök syns i GoatCounter (användarens skärmdump samma kväll: Hemsedal, Niseko och Furano ett besök var).
 - **Nästa steg**:
   1. Kör `scripts/snokoll.py` i slutet av januari (ortens nysnö mot modellens).
-     - Bara en anteckning: inget startar jämförelsen automatiskt (kontrollerat 27 dec 2026, inga schemalagda uppgifter).
-     - Datan räcker (användarens fråga 27 dec 2026): uppmätt nysnö och djup finns i git-historiken för `data.json`, modellens timvärden i `wxlog.json` (400 dygn). Prognosen dagen före finns också, som dygnsvärden: `forecast` + `forecastFetched` i git-historiken (alla dagar i Niseko och Furano 11–27 dec). Kalenderdygn, medan orterna mäter morgon till morgon.
+     - Schemalagd till sön 31 jan 2027 kl. 10 i projekttråden ”Jämför snödjup mot vädermodellen” (användarens ja 27 dec 2026). Alla orter.
+     - Datan räcker (användarens fråga 27 dec 2026): uppmätt nysnö och djup finns i git-historiken för `data.json`, modellens timvärden i `wxlog.json` (400 dygn). Prognosen dagen före finns också, som dygnsvärden: `forecast` + `forecastFetched` i git-historiken (alla orter, varje dag sedan dagen efter att orten lades till). Avvikande orter: Kläppen (ingen mättid, `snokoll.py` hoppar över den), Tänndalen (nysnön kan stå kvar i dagar), Hemsedal (mätdag bara 19 av 26 dagar 30 nov–25 dec). Kalenderdygn, medan orterna mäter morgon till morgon.
      - `snokoll.py` läser inte prognosen och visar inte saknade mätdagar; lägg till det när jämförelsen görs. Niseko 26 dec: sidan lästes hela dagen, men orten visade kvar rapporten från 25 dec.
      - Modellens snödjup sparas inte och behövs inte: frågan gäller nysnön.
 - **Möjligheter** (inget utan att användaren ber om det): utvärdera föret mot nya rapporter från användaren eller vännerna; skärp tolkningen av Riksgränsens snörapport när säsongen börjar där; hårt före i kyla utan föregående upptining, som regeln missar i dag; förslagen i avsnitt 8.
