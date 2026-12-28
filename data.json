@@ -663,13 +663,13 @@
    "terrain": 25
   }
  ],
- "fetched": "2026-12-28T09:02+01:00",
+ "fetched": "2026-12-28T10:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-28T09:01+01:00",
+ "forecastFetched": "2026-12-28T10:01+01:00",
  "hourly": {
   "time": [
    "2026-12-28T00:00",
@@ -1009,7 +1009,7 @@
     "s": "Closed"
    }
   ],
-  "liftsUpdated": "2026-12-28 07:12",
+  "liftsUpdated": "2026-12-28 10:00",
   "liftsOpen": 14,
   "liftsTotal": 15,
   "slopesTotal": 57,
@@ -1430,14 +1430,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-28T09:01+01:00",
+  "forecastFetched": "2026-12-28T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-28T09:02+01:00",
+  "fetched": "2026-12-28T10:01+01:00",
   "newSnow": {
    "2026-12-21": 0,
    "2026-12-22": 1,
@@ -1477,7 +1477,7 @@
    {
     "n": "T3 Hygglo",
     "t": "Knapplift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Turistsenteret"
    },
    {
@@ -2150,7 +2150,7 @@
    "58 Fageråsen": "Closed",
    "68 Fageråsen": "Closed",
    "2 Skihytta": "Open",
-   "3 Skihytta": "Closed",
+   "3 Skihytta": "Open",
    "10 Skihytta": "Open",
    "11 Skihytta": "Closed",
    "16 Skihytta": "Closed",
@@ -2182,35 +2182,36 @@
    "82 Offpiste": "Closed"
   },
   "notes": {
+   "T3 Hygglo": "Closed due to technical issues",
    "FR5 Rullebånd Hytteheis 2": "Closed due to technical issues",
    "35 Turistsenteret": "Open from Knettsetra down to Høgegga",
    "64 Turistsenteret": "Upper part down to slope 23 is open",
    "79 Snowpark black, red and blue": "Only blue line is open",
    "32 Høgegga": "Open from L63 to L35"
   },
-  "liftsOpen": 30,
+  "liftsOpen": 29,
   "liftsTotal": 40,
-  "slopesOpen": 34,
+  "slopesOpen": 35,
   "slopesTotal": 81,
   "updated": "2026-12-28 07:55",
   "snow": {
    "Turistsenteret": {
-    "depth": 38,
+    "depth": 33,
     "new24": 0,
     "new72": 2
    },
    "Fageråsen": {
-    "depth": 45,
+    "depth": 34,
     "new24": 0,
     "new72": 4
    },
    "Skihytta": {
-    "depth": 52,
+    "depth": 46,
     "new24": 0,
     "new72": 4
    },
    "Høgegga": {
-    "depth": 38,
+    "depth": 33,
     "new24": 0,
     "new72": 2
    }
@@ -2379,10 +2380,10 @@
    },
    {
     "date": "2026-12-28",
-    "Turistsenteret": 38,
-    "Fageråsen": 45,
-    "Skihytta": 52,
-    "Høgegga": 38
+    "Turistsenteret": 33,
+    "Fageråsen": 34,
+    "Skihytta": 46,
+    "Høgegga": 33
    }
   ],
   "forecast": [
@@ -2397,7 +2398,7 @@
    {
     "date": "2026-12-29",
     "snow": 0,
-    "tmax": -4,
+    "tmax": -5,
     "tmin": -9,
     "wind": 8,
     "gust": 14
@@ -2673,7 +2674,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-28T09:01+01:00",
+  "forecastFetched": "2026-12-28T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2681,7 +2682,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-28T09:02+01:00",
+  "fetched": "2026-12-28T10:01+01:00",
   "newSnow": {
    "2026-12-22": 0,
    "2026-12-23": 3,
@@ -3152,7 +3153,7 @@
    {
     "date": "2026-12-29",
     "snow": 0,
-    "tmax": -2,
+    "tmax": -1,
     "tmin": -6,
     "wind": 4,
     "gust": 9
@@ -3428,13 +3429,13 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-28T09:01+01:00",
+  "forecastFetched": "2026-12-28T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-28T09:02+01:00"
+  "fetched": "2026-12-28T10:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3476,57 +3477,57 @@
    {
     "n": "TSD Olympique",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD Bûche Croisée",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Signal",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK Pierre Blanche",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD des Tierces",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD de Nant Rouge",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TS de Jonction",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TS Aiguille Croche",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Monument",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de la Grevettaz",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Véleray",
@@ -3546,12 +3547,12 @@
    {
     "n": "TSD du Col",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de la Ruelle",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Choton",
@@ -3561,7 +3562,7 @@
    {
     "n": "TK du Plan",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    }
   ],
   "slopes": [
@@ -3849,7 +3850,7 @@
    "Nant Rouge": "Open",
    "Les Besoens": "Open",
    "Bartavelle": "Open",
-   "Les Rhodos": "Closed",
+   "Les Rhodos": "Open",
    "Aiguille": "Open",
    "La Grevettaz": "Closed",
    "La Croche": "Open",
@@ -3871,33 +3872,20 @@
   "notes": {
    "TK des Loyers": "ENNEIGEMENT INSUFFISANT",
    "Télébaby": "ENNEIGEMENT INSUFFISANT",
-   "TSD Olympique": "Prévision d'ouverture",
-   "TSD Bûche Croisée": "Prévision d'ouverture",
-   "TK du Signal": "Prévision d'ouverture",
-   "TK de Roselette": "Prévision d'ouverture",
-   "TK Pierre Blanche": "Prévision d'ouverture",
-   "TSD des Tierces": "Prévision d'ouverture",
-   "TSD de Nant Rouge": "Prévision d'ouverture",
-   "TS de Jonction": "Prévision d'ouverture",
-   "TS Aiguille Croche": "Prévision d'ouverture",
-   "TK du Monument": "Prévision d'ouverture",
-   "TK de la Grevettaz": "Prévision d'ouverture",
-   "TSD du Col": "Prévision d'ouverture",
-   "TK de la Ruelle": "Prévision d'ouverture",
-   "TK du Plan": "Prévision d'ouverture",
+   "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
+   "TK du Plan": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "Ludopark": "LIGNE BLEUE",
-   "Les Rhodos": "Prévision d'ouverture",
    "Les Prés": "RISQUE AVALANCHE"
   },
-  "liftsOpen": 7,
+  "liftsOpen": 21,
   "liftsTotal": 25,
-  "slopesOpen": 39,
+  "slopesOpen": 40,
   "slopesTotal": 50,
   "forecast": [
    {
     "date": "2026-12-28",
     "snow": 0,
-    "tmax": -1,
+    "tmax": 0,
     "tmin": -4,
     "wind": 2,
     "gust": 7
@@ -4067,34 +4055,34 @@
     81,
     89,
     91,
-    77,
-    80,
-    60,
-    43,
-    26,
-    4,
-    71,
-    91,
-    93,
-    87,
-    73,
-    94,
     100,
+    98,
+    86,
+    36,
+    33,
+    44,
     87,
+    82,
     97,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    41,
-    77,
+    92,
+    98,
+    83,
+    92,
+    78,
     73,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    27,
+    73,
+    66,
     70,
     69,
     56,
@@ -4181,14 +4169,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-28T09:01+01:00",
+  "forecastFetched": "2026-12-28T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-28T09:02+01:00",
+  "fetched": "2026-12-28T10:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4605,7 +4593,7 @@
    {
     "n": "Dream Quad Lift #1",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Annupuri"
    },
    {
@@ -4782,7 +4770,7 @@
    "Jumbo Pair Lift #2": "08:40–15:15",
    "Jumbo Pair Lift #3": "08:45–15:15"
   },
-  "liftsOpen": 10,
+  "liftsOpen": 9,
   "liftsTotal": 27,
   "slopesOpen": 8,
   "slopesTotal": 22,
@@ -5173,14 +5161,14 @@
     76
    ]
   },
-  "forecastFetched": "2026-12-28T09:01+01:00",
+  "forecastFetched": "2026-12-28T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-28T09:02+01:00",
+  "fetched": "2026-12-28T10:01+01:00",
   "newSnow": {
    "2026-12-20": 20,
    "2026-12-21": 10,
@@ -5847,7 +5835,7 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-28T09:02+01:00",
+  "forecastFetched": "2026-12-28T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5855,7 +5843,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-28T09:02+01:00",
+  "fetched": "2026-12-28T10:01+01:00",
   "newSnow": {
    "2026-12-22": 0,
    "2026-12-23": 0,
@@ -6152,7 +6140,7 @@
    {
     "n": "DR1 Rullband - Duved",
     "t": "Rullband",
-    "s": "Open",
+    "s": "Closed",
     "a": "Duved"
    },
    {
@@ -6725,13 +6713,14 @@
    "5 Skistar Snow Park": "Open"
   },
   "notes": {
-   "H23 Gondolen": "Closed due to icing"
+   "H23 Gondolen": "Closed due to icing",
+   "DR1 Rullband - Duved": "Closed due to technical issues"
   },
-  "liftsOpen": 40,
+  "liftsOpen": 39,
   "liftsTotal": 48,
   "slopesOpen": 53,
   "slopesTotal": 93,
-  "updated": "2026-12-28 07:32",
+  "updated": "2026-12-28 10:00",
   "snow": {
    "Åre by": {
     "depth": 39,
@@ -7163,7 +7152,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-28T09:02+01:00",
+  "forecastFetched": "2026-12-28T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7171,7 +7160,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-28T09:02+01:00",
+  "fetched": "2026-12-28T10:01+01:00",
   "newSnow": {
    "2026-12-22": 0,
    "2026-12-23": 0,
