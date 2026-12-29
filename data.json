@@ -663,13 +663,13 @@
    "terrain": 25
   }
  ],
- "fetched": "2026-12-29T09:02+01:00",
+ "fetched": "2026-12-29T10:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-29T09:01+01:00",
+ "forecastFetched": "2026-12-29T10:01+01:00",
  "hourly": {
   "time": [
    "2026-12-29T00:00",
@@ -1152,7 +1152,7 @@
     "date": "2026-12-29",
     "snow": 0.1,
     "tmax": -3,
-    "tmin": -9,
+    "tmin": -8,
     "wind": 9,
     "gust": 16
    },
@@ -1435,14 +1435,14 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-29T09:01+01:00",
+  "forecastFetched": "2026-12-29T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-29T09:02+01:00",
+  "fetched": "2026-12-29T10:02+01:00",
   "newSnow": {
    "2026-12-22": 1,
    "2026-12-23": 1,
@@ -1578,7 +1578,7 @@
    {
     "n": "F5 Skarven",
     "t": "Knapplift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Fageråsen"
    },
    {
@@ -1650,7 +1650,7 @@
    {
     "n": "S6 Oletrekket",
     "t": "Ankarlift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Skihytta"
    },
    {
@@ -1662,7 +1662,7 @@
    {
     "n": "S7 Håvitrekket",
     "t": "Knapplift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Skihytta"
    },
    {
@@ -2193,7 +2193,7 @@
    "79 Snowpark black, red and blue": "Only blue line is open",
    "32 Høgegga": "Open from L63 to L35"
   },
-  "liftsOpen": 29,
+  "liftsOpen": 28,
   "liftsTotal": 40,
   "slopesOpen": 35,
   "slopesTotal": 81,
@@ -2685,7 +2685,7 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-29T09:01+01:00",
+  "forecastFetched": "2026-12-29T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2693,7 +2693,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-29T09:02+01:00",
+  "fetched": "2026-12-29T10:02+01:00",
   "newSnow": {
    "2026-12-23": 3,
    "2026-12-24": 0,
@@ -3018,7 +3018,7 @@
    "32 Snövesslan": "Closed",
    "33 Trollfallet": "Closed",
    "34 Grottbranten": "Open",
-   "35 Ormtungan": "Closed",
+   "35 Ormtungan": "Open",
    "36 Kläppen snowpark red line": "Closed",
    "37 Kläppen Snowpark black line": "Closed",
    "38 Kläppen Snowpark railgarden": "Closed",
@@ -3028,7 +3028,7 @@
   },
   "liftsOpen": 18,
   "liftsTotal": 22,
-  "slopesOpen": 23,
+  "slopesOpen": 24,
   "slopesTotal": 41,
   "snow": {
    "slope": 100,
@@ -3445,13 +3445,13 @@
     87
    ]
   },
-  "forecastFetched": "2026-12-29T09:01+01:00",
+  "forecastFetched": "2026-12-29T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-29T09:02+01:00"
+  "fetched": "2026-12-29T10:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3478,72 +3478,72 @@
    {
     "n": "TC du Signal",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD de Montjoie",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK des Foyères",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD Olympique",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD Bûche Croisée",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Signal",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK Pierre Blanche",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD des Tierces",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD de Nant Rouge",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TS de Jonction",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TS Aiguille Croche",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Monument",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de la Grevettaz",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Véleray",
@@ -3563,7 +3563,7 @@
    {
     "n": "TSD du Col",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de la Ruelle",
@@ -3573,12 +3573,12 @@
    {
     "n": "TK du Choton",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Plan",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    }
   ],
   "slopes": [
@@ -3888,27 +3888,12 @@
   "notes": {
    "TK des Loyers": "ENNEIGEMENT INSUFFISANT",
    "Télébaby": "ENNEIGEMENT INSUFFISANT",
-   "TC du Signal": "Prévision d'ouverture",
-   "TSD de Montjoie": "Prévision d'ouverture",
-   "TK des Foyères": "Prévision d'ouverture",
-   "TSD Olympique": "Prévision d'ouverture",
-   "TSD Bûche Croisée": "Prévision d'ouverture",
-   "TK du Signal": "Prévision d'ouverture",
-   "TK de Roselette": "Prévision d'ouverture",
-   "TK Pierre Blanche": "Prévision d'ouverture",
-   "TSD des Tierces": "Prévision d'ouverture",
-   "TSD de Nant Rouge": "Prévision d'ouverture",
-   "TS de Jonction": "Prévision d'ouverture",
-   "TS Aiguille Croche": "Prévision d'ouverture",
-   "TK du Monument": "Prévision d'ouverture",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
-   "TSD du Col": "Prévision d'ouverture",
-   "TK du Choton": "Prévision d'ouverture",
    "TK du Plan": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "Ludopark": "LIGNE BLEUE",
    "Les Prés": "Prévision d'ouverture"
   },
-  "liftsOpen": 4,
+  "liftsOpen": 21,
   "liftsTotal": 25,
   "slopesOpen": 40,
   "slopesTotal": 50,
@@ -4088,33 +4073,33 @@
     0,
     0,
     0,
-    5,
     0,
     0,
     0,
     0,
     0,
-    22,
-    46,
-    8,
     0,
-    5,
+    42,
+    35,
+    15,
+    0,
+    3,
     2,
     0,
     0,
     20,
     45,
-    44,
+    45,
     11,
-    87,
-    82,
-    92,
     84,
+    85,
+    90,
+    85,
     98,
     100,
-    86,
+    87,
     100,
-    91,
+    90,
     97,
     93,
     100,
@@ -4200,14 +4185,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-29T09:01+01:00",
+  "forecastFetched": "2026-12-29T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-29T09:02+01:00",
+  "fetched": "2026-12-29T10:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4232,7 +4217,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-29 08:49"
+   "updated": "2026-12-29 09:49"
   },
   "history": [
    {
@@ -4632,7 +4617,7 @@
    {
     "n": "Dream Quad Lift #1",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Annupuri"
    },
    {
@@ -4809,7 +4794,7 @@
    "Jumbo Pair Lift #2": "08:40–15:15",
    "Jumbo Pair Lift #3": "08:45–15:15"
   },
-  "liftsOpen": 10,
+  "liftsOpen": 9,
   "liftsTotal": 27,
   "slopesOpen": 8,
   "slopesTotal": 22,
@@ -5205,14 +5190,14 @@
     90
    ]
   },
-  "forecastFetched": "2026-12-29T09:01+01:00",
+  "forecastFetched": "2026-12-29T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-29T09:02+01:00",
+  "fetched": "2026-12-29T10:02+01:00",
   "newSnow": {
    "2026-12-21": 10,
    "2026-12-22": 15,
@@ -5884,7 +5869,7 @@
     75
    ]
   },
-  "forecastFetched": "2026-12-29T09:01+01:00",
+  "forecastFetched": "2026-12-29T10:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5892,7 +5877,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-29T09:02+01:00",
+  "fetched": "2026-12-29T10:02+01:00",
   "newSnow": {
    "2026-12-23": 0,
    "2026-12-24": 5,
@@ -7209,7 +7194,7 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-29T09:02+01:00",
+  "forecastFetched": "2026-12-29T10:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7217,7 +7202,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-29T09:02+01:00",
+  "fetched": "2026-12-29T10:02+01:00",
   "newSnow": {
    "2026-12-23": 0,
    "2026-12-24": 0,
