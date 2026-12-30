@@ -87,6 +87,32 @@ class Tolkar(unittest.TestCase):
         self.assertEqual(k["snow"], {"slope": 45, "terrain": 20, "new24": 3})
         self.assertEqual((k["liftsOpen"], k["liftsTotal"], k["slopesOpen"], k["slopesTotal"]), (0, 22, 1, 41))
 
+    def test_parse_kiroro(self):
+        item = ('<div class="operation-status-item"><span class="num">{nr}</span>{n}<br>（{g}）'
+                '<span class="status {c}">{s}</span>{note}</div>')
+        lift = ('<div class="operation-status-item ico-lift ico-lift--ce" data-lift-id="797">{n}<span class="status active">{s}</span>'
+                '<span class="lift-comment">{note}</span></div>')
+        tab = '<div class="panel-tab">{}</div>'
+        page = ("<p>Lift and Trail Status<br>2026/12/30 15:14</p><div>Snowfall(cm)<br>2026/12/30 07:03</div><table>"
+                "<tr><th>Snow Depth</th><td>240cm</td><td>145cm</td></tr>"
+                "<tr><th>Snowfall in last 24 hours</th><td>20cm</td><td>14cm</td></tr>"
+                "<tr><th>Snow Quality</th><td>Powder Snow</td><td>Wet Snow</td></tr></table>"
+                + tab.format("Course Status") + '<span class="ttl-status">Beginner</span>'
+                + item.format(nr=8, n="Asari Course1-A", g="Groomed", c="open", s="Open", note="")
+                + '<span class="ttl-status">Advanced</span><!-- ' + item.format(nr=99, n="Gammal", g="Groomed", c="open", s="Open", note="") + " -->"
+                + item.format(nr=24, n="Powder Ride", g="Ungroomed", c="close", s="Closed", note="Due to lack of snow")
+                + tab.format("Lift Status") + lift.format(n="Center Express", s="Operating 9:00-19:00", note="")
+                + lift.format(n="Kiroro Gondola", s="Suspended 9:00-15:00", note="Strong wind")
+                + tab.format("Tree Run Area") + item.format(nr=1, n="Powder Ridge", g="x", c="open", s="Open", note=""))
+        lifts, slopes, snow, upd = ud.parse_kiroro(page)
+        self.assertEqual(lifts, [{"n": "Center Express", "s": "Open", "h": "09:00–19:00", "notes": []},
+                                 {"n": "Kiroro Gondola", "s": "On hold", "h": "09:00–15:00", "notes": ["Strong wind"]}])
+        self.assertEqual(slopes, [{"n": "8 Asari Course 1-A", "d": "g", "s": "Open", "notes": []},
+                                  {"n": "24 Powder Ride", "d": "k", "s": "Closed", "notes": ["Ungroomed", "Due to lack of snow"]}])
+        self.assertEqual(snow, {"slope": 240, "slope2": 145, "new24": 20, "new24b": 14, "quality": "Powder Snow",
+                                "updated": "2026-12-30 07:03"})
+        self.assertEqual(upd, "2026-12-30 15:14")
+
 
 class Riksgransen(unittest.TestCase):
     def test_rapport(self):

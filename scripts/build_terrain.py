@@ -53,7 +53,9 @@ ALIAS = {"Fyriløypa": "Fýriløypa", "Hjemveien": "Hjemvegen", "Sentrumsvingen"
          # Åre (12 dec 2026): OSM:s stavning. Samma nummer (ref) som SkiStars bekräftar de tre första
          # (Vildmarsstigen 13, Bergsvängen 19, Tusenmetern 80); Vargbacken ligger vid Vargenliften i Björnen.
          "Vildmarksstigen": "Vildmarsstigen", "Bergesvängen": "Bergsvängen", "Tusenmetersbacken": "Tusenmetern",
-         "Vargenbacken": "Vargbacken"}
+         "Vargenbacken": "Vargbacken",
+         # Kiroro (30 dec 2026): pistkartan och OSM skriver ”Expert A”, statussidan ”Asari Expert A”
+         "Asari Expert A": "Expert A", "Asari Expert B": "Expert B"}
 DIFF = {"novice": "g", "easy": "g", "intermediate": "b", "advanced": "r", "expert": "k", "freeride": "k", "extreme": "k"}
 # Liftarna (alla typer, 5 dec 2026; förut bara stolliftar). Typen i data.json måste stämma med OSM:s
 # aerialway, annars kan t.ex. en stollift och en gondol med samma namn förväxlas.
@@ -125,9 +127,11 @@ class Dem:
         self.ny, self.nx = self.a.shape
         print(f"Höjdmodell {self.nx}×{self.ny} pixlar, {self.a.min():.0f}–{self.a.max():.0f} m")
 
-    def at(self, lat, lon):
+    def at(self, lat, lon, edge=False):
         c, r = self.inv * (lon, lat)
         c -= 0.5; r -= 0.5
+        if edge and -1.01 <= c <= self.nx + 0.01 and -1.01 <= r <= self.ny + 0.01:  # i skarven: närmaste kantvärde
+            c, r = min(max(c, 0), self.nx - 1.001), min(max(r, 0), self.ny - 1.001)
         if not (0 <= c < self.nx - 1 and 0 <= r < self.ny - 1):
             return None
         i, j = int(c), int(r); tx, ty = c - i, r - j
@@ -143,6 +147,12 @@ class Dems:
     def __call__(self, lat, lon):
         for d in self.d:
             v = d.at(lat, lon)
+            if v is not None:
+                return v
+        # Skarven mellan två rutor är en pixel bred och täcks av ingen av dem (30 dec 2026, Kiroro på 141° E: punkter
+        # föll bort och horisonten slutade vid skarven)
+        for d in self.d:
+            v = d.at(lat, lon, edge=True)
             if v is not None:
                 return v
         return None
