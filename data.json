@@ -663,13 +663,13 @@
    "terrain": 25
   }
  ],
- "fetched": "2026-12-30T10:02+01:00",
+ "fetched": "2026-12-30T10:10+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-30T10:01+01:00",
+ "forecastFetched": "2026-12-30T10:09+01:00",
  "hourly": {
   "time": [
    "2026-12-30T00:00",
@@ -1173,7 +1173,7 @@
     "date": "2027-01-01",
     "snow": 0.8,
     "tmax": -9,
-    "tmin": -11,
+    "tmin": -10,
     "wind": 3,
     "gust": 6
    },
@@ -1440,14 +1440,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-30T10:01+01:00",
+  "forecastFetched": "2026-12-30T10:09+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-30T10:02+01:00",
+  "fetched": "2026-12-30T10:10+01:00",
   "newSnow": {
    "2026-12-23": 1,
    "2026-12-24": 3,
@@ -2696,7 +2696,7 @@
     94
    ]
   },
-  "forecastFetched": "2026-12-30T10:01+01:00",
+  "forecastFetched": "2026-12-30T10:10+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2704,7 +2704,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-30T10:02+01:00",
+  "fetched": "2026-12-30T10:10+01:00",
   "newSnow": {
    "2026-12-24": 0,
    "2026-12-25": 2,
@@ -3461,13 +3461,13 @@
     62
    ]
   },
-  "forecastFetched": "2026-12-30T10:01+01:00",
+  "forecastFetched": "2026-12-30T10:10+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-30T10:02+01:00"
+  "fetched": "2026-12-30T10:10+01:00"
  },
  "contamines": {
   "lifts": [
@@ -4200,14 +4200,14 @@
     66
    ]
   },
-  "forecastFetched": "2026-12-30T10:01+01:00",
+  "forecastFetched": "2026-12-30T10:10+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-30T10:02+01:00",
+  "fetched": "2026-12-30T10:10+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4232,7 +4232,7 @@
     }
    },
    "new24": 0,
-   "updated": "2026-12-30 09:49"
+   "updated": "2026-12-30 09:59"
   },
   "history": [
    {
@@ -5211,14 +5211,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-30T10:01+01:00",
+  "forecastFetched": "2026-12-30T10:10+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-30T10:02+01:00",
+  "fetched": "2026-12-30T10:10+01:00",
   "newSnow": {
    "2026-12-22": 15,
    "2026-12-23": 0,
@@ -5901,7 +5901,7 @@
     95
    ]
   },
-  "forecastFetched": "2026-12-30T10:01+01:00",
+  "forecastFetched": "2026-12-30T10:10+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5909,7 +5909,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-30T10:02+01:00",
+  "fetched": "2026-12-30T10:10+01:00",
   "newSnow": {
    "2026-12-24": 5,
    "2026-12-25": 10,
@@ -6787,7 +6787,7 @@
   "liftsTotal": 48,
   "slopesOpen": 52,
   "slopesTotal": 93,
-  "updated": "2026-12-30 07:52",
+  "updated": "2026-12-30 10:06",
   "snow": {
    "Åre by": {
     "depth": 41,
@@ -7233,7 +7233,7 @@
     84
    ]
   },
-  "forecastFetched": "2026-12-30T10:02+01:00",
+  "forecastFetched": "2026-12-30T10:10+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7241,7 +7241,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-30T10:02+01:00",
+  "fetched": "2026-12-30T10:10+01:00",
   "newSnow": {
    "2026-12-24": 0,
    "2026-12-25": 0,
@@ -7260,5 +7260,538 @@
   "2026-12-24": 5,
   "2026-12-25": 2,
   "2026-12-28": 2
+ },
+ "kiroro": {
+  "lifts": [
+   {
+    "n": "Kiroro Gondola",
+    "t": "Gondol",
+    "s": "Closed"
+   },
+   {
+    "n": "Asari No.2 Express",
+    "t": "Stollift",
+    "s": "Closed"
+   },
+   {
+    "n": "Yoichi No.1 Express",
+    "t": "Stollift",
+    "s": "Closed"
+   },
+   {
+    "n": "Yoichi No.2 Lift",
+    "t": "Stollift",
+    "s": "Closed"
+   },
+   {
+    "n": "Center Express",
+    "t": "Stollift",
+    "s": "Open"
+   },
+   {
+    "n": "Nagamine No.1 Express",
+    "t": "Stollift",
+    "s": "Closed"
+   },
+   {
+    "n": "Nagamine No.2 Express",
+    "t": "Stollift",
+    "s": "Closed"
+   },
+   {
+    "n": "Family Lift",
+    "t": "Stollift",
+    "s": "Closed"
+   },
+   {
+    "n": "Gateway Express",
+    "t": "Gondol",
+    "s": "Closed"
+   }
+  ],
+  "slopes": [
+   {
+    "n": "1 Asari Dynamic",
+    "d": "r"
+   },
+   {
+    "n": "2 Asari Expert A",
+    "d": "k"
+   },
+   {
+    "n": "3 Asari Expert B",
+    "d": "k"
+   },
+   {
+    "n": "4 Asari Course 2-A",
+    "d": "k"
+   },
+   {
+    "n": "5 Asari Course 2-B",
+    "d": "k"
+   },
+   {
+    "n": "6 Asari Course 2-C",
+    "d": "k"
+   },
+   {
+    "n": "7 Asari Panorama",
+    "d": "r"
+   },
+   {
+    "n": "8 Asari Course 1-A",
+    "d": "g"
+   },
+   {
+    "n": "9 Asari Course 1-B",
+    "d": "g"
+   },
+   {
+    "n": "10 Nagamine Course 1",
+    "d": "g"
+   },
+   {
+    "n": "11 Nagamine Course 2-A",
+    "d": "r"
+   },
+   {
+    "n": "12 Nagamine Course 2-B",
+    "d": "k"
+   },
+   {
+    "n": "13 Nagamine Course 2-C",
+    "d": "r"
+   },
+   {
+    "n": "14 Yoichi Course 1-A",
+    "d": "r"
+   },
+   {
+    "n": "15 Yoichi Course 1-B",
+    "d": "r"
+   },
+   {
+    "n": "16 Yoichi Course 2-A",
+    "d": "g"
+   },
+   {
+    "n": "17 Yoichi Course 2-B",
+    "d": "k"
+   },
+   {
+    "n": "18 Center A",
+    "d": "r"
+   },
+   {
+    "n": "19 Center B",
+    "d": "r"
+   },
+   {
+    "n": "20 Center C",
+    "d": "k"
+   },
+   {
+    "n": "21 Family Course",
+    "d": "g"
+   },
+   {
+    "n": "22 Center Link",
+    "d": "k"
+   },
+   {
+    "n": "23 Gateway Course",
+    "d": "g"
+   },
+   {
+    "n": "24 Powder Ride",
+    "d": "k"
+   }
+  ],
+  "status": {
+   "1 Asari Dynamic": "Closed",
+   "2 Asari Expert A": "Closed",
+   "3 Asari Expert B": "Closed",
+   "4 Asari Course 2-A": "Closed",
+   "5 Asari Course 2-B": "Closed",
+   "6 Asari Course 2-C": "Closed",
+   "7 Asari Panorama": "Closed",
+   "8 Asari Course 1-A": "Closed",
+   "9 Asari Course 1-B": "Closed",
+   "10 Nagamine Course 1": "Closed",
+   "11 Nagamine Course 2-A": "Closed",
+   "12 Nagamine Course 2-B": "Closed",
+   "13 Nagamine Course 2-C": "Closed",
+   "14 Yoichi Course 1-A": "Closed",
+   "15 Yoichi Course 1-B": "Closed",
+   "16 Yoichi Course 2-A": "Closed",
+   "17 Yoichi Course 2-B": "Closed",
+   "18 Center A": "Open",
+   "19 Center B": "Open",
+   "20 Center C": "Closed",
+   "21 Family Course": "Closed",
+   "22 Center Link": "Closed",
+   "23 Gateway Course": "Closed",
+   "24 Powder Ride": "Closed"
+  },
+  "notes": {
+   "2 Asari Expert A": [
+    "Ungroomed"
+   ],
+   "3 Asari Expert B": [
+    "Ungroomed"
+   ],
+   "5 Asari Course 2-B": [
+    "Ungroomed"
+   ],
+   "6 Asari Course 2-C": [
+    "Ungroomed"
+   ],
+   "12 Nagamine Course 2-B": [
+    "Ungroomed"
+   ],
+   "17 Yoichi Course 2-B": [
+    "Ungroomed"
+   ],
+   "20 Center C": [
+    "Ungroomed"
+   ],
+   "24 Powder Ride": [
+    "Ungroomed",
+    "Due to lack of snow"
+   ]
+  },
+  "hours": {
+   "Kiroro Gondola": "09:00–15:00",
+   "Asari No.2 Express": "09:10–15:10",
+   "Yoichi No.1 Express": "09:00–15:30",
+   "Yoichi No.2 Lift": "09:15–15:30",
+   "Center Express": "09:00–19:00",
+   "Nagamine No.1 Express": "09:00–15:30",
+   "Nagamine No.2 Express": "09:10–15:30",
+   "Family Lift": "09:00–16:00",
+   "Gateway Express": "08:30–16:15"
+  },
+  "liftsOpen": 1,
+  "liftsTotal": 9,
+  "slopesOpen": 2,
+  "slopesTotal": 24,
+  "updated": "2026-12-30 15:14",
+  "snow": {
+   "slope": 240,
+   "slope2": 145,
+   "new24": 20,
+   "new24b": 14,
+   "quality": "Powder Snow",
+   "updated": "2026-12-30 07:03"
+  },
+  "history": [
+   {
+    "date": "2026-12-30",
+    "slope": 240,
+    "slope2": 145
+   }
+  ],
+  "forecast": [
+   {
+    "date": "2026-12-30",
+    "snow": 0.9,
+    "tmax": -14,
+    "tmin": -22,
+    "wind": 5,
+    "gust": 15
+   },
+   {
+    "date": "2026-12-31",
+    "snow": 2.7,
+    "tmax": -4,
+    "tmin": -22,
+    "wind": 6,
+    "gust": 20
+   },
+   {
+    "date": "2027-01-01",
+    "snow": 8.4,
+    "tmax": -4,
+    "tmin": -18,
+    "wind": 8,
+    "gust": 24
+   },
+   {
+    "date": "2027-01-02",
+    "snow": 5.5,
+    "tmax": -12,
+    "tmin": -18,
+    "wind": 9,
+    "gust": 29
+   },
+   {
+    "date": "2027-01-03",
+    "snow": 2.9,
+    "tmax": -10,
+    "tmin": -14,
+    "wind": 5,
+    "gust": 16
+   }
+  ],
+  "hourly": {
+   "time": [
+    "2026-12-30T00:00",
+    "2026-12-30T01:00",
+    "2026-12-30T02:00",
+    "2026-12-30T03:00",
+    "2026-12-30T04:00",
+    "2026-12-30T05:00",
+    "2026-12-30T06:00",
+    "2026-12-30T07:00",
+    "2026-12-30T08:00",
+    "2026-12-30T09:00",
+    "2026-12-30T10:00",
+    "2026-12-30T11:00",
+    "2026-12-30T12:00",
+    "2026-12-30T13:00",
+    "2026-12-30T14:00",
+    "2026-12-30T15:00",
+    "2026-12-30T16:00",
+    "2026-12-30T17:00",
+    "2026-12-30T18:00",
+    "2026-12-30T19:00",
+    "2026-12-30T20:00",
+    "2026-12-30T21:00",
+    "2026-12-30T22:00",
+    "2026-12-30T23:00",
+    "2026-12-31T00:00",
+    "2026-12-31T01:00",
+    "2026-12-31T02:00",
+    "2026-12-31T03:00",
+    "2026-12-31T04:00",
+    "2026-12-31T05:00",
+    "2026-12-31T06:00",
+    "2026-12-31T07:00",
+    "2026-12-31T08:00",
+    "2026-12-31T09:00",
+    "2026-12-31T10:00",
+    "2026-12-31T11:00",
+    "2026-12-31T12:00",
+    "2026-12-31T13:00",
+    "2026-12-31T14:00",
+    "2026-12-31T15:00",
+    "2026-12-31T16:00",
+    "2026-12-31T17:00",
+    "2026-12-31T18:00",
+    "2026-12-31T19:00",
+    "2026-12-31T20:00",
+    "2026-12-31T21:00",
+    "2026-12-31T22:00",
+    "2026-12-31T23:00",
+    "2027-01-01T00:00",
+    "2027-01-01T01:00",
+    "2027-01-01T02:00",
+    "2027-01-01T03:00",
+    "2027-01-01T04:00",
+    "2027-01-01T05:00",
+    "2027-01-01T06:00",
+    "2027-01-01T07:00",
+    "2027-01-01T08:00",
+    "2027-01-01T09:00",
+    "2027-01-01T10:00",
+    "2027-01-01T11:00",
+    "2027-01-01T12:00",
+    "2027-01-01T13:00",
+    "2027-01-01T14:00",
+    "2027-01-01T15:00",
+    "2027-01-01T16:00",
+    "2027-01-01T17:00",
+    "2027-01-01T18:00",
+    "2027-01-01T19:00",
+    "2027-01-01T20:00",
+    "2027-01-01T21:00",
+    "2027-01-01T22:00",
+    "2027-01-01T23:00",
+    "2027-01-02T00:00",
+    "2027-01-02T01:00",
+    "2027-01-02T02:00",
+    "2027-01-02T03:00",
+    "2027-01-02T04:00",
+    "2027-01-02T05:00",
+    "2027-01-02T06:00",
+    "2027-01-02T07:00",
+    "2027-01-02T08:00",
+    "2027-01-02T09:00",
+    "2027-01-02T10:00",
+    "2027-01-02T11:00",
+    "2027-01-02T12:00",
+    "2027-01-02T13:00",
+    "2027-01-02T14:00",
+    "2027-01-02T15:00",
+    "2027-01-02T16:00",
+    "2027-01-02T17:00",
+    "2027-01-02T18:00",
+    "2027-01-02T19:00",
+    "2027-01-02T20:00",
+    "2027-01-02T21:00",
+    "2027-01-02T22:00",
+    "2027-01-02T23:00",
+    "2027-01-03T00:00",
+    "2027-01-03T01:00",
+    "2027-01-03T02:00",
+    "2027-01-03T03:00",
+    "2027-01-03T04:00",
+    "2027-01-03T05:00",
+    "2027-01-03T06:00",
+    "2027-01-03T07:00",
+    "2027-01-03T08:00",
+    "2027-01-03T09:00",
+    "2027-01-03T10:00",
+    "2027-01-03T11:00",
+    "2027-01-03T12:00",
+    "2027-01-03T13:00",
+    "2027-01-03T14:00",
+    "2027-01-03T15:00",
+    "2027-01-03T16:00",
+    "2027-01-03T17:00",
+    "2027-01-03T18:00",
+    "2027-01-03T19:00",
+    "2027-01-03T20:00",
+    "2027-01-03T21:00",
+    "2027-01-03T22:00",
+    "2027-01-03T23:00"
+   ],
+   "cloud": [
+    72,
+    74,
+    74,
+    81,
+    88,
+    81,
+    50,
+    44,
+    49,
+    77,
+    87,
+    40,
+    70,
+    71,
+    72,
+    66,
+    66,
+    57,
+    48,
+    27,
+    56,
+    69,
+    89,
+    95,
+    94,
+    77,
+    80,
+    84,
+    91,
+    92,
+    94,
+    86,
+    95,
+    97,
+    99,
+    98,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    98,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    99,
+    72,
+    73,
+    82,
+    77,
+    76,
+    77,
+    84,
+    79,
+    66,
+    83,
+    82,
+    87,
+    80,
+    80,
+    79,
+    80,
+    88,
+    96,
+    98,
+    99,
+    100,
+    100,
+    100,
+    100,
+    98,
+    99,
+    99,
+    100,
+    99,
+    97,
+    96,
+    97,
+    97,
+    99,
+    97,
+    98,
+    100,
+    100,
+    100,
+    100,
+    99,
+    99,
+    98,
+    98,
+    98,
+    98,
+    98,
+    98,
+    98,
+    99,
+    99,
+    100,
+    100,
+    99,
+    99,
+    99,
+    100
+   ]
+  },
+  "forecastFetched": "2026-12-30T10:10+01:00",
+  "failing": false,
+  "newSnow": {
+   "2026-12-30": 20
+  },
+  "newSnowB": {
+   "2026-12-30": 14
+  },
+  "sourcesOk": [
+   "kiroro",
+   "kiroro-snow",
+   "open-meteo"
+  ],
+  "fetched": "2026-12-30T10:10+01:00"
  }
 }
