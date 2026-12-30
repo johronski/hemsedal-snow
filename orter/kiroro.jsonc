@@ -51,6 +51,10 @@
   "terrang": {"center": [43.075, 140.985], "search": 4500,
               "tiles": ["N43_00_E140_00", "N43_00_E141_00", "N42_00_E140_00", "N42_00_E141_00"],
               "fil": "terrain-kiroro.json", "names": "list", "en": true, "margin": 15000, "log_ends": true,
-              // Pistkartan 2026/27: månsymbolerna står vid Center A och Center B, och bara de var öppna kl. 18 den 30 dec 2026
+              // Upplysta: på pistkartan 2026/27 står månsymbolerna står vid Center A och Center B, och bara de var öppna kl. 18 den 30 dec 2026
+              // Center C saknar namn i OSM. Pistkartan: svart och opistad, från Center B:s övre kurva norrut ner
+              // till Nagamine Course 1. OSM:s namnlösa yta 327058509 (advanced) går just så: 43.0656,141.0026 på Center B
+              // till 43.0684,141.0004 på Nagamine Course 1 (OSM-geometrin läst 30 dec 2026).
+              "osm_ids": {"20 Center C": [327058509]},
               "lit_add": ["18 Center A", "19 Center B"]}
 }
