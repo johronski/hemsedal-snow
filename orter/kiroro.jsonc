@@ -6,9 +6,9 @@
   "id": "kiroro",
   "namn": "Kiroro",
   "tidszon": "Asia/Tokyo",
-  "prognos": {"lat": "43.0750", "lon": "140.9900", "hojd": "1150"},
-  "dal": {"lat": "43.0750", "lon": "140.9800", "hojd": "550"},
-  "sol": {"lat": 43.075, "lon": 140.99},
+  "prognos": {"lat": "43.0564", "lon": "141.0264", "hojd": "1180"},
+  "dal": {"lat": "43.0741", "lon": "140.9851", "hojd": "534"},
+  "sol": {"lat": 43.063, "lon": 141.005},
   "sida": {
     "src": "Kiroro",
     "srcs": "Kiroros",
@@ -16,10 +16,10 @@
     "url": "https://www.kiroro.co.jp/dashboard/",
     "hoursUrl": "https://www.kiroro.co.jp/operating_hours/",
     "season": {"open": "2026-11-28", "close": "2027-05-05"},
-    "elev": "1150",
+    "elev": "1180",
     "tzTxt": "japansk tid",
     "jp": true,
-    "litOnly": "Kiroros pistkarta 2026/27",
+    "litOnly": "Kiroros pistkarta",
     "full": false,
     "st": true,
     "depthTxt": "Snödjup på toppen enligt Kiroro."
@@ -51,7 +51,7 @@
   "terrang": {"center": [43.075, 140.985], "search": 4500,
               "tiles": ["N43_00_E140_00", "N43_00_E141_00", "N42_00_E140_00", "N42_00_E141_00"],
               "fil": "terrain-kiroro.json", "names": "list", "en": true, "margin": 15000, "log_ends": true,
-              // Upplysta: på pistkartan 2026/27 står månsymbolerna står vid Center A och Center B, och bara de var öppna kl. 18 den 30 dec 2026
+              // Upplysta: på pistkartan står månsymbolerna vid Center A och Center B, och bara de var öppna kl. 18 den 30 dec 2026
               // Center C saknar namn i OSM. Pistkartan: svart och opistad, från Center B:s övre kurva norrut ner
               // till Nagamine Course 1. OSM:s namnlösa yta 327058509 (advanced) går just så: 43.0656,141.0026 på Center B
               // till 43.0684,141.0004 på Nagamine Course 1 (OSM-geometrin läst 30 dec 2026).

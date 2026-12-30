@@ -1,0 +1,20 @@
+# Kiroro
+
+Fakta, källor och beslut för orten (30 dec 2026). Gemensamma delar: CLAUDE.md.
+
+- **Beslut** (användaren 30 dec 2026: ”kiroro, gör hela paketet”): med solprognos och pistkarta. Byggt på `claude/project-thread-874hr2`. Sist i väljaren, så att de andra orterna behåller sin plats. Inga områden: 9 liftar är få, nedfarterna heter efter sitt område (Asari, Nagamine, Yoichi, Center) och nummerordningen håller ihop dem.
+- **Källa**: `https://www.kiroro.co.jp/dashboard/` (engelska som standard, `/en/dashboard/` leder dit, japanska `/ja/dashboard/`; ren HTML från WordPress). robots.txt stänger bara `/wp-admin/`. Ortens skript läser liftarna ur `/wp-json/kiroro/v1/lifts/en`; används inte, eftersom HTML:en har samma sak.
+  - **Course Status**: 24 rader i grupperna Beginner/Intermediate/Advanced (`g`/`r`/`k`) med nummer, namn (”Asari Course1-A” → ”Asari Course 1-A”), ”（Groomed）”/”（Ungroomed）”, status (Open/Closed) och ibland en not (”Due to lack of snow”). Opistad blir noten ”Opistad (helt eller delvis)”.
+  - **Lift Status**: 9 liftar, ”Operating 9:00-19:00” eller ”Closed 9:00-15:00” och ett kommentarfält. Sidan byter själv till Closed när liften gått klart. Okända statusord loggas och räknas som stängda.
+  - **Tree Run Area** och **Snow feature** har rader i samma form men är inga nedfarter och läses inte (`diff` nollställs vid varje `panel-tab`). Snow Saw ligger i en HTML-kommentar; kommentarer tas bort först.
+  - **Course Data**: snödjup, nysnö 24 h och snökvalitet för Mountain Peak och Mountain Base. Två tider: ”Snowfall(cm) 2026/12/30 07:03” = mätningen (`snow.updated`), ”Lift and Trail Status 2026/12/30 15:14” = statusen (`updated`).
+- `sourcesOk`: `kiroro`, `kiroro-snow`, `open-meteo`. Dalens egen nysnö (`new24b`) sparas i `newSnowB` och används för föret i dalen, som Furano.
+- **24 Powder Ride** har nummer 24 på statussidan men är en opistad yta utan nummer på pistkartan (därför ”23 courses total” där).
+- **Öppettider** (`oppettider` i `orter/kiroro.jsonc`; `kiroro.co.jp/operating_hours/`, läst 30 dec 2026): 28 nov–12 feb 09:00–15:30, 13 feb–11 apr 09:00–16:00, 12 apr–5 maj 08:30–15:00 (tiderna för de flesta liftar). Gondolen stänger 30 min tidigare, Family Lift 16:00, Gateway Express (från hotellen) 08:30–16:15. Center Express till 19:00 12 dec–31 mar (`x: true`). I vårsäsongen går varken gondolen, Asari No.2 eller Yoichi No.2 enligt tabellen, och Center Express bara för träning. Inga avvikande tider för helgdagar hittade.
+- **Prognos**: Asari Peak, liftarnas topp, 43.0564/141.0264, 1180 m (kartans höjd; 1176 m i GLO-90). Dalen: 43.0741/140.9851, 534 m (lägsta punkten på Gateway Course).
+- **Terräng**: 24 av 24 nedfarter och 9 av 9 liftar. OSM har dagens engelska namn (`name:en`) på 23; ”Asari Expert A/B” heter ”Expert A/B” där och på kartan (`ALIAS`). **20 Center C** är bedömd (`approx`, `osm_ids`): OSM:s namnlösa yta 327058509 går från Center B:s övre kurva ner till Nagamine Course 1, precis som på kartan. Solkoll: 360/390/390/390 min mot Center A 338/372/390/390 och Center B 338/375/390/390, alltså rimligt.
+  - Backarna ligger nära 43° N, 141° E: fyra höjdrutor. Skarven mellan rutorna gav bortfallna punkter och för kort horisont tills `Dems` rättades samma dag (CLAUDE.md avsnitt 4, Terrängdata).
+  - Upplysta: 18 Center A och 19 Center B (kartans månsymboler; bara de var öppna kl. 18 japansk tid 30 dec 2026). OSM har ingen belysning.
+- **Lavin**: Japan Avalanche Network, området Niseko–Yotei–Yoichi (`data.nadare.jp/avalanche_areas/niseko/latest?locale=en`), ny bulletin 30 dec 2026. Att Yoichi omfattar Kiroro står hos Hokkaido Wilds (sidan från 2022); bulletinen nämner inte Kiroro vid namn.
+- **Pistkarta** från användaren 30 dec 2026 (engelsk webp, 1536 × 1090; läggs inte i repot). Säsongen står inte på bilden, men liftar, nummer och namn stämmer med statussidan. Länkar: `kiroro.co.jp/guide_map/` och `/livecamera/`.
+- **data.json** `kiroro{lifts[{n,t,s}], slopes[{n,d}], status, notes, hours, updated, liftsOpen/Total, slopesOpen/Total, snow{slope,slope2,new24,new24b,quality,updated}, newSnow, newSnowB, history, forecast, hourly, …}`.
