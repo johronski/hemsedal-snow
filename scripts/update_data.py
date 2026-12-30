@@ -192,7 +192,7 @@ def snow_of(d, ort):
     sa = (CFG[ort].get("sida") or {}).get("sa")
     if sa:  # Trysil, Åre: nysnö i huvudområdet, mättid för orten
         return (sn.get(sa["main"]) or {}).get("new24"), t.get("updated")
-    if ort in ("tanndalen", "contamines", "niseko", "furano"):
+    if ort in ("tanndalen", "contamines", "niseko", "furano", "kiroro"):
         return sn.get("new24"), sn.get("updated")
     return sn.get("new24"), t.get("updated")  # Kläppen anger ingen mättid
 
@@ -202,7 +202,7 @@ def log_new_snow(data):
 
     Sidan behöver den för föret bakåt i dagväljaren: utan den blir gårdagens ”Nysnö …” ”Vanligt vinterföre” i efterhand
     när modellen såg mindre snö än orten mätte. Dagens högsta värde gäller: SkiStar nollar sitt vid midnatt medan
-    mättiden står kvar på gårdagen (16 dec 2026). Dalens egen siffra (Furano, new24b) sparas
+    mättiden står kvar på gårdagen (16 dec 2026). Dalens egen siffra (Furano, Kiroro; new24b) sparas
     likadant i newSnowB (26 dec 2026). Orter utan mättid (Kläppen) hoppas över, som på sidan."""
     for o in CFG:
         n, upd = snow_of(data, o)
@@ -933,6 +933,104 @@ def update_niseko(data):
     return ok
 
 
+# ===== Kiroro (Hokkaido, Japan; 30 dec 2026) =====
+# Ortens egen sida (engelska som standard, ren HTML; robots.txt stänger bara /wp-admin/) har allt: 24 nedfarter i tre
+# grupper (Beginner, Intermediate, Advanced) med nummer, preparering och status, 9 liftar med status och dagens tid,
+# snödjup och nysnö 24 h på toppen och vid basen (kl. ca 07 japansk tid) och en egen tid för statusen.
+KR_URL = "https://www.kiroro.co.jp/dashboard/"
+KR_METEO_URL = meteo_for("kiroro")
+KR_STATUS = [("suspen", "On hold"), ("hold", "On hold"), ("standby", "On hold"), ("wait", "On hold"), ("prepar", "Preparing"),
+             ("partial", "Partially open"), ("clos", "Closed"), ("operat", "Open"), ("open", "Open")]
+
+
+def kr_status(text, n):
+    s = next((v for k, v in KR_STATUS if k in text.lower()), None)
+    if not s:  # okänt ord: hellre stängd än öppen
+        print(f"Kiroro: okänd status {text!r} för {n}, räknas som stängd", file=sys.stderr)
+    return s or "Closed"
+
+
+def parse_kiroro(page):
+    """(liftar, nedfarter, snö, statusens tid) från Kiroros sida."""
+    clean = lambda s: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+    lifts, slopes, diff = [], [], None
+    page = re.sub(r"<!--.*?-->", "", page, flags=re.S)
+    for m in re.finditer(r'<span class="ttl-status">([^<]+)</span>|<div class="operation-status-item([^"]*)"[^>]*>(.*?)</div>'
+                         r'|<div class="panel-tab">', page, re.S):
+        if m.group(0).endswith('"panel-tab">'):  # ny ruta: skogsåkningen (Tree Run Area) har samma rader men är inga nedfarter
+            diff = None
+        elif m.group(1):
+            diff = NI_DIFF.get(m.group(1).strip().lower())
+        if m.group(3) is None:
+            continue
+        lift, body = "ico-lift" in m.group(2), m.group(3)
+        st = re.search(r'<span class="status[^"]*">(.*?)</span>', body, re.S)
+        if not st:
+            continue
+        head, txt, tail = body[:st.start()], clean(st.group(1)), clean(body[st.end():])
+        if lift:
+            n = clean(head)
+            lifts.append({"n": n, "s": kr_status(txt, n), "h": ni_hours(txt), "notes": [tail] if tail else []})
+            continue
+        nr = re.search(r'<span class="num">\s*(\d+)\s*</span>', head)
+        if not nr or not diff:
+            continue
+        name = clean(head[nr.end():])
+        notes = ["Ungroomed"] if re.search(r"[（(]\s*Ungroomed", name) else []
+        name = re.sub(r"\s*[（(].*$", "", name)
+        name = re.sub(r"Course\s*(\d)", r"Course \1", name)  # ”Course1-A” → ”Course 1-A”, som på pistkartan
+        n = f"{nr.group(1)} {name}"
+        slopes.append({"n": n, "d": diff, "s": kr_status(txt, n), "notes": notes + ([tail] if tail else [])})
+    rows = {}
+    for r in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        c = [clean(x) for x in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", r, re.S)]
+        if len(c) == 3:
+            rows.setdefault(c[0].lower(), c[1:])
+    cm = lambda key: [int(m.group(1)) if (m := re.match(r"(\d+)\s*cm", x)) else None for x in rows.get(key, ["", ""])]
+    tm = lambda label: next((f"{y}-{mo}-{d} {t}" for y, mo, d, t in re.findall(
+        re.escape(label) + r"\s*(?:<[^>]+>\s*)+(\d{4})/(\d\d)/(\d\d)\s+(\d\d:\d\d)", page)), None)
+    (top, base), (n1, n2) = cm("snow depth"), cm("snowfall in last 24 hours")
+    snow = {"slope": top, "slope2": base, "new24": n1, "new24b": n2, "quality": (rows.get("snow quality") or [None])[0] or None,
+            "updated": tm("Snowfall(cm)")}
+    return lifts, slopes, snow, tm("Lift and Trail Status")
+
+
+def update_kiroro(data):
+    kr = data.setdefault("kiroro", {})
+    ok = []
+    try:
+        lifts, slopes, snow, upd = parse_kiroro(get(KR_URL))
+        for x in lifts + slopes:
+            print(f"  Kiroro: {x['n']} | {x['s']} | {x.get('d') or x.get('h')} | {' / '.join(x['notes'])}")
+        if len(lifts) < 6 or len(slopes) < 15:
+            raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
+        kr["lifts"] = [{"n": x["n"], "t": "Gondol" if x["n"] in ("Kiroro Gondola", "Gateway Express") else "Stollift", "s": x["s"]}
+                       for x in lifts]
+        slopes.sort(key=lambda x: int(x["n"].split()[0]))
+        kr["slopes"] = [{"n": x["n"], "d": x["d"]} for x in slopes]
+        kr["status"] = {x["n"]: x["s"] for x in slopes}
+        kr["notes"] = {x["n"]: x["notes"] for x in lifts + slopes if x["notes"]}
+        kr["hours"] = {x["n"]: x["h"] for x in lifts if x["h"]}
+        kr["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
+        kr["liftsTotal"] = len(lifts)
+        kr["slopesOpen"] = sum(1 for x in slopes if x["s"] in ("Open", "Partially open"))
+        kr["slopesTotal"] = len(slopes)
+        if upd:
+            kr["updated"] = upd
+        ok.append("kiroro")
+        print("  Kiroro snö:", snow, "status", upd)
+        if snow["slope"] is None or not snow["updated"]:
+            raise ValueError(f"snödjupet saknas, liftar och nedfarter är uppdaterade ({snow})")
+        kr["snow"] = snow
+        add_history(kr, snow["updated"][:10], {"slope": snow["slope"], "slope2": snow["slope2"]})
+        ok.append("kiroro-snow")
+    except Exception as e:  # noqa: BLE001
+        print("Kiroro misslyckades:", e, file=sys.stderr)
+    meteo_into(kr, KR_METEO_URL, ok, "Kiroro")
+    kr["failing"] = "kiroro" not in ok
+    return ok
+
+
 # ===== Furano (Hokkaido, Japan; 10 dec 2026) =====
 # Två källor, båda Prince Hotels:
 # 1. Furapuri (furapuri.com/ski/data.json): JSON som Prince Hotels ”Snow Report” läser var 15:e sekund. Liftarna
@@ -1442,7 +1540,7 @@ def main():
     oks = {"tanndalen": (update_tanndalen(data), "tanndalen"), "trysil": (update_trysil(data), "skistar-lists"),
            "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines"),
            "niseko": (update_niseko(data), "niseko"), "furano": (update_furano(data), "furano"),
-           "are": (update_are(data), "skistar-lists")}
+           "are": (update_are(data), "skistar-lists"), "kiroro": (update_kiroro(data), "kiroro")}
 
     log_new_snow(data)
 

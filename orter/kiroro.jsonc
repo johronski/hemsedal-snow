@@ -1,0 +1,56 @@
+// Kiroro (30 dec 2026, användarens önskemål): Kiroro Snow Worlds egen sida ger 9 liftar och 24 nedfarter med status, snödjup
+// och nysnö på toppen och vid basen. Inga områden: 9 liftar är få, och nedfarterna heter redan efter sitt område (”4 Asari …”).
+// jp: japansk skala för svårighetsgraden (grön, röd, svart), som Niseko och Furano.
+// Fakta, källor och beslut: docs/orter/kiroro.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "kiroro",
+  "namn": "Kiroro",
+  "tidszon": "Asia/Tokyo",
+  "prognos": {"lat": "43.0750", "lon": "140.9900", "hojd": "1150"},
+  "dal": {"lat": "43.0750", "lon": "140.9800", "hojd": "550"},
+  "sol": {"lat": 43.075, "lon": 140.99},
+  "sida": {
+    "src": "Kiroro",
+    "srcs": "Kiroros",
+    "snow": "Kiroro",
+    "url": "https://www.kiroro.co.jp/dashboard/",
+    "hoursUrl": "https://www.kiroro.co.jp/operating_hours/",
+    "season": {"open": "2026-11-28", "close": "2027-05-05"},
+    "elev": "1150",
+    "tzTxt": "japansk tid",
+    "jp": true,
+    "litOnly": "Kiroros pistkarta 2026/27",
+    "full": false,
+    "st": true,
+    "depthTxt": "Snödjup på toppen enligt Kiroro."
+  },
+  "karta": {"url": "https://www.kiroro.co.jp/guide_map/", "vem": "Kiroro", "kameror": "https://www.kiroro.co.jp/livecamera/"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från Kiroro och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är planerade och kan ändras: 09:00–15:30, från 13 februari till 16:00 och på våren (12 april–5 maj) 08:30–15:00. Kvällsåkning i Center Express till 19:00, 12 december–31 mars. Gondolen stänger en halvtimme före de andra liftarna. Klockslagen är japansk tid, 8 timmar före svensk vintertid.",
+    "lista": [
+      ["https://www.kiroro.co.jp/dashboard/", "Kiroro: Weather and Lift Status", "status per lift och nedfart, snödjup och webbkameror"],
+      ["https://www.kiroro.co.jp/operating_hours/", "Kiroro: säsong och öppettider 2026/27"]],
+    "osm": "nedfarternas lägen"},
+  // Japan Avalanche Network, området Niseko–Yotei–Yoichi (Kiroro ligger vid Yoichi-dake). Senaste bulletinen 30 dec 2026.
+  "lavin": {"namn": "Japan Avalanche Network (Niseko, Yotei och Yoichi)", "url": "https://data.nadare.jp/avalanche_areas/niseko/latest?locale=en"},
+  // Öppettider 2026/27 i japansk tid (kiroro.co.jp/operating_hours/, läst 30 dec 2026): 28 nov–11 dec 09:00–15:30,
+  // 12 dec–12 feb 09:00–15:30, 13 feb–11 apr 09:00–16:00, 12 apr–5 maj 08:30–15:00. De flesta liftar; gondolen stänger 30 min
+  // tidigare, Family Lift 16:00, Gateway Express (förbindelsen från hotellen) 08:30–16:15. Center Express går till 19:00
+  // 12 dec–31 mar (kvällsåkning; x: räknas inte in i stängningen). Liftarnas egna tider visas per lift.
+  "oppettider": {
+    "base": [
+      {"to": "2027-02-12", "a": "09:00", "b": "15:30"},
+      {"to": "2027-04-11", "a": "09:00", "b": "16:00"},
+      {"to": "2099-12-31", "a": "08:30", "b": "15:00"}],
+    "rules": [
+      {"kind": "ev", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-12", "to": "2027-02-12", "a": "15:30", "b": "19:00", "x": true},
+      {"kind": "ev", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2027-02-13", "to": "2027-03-31", "a": "16:00", "b": "19:00", "x": true}],
+    "red": []},
+  // Backarna ligger nära hörnet 43° N, 141° E, så höjdmodellen behöver fyra rutor. Yoichi-dake (1488 m) ligger 3–4 km sydost;
+  // horisonten räknas till 15 km.
+  "terrang": {"center": [43.075, 140.985], "search": 4500,
+              "tiles": ["N43_00_E140_00", "N43_00_E141_00", "N42_00_E140_00", "N42_00_E141_00"],
+              "fil": "terrain-kiroro.json", "names": "list", "en": true, "margin": 15000, "log_ends": true,
+              // Pistkartan 2026/27: månsymbolerna står vid Center A och Center B, och bara de var öppna kl. 18 den 30 dec 2026
+              "lit_add": ["18 Center A", "19 Center B"]}
+}
