@@ -10,4 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          python3 scripts/sond.py https://www.snowtomamu.jp/robots.txt https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/ https://www.snowtomamu.jp/winter/ski/ski-slope/condition/ https://www.snowtomamu.jp/winter/en/ski/ski-slope/ "https://data.nadare.jp/avalanche_informations?locale=en" https://www.snowtomamu.jp/winter/en/ski/
+          python3 scripts/sond.py "https://www.snowtomamu.jp/assets/ski/css/condition.css?0003" "https://data.nadare.jp/avalanche_informations?area_id=7&locale=en" "https://overpass-api.de/api/interpreter?data=%5Bout%3Ajson%5D%3B%28way%5B%22piste%3Atype%22%5D%28around%3A6000%2C43.07%2C142.62%29%3Bway%5Baerialway%5D%28around%3A6000%2C43.07%2C142.62%29%3Brelation%5B%22piste%3Atype%22%5D%28around%3A6000%2C43.07%2C142.62%29%3B%29%3Bout%20geom%3B" "https://overpass.kumi.systems/api/interpreter?data=%5Bout%3Ajson%5D%3B%28way%5B%22piste%3Atype%22%5D%28around%3A6000%2C43.07%2C142.62%29%3Bway%5Baerialway%5D%28around%3A6000%2C43.07%2C142.62%29%3B%29%3Bout%20geom%3B"
