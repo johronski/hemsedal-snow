@@ -1,0 +1,49 @@
+// Tomamu (30 dec 2026, användarens önskemål: åker dit själv): Hoshino Resorts Tomamus egen sida ger 6 liftar och 29 nedfarter
+// med status, snödjup på toppen och vid basen och nysnö. Inga områden: 6 liftar är få, och nummerordningen håller ihop de två
+// bergen (1–17 Tomamu Mountain, 18–29 Tower Mountain).
+// jp: samma färger som de andra japanska orterna (grön, röd, svart); Tomamus egen karta ritar medel i blått (noten säger det).
+// Fakta, källor och beslut: docs/orter/tomamu.md. Delarna förklaras i scripts/orter_cfg.py.
+{
+  "id": "tomamu",
+  "namn": "Tomamu",
+  "tidszon": "Asia/Tokyo",
+  "prognos": {"lat": "43.07", "lon": "142.62", "hojd": "1171"},
+  "sol": {"lat": 43.07, "lon": 142.62},
+  "sida": {
+    "src": "Tomamu",
+    "srcs": "Tomamus",
+    "snow": "Tomamu",
+    "url": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/",
+    "hoursUrl": "https://www.snowtomamu.jp/winter/en/ski/ski-slope/",
+    "season": {"open": "2026-12-01", "close": "2027-04-05"},
+    "elev": "1171",
+    "tzTxt": "japansk tid",
+    "jp": true,
+    "litOnly": "Tomamus pistkarta 2026/27",
+    "full": false,
+    "st": true,
+    "depthTxt": "Snödjup på toppen enligt Tomamu."
+  },
+  "karta": {"url": "https://www.snowtomamu.jp/assets/ski/pdf/areamap/map2627-en-02.pdf", "vem": "Tomamu"},
+  "kallor": {
+    "intro": "Sidan hämtar ny data från Tomamu och Open-Meteo varje timme och uppdaterar sig själv när den står öppen. Öppettiderna är planerade och kan ändras. 26 december–31 mars: gondolen och Tomamu Express 09:00–15:30, Powder Express 09:30–15:30, Romance Chair 09:00–16:30, Nipo Chair 09:00–17:00 och Tower Express 08:45–18:00 (kvällsåkning). Före 26 december och i april stänger de tidigare, och 1–5 april går bara gondolen, Tower Express och Nipo Chair. Klockslagen är japansk tid, 8 timmar före svensk vintertid.",
+    "lista": [
+      ["https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/", "Tomamu: Today's Operation Information", "status per lift och nedfart och snödjup"],
+      ["https://www.snowtomamu.jp/winter/en/ski/ski-slope/", "Tomamu: säsong, öppettider och nedfarter 2026/27"]],
+    "osm": "nedfarternas lägen"},
+  // Japan Avalanche Network har sex områden (läst 30 dec 2026). Närmast är Central Hokkaido: Tokachi, Daisetsuzan och norra
+  // Yubari-kedjan med Furano (Hokkaido Wilds); Tomamu nämns inte.
+  "lavin": {"saknas": "Det finns ingen lavinprognos för Tomamu: Japan Avalanche Networks närmaste område, Central Hokkaido, gäller Furano och bergen norr därom."},
+  // Öppettider 2026/27 i japansk tid (snowtomamu.jp/winter/en/ski/ski-slope/, läst 30 dec 2026). De flesta liftar 09:00–15:30 hela
+  // säsongen; Tower Express öppnar 08:45. Kvällsåkning: Tower Express till 18:00 och Nipo Chair till 17:00, 26 dec–31 mar
+  // (x: räknas inte in i stängningen). Gondolen kör från 07:45 20 jan–10 feb, men inte för skidåkare före 09:00.
+  "oppettider": {
+    "base": [{"to": "2099-12-31", "a": "09:00", "b": "15:30"}],
+    "rules": [
+      {"kind": "ev", "days": [0, 1, 2, 3, 4, 5, 6], "from": "2026-12-26", "to": "2027-03-31", "a": "15:30", "b": "18:00", "x": true}],
+    "red": []},
+  "terrang": {"center": [43.07, 142.62], "search": 6000, "tiles": ["N43_00_E142_00", "N42_00_E142_00"],
+              "fil": "terrain-tomamu.json", "names": "list", "en": true, "margin": 15000, "log_ends": true,
+              // Upplysta: pistkartans gula prickade nedfarter (”Nighttime Slopes”)
+              "lit_add": ["22 Moonshine", "23 Sunshine", "24 Hello Nipo", "25 Freeway", "27 Hotalu Street", "28 Fairy Woods", "29 Pine Road"]}
+}

@@ -4,10 +4,10 @@ on:
   workflow_dispatch:
     inputs:
       ort:
-        description: "Ort (hemsedal, tanndalen, trysil, klappen, contamines, niseko, furano, are eller kiroro)"
+        description: "Ort (hemsedal, tanndalen, trysil, klappen, contamines, niseko, furano, are, kiroro eller tomamu)"
         default: hemsedal
         type: choice
-        options: [hemsedal, tanndalen, trysil, klappen, contamines, niseko, furano, are, kiroro]
+        options: [hemsedal, tanndalen, trysil, klappen, contamines, niseko, furano, are, kiroro, tomamu]
       lit:
         description: "Bara upplysta nedfarter (rör inte resten av terrängfilen)"
         type: boolean
