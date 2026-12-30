@@ -7,8 +7,9 @@
   "id": "tomamu",
   "namn": "Tomamu",
   "tidszon": "Asia/Tokyo",
-  "prognos": {"lat": "43.07", "lon": "142.62", "hojd": "1171"},
-  "sol": {"lat": 43.07, "lon": 142.62},
+  "prognos": {"lat": "43.0782", "lon": "142.5973", "hojd": "1171"},
+  "dal": {"lat": "43.0657", "lon": "142.6238", "hojd": "591"},
+  "sol": {"lat": 43.071, "lon": 142.616},
   "sida": {
     "src": "Tomamu",
     "srcs": "Tomamus",
