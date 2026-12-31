@@ -663,13 +663,13 @@
    "terrain": 25
   }
  ],
- "fetched": "2026-12-31T07:56+01:00",
+ "fetched": "2026-12-31T08:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-31T07:55+01:00",
+ "forecastFetched": "2026-12-31T08:01+01:00",
  "hourly": {
   "time": [
    "2026-12-31T00:00",
@@ -1445,14 +1445,14 @@
     77
    ]
   },
-  "forecastFetched": "2026-12-31T07:55+01:00",
+  "forecastFetched": "2026-12-31T08:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00",
+  "fetched": "2026-12-31T08:02+01:00",
   "newSnow": {
    "2026-12-24": 3,
    "2026-12-25": 5,
@@ -2708,7 +2708,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-31T07:56+01:00",
+  "forecastFetched": "2026-12-31T08:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2716,7 +2716,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00",
+  "fetched": "2026-12-31T08:02+01:00",
   "newSnow": {
    "2026-12-25": 2,
    "2026-12-26": 0,
@@ -3478,13 +3478,13 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-31T07:56+01:00",
+  "forecastFetched": "2026-12-31T08:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00"
+  "fetched": "2026-12-31T08:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3900,9 +3900,9 @@
    "Les Besoens": "Open",
    "Bartavelle": "Open",
    "Les Rhodos": "Closed",
-   "Aiguille": "Open",
+   "Aiguille": "Closed",
    "La Grevettaz": "Closed",
-   "La Croche": "Open",
+   "La Croche": "Closed",
    "Liaison": "Closed",
    "Rebans Bas": "Closed",
    "Rebans Haut": "Closed",
@@ -3935,7 +3935,7 @@
    "TSD de Nant Rouge": "Prévision d'ouverture",
    "TS de Jonction": "Prévision d'ouverture",
    "TS Aiguille Croche": "risque d'avalanche",
-   "TK du Monument": "Prévision d'ouverture",
+   "TK du Monument": "Risque avalanche",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "TC de la Ruelle": "Prévision d'ouverture",
    "TSD du Col": "Prévision d'ouverture",
@@ -3948,7 +3948,7 @@
   },
   "liftsOpen": 0,
   "liftsTotal": 25,
-  "slopesOpen": 39,
+  "slopesOpen": 37,
   "slopesTotal": 50,
   "forecast": [
    {
@@ -4238,14 +4238,14 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-31T07:56+01:00",
+  "forecastFetched": "2026-12-31T08:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00",
+  "fetched": "2026-12-31T08:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -5262,14 +5262,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-31T07:56+01:00",
+  "forecastFetched": "2026-12-31T08:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00",
+  "fetched": "2026-12-31T08:02+01:00",
   "newSnow": {
    "2026-12-23": 0,
    "2026-12-24": 10,
@@ -5957,16 +5957,15 @@
     91
    ]
   },
-  "forecastFetched": "2026-12-31T07:56+01:00",
+  "forecastFetched": "2026-12-31T08:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
-   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00",
+  "fetched": "2026-12-31T08:02+01:00",
   "newSnow": {
    "2026-12-25": 10,
    "2026-12-26": 50,
@@ -7296,7 +7295,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-31T07:56+01:00",
+  "forecastFetched": "2026-12-31T08:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7304,7 +7303,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00",
+  "fetched": "2026-12-31T08:02+01:00",
   "newSnow": {
    "2026-12-25": 0,
    "2026-12-26": 2,
@@ -7364,7 +7363,7 @@
    {
     "n": "Family Lift",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "Gateway Express",
@@ -7497,6 +7496,9 @@
    "24 Powder Ride": "Closed"
   },
   "notes": {
+   "Center Express": [
+    "Due to strong winds"
+   ],
    "2 Asari Expert A": [
     "Ungroomed"
    ],
@@ -7534,11 +7536,11 @@
    "Family Lift": "09:00–16:00",
    "Gateway Express": "08:30–16:15"
   },
-  "liftsOpen": 3,
+  "liftsOpen": 2,
   "liftsTotal": 9,
   "slopesOpen": 5,
   "slopesTotal": 24,
-  "updated": "2026-12-31 15:48",
+  "updated": "2026-12-31 15:58",
   "snow": {
    "slope": 230,
    "slope2": 130,
@@ -7847,7 +7849,7 @@
     82
    ]
   },
-  "forecastFetched": "2026-12-31T07:56+01:00",
+  "forecastFetched": "2026-12-31T08:02+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-30": 20,
@@ -7862,6 +7864,6 @@
    "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T07:56+01:00"
+  "fetched": "2026-12-31T08:02+01:00"
  }
 }
