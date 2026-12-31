@@ -14,7 +14,7 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
 
 - **Kiroro** (30 dec 2026): publicerad 30 dec 2026 (användarens godkännande). Föret är bara provat med påhittat väder före publiceringen.
 - **Tomamu** (användaren 30 dec 2026: ”jag skall själv till tomamu. bygg på testlänk”): färdigbyggd på grenen `claude/project-thread-q360pc`, väntar på användarens godkännande. Fakta i `docs/orter/tomamu.md` på grenen.
-  - Källan har allt (6 liftar, 29 nedfarter, snö med tid); alla lägen finns i OSM. Bara liftstatusen ”stängd” är sedd med riktig data: kontrollera i loggen kl. 00:45–07:30 svensk tid att liftarna blir Open.
+  - Källan har allt (6 liftar, 29 nedfarter, snö med tid); alla lägen finns i OSM. Liftstatusen är kontrollerad med riktig data både stängd (30 dec) och i drift (31 dec kl. 01:20 svensk tid: 6 av 6 liftar, 29 av 29 nedfarter, ny snömätning).
   - Väljaren är ändrad på grenen: fyra per rad (4 + 4 + 2) till 960 px, en rad från 961 px. Med tre per rad blev den tionde orten ensam på en fjärde rad. Provad 360–1280 px.
   - Vid sammanslagning: uppdatera ortlistan, tabellen i avsnitt 5, avsnitt 4 (Väljaren), avsnitt 8 och grenlistan.
 - **Åre och Kläppen ombyggda** 30 dec 2026 (skuggfelet, avsnitt 4, Terrängdata): solen visades för länge, främst i Duved/Tegefjäll på morgonen, Rödkullen/Ullådalen och Kläppen på eftermiddagen.
