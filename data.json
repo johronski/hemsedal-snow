@@ -355,7 +355,7 @@
   "close": "2027-05-02"
  },
  "skistar": {
-  "updated": "2026-12-28 08:38",
+  "updated": "2026-12-31 08:39",
   "terrain": 25,
   "slope": 82,
   "new24": 0,
@@ -441,7 +441,7 @@
    "date": "2026-12-31",
    "snow": 1.5,
    "tmax": -8,
-   "tmin": -12,
+   "tmin": -11,
    "wind": 4,
    "gust": 6
   },
@@ -661,15 +661,20 @@
    "date": "2026-12-28",
    "slope": 82,
    "terrain": 25
+  },
+  {
+   "date": "2026-12-31",
+   "slope": 82,
+   "terrain": 25
   }
  ],
- "fetched": "2026-12-31T08:02+01:00",
+ "fetched": "2026-12-31T09:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-31T08:01+01:00",
+ "forecastFetched": "2026-12-31T09:01+01:00",
  "hourly": {
   "time": [
    "2026-12-31T00:00",
@@ -1009,14 +1014,14 @@
     "s": "Closed"
    }
   ],
-  "liftsUpdated": "2026-12-31 07:24",
+  "liftsUpdated": "2026-12-31 08:39",
   "liftsOpen": 16,
   "liftsTotal": 15,
   "slopesTotal": 57,
   "snow": {
    "slope": 55,
    "terrain": 30,
-   "new24": 0,
+   "new24": 5,
    "slopesOpen": 34,
    "updated": "2026-12-30 13:00"
   },
@@ -1162,7 +1167,7 @@
     "date": "2026-12-31",
     "snow": 1.1,
     "tmax": -8,
-    "tmin": -11,
+    "tmin": -10,
     "wind": 4,
     "gust": 6
    },
@@ -1445,14 +1450,14 @@
     77
    ]
   },
-  "forecastFetched": "2026-12-31T08:01+01:00",
+  "forecastFetched": "2026-12-31T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00",
+  "fetched": "2026-12-31T09:02+01:00",
   "newSnow": {
    "2026-12-24": 3,
    "2026-12-25": 5,
@@ -1460,7 +1465,7 @@
    "2026-12-27": 0,
    "2026-12-28": 2,
    "2026-12-29": 2,
-   "2026-12-30": 0
+   "2026-12-30": 5
   }
  },
  "trysil": {
@@ -2183,7 +2188,7 @@
    "17 Høgegga": "Open",
    "31 Høgegga": "Open",
    "32 Høgegga": "Partially open",
-   "33 Høgegga": "Closed",
+   "33 Høgegga": "Open",
    "49 Høgegga": "Closed",
    "59 Høgegga": "Closed",
    "84 Vihammerskogen": "Closed",
@@ -2192,7 +2197,7 @@
    "69 Høgegga": "Closed",
    "70 Høgegga": "Closed",
    "75 Ekspert´n": "Closed",
-   "76 Høgegga": "Open",
+   "76 Høgegga": "Partially open",
    "80 Høgegga": "Closed",
    "82 Offpiste": "Closed"
   },
@@ -2200,11 +2205,12 @@
    "35 Turistsenteret": "Open from Knettsetra down to Høgegga",
    "64 Turistsenteret": "Upper part down to slope 23 is open",
    "79 Snowpark black, red and blue": "Only blue line is open",
-   "32 Høgegga": "Open from L63 to L35"
+   "32 Høgegga": "Open from L63 to L35",
+   "76 Høgegga": "Closed from the top down to L32."
   },
   "liftsOpen": 31,
   "liftsTotal": 40,
-  "slopesOpen": 36,
+  "slopesOpen": 37,
   "slopesTotal": 81,
   "updated": "2026-12-31 07:46",
   "snow": {
@@ -2433,7 +2439,7 @@
     "date": "2027-01-01",
     "snow": 2.7,
     "tmax": -6,
-    "tmin": -9,
+    "tmin": -10,
     "wind": 4,
     "gust": 8
    },
@@ -2441,7 +2447,7 @@
     "date": "2027-01-02",
     "snow": 0.4,
     "tmax": -7,
-    "tmin": -9,
+    "tmin": -10,
     "wind": 2,
     "gust": 4
    },
@@ -2708,7 +2714,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-31T08:01+01:00",
+  "forecastFetched": "2026-12-31T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2716,7 +2722,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00",
+  "fetched": "2026-12-31T09:02+01:00",
   "newSnow": {
    "2026-12-25": 2,
    "2026-12-26": 0,
@@ -3194,7 +3200,7 @@
    {
     "date": "2026-12-31",
     "snow": 2.6,
-    "tmax": -4,
+    "tmax": -5,
     "tmin": -9,
     "wind": 2,
     "gust": 5
@@ -3478,13 +3484,13 @@
     99
    ]
   },
-  "forecastFetched": "2026-12-31T08:01+01:00",
+  "forecastFetched": "2026-12-31T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00"
+  "fetched": "2026-12-31T09:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3501,17 +3507,17 @@
    {
     "n": "TC de Montjoie Lay",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TC de la Gorge",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TC du Signal",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TSD de Montjoie",
@@ -3893,9 +3899,9 @@
    "Tobogan": "Open",
    "Les Coins Bas": "Open",
    "Les Coins Haut": "Open",
-   "Monument": "Open",
-   "Ludopark": "Open",
-   "Les Tierces": "Open",
+   "Monument": "Closed",
+   "Ludopark": "Closed",
+   "Les Tierces": "Closed",
    "Nant Rouge": "Open",
    "Les Besoens": "Open",
    "Bartavelle": "Open",
@@ -3921,9 +3927,6 @@
   "notes": {
    "TK des Loyers": "ENNEIGEMENT INSUFFISANT",
    "Télébaby": "ENNEIGEMENT INSUFFISANT",
-   "TC de Montjoie Lay": "Prévision d'ouverture",
-   "TC de la Gorge": "Prévision d'ouverture",
-   "TC du Signal": "Prévision d'ouverture",
    "TSD de Montjoie": "Prévision d'ouverture",
    "TK des Foyères": "Prévision d'ouverture",
    "TSD Olympique": "Prévision d'ouverture",
@@ -3931,11 +3934,11 @@
    "TK du Signal": "Prévision d'ouverture",
    "TK de Roselette": "Prévision d'ouverture",
    "TK Pierre Blanche": "Prévision d'ouverture",
-   "TSD des Tierces": "Risque avalanche",
+   "TSD des Tierces": "RISQUE D'AVALANCHE",
    "TSD de Nant Rouge": "Prévision d'ouverture",
    "TS de Jonction": "Prévision d'ouverture",
-   "TS Aiguille Croche": "risque d'avalanche",
-   "TK du Monument": "Risque avalanche",
+   "TS Aiguille Croche": "RISQUE D'AVALANCHE",
+   "TK du Monument": "RISQUE D'AVALANCHE",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "TC de la Ruelle": "Prévision d'ouverture",
    "TSD du Col": "Prévision d'ouverture",
@@ -3946,30 +3949,30 @@
    "Les Rhodos": "Prévision d'ouverture",
    "Les Prés": "Prévision d'ouverture"
   },
-  "liftsOpen": 0,
+  "liftsOpen": 3,
   "liftsTotal": 25,
-  "slopesOpen": 37,
+  "slopesOpen": 34,
   "slopesTotal": 50,
   "forecast": [
    {
     "date": "2026-12-31",
-    "snow": 35.8,
+    "snow": 33.7,
     "tmax": -1,
     "tmin": -7,
+    "wind": 9,
+    "gust": 21
+   },
+   {
+    "date": "2027-01-01",
+    "snow": 32.1,
+    "tmax": -4,
+    "tmin": -9,
     "wind": 10,
     "gust": 22
    },
    {
-    "date": "2027-01-01",
-    "snow": 34.1,
-    "tmax": -4,
-    "tmin": -9,
-    "wind": 9,
-    "gust": 22
-   },
-   {
     "date": "2027-01-02",
-    "snow": 36.1,
+    "snow": 36.5,
     "tmax": -2,
     "tmin": -8,
     "wind": 5,
@@ -4129,29 +4132,29 @@
     100,
     100,
     100,
+    97,
+    94,
     100,
-    80,
     100,
     100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    97,
     96,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
+    80,
+    84,
     99,
-    100,
-    95,
-    100,
-    100,
-    100,
-    100,
+    89,
     100,
     100,
     100,
@@ -4238,14 +4241,13 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-31T08:01+01:00",
+  "forecastFetched": "2026-12-31T09:02+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
-   "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00",
+  "fetched": "2026-12-31T09:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4802,24 +4804,24 @@
    "1 Family Course": "Open",
    "2 Sennoki Course": "Open",
    "3 Alpen Course": "Open",
-   "4 King/Ace Access Pass": "Open",
-   "5 Onsenzawa Course": "Open",
-   "6 Super Course": "Open",
+   "4 King/Ace Access Pass": "Closed",
+   "5 Onsenzawa Course": "Closed",
+   "6 Super Course": "Closed",
    "7 Beginners Access": "Open",
-   "8 Green Course": "Open",
-   "9 Furiko Course": "Open",
-   "10 Shirakaba Course": "Open",
-   "11 Center Course": "Open",
+   "8 Green Course": "Closed",
+   "9 Furiko Course": "Closed",
+   "10 Shirakaba Course": "Closed",
+   "11 Center Course": "Closed",
    "12 Large Course": "Closed",
    "13 Kogen Course": "Open",
    "14 Boyo Course": "Open",
    "15 Dai 2 no Kabe Course": "Open",
    "16 Kokutai Course": "Open",
-   "17 Konayuki Course": "Open",
-   "18 Holiday Course": "Open",
-   "19 Miharashi Course": "Open",
-   "20 Rinkan Course": "Open",
-   "21 Jumbo Course": "Open",
+   "17 Konayuki Course": "Closed",
+   "18 Holiday Course": "Closed",
+   "19 Miharashi Course": "Closed",
+   "20 Rinkan Course": "Closed",
+   "21 Jumbo Course": "Closed",
    "22 Dynamic Course": "Closed"
   },
   "notes": {
@@ -4858,7 +4860,7 @@
   },
   "liftsOpen": 11,
   "liftsTotal": 26,
-  "slopesOpen": 20,
+  "slopesOpen": 8,
   "slopesTotal": 22,
   "snow": {
    "updated": "2026-12-31 07:31",
@@ -5262,14 +5264,14 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-31T08:01+01:00",
+  "forecastFetched": "2026-12-31T09:02+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00",
+  "fetched": "2026-12-31T09:02+01:00",
   "newSnow": {
    "2026-12-23": 0,
    "2026-12-24": 10,
@@ -5957,7 +5959,7 @@
     91
    ]
   },
-  "forecastFetched": "2026-12-31T08:01+01:00",
+  "forecastFetched": "2026-12-31T09:02+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -5965,7 +5967,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00",
+  "fetched": "2026-12-31T09:02+01:00",
   "newSnow": {
    "2026-12-25": 10,
    "2026-12-26": 50,
@@ -6842,7 +6844,7 @@
   "liftsTotal": 48,
   "slopesOpen": 52,
   "slopesTotal": 93,
-  "updated": "2026-12-31 07:42",
+  "updated": "2026-12-31 08:37",
   "snow": {
    "Åre by": {
     "depth": 41,
@@ -7295,7 +7297,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-31T08:02+01:00",
+  "forecastFetched": "2026-12-31T09:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7303,7 +7305,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00",
+  "fetched": "2026-12-31T09:02+01:00",
   "newSnow": {
    "2026-12-25": 0,
    "2026-12-26": 2,
@@ -7315,13 +7317,13 @@
   }
  },
  "newSnow": {
-  "2026-12-19": 9,
   "2026-12-20": 1,
   "2026-12-22": 0,
   "2026-12-23": 5,
   "2026-12-24": 5,
   "2026-12-25": 2,
-  "2026-12-28": 2
+  "2026-12-28": 2,
+  "2026-12-31": 0
  },
  "kiroro": {
   "lifts": [
@@ -7368,7 +7370,7 @@
    {
     "n": "Gateway Express",
     "t": "Gondol",
-    "s": "Open"
+    "s": "Closed"
    }
   ],
   "slopes": [
@@ -7489,10 +7491,10 @@
    "17 Yoichi Course 2-B": "Closed",
    "18 Center A": "Open",
    "19 Center B": "Open",
-   "20 Center C": "Open",
-   "21 Family Course": "Open",
+   "20 Center C": "Closed",
+   "21 Family Course": "Closed",
    "22 Center Link": "Closed",
-   "23 Gateway Course": "Open",
+   "23 Gateway Course": "Closed",
    "24 Powder Ride": "Closed"
   },
   "notes": {
@@ -7536,9 +7538,9 @@
    "Family Lift": "09:00–16:00",
    "Gateway Express": "08:30–16:15"
   },
-  "liftsOpen": 2,
+  "liftsOpen": 1,
   "liftsTotal": 9,
-  "slopesOpen": 5,
+  "slopesOpen": 2,
   "slopesTotal": 24,
   "updated": "2026-12-31 15:58",
   "snow": {
@@ -7849,7 +7851,7 @@
     82
    ]
   },
-  "forecastFetched": "2026-12-31T08:02+01:00",
+  "forecastFetched": "2026-12-31T09:02+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-30": 20,
@@ -7864,6 +7866,6 @@
    "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T08:02+01:00"
+  "fetched": "2026-12-31T09:02+01:00"
  }
 }
