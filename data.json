@@ -440,7 +440,7 @@
   {
    "date": "2026-12-31",
    "snow": 1.9,
-   "tmax": -8,
+   "tmax": -9,
    "tmin": -11,
    "wind": 4,
    "gust": 5
@@ -668,13 +668,13 @@
    "terrain": 25
   }
  ],
- "fetched": "2026-12-31T14:01+01:00",
+ "fetched": "2026-12-31T15:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2026-12-31T14:01+01:00",
+ "forecastFetched": "2026-12-31T15:01+01:00",
  "hourly": {
   "time": [
    "2026-12-31T00:00",
@@ -1023,7 +1023,7 @@
    "terrain": 31,
    "new24": 4,
    "slopesOpen": 34,
-   "updated": "2026-12-30 13:00"
+   "updated": "2026-12-31 13:00"
   },
   "history": [
    {
@@ -1158,6 +1158,11 @@
    },
    {
     "date": "2026-12-30",
+    "slope": 55,
+    "terrain": 31
+   },
+   {
+    "date": "2026-12-31",
     "slope": 55,
     "terrain": 31
    }
@@ -1343,8 +1348,8 @@
     96,
     99,
     100,
-    98,
-    93,
+    99,
+    94,
     95,
     99,
     99,
@@ -1450,22 +1455,22 @@
     61
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
+  "forecastFetched": "2026-12-31T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T14:01+01:00",
+  "fetched": "2026-12-31T15:02+01:00",
   "newSnow": {
-   "2026-12-24": 3,
    "2026-12-25": 5,
    "2026-12-26": 2,
    "2026-12-27": 0,
    "2026-12-28": 2,
    "2026-12-29": 2,
-   "2026-12-30": 5
+   "2026-12-30": 5,
+   "2026-12-31": 4
   }
  },
  "trysil": {
@@ -2714,7 +2719,7 @@
     100
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
+  "forecastFetched": "2026-12-31T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2722,7 +2727,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T14:01+01:00",
+  "fetched": "2026-12-31T15:02+01:00",
   "newSnow": {
    "2026-12-25": 2,
    "2026-12-26": 0,
@@ -3484,13 +3489,13 @@
     96
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
+  "forecastFetched": "2026-12-31T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T14:01+01:00"
+  "fetched": "2026-12-31T15:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3927,12 +3932,10 @@
   "notes": {
    "TK des Loyers": "ENNEIGEMENT INSUFFISANT",
    "Télébaby": "ENNEIGEMENT INSUFFISANT",
-   "TSD Olympique": "VISIBILITE et CONDITION DIFFICILE DECONSEILLE AUX DEBUTANTS et ENFANTS",
    "TSD des Tierces": "RISQUE D'AVALANCHE",
    "TS Aiguille Croche": "RISQUE D'AVALANCHE",
    "TK du Monument": "RISQUE D'AVALANCHE",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
-   "TSD du Col": "VITESSE REDUITE VENT FORT",
    "TK du Plan": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "La Combe": "RISQUE AVALANCHE",
    "Olympique": "PARTIE SUPÉRIEURE FERMÉE",
@@ -3945,7 +3948,7 @@
   "forecast": [
    {
     "date": "2026-12-31",
-    "snow": 25.3,
+    "snow": 27.3,
     "tmax": -1,
     "tmin": -7,
     "wind": 10,
@@ -3953,19 +3956,19 @@
    },
    {
     "date": "2027-01-01",
-    "snow": 30.6,
-    "tmax": -4,
+    "snow": 31.6,
+    "tmax": -3,
     "tmin": -8,
     "wind": 10,
     "gust": 23
    },
    {
     "date": "2027-01-02",
-    "snow": 30.3,
+    "snow": 27.8,
     "tmax": -4,
     "tmin": -9,
-    "wind": 9,
-    "gust": 17
+    "wind": 10,
+    "gust": 19
    },
    {
     "date": "2027-01-03",
@@ -4123,26 +4126,26 @@
     100,
     100,
     100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
     96,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    97,
     81,
-    91,
-    95,
+    87,
+    94,
     100,
     100,
     100,
@@ -4230,14 +4233,14 @@
     0
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
+  "forecastFetched": "2026-12-31T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T14:01+01:00",
+  "fetched": "2026-12-31T15:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -5254,14 +5257,14 @@
     95
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
+  "forecastFetched": "2026-12-31T15:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T14:01+01:00",
+  "fetched": "2026-12-31T15:02+01:00",
   "newSnow": {
    "2026-12-23": 0,
    "2026-12-24": 10,
@@ -5949,12 +5952,9 @@
     61
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
-  "failing": false,
+  "forecastFetched": "2026-12-31T15:02+01:00",
+  "failing": true,
   "sourcesOk": [
-   "furano",
-   "furano-snow",
-   "furano-slopes",
    "open-meteo"
   ],
   "fetched": "2026-12-31T14:01+01:00",
@@ -5974,7 +5974,8 @@
    "2026-12-29": 5,
    "2026-12-30": 5,
    "2026-12-31": 0
-  }
+  },
+  "failSince": "2026-12-31T15:02+01:00"
  },
  "are": {
   "lifts": [
@@ -6834,7 +6835,7 @@
   "liftsTotal": 48,
   "slopesOpen": 53,
   "slopesTotal": 93,
-  "updated": "2026-12-31 13:36",
+  "updated": "2026-12-31 14:30",
   "snow": {
    "Åre by": {
     "depth": 41,
@@ -7287,7 +7288,7 @@
     61
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
+  "forecastFetched": "2026-12-31T15:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7295,7 +7296,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T14:01+01:00",
+  "fetched": "2026-12-31T15:02+01:00",
   "newSnow": {
    "2026-12-25": 0,
    "2026-12-26": 2,
@@ -7838,8 +7839,8 @@
     98
    ]
   },
-  "forecastFetched": "2026-12-31T14:01+01:00",
-  "failing": false,
+  "forecastFetched": "2026-12-31T15:02+01:00",
+  "failing": true,
   "newSnow": {
    "2026-12-30": 20,
    "2026-12-31": 0
@@ -7849,10 +7850,9 @@
    "2026-12-31": 0
   },
   "sourcesOk": [
-   "kiroro",
-   "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2026-12-31T14:01+01:00"
+  "fetched": "2026-12-31T14:01+01:00",
+  "failSince": "2026-12-31T15:02+01:00"
  }
 }
