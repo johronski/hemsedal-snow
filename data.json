@@ -441,14 +441,14 @@
    "date": "2027-01-01",
    "snow": 5.7,
    "tmax": -8,
-   "tmin": -11,
+   "tmin": -10,
    "wind": 6,
    "gust": 9
   },
   {
    "date": "2027-01-02",
    "snow": 0.1,
-   "tmax": -11,
+   "tmax": -10,
    "tmin": -16,
    "wind": 2,
    "gust": 4
@@ -673,13 +673,13 @@
    "terrain": 38
   }
  ],
- "fetched": "2027-01-01T15:01+01:00",
+ "fetched": "2027-01-01T16:02+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2027-01-01T15:01+01:00",
+ "forecastFetched": "2027-01-01T16:01+01:00",
  "hourly": {
   "time": [
    "2027-01-01T00:00",
@@ -819,8 +819,8 @@
    100,
    100,
    99,
-   99,
-   99,
+   100,
+   100,
    99,
    100,
    98,
@@ -1465,14 +1465,14 @@
     91
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00",
+  "fetched": "2027-01-01T16:02+01:00",
   "newSnow": {
    "2026-12-26": 2,
    "2026-12-27": 0,
@@ -2167,7 +2167,7 @@
    "45 Fageråsen": "Partially open",
    "47 Fageråsen": "Open",
    "48 Fageråsen": "Open",
-   "51 Fageråsen": "Closed",
+   "51 Fageråsen": "Open",
    "57 Fageråsen": "Open",
    "66 Fageråsen": "Open",
    "71 Fageråsen": "Closed",
@@ -2224,7 +2224,7 @@
   },
   "liftsOpen": 31,
   "liftsTotal": 40,
-  "slopesOpen": 42,
+  "slopesOpen": 43,
   "slopesTotal": 81,
   "updated": "2027-01-01 08:17",
   "snow": {
@@ -2735,7 +2735,7 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2743,7 +2743,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00",
+  "fetched": "2027-01-01T16:02+01:00",
   "newSnow": {
    "2026-12-26": 0,
    "2026-12-27": 0,
@@ -3510,13 +3510,13 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00"
+  "fetched": "2027-01-01T16:02+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3543,7 +3543,7 @@
    {
     "n": "TC du Signal",
     "t": "Gondol",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD de Montjoie",
@@ -3558,27 +3558,27 @@
    {
     "n": "TSD Olympique",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD Bûche Croisée",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Signal",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de Roselette",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK Pierre Blanche",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD des Tierces",
@@ -3588,12 +3588,12 @@
    {
     "n": "TSD de Nant Rouge",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TS de Jonction",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TS Aiguille Croche",
@@ -3608,7 +3608,7 @@
    {
     "n": "TK de la Grevettaz",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Véleray",
@@ -3628,7 +3628,7 @@
    {
     "n": "TSD du Col",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK de la Ruelle",
@@ -3643,7 +3643,7 @@
    {
     "n": "TK du Plan",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    }
   ],
   "slopes": [
@@ -3907,31 +3907,31 @@
    "La Montjoie": "Open",
    "La Variante": "Open",
    "Village": "Open",
-   "Jonction": "Open",
+   "Jonction": "Closed",
    "Chon Lay": "Closed",
    "Chon Gorge": "Closed",
    "La Joux": "Open",
-   "Signal": "Open",
-   "Boulevard": "Open",
+   "Signal": "Closed",
+   "Boulevard": "Closed",
    "La Combe": "Closed",
-   "Col Signal": "Open",
-   "Les Chamois": "Open",
-   "Frédzé": "Open",
-   "Gentianes": "Open",
-   "La Bretelle": "Open",
-   "Col": "Open",
-   "La Bûche": "Open",
-   "Olympique": "Open",
-   "Tobogan": "Open",
-   "Les Coins Bas": "Open",
-   "Les Coins Haut": "Open",
+   "Col Signal": "Closed",
+   "Les Chamois": "Closed",
+   "Frédzé": "Closed",
+   "Gentianes": "Closed",
+   "La Bretelle": "Closed",
+   "Col": "Closed",
+   "La Bûche": "Closed",
+   "Olympique": "Closed",
+   "Tobogan": "Closed",
+   "Les Coins Bas": "Closed",
+   "Les Coins Haut": "Closed",
    "Monument": "Closed",
    "Ludopark": "Closed",
-   "Les Tierces": "Open",
-   "Nant Rouge": "Open",
-   "Les Besoens": "Open",
-   "Bartavelle": "Open",
-   "Les Rhodos": "Open",
+   "Les Tierces": "Closed",
+   "Nant Rouge": "Closed",
+   "Les Besoens": "Closed",
+   "Bartavelle": "Closed",
+   "Les Rhodos": "Closed",
    "Aiguille": "Closed",
    "La Grevettaz": "Closed",
    "La Croche": "Closed",
@@ -3945,26 +3945,30 @@
    "Les Choucas": "Open",
    "Belleville": "Open",
    "Bouquetins": "Open",
-   "Les Marmottes": "Open",
+   "Les Marmottes": "Closed",
    "Les Plans": "Open",
    "Choton": "Open",
-   "Les Prés": "Open"
+   "Les Prés": "Closed"
   },
   "notes": {
    "TK des Loyers": "ENNEIGEMENT INSUFFISANT",
    "Télébaby": "ENNEIGEMENT INSUFFISANT",
-   "TSD Olympique": "VITESSE REDUITE : FORT VENT",
+   "TSD Olympique": "VENT VIOLENT",
+   "TSD Bûche Croisée": "VENT VIOLENT",
+   "TK du Signal": "Prévision d'ouverture",
+   "TK de Roselette": "VENT VIOLENT",
    "TSD des Tierces": "RISQUE D'AVALANCHE",
    "TS Aiguille Croche": "RISQUE D'AVALANCHE",
    "TK du Monument": "RISQUE D'AVALANCHE",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "TK du Plan": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "La Combe": "RISQUE AVALANCHE",
-   "Olympique": "PARTIE SUPÉRIEURE FERMÉE"
+   "Olympique": "PARTIE SUPÉRIEURE FERMÉE",
+   "Les Prés": "Prévision d'ouverture"
   },
-  "liftsOpen": 18,
+  "liftsOpen": 7,
   "liftsTotal": 25,
-  "slopesOpen": 36,
+  "slopesOpen": 15,
   "slopesTotal": 50,
   "forecast": [
    {
@@ -4254,14 +4258,14 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00",
+  "fetched": "2027-01-01T16:02+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4285,8 +4289,8 @@
      "depth": 10
     }
    },
-   "new24": 14,
-   "updated": "2027-01-01 14:49"
+   "new24": 18,
+   "updated": "2027-01-01 15:49"
   },
   "history": [
    {
@@ -5005,14 +5009,6 @@
   ],
   "forecast": [
    {
-    "date": "2027-01-01",
-    "snow": 14.1,
-    "tmax": -7,
-    "tmin": -16,
-    "wind": 6,
-    "gust": 18
-   },
-   {
     "date": "2027-01-02",
     "snow": 5.2,
     "tmax": -12,
@@ -5043,34 +5039,18 @@
     "tmin": -21,
     "wind": 3,
     "gust": 9
+   },
+   {
+    "date": "2027-01-06",
+    "snow": 2.0,
+    "tmax": -12,
+    "tmin": -18,
+    "wind": 3,
+    "gust": 10
    }
   ],
   "hourly": {
    "time": [
-    "2027-01-01T00:00",
-    "2027-01-01T01:00",
-    "2027-01-01T02:00",
-    "2027-01-01T03:00",
-    "2027-01-01T04:00",
-    "2027-01-01T05:00",
-    "2027-01-01T06:00",
-    "2027-01-01T07:00",
-    "2027-01-01T08:00",
-    "2027-01-01T09:00",
-    "2027-01-01T10:00",
-    "2027-01-01T11:00",
-    "2027-01-01T12:00",
-    "2027-01-01T13:00",
-    "2027-01-01T14:00",
-    "2027-01-01T15:00",
-    "2027-01-01T16:00",
-    "2027-01-01T17:00",
-    "2027-01-01T18:00",
-    "2027-01-01T19:00",
-    "2027-01-01T20:00",
-    "2027-01-01T21:00",
-    "2027-01-01T22:00",
-    "2027-01-01T23:00",
     "2027-01-02T00:00",
     "2027-01-02T01:00",
     "2027-01-02T02:00",
@@ -5166,33 +5146,33 @@
     "2027-01-05T20:00",
     "2027-01-05T21:00",
     "2027-01-05T22:00",
-    "2027-01-05T23:00"
+    "2027-01-05T23:00",
+    "2027-01-06T00:00",
+    "2027-01-06T01:00",
+    "2027-01-06T02:00",
+    "2027-01-06T03:00",
+    "2027-01-06T04:00",
+    "2027-01-06T05:00",
+    "2027-01-06T06:00",
+    "2027-01-06T07:00",
+    "2027-01-06T08:00",
+    "2027-01-06T09:00",
+    "2027-01-06T10:00",
+    "2027-01-06T11:00",
+    "2027-01-06T12:00",
+    "2027-01-06T13:00",
+    "2027-01-06T14:00",
+    "2027-01-06T15:00",
+    "2027-01-06T16:00",
+    "2027-01-06T17:00",
+    "2027-01-06T18:00",
+    "2027-01-06T19:00",
+    "2027-01-06T20:00",
+    "2027-01-06T21:00",
+    "2027-01-06T22:00",
+    "2027-01-06T23:00"
    ],
    "cloud": [
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    99,
-    99,
-    95,
-    94,
-    85,
-    80,
-    88,
-    83,
-    86,
-    84,
-    77,
     70,
     68,
     70,
@@ -5288,17 +5268,41 @@
     94,
     97,
     96,
-    93
+    93,
+    91,
+    91,
+    91,
+    91,
+    89,
+    86,
+    84,
+    85,
+    87,
+    89,
+    92,
+    96,
+    98,
+    97,
+    94,
+    93,
+    94,
+    97,
+    98,
+    97,
+    96,
+    95,
+    95,
+    95
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00",
+  "fetched": "2027-01-01T16:02+01:00",
   "newSnow": {
    "2026-12-24": 10,
    "2026-12-25": 18,
@@ -5399,7 +5403,7 @@
    "new24": 5,
    "new24b": 3,
    "quality": "powder snow",
-   "updated": "2027-01-01 07:30"
+   "updated": "2027-01-02 07:30"
   },
   "history": [
    {
@@ -5514,6 +5518,11 @@
    },
    {
     "date": "2027-01-01",
+    "slope": 120,
+    "slope2": 80
+   },
+   {
+    "date": "2027-01-02",
     "slope": 120,
     "slope2": 80
    }
@@ -5705,14 +5714,6 @@
   "slopesTotal": 28,
   "forecast": [
    {
-    "date": "2027-01-01",
-    "snow": 7.7,
-    "tmax": -5,
-    "tmin": -14,
-    "wind": 7,
-    "gust": 19
-   },
-   {
     "date": "2027-01-02",
     "snow": 8.9,
     "tmax": -10,
@@ -5743,34 +5744,18 @@
     "tmin": -18,
     "wind": 3,
     "gust": 10
+   },
+   {
+    "date": "2027-01-06",
+    "snow": 1.8,
+    "tmax": -12,
+    "tmin": -19,
+    "wind": 4,
+    "gust": 11
    }
   ],
   "hourly": {
    "time": [
-    "2027-01-01T00:00",
-    "2027-01-01T01:00",
-    "2027-01-01T02:00",
-    "2027-01-01T03:00",
-    "2027-01-01T04:00",
-    "2027-01-01T05:00",
-    "2027-01-01T06:00",
-    "2027-01-01T07:00",
-    "2027-01-01T08:00",
-    "2027-01-01T09:00",
-    "2027-01-01T10:00",
-    "2027-01-01T11:00",
-    "2027-01-01T12:00",
-    "2027-01-01T13:00",
-    "2027-01-01T14:00",
-    "2027-01-01T15:00",
-    "2027-01-01T16:00",
-    "2027-01-01T17:00",
-    "2027-01-01T18:00",
-    "2027-01-01T19:00",
-    "2027-01-01T20:00",
-    "2027-01-01T21:00",
-    "2027-01-01T22:00",
-    "2027-01-01T23:00",
     "2027-01-02T00:00",
     "2027-01-02T01:00",
     "2027-01-02T02:00",
@@ -5866,33 +5851,33 @@
     "2027-01-05T20:00",
     "2027-01-05T21:00",
     "2027-01-05T22:00",
-    "2027-01-05T23:00"
+    "2027-01-05T23:00",
+    "2027-01-06T00:00",
+    "2027-01-06T01:00",
+    "2027-01-06T02:00",
+    "2027-01-06T03:00",
+    "2027-01-06T04:00",
+    "2027-01-06T05:00",
+    "2027-01-06T06:00",
+    "2027-01-06T07:00",
+    "2027-01-06T08:00",
+    "2027-01-06T09:00",
+    "2027-01-06T10:00",
+    "2027-01-06T11:00",
+    "2027-01-06T12:00",
+    "2027-01-06T13:00",
+    "2027-01-06T14:00",
+    "2027-01-06T15:00",
+    "2027-01-06T16:00",
+    "2027-01-06T17:00",
+    "2027-01-06T18:00",
+    "2027-01-06T19:00",
+    "2027-01-06T20:00",
+    "2027-01-06T21:00",
+    "2027-01-06T22:00",
+    "2027-01-06T23:00"
    ],
    "cloud": [
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    98,
-    98,
-    94,
-    90,
-    77,
-    74,
-    54,
-    66,
     78,
     88,
     88,
@@ -5988,35 +5973,60 @@
     92,
     92,
     93,
-    95
+    95,
+    96,
+    95,
+    93,
+    92,
+    92,
+    92,
+    93,
+    95,
+    97,
+    99,
+    100,
+    100,
+    100,
+    98,
+    96,
+    95,
+    99,
+    100,
+    99,
+    77,
+    45,
+    24,
+    21,
+    28
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
    "furano-snow",
+   "furano-page",
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00",
+  "fetched": "2027-01-01T16:02+01:00",
   "newSnow": {
-   "2026-12-26": 50,
    "2026-12-27": 5,
    "2026-12-28": 2,
    "2026-12-29": 5,
    "2026-12-30": 5,
    "2026-12-31": 5,
-   "2027-01-01": 5
+   "2027-01-01": 5,
+   "2027-01-02": 5
   },
   "newSnowB": {
-   "2026-12-26": 45,
    "2026-12-27": 2,
    "2026-12-28": 1,
    "2026-12-29": 5,
    "2026-12-30": 5,
    "2026-12-31": 3,
-   "2027-01-01": 3
+   "2027-01-01": 3,
+   "2027-01-02": 3
   }
  },
  "are": {
@@ -6210,7 +6220,7 @@
    {
     "n": "B42 Vargenliften",
     "t": "Knapplift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Björnen"
    },
    {
@@ -6873,9 +6883,10 @@
    "5 Skistar Snow Park": "Closed"
   },
   "notes": {
-   "H23 Gondolen": "Closed due to wind"
+   "H23 Gondolen": "Closed due to wind",
+   "B42 Vargenliften": "Closed due to technical issues"
   },
-  "liftsOpen": 40,
+  "liftsOpen": 39,
   "liftsTotal": 48,
   "slopesOpen": 54,
   "slopesTotal": 93,
@@ -7339,7 +7350,7 @@
     92
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:02+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7347,7 +7358,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00",
+  "fetched": "2027-01-01T16:02+01:00",
   "newSnow": {
    "2026-12-26": 2,
    "2026-12-27": 3,
@@ -7609,14 +7620,6 @@
   ],
   "forecast": [
    {
-    "date": "2027-01-01",
-    "snow": 14.9,
-    "tmax": -6,
-    "tmin": -17,
-    "wind": 6,
-    "gust": 21
-   },
-   {
     "date": "2027-01-02",
     "snow": 2.2,
     "tmax": -13,
@@ -7647,34 +7650,18 @@
     "tmin": -16,
     "wind": 4,
     "gust": 15
+   },
+   {
+    "date": "2027-01-06",
+    "snow": 1.7,
+    "tmax": -14,
+    "tmin": -16,
+    "wind": 5,
+    "gust": 16
    }
   ],
   "hourly": {
    "time": [
-    "2027-01-01T00:00",
-    "2027-01-01T01:00",
-    "2027-01-01T02:00",
-    "2027-01-01T03:00",
-    "2027-01-01T04:00",
-    "2027-01-01T05:00",
-    "2027-01-01T06:00",
-    "2027-01-01T07:00",
-    "2027-01-01T08:00",
-    "2027-01-01T09:00",
-    "2027-01-01T10:00",
-    "2027-01-01T11:00",
-    "2027-01-01T12:00",
-    "2027-01-01T13:00",
-    "2027-01-01T14:00",
-    "2027-01-01T15:00",
-    "2027-01-01T16:00",
-    "2027-01-01T17:00",
-    "2027-01-01T18:00",
-    "2027-01-01T19:00",
-    "2027-01-01T20:00",
-    "2027-01-01T21:00",
-    "2027-01-01T22:00",
-    "2027-01-01T23:00",
     "2027-01-02T00:00",
     "2027-01-02T01:00",
     "2027-01-02T02:00",
@@ -7770,33 +7757,33 @@
     "2027-01-05T20:00",
     "2027-01-05T21:00",
     "2027-01-05T22:00",
-    "2027-01-05T23:00"
+    "2027-01-05T23:00",
+    "2027-01-06T00:00",
+    "2027-01-06T01:00",
+    "2027-01-06T02:00",
+    "2027-01-06T03:00",
+    "2027-01-06T04:00",
+    "2027-01-06T05:00",
+    "2027-01-06T06:00",
+    "2027-01-06T07:00",
+    "2027-01-06T08:00",
+    "2027-01-06T09:00",
+    "2027-01-06T10:00",
+    "2027-01-06T11:00",
+    "2027-01-06T12:00",
+    "2027-01-06T13:00",
+    "2027-01-06T14:00",
+    "2027-01-06T15:00",
+    "2027-01-06T16:00",
+    "2027-01-06T17:00",
+    "2027-01-06T18:00",
+    "2027-01-06T19:00",
+    "2027-01-06T20:00",
+    "2027-01-06T21:00",
+    "2027-01-06T22:00",
+    "2027-01-06T23:00"
    ],
    "cloud": [
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    97,
-    95,
-    95,
-    91,
-    89,
-    76,
-    80,
-    82,
-    85,
-    81,
     70,
     63,
     58,
@@ -7892,10 +7879,34 @@
     98,
     96,
     95,
-    94
+    94,
+    93,
+    93,
+    92,
+    92,
+    92,
+    91,
+    91,
+    91,
+    91,
+    92,
+    93,
+    95,
+    96,
+    96,
+    96,
+    95,
+    93,
+    91,
+    90,
+    92,
+    95,
+    98,
+    99,
+    98
    ]
   },
-  "forecastFetched": "2027-01-01T15:01+01:00",
+  "forecastFetched": "2027-01-01T16:02+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-30": 20,
@@ -7912,6 +7923,6 @@
    "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T15:01+01:00"
+  "fetched": "2027-01-01T16:02+01:00"
  }
 }
