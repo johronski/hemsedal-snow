@@ -10,7 +10,7 @@ Innehåll: 0 Läge och nästa steg · 1 Arbetssätt · 2 Filer · 3 Skrapan och 
 
 ## 0. Läge och nästa steg
 
-Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 1 jan 2027: main publicerat med rättningarna efter granskningen, sidans version 2027-01-01 23:16.
+Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 1 jan 2027: main publicerat med rättningarna efter granskningen, sidans version 2027-01-01 23:36.
 
 - **Ny ordning i väderblocket** publicerad 1 jan 2027 (användaren: ”det man undrar är hur skall jag klä mig, därefter föret”, sedan ”ihopfällt, även föret ihop fällt. publicera direkt på main”): vädret, timme för timme, föret (avsnitt 4, Väderblocket). På mobilen är både timtabellen och föret hopfällda.
   - *Bortvalt*: utfälld timtabell på mobilen. Den blir ca 450 px i stället för 46 (Hemsedal, 390 px), och väderrutan räcker oftast för klädvalet.
@@ -18,13 +18,14 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
   - *Rättat*: ”0 / 25” liftar på kvällen (Les Contamines, Niseko, Kiroro), filter som inte ändrade något synligt, oöversatta noter, ”senaste rapport” med vår hämtningstid (eller SkiStars tid, som står kvar fast statusen ändras).
   - *Nytt*: omdömet på den hopfällda föreraden och en rad när liftar är stängda för vind eller lavinrisk.
   - *Bortvalt* (användaren): nedräkningen på en rad när det är långt kvar. ”ok att nedräkningen tar plats, det ger lite pepp med klockan”. Föreslå det inte igen.
-- **Granskning av gränssnittet 1 jan 2027** (användaren: ”granska även användargränssittet. ändra inget”). Inget ändrat, väntar på användaren. Sex orter kl. 12:30, 360/390/1280 px, ljust och mörkt:
+- **Granskning av gränssnittet 1 jan 2027** (användaren: ”granska även användargränssittet. ändra inget”). 1–3 byggda och publicerade samma kväll (användarens ja, se nedan); 4 och 5 inte beställda. Sex orter kl. 12:30, 360/390/1280 px, ljust och mörkt:
   1. *Filtren ligger på fel plats*: svårighetsknapparna står ovanför liftlistan men gäller bara nedfarterna. Förslag: flytta dem till nedfarternas rubrik.
   2. *Pistkartan ligger längst ner*, ca 3 500 px ner i Åre. Förslag: en länk vid ”Liftar och nedfarter”.
   3. *”ingen sol” tio gånger i Åre en mulen dag*, fast solrutan redan säger det. Förslag: visa solen på områdesraden bara när det finns sol.
   4. *Metodtexten* är ca 360 px med 13 px text mellan listorna och prognosen, och teckenförklaringen upprepar filterknapparna. Förslag: fäll ihop under ”Så räknar vi” (texten behålls).
   5. *Mindre*: ”Installera som app” är den tydligaste knappen på första skärmen, före allt om snön; på dator är ytan till höger om faktarutorna tom.
-  - *Svar 1 jan 2027* (användaren): ja till 1–3, ”men fundera först om svårighetsfiltren behövs nu när indelat per område? ändra inte ännu”. **Inget av 1–3 byggs förrän användaren svarat.** Claudes råd: behåll filtren men flytta dem till nedfarterna och ta bort teckenförklaringen, som säger samma sak. Skäl: fem av nio orter har ingen områdesindelning och Niseko har bara ett område; området säger var, filtret hur svårt; antalen säger något direkt (Åre 1 jan: 1 svår öppen av 54). Emot: filtren tar 96–148 px, raderna har redan färg, och klick mäts inte, så ingen vet om de används.
+  - *Byggt* (användaren: ”Ja, men det behöver framgå att det inte väntas någon sol när det inte väntas någon”): (1) svårighetsfiltren (`#chips`) under rubriken ”Nedfarter”, och teckenförklaringen borttagen, eftersom den sa samma sak; (2) ”Pistkarta ↗” (`#maplink`) bredvid ”Liftar och nedfarter”, kortet längst ner är kvar; (3) får inget område sol står ”Ingen sol väntas resten av dagen.” en gång under listans rubrik (`#li-nosun`, `#sl-nosun`) i stället för på varje rad. Får något område sol säger de övriga ”ingen sol” på sin rad som förut.
+  - *Behövs svårighetsfiltren?* (användarens fråga): ja. Fem av nio orter har ingen områdesindelning och Niseko har bara ett område med nedfarter; området säger var, filtret hur svårt. Emot: de tar 96–148 px, och klick mäts inte, så ingen vet om de används.
   - *Utan anmärkning*: kontrasten klarar WCAG AA i båda lägena, inget är för brett, klickytorna är minst 44 px utom länkar i löpande text, och tangentbordet når allt i rimlig ordning med synlig fokus.
 - **Kiroro** (30 dec 2026): publicerad 30 dec 2026 (användarens godkännande). Föret är bara provat med påhittat väder före publiceringen.
 - **Tomamu** (användaren 30 dec 2026: ”jag skall själv till tomamu. bygg på testlänk”): färdigbyggd på grenen `claude/project-thread-q360pc`, väntar på användarens godkännande. Fakta i `docs/orter/tomamu.md` på grenen.

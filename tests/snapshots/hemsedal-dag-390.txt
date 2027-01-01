@@ -63,24 +63,19 @@ Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Varsom (region Hallingdal).
 Liftar och nedfarter
+Pistkarta ↗
 ☀ Sol i backarna resten av dagen (till kl. 15:30): mest sol av de öppna i 25 Hallinghovdløypa (ca 15 min). Molnighet i snitt 26 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
-Alla (15)
-Mycket lätt (10)
-Lätt (4)
-Park/övrigt (1)
 ▸
 Liftar (10 av 22 öppna)
 ▸
 Nedfarter (14 av 47 öppna)
-Mycket lätt
-Lätt
-Medel
-Svår
-Park/övrigt
-Lift
+Alla (15)
+Mycket lätt (10)
+Lätt (4)
+Park/övrigt (1)
 Status enligt SkiStar, hämtad lör 12 dec kl. 15:41. Sol räknas för de 43 av 47 nedfarter som finns i kartdatan från OpenStreetMap. För 2 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn

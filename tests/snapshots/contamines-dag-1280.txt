@@ -104,25 +104,20 @@ Rikligt
 100+ cm
 Upp 26 cm sedan 5 dec.
 Liftar och nedfarter
+Pistkarta ↗
 ☀ Sol i backarna resten av dagen (till kl. 16:00): mest sol av de öppna i Route Col Ruelle (kl. 11–14:15), La Croix (kl. 11–14:15), Les Choucas (kl. 11–14:15). Molnighet i snitt 40 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
+▸
+Liftar (14 av 25 öppna)
+▸
+Nedfarter (26 av 50 öppna)
 Alla (26)
 Mycket lätt (5)
 Lätt (9)
 Medel (10)
 Svår (2)
-▸
-Liftar (14 av 25 öppna)
-▸
-Nedfarter (26 av 50 öppna)
-Mycket lätt
-Lätt
-Medel
-Svår
-Park/övrigt
-Lift
 Status enligt Les Contamines, hämtad lör 12 dec kl. 15:41. Sol räknas för de 48 av 50 nedfarter som finns i kartdatan från OpenStreetMap. För 5 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn

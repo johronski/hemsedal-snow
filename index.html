@@ -161,6 +161,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 /* Listorna över liftar och nedfarter */
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.lsthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px;margin-bottom:.4em}.lsthead h2{margin:0}
+.lsthead a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--link)}
+.nosun{margin:0 0 10px;font-size:14px;color:var(--mut)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -169,7 +172,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .dot{display:inline-block;width:12px;height:12px;border-radius:3px;flex:none}
 .ring{display:inline-block;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--lift);flex:none}
 #q{min-height:44px;font:16px system-ui,sans-serif;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 200px}
-.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;margin-top:10px}
 .list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .list li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px}
 .list li:has(.pl){position:relative}
@@ -204,8 +207,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .sunsum b{font-weight:650}
 .sunsum .sunall{display:block;padding:6px 0 0;min-height:44px;text-align:left}
 .closednote{background:var(--off-bg);border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15px}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:12px 0 0;font-size:13px;color:var(--mut)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
 .note{margin:6px 0 0}
 @media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.cols>div.shut+div{margin-top:-18px}}
 .cols>div.shut h3{margin-bottom:0}
@@ -248,9 +249,7 @@ footer li a{display:inline-block;padding:10px 0;min-height:44px}
 .seg2 a[aria-current=page]{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.15)}
 html:not([data-ort]) .t-only,html[data-ort=hemsedal] .t-only{display:none!important}
 html[data-ort]:not([data-ort=hemsedal]) :is(section:not(.t-only):has(.mapcard),footer:not(.t-only),.cols2>div:has(#schart)){display:none!important}
-html:is([data-ort=tanndalen],[data-ort=klappen]) .legend span:has(.dot[style*="--o"]){display:none!important}
 /* Niseko, Furano och Kiroro: japansk skala har ingen blå och ingen park (9 dec 2026) */
-html:is([data-ort=niseko],[data-ort=furano],[data-ort=kiroro]) .legend span:has(.dot:is([style*="--b"],[style*="--o"])){display:none!important}
 html[data-ort=tanndalen] .cols,html[data-ort]:not([data-ort=hemsedal]) .cols2{grid-template-columns:minmax(0,1fr)}
 html[data-ort]:not([data-ort=hemsedal]) .fc{max-width:640px}
 .nt{display:block;font-size:13px;color:var(--mut);line-height:1.3;margin-top:1px}
@@ -356,7 +355,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
 </div></header>
 
 <section class="band" id="lists"><div class="wrap">
-  <h2>Liftar och nedfarter</h2>
+  <div class="lsthead"><h2>Liftar och nedfarter</h2><a id="maplink" target="_blank" rel="noopener">Pistkarta ↗</a></div>
   <p class="closednote" id="closednote" hidden></p>
   <p class="sunsum" id="sunsum" hidden></p>
   <div class="tools">
@@ -364,20 +363,21 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
     <button class="chip" id="sunsort" aria-pressed="false" hidden>☀ Soligast först</button>
     <input id="q" type="search" placeholder="Sök lift eller nedfart" aria-label="Sök lift eller nedfart">
   </div>
-  <div class="chips" id="chips" role="group" aria-label="Svårighetsgrad"></div>
   <div class="cols">
     <div>
       <h3><button type="button" class="grpbtn lsttog" id="li-tog" data-lst="li" aria-expanded="false" aria-controls="lifts" hidden><span class="chev" aria-hidden="true">▸</span><span>Liftar <span class="mut li-open"></span></span></button><span id="li-hd">Liftar <span class="mut li-open"></span></span></h3>
+      <p class="nosun" id="li-nosun" hidden></p>
       <ul class="list" id="lifts" style="grid-template-columns:minmax(0,1fr)"></ul>
       <button class="more" id="li-more" hidden></button>
     </div>
     <div>
       <h3><button type="button" class="grpbtn lsttog" id="sl-tog" data-lst="sl" aria-expanded="false" aria-controls="slopes" hidden><span class="chev" aria-hidden="true">▸</span><span>Nedfarter <span class="mut sl-open"></span></span></button><span id="sl-hd">Nedfarter <span class="mut sl-open"></span></span></h3>
+      <p class="nosun" id="sl-nosun" hidden></p>
+      <div class="chips" id="chips" role="group" aria-label="Svårighetsgrad"></div>
       <ul class="list" id="slopes"></ul>
       <button class="more" id="sl-more" hidden></button>
     </div>
   </div>
-  <div class="legend" aria-hidden="true"><span><i class="dot" style="background:var(--g)"></i>Mycket lätt</span><span><i class="dot" style="background:var(--b)"></i>Lätt</span><span><i class="dot" style="background:var(--r)"></i>Medel</span><span><i class="dot" style="background:var(--k)"></i>Svår</span><span><i class="dot" style="background:var(--o)"></i>Park/övrigt</span><span><i class="ring"></i>Lift</span></div>
   <p class="mut small note" id="statusnote">Status enligt SkiStar.</p>
   <p class="mut small note" id="sunnote" hidden>Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.</p>
 </div></section>
@@ -488,7 +488,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2027-01-01 23:16';
+const VERSION='2027-01-01 23:36';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1204,6 +1204,7 @@ const numCmp=(x,y)=>{const p=numOf(x.n),q=numOf(y.n);return p!=null&&q!=null?p-q
 const sortOpen=a=>[...a].sort((x,y)=>sunSort&&SUN.slopes?(sunOf(y)-sunOf(x))||(rank(x)-rank(y)):(rank(x)-rank(y))||numCmp(x,y));
 
 const renderLists=()=>{
+  $('maplink').href=MAPS[ORT];
   const onlyOpen=only(),match=s=>slopeName(s.n).toLowerCase().includes(query);
   $('only').setAttribute('aria-pressed',onlyOpen);setT($('only'),(onlyOpen?'✓ ':'')+'Bara öppna');
   const pool=onlyOpen&&(O.full||O.st)?D.slopes.filter(s=>isOpen(s.n)):D.slopes; // Tänndalen: ingen status per nedfart
@@ -1221,7 +1222,7 @@ const renderLists=()=>{
   const groups=(vis,key,item)=>{
     const all=key==='sl'?D.slopes:D.lifts;
     if(!grouped(key))return withSep(vis,key,item);
-    const area=x=>x.a||'Övrigt',ord=a=>{const i=O.areas.indexOf(a);return i<0?O.areas.length:i};
+    const area=x=>x.a||'Övrigt',noneSun=!$(key+'-nosun').hidden,ord=a=>{const i=O.areas.indexOf(a);return i<0?O.areas.length:i};
     // Alla områden visas, även utan öppna eller synliga rader (användarens önskemål 9 dec 2026), utom vid sökning
     // Områden helt utan rader i källan (Nisekos nedfarter utanför Grand Hirafu) visas också, med förklaring
     // (användarens önskemål 10 dec 2026), men inte vid sökning
@@ -1229,7 +1230,7 @@ const renderLists=()=>{
     const out=[];
     for(const a of names){
       const id=`${ORT}|${key}|${a}`,shut=!isGrpOpen(id)&&!query; // infällt från början; vid sökning visas alla träffar
-      const t=all.filter(y=>area(y)===a),sun=areaSun(t,key);
+      const t=all.filter(y=>area(y)===a),sun=noneSun?'':areaSun(t,key);
       if(!t.length){const why=O.noData?.[key];
         out.push(`<li class="grp grp-none"><span class="gname">${esc(a)}</span><span class="grpn">Ingen uppgift om ${key==='sl'?'nedfarterna':'liftarna'}${why?` – ${esc(why)}`:''}. <a href="${MAPS[ORT]}" target="_blank" rel="noopener">Se pistkartan</a></span></li>`);
         continue}
@@ -1253,12 +1254,13 @@ const renderLists=()=>{
   // Liftarnas sol är tiden med sol utan moln (win), omräknad till andel av fönstret som för nedfarterna.
   // Total tid i perioderna. Kvartarnas perioder överlappar (±12,5 min runt varje kvart), så de slås ihop först.
   const spanLen=w=>{let n=0,e=-Infinity;for(const[p,q]of [...w].sort((x,y)=>x[0]-y[0])){if(q>e){n+=q-Math.max(p,e);e=q}}return n};
+  const NO_SUN=' · ingen sol';
   const areaSun=(t,key)=>{
     const vs=t.map(y=>{const z=(key==='sl'?SUN.slopes:SUN.lifts)?.[y.n];if(!z)return null;
       return key==='sl'?z.v:SUN.ms?100*spanLen(z.win)/SUN.ms:0}).filter(v=>v!=null);
     if(!vs.length)return '';
     const sun=vs.filter(v=>sunTime({v}));
-    return sun.length?` · <span class="gsun">☀ sol i ${sun.length} av ${vs.length}, mest ${sunTime({v:Math.max(...sun)})}</span>`:' · ingen sol'};
+    return sun.length?` · <span class="gsun">☀ sol i ${sun.length} av ${vs.length}, mest ${sunTime({v:Math.max(...sun)})}</span>`:NO_SUN};
   // Ritar en lista. På mobil fälls stängda ihop bakom en knapp när de är fler än fyra.
   // nost: listan saknar status (Tänndalens nedfarter). Då visas de tio första på mobil och resten fälls ihop.
   // Orter utan områden (Hemsedal, Tänndalen, Kläppen, Les Contamines): hela listan fälls in under rubriken
@@ -1266,6 +1268,11 @@ const renderLists=()=>{
   const fill=(arr,key,ul,btn,label,item,nost)=>{
     const g=grouped(key),lid=`${ORT}|${key}|*`,tog=$(key+'-tog');
     const shut=!g&&!isGrpOpen(lid)&&!query&&!(sunSort&&key==='sl');
+    // Får inget område sol sägs det en gång under rubriken i stället för på varje rad (1 jan 2027; användaren: det ska
+    // framgå när ingen sol väntas). Får något område sol säger de övriga ”ingen sol” på sin rad som förut.
+    const all=key==='sl'?D.slopes:D.lifts,ns=$(key+'-nosun');
+    ns.hidden=!g||areaSun(all,key)!==NO_SUN;
+    setT(ns,`Ingen sol väntas ${SUN.label==='fram till stängning'?'resten av dagen':SUN.label||''}.`);
     tog.hidden=g;$(key+'-hd').hidden=!g;
     tog.setAttribute('aria-expanded',!shut);tog.querySelector('.chev').textContent=shut?'▸':'▾';
     $(ul).hidden=shut;$(ul).parentNode.classList.toggle('shut',shut);if(shut){$(ul).innerHTML='';$(btn).hidden=true;return}
@@ -1499,7 +1506,6 @@ const setOrt=o=>{
   ORIG.forEach((v,[el,prop])=>{el[prop]=v});ORIG.clear();
   document.title=`Snö- och solläget: ${O.name}`; // appens namn (5 dec 2026); den fasta titeln är neutral (10 dec 2026)
   if(!O.full){
-    if(O.jp)alt(document.querySelector('.legend span'),'innerHTML','<i class="dot" style="background:var(--g)"></i>Nybörjare');
     alt(document.querySelector('#depth .small'),'textContent',O.depthTxt||'Snödjup i nedfarterna enligt Tänndalen (SLAO).');
     // Kläppen, Trysil och Les Contamines: samma t-only-delar som Tänndalen, med eget innehåll
     if(O.map){alt(document.querySelector('section.t-only .mapcard'),'innerHTML',O.map);alt(document.querySelector('footer.t-only .wrap'),'innerHTML',O.srcs2)}

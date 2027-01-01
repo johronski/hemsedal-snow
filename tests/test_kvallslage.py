@@ -24,12 +24,19 @@ def check(name, ok, got=""):
     print(("OK   " if ok else "FEL  ") + name + ("" if ok else f": {got!r}"))
 
 
-def page_for(b, ort, now, data, width=390):
+def page_for(b, ort, now, data, width=390, moln=None):
     ctx = b.new_context(viewport={"width": width, "height": 900}, timezone_id="Europe/Stockholm", locale="sv-SE", service_workers="block")
     p = ctx.new_page()
     p.on("pageerror", lambda e: check("skriptfel", False, str(e)))
     js = lambda body: dict(status=200, content_type="application/json", body=json.dumps(body))
-    p.route("https://api.open-meteo.com/**", lambda r, q: r.fulfill(**js(ts.meteo(q.url, now))))
+
+    def meteo(r, q):
+        d = ts.meteo(q.url, now)
+        if moln is not None and "cloud_cover" in d.get("hourly", {}):
+            d["hourly"]["cloud_cover"] = [moln] * len(d["hourly"]["cloud_cover"])
+        r.fulfill(**js(d))
+
+    p.route("https://api.open-meteo.com/**", meteo)
     p.route("https://api.github.com/**", lambda r, q: r.fulfill(**js({"workflow_runs": []})))
     p.route(f"http://127.0.0.1:{ts.PORT}/data.json*", lambda r, q: r.fulfill(**js(data)))
     p.clock.set_fixed_time(now)
@@ -88,8 +95,15 @@ def main():
         check("området går att fälla in igen", 0 <= rader("#slopes") < n, rader("#slopes"))
         p.click("#chips [data-f=all]")
         check("”Alla” fäller in", rader("#slopes") == 0, rader("#slopes"))
+        check("länk till pistkartan", "skistar" in (p.get_attribute("#maplink", "href") or ""))
         p.click("#only")
         check("”Bara öppna” fäller ut", rader("#slopes") > 0 and rader("#lifts") > 0)
+        # Sol per område: ingen sol alls sägs en gång under rubriken, annars säger varje område sitt
+        rad = lambda: p.locator("#slopes .grpbtn").all_inner_texts()
+        p = page_for(b, "are", dag, data, moln=100)
+        check("mulet: ingen sol sägs en gång", t(p, "#sl-nosun") == "Ingen sol väntas resten av dagen." and p.is_visible("#li-nosun") and not any("sol" in x for x in rad()), rad())
+        p = page_for(b, "are", dag, data, moln=0)
+        check("klart: varje område säger sitt", not p.is_visible("#sl-nosun") and any("☀ sol i" in x for x in rad()) and all("sol" in x for x in rad()), rad())
         b.close()
     srv.shutdown()
     print("Allt stämmer." if not fails else f"{fails} fel")

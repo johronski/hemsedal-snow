@@ -62,15 +62,11 @@ Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (södra Jämtlandsfjällen).
 Liftar och nedfarter
+Pistkarta ↗
 ☀ Sol i backarna resten av dagen (till kl. 15:00): soligast bland de öppna är Duved, med sol i 1 av 1 öppna nedfarter (mest ca 1 h 15 min). Molnighet i snitt 57 %.
 Visa för alla nedfarter
 ✓ Bara öppna
 ☀ Soligast först
-Alla (14)
-Mycket lätt (1)
-Lätt (6)
-Medel (6)
-Park/övrigt (1)
 Liftar (9 av 48 öppna)
 ▸
 Åre by · 8 av 16 öppna · ☀ sol i 13 av 14, mest ca 3 h 15 min
@@ -83,6 +79,11 @@ Duved · 1 av 7 öppna · ☀ sol i 5 av 7, mest ca 3 h 15 min
 ▸
 Tegefjäll · 0 av 5 öppna · ☀ sol i 3 av 4, mest ca 3 h 15 min
 Nedfarter (14 av 93 öppna)
+Alla (14)
+Mycket lätt (1)
+Lätt (6)
+Medel (6)
+Park/övrigt (1)
 ▸
 Åre by · 13 av 41 öppna · ☀ sol i 41 av 41, mest ca 1 h 30 min
 ▸
@@ -93,12 +94,6 @@ Björnen · 0 av 18 öppna · ☀ sol i 18 av 18, mest ca 1 h 30 min
 Duved · 1 av 10 öppna · ☀ sol i 8 av 10, mest ca 1 h 30 min
 ▸
 Tegefjäll · 0 av 9 öppna · ☀ sol i 8 av 9, mest ca 1 h 30 min
-Mycket lätt
-Lätt
-Medel
-Svår
-Park/övrigt
-Lift
 Status enligt SkiStar, hämtad lör 12 dec kl. 15:41. Tegefjäll ingår i Duved i SkiStars lista och är ett eget område här enligt pistkartan. Snödjupet mäts i Duved, inte i Tegefjäll. Sol räknas för de 93 av 93 nedfarter som finns i kartdatan från OpenStreetMap. För 23 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på OpenStreetMap och SkiStars pistkarta.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
