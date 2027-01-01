@@ -14,6 +14,13 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
 
 - **Ny ordning i väderblocket** publicerad 1 jan 2027 (användaren: ”det man undrar är hur skall jag klä mig, därefter föret”, sedan ”ihopfällt, även föret ihop fällt. publicera direkt på main”): vädret, timme för timme, föret (avsnitt 4, Väderblocket). På mobilen är både timtabellen och föret hopfällda.
   - *Bortvalt*: utfälld timtabell på mobilen. Den blir ca 450 px i stället för 46 (Hemsedal, 390 px), och väderrutan räcker oftast för klädvalet.
+- **Granskning av hela sidan 1 jan 2027** (användarens önskemål; bara granskat, inget ändrat, väntar på användarens svar). Alla orter med dagens data, 390 px:
+  - *Fel 1*: på kvällen visar faktarutan ”0 / 25 Liftar, senaste rapport” i Les Contamines (18 öppna på dagen), Niseko (18–23 av 26) och Kiroro (9 av 9), eftersom källorna nollar när liftarna stannar. Les Contamines märker dessutom 16 liftar ”Prévision d'ouverture” (väntas öppna i morgon), vilket bara syns i den utfällda listan.
+  - *Fel 2*: svårighetsfiltret och ”Bara öppna” ändrar inget synligt när listorna är infällda (sedan 13 dec); sökning och ”Soligast först” fäller ut.
+  - *Fel 3*: oöversatta noter: Les Contamines (RISQUE D'AVALANCHE, ENNEIGEMENT INSUFFISANT, DECONSEILLE AUX DEBUTANTS ET -125CM, PARTIE SUPÉRIEURE FERMÉE) och Trysil (fyra engelska).
+  - *Fel 4*: ”senaste rapport (i dag kl. 22:02)” är vår hämtningstid för orter utan egen tid. I Åre och Trysil är det tvärtom: SkiStars klockslag står kvar fast statusen ändras (17 av 18 ändringar 31 dec–1 jan).
+  - *Förslag*: nedräkningen på en rad när det är långt kvar (väderrutan börjar 786–933 px ner, skärmen är 844); omdömet på den hopfällda föreraden; en rad när liftar är stängda för vind eller lavinrisk (Åres gondol stängd för vind 1 jan, syns inte med ”Bara öppna”).
+  - *Stämmer*: öppettiderna mot källorna för Hemsedal, Trysil, Åre, Kläppen, Tänndalen, Les Contamines och Kiroro. Niseko och Furano gick inte att kontrollera med WebFetch.
 - **Kiroro** (30 dec 2026): publicerad 30 dec 2026 (användarens godkännande). Föret är bara provat med påhittat väder före publiceringen.
 - **Tomamu** (användaren 30 dec 2026: ”jag skall själv till tomamu. bygg på testlänk”): färdigbyggd på grenen `claude/project-thread-q360pc`, väntar på användarens godkännande. Fakta i `docs/orter/tomamu.md` på grenen.
   - Källan har allt (6 liftar, 29 nedfarter, snö med tid); alla lägen finns i OSM. Liftstatusen är kontrollerad med riktig data både stängd (30 dec) och i drift (31 dec kl. 01:20 svensk tid: 6 av 6 liftar, 29 av 29 nedfarter, ny snömätning).
