@@ -10,17 +10,21 @@ Innehåll: 0 Läge och nästa steg · 1 Arbetssätt · 2 Filer · 3 Skrapan och 
 
 ## 0. Läge och nästa steg
 
-Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 1 jan 2027: main publicerat med ny ordning i väderblocket, sidans version 2027-01-01 15:54.
+Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 1 jan 2027: main publicerat med rättningarna efter granskningen, sidans version 2027-01-01 23:16.
 
 - **Ny ordning i väderblocket** publicerad 1 jan 2027 (användaren: ”det man undrar är hur skall jag klä mig, därefter föret”, sedan ”ihopfällt, även föret ihop fällt. publicera direkt på main”): vädret, timme för timme, föret (avsnitt 4, Väderblocket). På mobilen är både timtabellen och föret hopfällda.
   - *Bortvalt*: utfälld timtabell på mobilen. Den blir ca 450 px i stället för 46 (Hemsedal, 390 px), och väderrutan räcker oftast för klädvalet.
-- **Granskning av hela sidan 1 jan 2027** (användarens önskemål; bara granskat, inget ändrat, väntar på användarens svar). Alla orter med dagens data, 390 px:
-  - *Fel 1*: på kvällen visar faktarutan ”0 / 25 Liftar, senaste rapport” i Les Contamines (18 öppna på dagen), Niseko (18–23 av 26) och Kiroro (9 av 9), eftersom källorna nollar när liftarna stannar. Les Contamines märker dessutom 16 liftar ”Prévision d'ouverture” (väntas öppna i morgon), vilket bara syns i den utfällda listan.
-  - *Fel 2*: svårighetsfiltret och ”Bara öppna” ändrar inget synligt när listorna är infällda (sedan 13 dec); sökning och ”Soligast först” fäller ut.
-  - *Fel 3*: oöversatta noter: Les Contamines (RISQUE D'AVALANCHE, ENNEIGEMENT INSUFFISANT, DECONSEILLE AUX DEBUTANTS ET -125CM, PARTIE SUPÉRIEURE FERMÉE) och Trysil (fyra engelska).
-  - *Fel 4*: ”senaste rapport (i dag kl. 22:02)” är vår hämtningstid för orter utan egen tid. I Åre och Trysil är det tvärtom: SkiStars klockslag står kvar fast statusen ändras (17 av 18 ändringar 31 dec–1 jan).
-  - *Förslag*: nedräkningen på en rad när det är långt kvar (väderrutan börjar 786–933 px ner, skärmen är 844); omdömet på den hopfällda föreraden; en rad när liftar är stängda för vind eller lavinrisk (Åres gondol stängd för vind 1 jan, syns inte med ”Bara öppna”).
-  - *Stämmer*: öppettiderna mot källorna för Hemsedal, Trysil, Åre, Kläppen, Tänndalen, Les Contamines och Kiroro. Niseko och Furano gick inte att kontrollera med WebFetch.
+- **Granskning av hela sidan 1 jan 2027**, rättat och publicerat samma kväll direkt på main (användarens svar: ”1. det är bra som det är … 2. ok 3. ok. gör ändringarna på main”). Beskrivs i avsnitt 4, Kvällsläget, noterna och filtren.
+  - *Rättat*: ”0 / 25” liftar på kvällen (Les Contamines, Niseko, Kiroro), filter som inte ändrade något synligt, oöversatta noter, ”senaste rapport” med vår hämtningstid (eller SkiStars tid, som står kvar fast statusen ändras).
+  - *Nytt*: omdömet på den hopfällda föreraden och en rad när liftar är stängda för vind eller lavinrisk.
+  - *Bortvalt* (användaren): nedräkningen på en rad när det är långt kvar. ”ok att nedräkningen tar plats, det ger lite pepp med klockan”. Föreslå det inte igen.
+- **Granskning av gränssnittet 1 jan 2027** (användaren: ”granska även användargränssittet. ändra inget”). Inget ändrat, väntar på användaren. Sex orter kl. 12:30, 360/390/1280 px, ljust och mörkt:
+  1. *Filtren ligger på fel plats*: svårighetsknapparna står ovanför liftlistan men gäller bara nedfarterna. Förslag: flytta dem till nedfarternas rubrik.
+  2. *Pistkartan ligger längst ner*, ca 3 500 px ner i Åre. Förslag: en länk vid ”Liftar och nedfarter”.
+  3. *”ingen sol” tio gånger i Åre en mulen dag*, fast solrutan redan säger det. Förslag: visa solen på områdesraden bara när det finns sol.
+  4. *Metodtexten* är ca 360 px med 13 px text mellan listorna och prognosen, och teckenförklaringen upprepar filterknapparna. Förslag: fäll ihop under ”Så räknar vi” (texten behålls).
+  5. *Mindre*: ”Installera som app” är den tydligaste knappen på första skärmen, före allt om snön; på dator är ytan till höger om faktarutorna tom.
+  - *Utan anmärkning*: kontrasten klarar WCAG AA i båda lägena, inget är för brett, klickytorna är minst 44 px utom länkar i löpande text, och tangentbordet når allt i rimlig ordning med synlig fokus.
 - **Kiroro** (30 dec 2026): publicerad 30 dec 2026 (användarens godkännande). Föret är bara provat med påhittat väder före publiceringen.
 - **Tomamu** (användaren 30 dec 2026: ”jag skall själv till tomamu. bygg på testlänk”): färdigbyggd på grenen `claude/project-thread-q360pc`, väntar på användarens godkännande. Fakta i `docs/orter/tomamu.md` på grenen.
   - Källan har allt (6 liftar, 29 nedfarter, snö med tid); alla lägen finns i OSM. Liftstatusen är kontrollerad med riktig data både stängd (30 dec) och i drift (31 dec kl. 01:20 svensk tid: 6 av 6 liftar, 29 av 29 nedfarter, ny snömätning).
@@ -137,7 +141,7 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
 | `scripts/snokoll.py` | Ortens uppmätta nysnö mot modellens snöfall och ortens snödjup, dag för dag (avsnitt 4, Faktarutor). Kör i slutet av januari och efter säsongen. |
 | `scripts/sond.py` | Hämtar råa sidor via GitHubs maskiner när en ny källa undersöks (avsnitt 1, Git). |
 | `scripts/solkoll.py` | Solminuter med klart väder per nedfart, för att kontrollera bedömda lägen (avsnitt 4, Terrängdata). |
-| `tests/` | `test_skrapan.py`, `test_foret.py` (förets logik), `test_sidan.py`, `fixtures/data.json` och `snapshots/`, `test_utan_nat.py` (riktig service worker utan nät), `test_dagval.py` (dagväljaren), `test_besok.py` (besöksstatistiken) och `jamfor_dom.py` för DOM-jämförelse mot en annan version (avsnitt 1, Testa sidan). |
+| `tests/` | `test_skrapan.py`, `test_foret.py` (förets logik), `test_sidan.py`, `fixtures/data.json` och `snapshots/`, `test_utan_nat.py` (riktig service worker utan nät), `test_dagval.py` (dagväljaren), `test_kvallslage.py` (stängd backe, noter och filter), `test_besok.py` (besöksstatistiken) och `jamfor_dom.py` för DOM-jämförelse mot en annan version (avsnitt 1, Testa sidan). |
 | `docs/orter/<ort>.md` | Fakta, källor och beslut per ort (avsnitt 5). |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA (avsnitt 4). |
 | `scripts/make_icons.py` | Ritar ikonerna med Pillow (egen design: fjäll, sol och snö). Allt viktigt inom mittersta 80 %, så att ikonen tål rund beskärning. |
@@ -247,6 +251,13 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
     - *Dagar*: alla 17 dagar med minst 2 cm i modellen hade minst 5 cm uppmätt; alla 13 dagar med 0 cm uppmätt hade högst 1,1 cm i modellen. Gränsen 5 cm nås 22 dagar uppmätt men 3 i modellen, så föret för i morgon och ”Väntad snö” är för låga där. Modellens värden är i efterhand, inte prognosen dagen före.
     - *Snödjupet* packas: Furano +25 cm på 157 cm nysnö, Niseko +80 på minst 153 (26 dec saknas). Furanos 165 → 110 cm 26–27 dec i kyla är för snabbt för vanlig packning; orsaken okänd. Modellens eget snödjup sparas inte. Ingen gemensam faktor läggs in: kvoten per dag varierar för mycket. Pröva igen i slutet av januari.
   - **Vad orternas nysnö avser** (16 dec 2026): senaste 24 h enligt källan i Hemsedal, Trysil, Åre (SkiStar), Tänndalen (SLAO `SnowDepthNatural24`), Les Contamines (automatisk mätning vid Signal) och Niseko. Furano: toppens `last_snowfall`, perioden anges inte. Kläppen: ”Fresh snow”, varken period eller tid. Ingen källa säger ”sedan senaste plusgrader”. SkiStars värde nollas vid midnatt medan mättiden står kvar. Tänndalen visade 12 cm fem dagar i rad 7–11 dec medan djupet bara ökat 2 cm, så siffran stod troligen kvar. Orter i USA och Kanada rapporterade 12–23 % mer nysnö än myndigheternas mätningar (Zinman & Zitzewitz 2016, AEJ: Applied 8(1):177–192); inget sådant är visat för orterna här.
+- **Kvällsläget, noterna och filtren** (1 jan 2027, test: `tests/test_kvallslage.py`, ca 15 s):
+  - *Faktarutorna när backen är stängd*: Les Contamines, Niseko och Kiroro visar alla liftar som stängda när de stannat. Les Contamines visar då ”18 / 25 Liftar väntas öppna i morgon” (`expected`, ikonen P hos källan). Annars dagens högsta antal, ”23 / 26 Liftar som mest i dag” (`dayOpen`, skrivs av `log_day_open()` i skrapan medan liftarna går), men bara när antalet fallit under hälften. Saknas båda visas källans siffra som förut.
+  - *Hämtningstiden*: ”Listorna visar läget hos SkiStar i dag kl. 22:02” och ”Status enligt SkiStar, hämtad …” är vår hämtning, inte källans tid. Skäl: SkiStars klockslag stod kvar vid 17 av 18 statusändringar 31 dec–1 jan. Tänndalen har kvar liftlistans egen tid.
+  - *Noterna* översätts med mönster (`FR_NOTE`, `EN_NOTE`, `noteSv()`), eftersom källan stavar olika. Alla noter i git-historiken till 1 jan 2027 är prövade. Okända visas på originalspråk.
+  - *Stängt för vind eller lavinrisk* (`#shuthint`, under ”Mätt av …”): bara liftar, högst tre namn och ”och N till”. Liftar som går långsamt räknas inte. Syns bara när källan anger skälet (Åre, Trysil, Les Contamines, Kiroro).
+  - *Föreraden* (`#foret-sum`, mobil): omdömets första mening, eller ”Toppen: … Dalen: …” när de skiljer sig. Döljs när rutan är öppen.
+  - *Filtren* fäller ut det de gäller: svårighet fäller ut nedfarterna, ”Bara öppna” båda listorna. Utfällningen sparas inte (`tmpOpen`); ”Alla” fäller in igen.
 - **Dagväljaren** (`#dgr`, 15 dec 2026, användarens önskemål att kunna se historik och prognos): sju knappar, tre dagar bakåt (`DAYS_BACK`) till tre framåt (`DAYS_FWD`), som styr vindvarningen, föret, väderkortet och timtabellen. Solen och listorna påverkas inte, därför rubriken ”Föret och vädret dag för dag”. Förvald är dagen som blocket annars gäller (nedan).
   - **En dag i taget överallt**: separata skrollningar för föret och tabellen provades först och valdes bort, eftersom föret då kunde visa i går och tabellen i morgon. Rullas tabellen i sidled byts dagen när den stannat och fingret släppt, och höjdskillnaden ovanför dras av ur sidans läge. Knapparna ligger före vindvarningen så att de inte flyttas när den visas.
   - **Svep** i föret och väderrutan byter en dag (användarens önskemål 15 dec; väderrutan med, eftersom den ser likadan ut): minst 50 px, dubbelt så långt i sidled som i höjdled, inte från skärmens kanter (24 px, Safaris tillbakasvep) och inte med markerad text. Rutan man sveper i ligger still i höjdled. Knapparna är huvudvägen; kort glidning visar bytet (inte med minskad rörelse).
