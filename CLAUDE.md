@@ -12,6 +12,9 @@ Innehåll: 0 Läge och nästa steg · 1 Arbetssätt · 2 Filer · 3 Skrapan och 
 
 Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att startprompten kan vara densamma varje gång. Läget 30 dec 2026: main publicerat med Kiroro, sidans version 2026-12-30 10:45.
 
+- **Ny ordning i väderblocket** (användaren 1 jan 2027: ”det man undrar är hur skall jag klä mig, därefter föret”): färdigbyggd på grenen `claude/project-thread-5dkv67`, väntar på användarens godkännande. Vindvarning, väderrutan, timme för timme, föret, prognoslänk och lavinrad; rubriken ”Vädret och föret dag för dag”. Inga vädertexter ändrade.
+  - Öppen fråga från användaren: ska timme för timme vara utfälld på mobilen? Hopfälld i grenen. Utfälld blir tabellen ca 450 px i stället för 46 (Hemsedal, 390 px), så föret hamnar ca 400 px längre ner.
+  - Vid sammanslagning: uppdatera ordningen i avsnitt 4 (Väderblocket) och grenlistan i avsnitt 8.
 - **Kiroro** (30 dec 2026): publicerad 30 dec 2026 (användarens godkännande). Föret är bara provat med påhittat väder före publiceringen.
 - **Tomamu** (användaren 30 dec 2026: ”jag skall själv till tomamu. bygg på testlänk”): färdigbyggd på grenen `claude/project-thread-q360pc`, väntar på användarens godkännande. Fakta i `docs/orter/tomamu.md` på grenen.
   - Källan har allt (6 liftar, 29 nedfarter, snö med tid); alla lägen finns i OSM. Liftstatusen är kontrollerad med riktig data både stängd (30 dec) och i drift (31 dec kl. 01:20 svensk tid: 6 av 6 liftar, 29 av 29 nedfarter, ny snömätning).
