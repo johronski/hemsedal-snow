@@ -204,6 +204,29 @@ class NysnoPerDag(unittest.TestCase):
         self.assertEqual(list(data["newSnow"]), [f"2027-01-{i:02d}" for i in range(3, 10)])
 
 
+class OppnaUnderDagen(unittest.TestCase):
+    def test_hogsta_varde_star_kvar_nar_liftarna_stannat(self):
+        d = {"lifts": [{"n": "A", "s": "Open"}, {"n": "B", "s": "Open"}], "status": {"1": "Open", "Ace Access Pass": "Open"}}
+        ud.log_day_open(d, "2027-01-01")
+        d["lifts"][0]["s"] = "Closed"
+        ud.log_day_open(d, "2027-01-01")
+        self.assertEqual(d["dayOpen"], {"date": "2027-01-01", "lifts": 2, "slopes": 1})
+        d["lifts"][1]["s"] = "Closed"
+        ud.log_day_open(d, "2027-01-02")  # natten efter: gårdagens värde står kvar
+        self.assertEqual(d["dayOpen"]["date"], "2027-01-01")
+        d["lifts"][1]["s"] = "Open"
+        ud.log_day_open(d, "2027-01-02")
+        self.assertEqual(d["dayOpen"], {"date": "2027-01-02", "lifts": 1, "slopes": 1})
+
+    def test_contamines_vantas_oppna_med_egen_text(self):
+        rad = ("<li class='ouverture'><img src='icons/{k}.png' id=\"listA\" class='iconRM'><img src='icons/TK.png'>{n}<sup></sup>"
+               "<div class='messageLumiplan'>{t}</div></li>")
+        page = ("class='listSecteurs'<div class='secteur'><h1 id='MONTJOIE'>MONTJOIE</h1>"
+                + rad.format(k="P", n="TK A", t="DECONSEILLE AUX DEBUTANTS") + rad.format(k="F", n="TK B", t=""))
+        lifts, _ = ud.parse_contamines(page)
+        self.assertEqual([x["exp"] for x in lifts], [True, False])
+
+
 class Larm(unittest.TestCase):
     def test_down(self):
         orter = [{"id": "hemsedal", "namn": "Hemsedal"}, {"id": "klappen", "namn": "Kläppen"}, {"id": "trysil", "namn": "Trysil"}]

@@ -63,7 +63,7 @@ Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Japan Avalanche Network (Niseko, Yotei och Yoichi).
 Liftar och nedfarter
-Backen är stängd nu. Listorna visar Kiroros senaste rapport (lör 12 dec kl. 15:14 japansk tid).
+Backen är stängd nu. Listorna visar läget hos Kiroro lör 12 dec kl. 15:41.
 ☀ Sol i backarna i morgon (kl. 09:00–15:30 japansk tid): mest sol av de öppna i 18 Center A (kl. 11–13:15), 19 Center B (kl. 11–13:15). Molnighet i snitt 71 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
 Bara öppna
@@ -80,7 +80,7 @@ Nybörjare
 Medel
 Svår
 Lift
-Status enligt Kiroro lör 12 dec kl. 15:14 japansk tid. Senast kontrollerat lör 12 dec kl. 15:41. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid. Sol räknas för de 24 av 24 nedfarter som finns i kartdatan från OpenStreetMap. För 1 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på Kiroros pistkarta.
+Status enligt Kiroro, hämtad lör 12 dec kl. 15:41. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid. Sol räknas för de 24 av 24 nedfarter som finns i kartdatan från OpenStreetMap. För 1 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på Kiroros pistkarta.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

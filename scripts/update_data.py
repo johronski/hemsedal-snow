@@ -219,6 +219,23 @@ def log_new_snow(data):
 NEW_SNOW_DAYS = 7
 
 
+def log_day_open(d, day):
+    """Dagens högsta antal öppna liftar och nedfarter i dayOpen {date, lifts, slopes} (1 jan 2027).
+
+    Les Contamines, Niseko och Kiroro visar allt som stängt när liftarna stannat för dagen. Sidan visar då dagens högsta
+    antal i stället för ”0 / 25”. Inget skrivs när inga liftar går, så gårdagens värde står kvar till första liften öppnat."""
+    is_open = ("Open", "Partially open")
+    lifts = sum(1 for x in d.get("lifts", []) if x.get("s") in is_open)
+    if not lifts:
+        return
+    # Nisekos förbindelseväg räknas inte som nedfart (NI_SKIP på sidan)
+    slopes = sum(1 for n, s in d.get("status", {}).items() if s in is_open and not n.endswith("Access Pass"))
+    old = d.get("dayOpen") or {}
+    if old.get("date") != day:
+        old = {}
+    d["dayOpen"] = {"date": day, "lifts": max(lifts, old.get("lifts", 0)), "slopes": max(slopes, old.get("slopes", 0))}
+
+
 def meteo_into(d, url, ok, label):
     """Prognos och molnighet till d. Lägger till "open-meteo" i ok och svarar True om det gick."""
     try:
@@ -667,7 +684,7 @@ def parse_contamines(page):
             if kind == "RM":
                 typ = re.search(r"icons/(TC|TSD|TS|TK|TLC)\.png", x)
                 lifts.append({"n": co_name(name), "t": CO_TYPES.get(typ.group(1), "") if typ else "", "s": status,
-                              "a": area, "note": note})
+                              "a": area, "note": note, "exp": code == "P"})
             else:
                 d = re.search(r"icons/A\.png'[^>]*alt='([A-Z])'", x)
                 d = CO_DIFF.get(d.group(1), "o") if d else "o"
@@ -705,6 +722,8 @@ def update_contamines(data):
         co["slopes"] = [{"n": x["n"], "d": x["d"], "a": x["a"]} for x in slopes]
         co["status"] = {x["n"]: x["s"] for x in slopes if x["s"]}
         co["notes"] = {x["n"]: x["note"] for x in lifts + slopes if x["note"]}
+        # Liftar som väntas öppna nästa åkdag (ikonen P), också när de har en egen text i stället för ”Prévision d'ouverture”
+        co["expected"] = [x["n"] for x in lifts if x["exp"]]
         co["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
         co["liftsTotal"] = len(lifts)
         co["slopesOpen"] = sum(1 for x in slopes if x["s"] == "Open")
@@ -1543,6 +1562,9 @@ def main():
            "are": (update_are(data), "skistar-lists"), "kiroro": (update_kiroro(data), "kiroro")}
 
     log_new_snow(data)
+    for o in ("contamines", "niseko", "kiroro"):  # källorna som nollar när liftarna stannat
+        if oks[o][1] in oks[o][0]:
+            log_day_open(data[o], today(ZoneInfo(CFG[o]["tidszon"])))
 
     # 5. Larm (12 dec 2026): failSince = när ortens huvudkälla började fallera (tas bort när den fungerar igen).
     #    scripts/check_sources.py öppnar ett issue när den varit nere länge. Ändras bara vid växling, så det

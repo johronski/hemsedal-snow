@@ -141,7 +141,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .aval{margin:8px 0 0;font-size:14px}
 /* Timtabellen och föret fälls ihop på mobil (valen sparas, hs-hrs och hs-foret); på dator syns de alltid */
 .hrs-tog{display:none;width:100%;min-height:44px;margin:-10px 0;padding:0;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-align:left;cursor:pointer;align-items:center;justify-content:space-between;gap:8px}
-.hrs-tog .chev::after{content:"Visa ▾";font-weight:500;color:var(--link);white-space:nowrap}
+.hrs-tog .chev{flex:none}.hrs-tog .chev::after{content:"Visa ▾";font-weight:500;color:var(--link);white-space:nowrap}
+.fsum{display:block;font-weight:400}#foret.shut .hrs-tog{min-height:58px;padding:8px 0}#foret:not(.shut) .fsum{display:none}
 .today:not(.shut) .hrs-tog .chev::after{content:"Dölj ▴"}
 @media(max-width:760px){#hrs-t,#foret-t{display:none}.hrs-tog{display:flex}#hrsbox.shut #hrs-body,#foret.shut #foret-b{display:none}#hrsbox:not(.shut) .hrs-tog{margin-bottom:0}#foret:not(.shut) .hrs-tog{margin-bottom:-6px}}
 .windhint{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
@@ -310,6 +311,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
       <div><b id="f-fc">–</b><span>Väntad snö 5 dygn</span></div>
     </div>
     <p class="mut intro" id="intro"></p>
+    <p class="windhint" id="shuthint" hidden></p>
     <!-- Vädret på toppen: samma tid som solen (resten av dagen, i dag eller i morgon), eller dagen som valts i dagväljaren -->
     <p class="dgr-t" id="dgr-t" hidden>Vädret och föret dag för dag</p>
     <div class="dgr" id="dgr" role="group" aria-labelledby="dgr-t" hidden></div>
@@ -332,7 +334,7 @@ html[data-ort=tanndalen] .cols>div+div h3{margin-top:.6em}
     </div>
     <div class="today shut" id="foret" hidden>
       <p class="today-t" id="foret-t"></p>
-      <button class="hrs-tog" id="foret-tog" type="button" aria-expanded="false" aria-controls="foret-b"><span id="foret-t2"></span><span class="chev" aria-hidden="true"></span></button>
+      <button class="hrs-tog" id="foret-tog" type="button" aria-expanded="false" aria-controls="foret-b"><span><span id="foret-t2"></span><span class="fsum" id="foret-sum"></span></span><span class="chev" aria-hidden="true"></span></button>
       <div id="foret-b">
         <p id="foret-s"></p>
         <p class="mut small" id="foret-n" style="margin-top:6px">Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.</p>
@@ -486,7 +488,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2027-01-01 15:54';
+const VERSION='2027-01-01 23:16';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -528,16 +530,38 @@ const NOTE_TXT={'Lower part open':'Nedre delen öppen','Upper part open':'Övre 
   'For advanced users only':'Bara för vana åkare',
   // Furano (Furapuri): någon del av nedfarten är opistad, eller är kvällsåkningens nedfart
   'Ungroomed':'Opistad (helt eller delvis)','Night course':'Upplyst för kvällsåkning',
-  'Due to lack of snow':'Stängd: för lite snö'};
+  'Due to lack of snow':'Stängd: för lite snö','Due to strong winds':'Stängd på grund av vind',
+  // Trysil och Åre (1 jan 2027)
+  'Closed due to icing':'Stängd på grund av isbildning','Closed due to fog':'Stängd på grund av dimma','Closed due to technical issues':'Stängd: tekniskt fel',
+  'Closed due to preparation':'Stängd: förbereds','Only blue line is open':'Bara den blå linjen är öppen'};
+// Les Contamines noter (1 jan 2027): skrivs för hand, med och utan accenter och i skiftande ordning, så mönster i stället för exakta texter
+const FR_NOTE=[[/^PREVISION D.OUVERTURE/,()=>NOTE_TXT["Prévision d'ouverture"]],[/VITESSE REDUITE/,()=>'Går långsamt på grund av vind'],
+  [/RISQUE.*AVALANCHE/,()=>'Lavinrisk'],[/^VENT (FORT|VIOLENT)/,()=>'Hård vind'],[/ENNEIGEMENT INSUFFISANT/,()=>'Stängd: för lite snö'],
+  [/VISIBILITE.*DECONSEILLE/,()=>'Dålig sikt och svåra förhållanden: avråds för nybörjare och barn'],
+  [/^DECONSEILLE AUX DEBUTANTS ET -?(\d+) ?CM/,m=>`Avråds för nybörjare och barn under ${m[1]}${NB}cm`],[/^PARTIE SUPERIEURE FERMEE/,()=>'Övre delen stängd'],
+  [/^(PB|PROBLEME) TECHNIQUE/,()=>'Tekniskt fel'],[/^LIGNE BLEUE?$/,()=>'Blå linjen'],[/^RETARD OUVERTURE SECURISATION/,()=>'Öppnar senare: området säkras'],
+  [/^(RETARD OUVERTURE|OUVERTURE RETARDEE)/,m=>'Öppnar senare'+(/TECHNIQUE/.test(m.input)?': tekniskt fel':'')],
+  [/^FERM\w+ 1 ?H/,()=>'Stängd en timme'],[/^FERM\w+ JUS.*?(\d{1,2})H(\d\d)?$/,m=>`Stängd till kl. ${m[1]}:${m[2]||'00'}`],[/^OUVERTURE (?:A )?(\d{1,2})H(\d\d)?$/,m=>`Öppnar kl. ${m[1]}:${m[2]||'00'}`]];
+// SkiStars noter med platser i texten (Trysil)
+const EN_NOTE=[[/^Open from (?:the )?(?:top )?(.+?) (?:down )?to (?:bottom station )?(.+?)\.?$/,m=>`Öppen från ${m[1]} till ${m[2]}`],
+  [/^Closed from the top down to (.+?)\.?$/,m=>`Stängd från toppen ner till ${m[1]}`],[/^Upper part down to slope (\d+) is open/,m=>`Öppen från toppen ner till nedfart ${m[1]}`]];
+// Not från källan på svenska; okända visas som de är
+const noteSv=v=>{if(NOTE_TXT[v])return NOTE_TXT[v];
+  const u=v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().trim();
+  for(const [L,x] of [[EN_NOTE,v],[FR_NOTE,u]])for(const [re,f] of L){const m=x.match(re);if(m)return f(m)}
+  return v};
 // Not från Grand Hirafu på svenska: kända ord (NOTE_TXT) och ”Night game scheduled to start on December 12th (Sat).”
 const EN_MON=['january','february','march','april','may','june','july','august','september','october','november','december'];
 // ”Scheduled to begin operation on Dec. 19 (Sat.), depending on snow …” och ”southbound 15:45” (sista åket ner med liften).
 const monIdx=s=>EN_MON.findIndex(x=>x.slice(0,3)===String(s).slice(0,3).toLowerCase());
 const niNote=v=>{if(NOTE_TXT[v])return NOTE_TXT[v];
+  if(/^Opening date TBD/.test(v))return NOTE_TXT['Opening date TBD']+(/snow/i.test(v)?' (beror på snön)':'');
   let m=v.match(/^Night (?:game|skiing|session)s? (?:is |are )?scheduled to (?:start|begin) (?:on|from) (?:[A-Za-z]+,? )?([A-Za-z]+)\.? (\d{1,2})/i);
   if(m&&monIdx(m[1])>=0)return `Kvällsåkning väntas börja ${+m[2]} ${MON[monIdx(m[1])]}`;
-  m=v.match(/^Scheduled to (?:begin|start) (?:operation|operating)? ?(?:on|from) ([A-Za-z]+)\.? (\d{1,2})\b(.*)/i);
+  m=v.match(/^Scheduled to (?:begin|start) (?:operation|operating)? ?(?:on|from) ([A-Za-z]+)\.? (\d{1,2})(?:st|nd|rd|th)?\b(.*)/i);
   if(m&&monIdx(m[1])>=0)return `Väntas öppna ${+m[2]} ${MON[monIdx(m[1])]}`+(/snow/i.test(m[3])?' om snön räcker':'');
+  m=v.match(/^Start of operation on (\d{1,2})\/(\d{1,2})\b/i);
+  if(m&&MON[m[1]-1])return `Väntas öppna ${+m[2]} ${MON[m[1]-1]}`;
   m=v.match(/^southbound (\d{1,2}:\d{2})$/i);
   if(m)return `Sista åket ner med liften ${m[1]}`;
   return v};
@@ -582,6 +606,7 @@ const TER={};        // terrängfilerna per ort
 const LIVE={};       // färsk prognos per ort direkt från Open-Meteo, ersätter den i D
 let SUN={};          // senaste solberäkning, se updateSun()
 let CD=null;         // nedräkningens mål {t, label}, eller null
+let ZERO=false;        // stängd backe där källan visar alla liftar som stängda, fast de gått i dag eller väntas öppna
 let CLOSED=false;    // backen är stängd just nu
 let ghRun=null;      // tidpunkt för senaste lyckade workflow-körning enligt GitHub
 let ghAt=0;          // när vi senast frågade GitHub (sparas i localStorage)
@@ -594,6 +619,8 @@ const showAll={li:false,sl:false}; // har besökaren fällt ut de stängda?
 // Utfällda listor och områden, 'ort|li|område' ('ort|li|*' = hela listan i orter utan områden), sparas i hs-grpopen.
 // Allt är infällt från början (användarens önskemål 13 dec 2026); förut sparades de infällda i hs-grp.
 let grpOpen=new Set();
+// Utfällt av ett filter (1 jan 2027): sparas inte, så att listorna är infällda nästa gång
+const tmpOpen=new Set(),isGrpOpen=id=>grpOpen.has(id)||tmpOpen.has(id);
 
 try{const g=JSON.parse(localStorage.getItem('hs-gh')||'null');if(g){ghRun=g.v;ghAt=g.t}}catch(e){}
 try{
@@ -1007,9 +1034,22 @@ const renderTop=()=>{
   if(mh){for(const t of Object.keys(mh).map(Number))if(t>=now-now%H&&t<td+5*DAY){fsum+=num(mh[t].s);hEnd=Math.max(hEnd,t+H)}}
   for(const r of fc){const d=wallLocal(r.date);if(d<td||d>=td+5*DAY)continue;
     if(!mh)fsum+=num(r.snow);else if(d>=hEnd)fsum+=num(r.snow)}
-  setT($('f-lifts'),`${lo} / ${lt}`);setT($('f-slopes'),`${so} / ${stt}`);
-  setT($('l-lifts'),CLOSED?'Liftar, senaste rapport':'Öppna liftar');
-  setT($('l-slopes'),CLOSED?'Nedfarter, senaste rapport':'Öppna nedfarter');
+  // Stängd backe (1 jan 2027, användarens ja): Les Contamines, Niseko och Kiroro nollar när liftarna stannat, så ”0 / 25” såg
+  // ut som att inget var öppet. Säger orten vilka liftar som väntas öppna visas de, annars dagens högsta antal
+  // (dayOpen från skrapan, i dag eller i går). Gäller bara när antalet rasat till under hälften.
+  const dO=D.dayOpen,dw=dO&&wallLocal(dO.date),dMax=(v,m)=>CLOSED&&dO&&dw>=td-DAY&&v<m/2?m:null;
+  const exp=CLOSED&&S.next&&(D.expected||[]).length?new Set([...D.expected,...D.lifts.map(l=>l.n).filter(isOpen)]).size:null;
+  const lM=dMax(lo,dO&&dO.lifts),sM=dMax(so,dO&&dO.slopes),most=dw?`som mest ${dayW(dw,td)}`:'';
+  ZERO=CLOSED&&lo===0&&(exp!=null||lM!=null);
+  setT($('f-lifts'),`${exp??lM??lo} / ${lt}`);setT($('f-slopes'),`${sM??so} / ${stt}`);
+  setT($('l-lifts'),!CLOSED?'Öppna liftar':exp!=null?`Liftar väntas öppna ${dayW(S.next.a,td)}`:lM!=null?`Liftar ${most}`:'Liftar, senaste rapport');
+  setT($('l-slopes'),!CLOSED?'Öppna nedfarter':sM!=null?`Nedfarter ${most}`:'Nedfarter, senaste rapport');
+  // Liftar stängda för vind eller lavinrisk (1 jan 2027, användarens ja): Åres gondol syntes inte alls med ”Bara öppna”
+  const shutBy=re=>D.lifts.filter(l=>!isOpen(l.n)&&D.notes&&D.notes[l.n]&&re.test(noteSv(D.notes[l.n]))).map(l=>l.n);
+  const few=a=>a.length>3?a.slice(0,3).join(', ')+` och ${a.length-3} till`:a.join(', ').replace(/, ([^,]*)$/,' och $1');
+  const sb=[['vind',shutBy(/Stängd på grund av vind|Hård vind/)],['lavinrisk',shutBy(/Lavinrisk/)]].filter(x=>x[1].length),sh=$('shuthint');
+  sh.hidden=!sb.length||td<op||td>cl;
+  if(!sh.hidden)sh.innerHTML=sb.map(([w,a])=>`<b>Stängt för ${w}${CLOSED?' enligt senaste rapporten':''}:</b> ${esc(few(a))}.`).join('<br>');
   // Nysnö enligt orten (16 dec 2026): dagens rapport, annars gårdagens i dämpad färg, äldre visas inte som siffra.
   // Bara dagen, inget klockslag: SkiStars tid gäller sidan, inte mätningen. ”Enligt orten”, eftersom det sällan framgår hur
   // siffran mätts. 72 h visas inte (SkiStars värde täcker upp till fyra kalenderdagar).
@@ -1025,15 +1065,17 @@ const renderTop=()=>{
   // --- Rubriker och noter vid listorna ---
   document.querySelectorAll('.sl-open').forEach(e=>setT(e,`(${so} av ${stt} öppna)`));document.querySelectorAll('.li-open').forEach(e=>setT(e,`(${lo} av ${lt} öppna)`));
   const cn=$('closednote');cn.hidden=!CLOSED;
-  if(CLOSED)setT(cn,`Backen är stängd nu. ${O.full||O.st?'Listorna':'Liftlistan'} visar ${O.srcs} senaste rapport (${Number.isFinite(lu)?relO(lu,now):relC()}).`);
+  if(CLOSED)setT(cn,`Backen är stängd nu. ${O.full||O.st?'Listorna':'Liftlistan'} visar ${O.full||O.st?`läget hos ${O.src}${checked?' '+relC():''}`:`${O.srcs} senaste rapport (${relO(lu,now)})`}.`
+    +(ZERO?' Där står alla liftar som stängda när de stannat för dagen.':''));
   // Noten under listorna: statusens tid, senaste kontroll och ortens egna förklaringar
   // bara nedfarter som visas (Nisekos Access Pass finns i terrängen men inte i listan: förut ”22 av 21”)
   const nter=T&&T.slopes?D.slopes.filter(x=>T.slopes[x.n]).length:0;
-  let note=Number.isFinite(lu)||!O.st?`Status enligt ${O.src} ${relO(lu,now)}.`:`Status enligt ${O.src} (sidan anger ingen tid).`;
-  if(checked)note+=` Senast kontrollerat ${relC()}.`;
-  if(ORT==='niseko')note+=' Bara Grand Hirafu redovisar status per nedfart, så nedfartslistan gäller Grand Hirafu. Liftlistan gäller alla fyra områdena. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid.';
-  if(ORT==='furano')note+=' Liftarnas och nedfarternas status kommer från Prince Hotels löpande Snow Report; en nedfart är delvis öppen när bara några av dess delar på kartan är öppna. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid.';
-  if(ORT==='kiroro')note+=' Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid.';
+  // Statusens tid är när vi hämtade (1 jan 2027): SkiStars och Kiroros klockslag står kvar fast statusen ändras (17 av 18
+  // ändringar i Åre och Trysil 31 dec–1 jan), och övriga anger ingen. Tänndalens liftlista har en egen tid.
+  let note=O.full||O.st?`Status enligt ${O.src}${checked?`, hämtad ${relC()}`:''}.`:`Status enligt ${O.src} ${relO(lu,now)}.`+(checked?` Senast kontrollerat ${relC()}.`:'');
+  if(ORT==='niseko')note+=' Bara Grand Hirafu redovisar status per nedfart, så nedfartslistan gäller Grand Hirafu. Liftlistan gäller alla fyra områdena. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid.';
+  if(ORT==='furano')note+=' Liftarnas och nedfarternas status kommer från Prince Hotels löpande Snow Report; en nedfart är delvis öppen när bara några av dess delar på kartan är öppna. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid.';
+  if(ORT==='kiroro')note+=' Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid.';
   if(ORT==='trysil')note+=' Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”).';
   if(ORT==='are')note+=' Tegefjäll ingår i Duved i SkiStars lista och är ett eget område här enligt pistkartan. Snödjupet mäts i Duved, inte i Tegefjäll.';
   // T.approx (Åre, 12 dec 2026; alla orter samma kväll): läget bedömt med pistkartan (namnlös OSM-linje, längs liften
@@ -1186,7 +1228,7 @@ const renderLists=()=>{
     const names=[...new Set([...(query?vis:all).map(area),...(query?[]:O.areas)])].sort((p,q)=>ord(p)-ord(q));
     const out=[];
     for(const a of names){
-      const id=`${ORT}|${key}|${a}`,shut=!grpOpen.has(id)&&!query; // infällt från början; vid sökning visas alla träffar
+      const id=`${ORT}|${key}|${a}`,shut=!isGrpOpen(id)&&!query; // infällt från början; vid sökning visas alla träffar
       const t=all.filter(y=>area(y)===a),sun=areaSun(t,key);
       if(!t.length){const why=O.noData?.[key];
         out.push(`<li class="grp grp-none"><span class="gname">${esc(a)}</span><span class="grpn">Ingen uppgift om ${key==='sl'?'nedfarterna':'liftarna'}${why?` – ${esc(why)}`:''}. <a href="${MAPS[ORT]}" target="_blank" rel="noopener">Se pistkartan</a></span></li>`);
@@ -1223,7 +1265,7 @@ const renderLists=()=>{
   // (användarens önskemål 13 dec 2026). Vid sökning och med ”Soligast först” visas den ändå.
   const fill=(arr,key,ul,btn,label,item,nost)=>{
     const g=grouped(key),lid=`${ORT}|${key}|*`,tog=$(key+'-tog');
-    const shut=!g&&!grpOpen.has(lid)&&!query&&!(sunSort&&key==='sl');
+    const shut=!g&&!isGrpOpen(lid)&&!query&&!(sunSort&&key==='sl');
     tog.hidden=g;$(key+'-hd').hidden=!g;
     tog.setAttribute('aria-expanded',!shut);tog.querySelector('.chev').textContent=shut?'▸':'▾';
     $(ul).hidden=shut;$(ul).parentNode.classList.toggle('shut',shut);if(shut){$(ul).innerHTML='';$(btn).hidden=true;return}
@@ -1234,7 +1276,7 @@ const renderLists=()=>{
     if(cut)$(btn).textContent=nost?`Visa alla ${arr.length} ${label}`:`Visa ${rest.length} stängda ${label}`};
   const cls=n=>isOpen(n)&&!CLOSED?'open':'';
   // Not från källan (Trysil: ”Nedre delen öppen”, ”Stängd för tävling eller träning”)
-  const noteOf=n=>D.notes&&D.notes[n]?`<span class="nt">${esc(NOTE_TXT[D.notes[n]]||D.notes[n])}</span>`:'';
+  const noteOf=n=>D.notes&&D.notes[n]?`<span class="nt">${esc(noteSv(D.notes[n]))}</span>`:'';
   // Upplyst för kvällsåkning (12 dec 2026): terrängfilens lit (OpenStreetMap, kompletterat med pistkartor), bara de
   // dagar backen har öppet efter kl. 17 (kvällsåkning, non-stop, förlängd åkning). Furano: Furapuris egen not räcker.
   const litSet=new Set(litToday()&&T&&T.lit||[]);
@@ -1256,18 +1298,25 @@ const renderLists=()=>{
       return `<li class="${cls(l.n)}"><i class="ring" aria-hidden="true"></i><span><a class="pl" href="${MAPS[ORT]}" target="_blank" rel="noopener" title="Öppna pistkartan">${esc(l.n)}${l.t?` <span class="mut small">· ${esc(l.t)}</span>`:''}<span class="sr">, öppnar pistkartan</span></a>${sun}${noteOf(l.n)}</span>${tag(l.n)}</li>`});
 };
 
-const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch(e){}renderLists()};
+// Ett filter ska synas (1 jan 2027): fäll ut listorna som har träffar. Förut ändrades bara siffrorna på knapparna.
+const unfold=(key,rows)=>{if(!rows.length)return;
+  const all=key==='sl'?D.slopes:D.lifts;
+  if(O.areas&&all.some(x=>x.a))for(const x of rows)tmpOpen.add(`${ORT}|${key}|${x.a||'Övrigt'}`);else tmpOpen.add(`${ORT}|${key}|*`)};
+const hits=a=>only()&&(O.full||O.st)?a.filter(x=>isOpen(x.n)):a;
+const setOnly=v=>{onlyPref=v;try{localStorage.setItem('hs-only',v?'1':'0')}catch(e){}
+  unfold('li',D.lifts.filter(x=>!v||isOpen(x.n)));unfold('sl',hits(D.slopes).filter(x=>levelFilter==='all'||x.d===levelFilter));renderLists()};
 $('only').addEventListener('click',()=>setOnly(!only()));
 $('lists').addEventListener('click',e=>{if(e.target.closest('[data-act=all]'))setOnly(false)}); // "Visa alla" i tom lista
 // Fäll in eller ut ett område. Fokus stannar på samma rubrik efter omritningen.
 $('lists').addEventListener('click',e=>{
   const b=e.target.closest('.grpbtn');if(!b)return;
-  const id=b.dataset.grp||`${ORT}|${b.dataset.lst}|*`;grpOpen.has(id)?grpOpen.delete(id):grpOpen.add(id);
+  const id=b.dataset.grp||`${ORT}|${b.dataset.lst}|*`;if(isGrpOpen(id)){grpOpen.delete(id);tmpOpen.delete(id)}else grpOpen.add(id);
   try{localStorage.setItem('hs-grpopen',JSON.stringify([...grpOpen]))}catch(e){}
   renderLists();(b.dataset.lst?b:[...document.querySelectorAll('.grpbtn')].find(x=>x.dataset.grp===id))?.focus()});
 $('chips').addEventListener('click',e=>{
   const b=e.target.closest('.chip');if(!b)return;
   levelFilter=b.dataset.f;try{localStorage.setItem('hs-f',levelFilter)}catch(e){}
+  if(levelFilter==='all')tmpOpen.clear();else{for(const id of [...tmpOpen])if(id.startsWith(ORT+'|sl|'))tmpOpen.delete(id);unfold('sl',hits(D.slopes).filter(x=>x.d===levelFilter))}
   renderLists()});
 $('q').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderLists()});
 $('sunsum').addEventListener('click',e=>{
@@ -1407,7 +1456,7 @@ const viewS=r=>{
       .filter(r=>r.length===2&&toMin(r[0])<960).map(r=>r[1]).sort().pop();
     if(dayEnd){liveDay=sn.updated.slice(0,10);liveClose=dayEnd}
   }
-  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),liveNight,liveDay,liveClose,slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,snowPre:pre,snowSites:sites,snowSub:ssub,snowShow,
+  return{...viewBase(t),...(vlifts?{lifts:vlifts}:{}),liveNight,liveDay,liveClose,slopes:slopes.map(x=>({n:x.n,d:x.d,...(O.areas&&(x.a||O.slopeArea)?{a:x.a||O.slopeArea}:{})})),history:hist,liftsUpdated:t.updated,notes,dayOpen:t.dayOpen,expected:t.expected,snowPre:pre,snowSites:sites,snowSub:ssub,snowShow,
     skistar:{...snow,updated:ORT==='contamines'||O.jp?sn.updated:t.updated,status,liftsOpen:lifts.filter(l=>op(l.n)).length,liftsTotal:lifts.length,
       slopesOpen:slopes.filter(x=>op(x.n)).length,slopesTotal:slopes.length}}};
 
@@ -1457,8 +1506,8 @@ const setOrt=o=>{
     // Hemsedals säsongsgraf är dold här: töm den så att inget ligger kvar från Hemsedal
     alt($('sverdict'),'innerHTML','');alt($('schart'),'innerHTML','');alt($('schart'),'ariaLabel','Snödjup över säsongen');alt($('snote'),'textContent','');
   }
-  query='';$('q').value='';showAll.li=showAll.sl=false;
-  ['warn','windhint','closednote','sunsum','sl-more','li-more'].forEach(i=>{$(i).hidden=true;$(i).textContent=''}); // inget kvar från förra orten
+  query='';$('q').value='';tmpOpen.clear();showAll.li=showAll.sl=false;
+  ['warn','windhint','shuthint','closednote','sunsum','sl-more','li-more'].forEach(i=>{$(i).hidden=true;$(i).textContent=''}); // inget kvar från förra orten
   all();
   if(RAW&&meteoDue())loadMeteo();
   raknaBesok();
@@ -1779,7 +1828,10 @@ const renderDay=(td,op,cl)=>{
     const cmO=/(\d+)(?=\u00a0cm (?:nysnö [^.]*)?enligt orten\.)/,a=f.match(cmO),b=fD.match(cmO);
     const both=fD===f?f:a&&b&&f.replace(cmO,'')===fD.replace(cmO,'')?f.replace(cmO,[+a[1],+b[1]].sort((x,y)=>x-y).join('–')):'';
     $('foret-s').innerHTML=!fD?line(`Toppen (${top}${NB}m):`,f):both?line(`Toppen och dalen (${top} och ${low}${NB}m):`,both)
-      :line(`Toppen (${top}${NB}m):`,f)+line(`Dalen (${low}${NB}m):`,fD)}
+      :line(`Toppen (${top}${NB}m):`,f)+line(`Dalen (${low}${NB}m):`,fD);
+    // Den hopfällda raden på mobilen säger omdömet, alltså första meningen (1 jan 2027, användarens ja)
+    const h1=x=>x.split('. ')[0].replace(/\.$/,''),a1=h1(f),b1=fD?h1(fD):a1,lc=x=>x[0].toLowerCase()+x.slice(1);
+    setT($('foret-sum'),a1===b1?a1:`Toppen: ${lc(a1)}. Dalen: ${lc(b1)}.`)}
   // Not under föret: i efterhand och längre fram säger vi hur säkert det är
   const nMeas=!O.nysnoEjForet&&Object.keys(RAW_O().newSnow||{}).length>0; // inte bara dagens siffra: gårdagens räknas också för i morgon
   setT($('foret-n'),(sel>=td+2*DAY?'Osäkrare än för i morgon, eftersom det bygger på en längre prognos. ':'')

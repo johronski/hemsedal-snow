@@ -63,7 +63,7 @@ Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Varsom (region Hallingdal).
 Liftar och nedfarter
-Backen är stängd nu. Listorna visar SkiStars senaste rapport (lör 12 dec kl. 09:06).
+Backen är stängd nu. Listorna visar läget hos SkiStar lör 12 dec kl. 15:41.
 ☀ Sol i backarna i dag (kl. 09:00–15:30): Ingen öppen nedfart väntas få sol: solen står för lågt och skyms av fjällen. Molnighet i snitt 56 %.
 Visa för alla nedfarter
 Bara öppna
@@ -84,7 +84,7 @@ Medel
 Svår
 Park/övrigt
 Lift
-Status enligt SkiStar lör 12 dec kl. 09:06. Senast kontrollerat lör 12 dec kl. 15:41. Sol räknas för de 43 av 47 nedfarter som finns i kartdatan från OpenStreetMap. För 2 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.
+Status enligt SkiStar, hämtad lör 12 dec kl. 15:41. Sol räknas för de 43 av 47 nedfarter som finns i kartdatan från OpenStreetMap. För 2 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s
