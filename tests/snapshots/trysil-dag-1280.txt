@@ -37,7 +37,7 @@ Nysnö: ingen ny rapport sedan 12 dec
 ca 55 cm
 Väntad snö 5 dygn
 Nysnö vid Turistsenteret. Mätt av SkiStar lör 12 dec kl. 08:53.
-Föret och vädret dag för dag
+Vädret och föret dag för dag
 Fre
 11
 Lör
@@ -53,9 +53,6 @@ Ons
 Tor
 17
 💨 Blåsigt på toppen resten av dagen (byar upp till 22 m/s). De övre liftarna kan stänga.
-Föret i dag (vår uppskattning)
-Toppen och dalen (1100 och 416 m): Blött och tungt. Regn eller blötsnö under dagen.
-Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.
 Väder på toppen resten av dagen (till kl. 15:30)
 −10° till 2°, hård vind från norr (byar 22 m/s), mest sol, ca 2 cm snö, under 1 mm regn. Känns som −20° i vinden.
 Timme för timme
@@ -88,6 +85,9 @@ Regn mm	2,3	0,1	–	–	0,2	0,1	0,4	–	0,3	–	0,3	2,9	0,2	0,4	0,4	0,2	0,4	0,4	
 Dalen (416 m)
 Temp	−14/+2°	−1°	+1°	+2°	−12°	−3°	−9°	−4°	−10°	−10°	−3°	−13/+2°	+2°	−9°	+1°	−13°	−6°	+2°	−10°	−8°	−7°	−5°	−14/+1°	−9°	+2°	−14°	+2°	+2°	−7°	−9°	+1°	−9°	−1°	−14/+2°	−10°	−4°	−7°	0°	−13°	+2°	−14°	−2°	0°	−8°	−14/+2°	−8°	−13°	+2°	−5°	−8°	+2°	+1°	−13°	0°	−7°	−14/+2°	−9°	−10°	+2°	−2°	−6°	−3°	+2°	−6°	−7°	−10°	−14/+2°	−7°	−13°	−2°	−13°	−1°	0°	+2°	−10°	−10°	−2°
 Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta/högsta temperatur, summan av snö och regn.
+Föret i dag (vår uppskattning)
+Toppen och dalen (1100 och 416 m): Blött och tungt. Regn eller blötsnö under dagen.
+Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.
 Prognos för kommande dagar
 ↓
 ⚠️ Det finns ingen lavinprognos för Trysil: Varsom gör inga prognoser för området.

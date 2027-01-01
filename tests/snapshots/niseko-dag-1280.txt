@@ -37,7 +37,7 @@ Nysnö: ingen ny rapport sedan 12 dec
 ca 53 cm
 Väntad snö 5 dygn
 Snön: pudersnö. Mätt av Grand Hirafu lör 12 dec kl. 07:24 japansk tid.
-Föret och vädret dag för dag
+Vädret och föret dag för dag
 Fre
 11
 Lör
@@ -53,10 +53,6 @@ Ons
 Tor
 17
 💨 Hård vind på toppen i morgon (byar upp till 26 m/s). Toppliftarna kan vara stängda.
-Föret i morgon (vår uppskattning)
-Toppen (1150 m): Nysnö, blöt och tung i regnet. Ca 6 cm enligt vädermodellen. Regn eller blötsnö under dagen.
-Dalen (275 m): Blött och tungt. Regn eller blötsnö under dagen.
-Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.
 Väder på toppen i morgon, kl. 08:30–16:30 japansk tid
 Före öppning väntas ca 8 cm snö. −13° till 1°, hård vind i växlande riktning (byar 26 m/s), växlande moln, ca 5 cm snö, ca 2 mm regn. Känns som −20° i vinden.
 Timme för timme
@@ -88,6 +84,10 @@ Regn mm	3,3	0,3	0,4	0,2	0,1	0,3	0,3	–	–	–	0,4	2,5	0,4	0,4	0,3	–	0,3	0,4	
 Dalen (275 m)
 Temp	−14/+2°	−2°	−12°	−6°	−10°	+2°	−10°	−12°	−13°	+2°	+1°	−14/+1°	−13°	−1°	−9°	−6°	0°	−8°	−1°	+1°	+2°	−14°	−12°	−12/+2°	−7°	−6°	−5°	−7°	−14°	+2°	−6°	−10°	+1°	+2°	0°	−14/+2°	+1°	−14°	−14°	−10°	+1°	+2°	+1°	−6°	−13°	+2°	−11°	−14/+2°	−14°	0°	−13°	+2°	−14°	−13°	−6°	−1°	−7°	−5°	−14°	−14/+2°	+1°	−13°	+1°	+1°	−12°	−7°	−14°	−5°	−6°	−14°	+2°	−13/+2°	−7°	−7°	+1°	−2°	−13°	−1°	−13°	+2°	−12°	−3°	−11°
 Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta/högsta temperatur, summan av snö och regn.
+Föret i morgon (vår uppskattning)
+Toppen (1150 m): Nysnö, blöt och tung i regnet. Ca 6 cm enligt vädermodellen. Regn eller blötsnö under dagen.
+Dalen (275 m): Blött och tungt. Regn eller blötsnö under dagen.
+Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Niseko Avalanche Information.
