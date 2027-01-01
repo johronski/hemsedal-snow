@@ -133,6 +133,7 @@ def shoot(browser, ort, when, width, fixture, fetched, seen=None):
     now = TIMES[when]
     ctx = browser.new_context(viewport={"width": width, "height": 900}, timezone_id="Europe/Stockholm",
                               locale="sv-SE", service_workers="block")
+    ctx.add_init_script("localStorage.setItem('hs-foret','1')")  # föret är hopfällt på mobil; visa det, så att texten kontrolleras
     page = ctx.new_page()
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))

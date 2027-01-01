@@ -38,7 +38,7 @@ Nysnö: ingen ny rapport sedan 12 dec
 ca 57 cm
 Väntad snö 5 dygn
 Mätt av Tänndalen (SLAO) lör 12 dec kl. 13:00.
-Föret och vädret dag för dag
+Vädret och föret dag för dag
 Fre
 11
 Lör
@@ -53,10 +53,6 @@ Ons
 16
 Tor
 17
-Föret i dag (vår uppskattning)
-Toppen (1000 m): Nysnö, kan bli tung. Ca 11 cm enligt vädermodellen. Upp till +2° under dagen. Isigt underlag möjligt (regn i går).
-Dalen (759 m): Vanligt vinterföre. Det har snöat efter plusgraderna i går.
-Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.
 Väder på toppen i dag, kl. 11:00–15:00 (backen stängd)
 −14° till 2°, hård vind i växlande riktning (byar 24 m/s), växlande moln, ca 3 cm snö, under 1 mm regn. Känns som −20° i vinden.
 Timme för timme
@@ -89,6 +85,10 @@ Regn mm	3,2	–	0,2	0,2	–	0,3	0,4	0,4	0,2	0,4	0,1	3,4	0,4	0,1	0,4	0,3	0,3	0,1	
 Dalen (759 m)
 Temp	−14/+2°	−14°	−2°	−11°	0°	0°	−3°	−6°	+2°	−2°	−7°	−14/+2°	−9°	0°	−13°	−12°	−3°	−2°	−10°	−8°	−2°	−14°	−13/+2°	−5°	−10°	−13°	−3°	+1°	−8°	+2°	−11°	+1°	+2°	−14/+2°	+1°	−5°	+2°	−4°	−12°	−10°	−12°	−8°	+1°	−14°	−14/+2°	−14°	−9°	−13°	−5°	−12°	+2°	−7°	−14°	−12°	+2°	−12/+1°	−2°	−2°	−4°	−14°	−6°	−14°	−2°	+2°	−14°	−1°	−13/+1°	−13°	−2°	+2°	−2°	+1°	−12°	−6°	−11°	+1°	−11°
 Väder från Open-Meteo. Vind och byar i m/s. ”Från” är varifrån det blåser. Blått klockslag är nu. Grå kolumn är natten: lägsta/högsta temperatur, summan av snö och regn.
+Föret i dag (vår uppskattning)
+Toppen (1000 m): Nysnö, kan bli tung. Ca 11 cm enligt vädermodellen. Upp till +2° under dagen. Isigt underlag möjligt (regn i går).
+Dalen (759 m): Vanligt vinterföre. Det har snöat efter plusgraderna i går.
+Grov fingervisning från vädret. Pistning och konstsnö räknas inte in.
 Prognos för kommande dagar
 ↓
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Lavinprognoser (västra Härjedalsfjällen).
