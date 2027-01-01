@@ -1,0 +1,11 @@
+{
+  "kalla": "En vän till användaren i Tegefjäll 27 dec 2026–1 jan 2027, lämnad 1 jan 2027: ”Ganska hårt och isigt på eftermiddagarna. Har kommit några cm snö under veckan men en rejäl dump hade behövts. Fortfarande många backar som inte är öppna än, de kör med snökanonerna konstant”. Ett omdöme för hela perioden, inte sex oberoende rapporter. Höjd inte angiven. Vädret finns i wxlog.json: jämför med foretkoll.py are 2026-12-27 2027-01-01.",
+  "rapporter": [
+    ["2026-12-27", "hart", "ganska hårt och isigt på eftermiddagen (samlat omdöme för veckan)"],
+    ["2026-12-28", "hart", "ganska hårt och isigt på eftermiddagen (samlat omdöme för veckan)"],
+    ["2026-12-29", "hart", "ganska hårt och isigt på eftermiddagen (samlat omdöme för veckan)"],
+    ["2026-12-30", "hart", "ganska hårt och isigt på eftermiddagen (samlat omdöme för veckan)"],
+    ["2026-12-31", "hart", "ganska hårt och isigt på eftermiddagen (samlat omdöme för veckan)"],
+    ["2027-01-01", "hart", "ganska hårt och isigt på eftermiddagen (samlat omdöme för veckan)"]
+  ]
+}
