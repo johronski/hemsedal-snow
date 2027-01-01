@@ -668,13 +668,13 @@
    "terrain": 25
   }
  ],
- "fetched": "2027-01-01T05:02+01:00",
+ "fetched": "2027-01-01T06:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2027-01-01T05:01+01:00",
+ "forecastFetched": "2027-01-01T06:01+01:00",
  "hourly": {
   "time": [
    "2027-01-01T00:00",
@@ -1455,14 +1455,14 @@
     99
    ]
   },
-  "forecastFetched": "2027-01-01T05:01+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00",
+  "fetched": "2027-01-01T06:01+01:00",
   "newSnow": {
    "2026-12-25": 5,
    "2026-12-26": 2,
@@ -2451,7 +2451,7 @@
    {
     "date": "2027-01-03",
     "snow": 0,
-    "tmax": -11,
+    "tmax": -10,
     "tmin": -19,
     "wind": 2,
     "gust": 3
@@ -2719,7 +2719,7 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-01T05:01+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2727,7 +2727,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00",
+  "fetched": "2027-01-01T06:01+01:00",
   "newSnow": {
    "2026-12-25": 2,
    "2026-12-26": 0,
@@ -3219,7 +3219,7 @@
     "date": "2027-01-02",
     "snow": 0.3,
     "tmax": -4,
-    "tmin": -6,
+    "tmin": -7,
     "wind": 2,
     "gust": 4
    },
@@ -3494,13 +3494,13 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-01T05:01+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00"
+  "fetched": "2027-01-01T06:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3971,26 +3971,26 @@
   "forecast": [
    {
     "date": "2027-01-01",
-    "snow": 24.9,
+    "snow": 24.8,
     "tmax": -3,
     "tmin": -8,
-    "wind": 10,
-    "gust": 23
+    "wind": 11,
+    "gust": 24
    },
    {
     "date": "2027-01-02",
-    "snow": 16.3,
-    "tmax": -5,
+    "snow": 31.1,
+    "tmax": -4,
     "tmin": -10,
     "wind": 8,
-    "gust": 17
+    "gust": 18
    },
    {
     "date": "2027-01-03",
-    "snow": 1.9,
+    "snow": 2.4,
     "tmax": -10,
     "tmin": -14,
-    "wind": 2,
+    "wind": 3,
     "gust": 9
    },
    {
@@ -4141,51 +4141,51 @@
     100,
     100,
     100,
-    93,
-    82,
-    100,
-    98,
-    96,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    100,
-    88,
-    95,
-    91,
-    84,
     92,
     88,
+    83,
+    94,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    95,
+    97,
+    100,
+    98,
+    94,
     100,
     100,
     100,
@@ -4256,14 +4256,14 @@
     99
    ]
   },
-  "forecastFetched": "2027-01-01T05:01+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00",
+  "fetched": "2027-01-01T06:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4698,12 +4698,6 @@
     "a": "Niseko Village"
    },
    {
-    "n": "Annupuri Gondola",
-    "t": "Gondol",
-    "s": "On hold",
-    "a": "Annupuri"
-   },
-   {
     "n": "Dream Quad Lift #1",
     "t": "Stollift",
     "s": "Open",
@@ -4724,7 +4718,7 @@
    {
     "n": "Jumbo Pair Lift #3",
     "t": "Stollift",
-    "s": "On hold",
+    "s": "Open",
     "a": "Annupuri"
    },
    {
@@ -4876,14 +4870,13 @@
    "Banzai Chair": "08:30–16:15",
    "Shinmori Gondola": "08:30–15:45",
    "Country Road Chair": "08:40–15:00",
-   "Annupuri Gondola": "08:30–15:15",
    "Dream Quad Lift #1": "09:00–17:30",
    "Jumbo Hooded Quad Lift #1": "08:30–19:30",
    "Jumbo Pair Lift #2": "08:40–15:15",
    "Jumbo Pair Lift #3": "08:45–15:15"
   },
-  "liftsOpen": 19,
-  "liftsTotal": 26,
+  "liftsOpen": 20,
+  "liftsTotal": 25,
   "slopesOpen": 20,
   "slopesTotal": 22,
   "snow": {
@@ -5293,14 +5286,14 @@
     95
    ]
   },
-  "forecastFetched": "2027-01-01T05:01+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00",
+  "fetched": "2027-01-01T06:01+01:00",
   "newSnow": {
    "2026-12-24": 10,
    "2026-12-25": 18,
@@ -5993,7 +5986,7 @@
     93
    ]
   },
-  "forecastFetched": "2027-01-01T05:01+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -6001,7 +5994,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00",
+  "fetched": "2027-01-01T06:01+01:00",
   "newSnow": {
    "2026-12-26": 50,
    "2026-12-27": 5,
@@ -7332,7 +7325,7 @@
     99
    ]
   },
-  "forecastFetched": "2027-01-01T05:02+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7340,7 +7333,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00",
+  "fetched": "2027-01-01T06:01+01:00",
   "newSnow": {
    "2026-12-25": 0,
    "2026-12-26": 2,
@@ -7888,7 +7881,7 @@
     96
    ]
   },
-  "forecastFetched": "2027-01-01T05:02+01:00",
+  "forecastFetched": "2027-01-01T06:01+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-30": 20,
@@ -7905,6 +7898,6 @@
    "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-01T05:02+01:00"
+  "fetched": "2027-01-01T06:01+01:00"
  }
 }
