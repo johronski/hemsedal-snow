@@ -48,7 +48,7 @@ def main():
                 now, namn = T.TIMES[when], f"{ort} {when} {width}"
                 ctx = b.new_context(viewport={"width": width, "height": 800}, timezone_id="Europe/Stockholm",
                                     locale="sv-SE", service_workers="block", has_touch=width < 500)
-                ctx.add_init_script("localStorage.setItem('hs-hrs','1')")
+                ctx.add_init_script("localStorage.setItem('hs-hrs','1');localStorage.setItem('hs-foret','1')")
                 g = ctx.new_page()
                 g.on("pageerror", lambda e, n=namn: ok(False, f"{n}: skriptfel {e}"))
 
@@ -163,6 +163,7 @@ def main():
                     now = dt.datetime(2026, 12, 14, *kl, tzinfo=T.SE)
                     ctx = b.new_context(viewport={"width": 390, "height": 800}, timezone_id="Europe/Stockholm",
                                         locale="sv-SE", service_workers="block")
+                    ctx.add_init_script("localStorage.setItem('hs-foret','1')")
                     g = ctx.new_page()
 
                     def om2(route, request, now=now):
@@ -204,6 +205,16 @@ def main():
                 g.clock.set_fixed_time(T.TIMES["natt"])
                 g.goto(f"http://127.0.0.1:{T.PORT}/index.html?ort=furano")
                 g.wait_for_selector("#foret:not([hidden])")
+                # Föret är hopfällt på mobilen från början, öppnas med knappen och valet sparas (1 jan 2027)
+                ok(not g.is_visible("#foret-s") and g.is_visible("#foret-tog"), "föret är inte hopfällt från början på mobilen")
+                g.click("#foret-tog")
+                ok(g.is_visible("#foret-s") and g.get_attribute("#foret-tog", "aria-expanded") == "true", "föret öppnades inte")
+                g.reload()
+                g.wait_for_selector("#foret:not([hidden])")
+                ok(g.is_visible("#foret-s"), "föret öppet sparades inte")
+                g.set_viewport_size({"width": 1280, "height": 800})
+                ok(g.is_visible("#foret-s") and not g.is_visible("#foret-tog"), "föret har knapp på dator")
+                g.set_viewport_size({"width": 390, "height": 800})
                 x = g.inner_text("#foret")
                 ok(all(v in x for v in vantat), f"furano: fel rad med {dal} cm i dalen: {x}")
                 g.click("#dgr button:nth-child(5)")
