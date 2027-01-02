@@ -19,6 +19,7 @@ MIN
 SEK
 Öppnar kl. 09:00
 Liftarna öppnar om 6 timmar och 30 minuter.
+I dag: −10 till +1° på toppen, hård vind, regn
 Installera som app
 Säsong till 10 apr
 Les Contamines: 27–120 cm snö
@@ -67,18 +68,216 @@ Pistkarta ↗
 Backen är stängd nu. Listorna visar läget hos Les Contamines lör 12 dec kl. 15:41.
 ☀ Sol i backarna i dag (kl. 09:00–16:00): mest sol av de öppna i Signal (kl. 9–15:15), Les Coins Haut (kl. 9–15:15), Les Besoens (kl. 9–15:15). Molnighet i snitt 43 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
+Liftar (14 av 25 öppna)
+Bara öppna
+TC de la Gorge · Gondol
+, öppnar pistkartan
+Ingen solprognos (saknar kartdata)
+Öppen
+TC de Montjoie Lay · Gondol
+, öppnar pistkartan
+Ingen solprognos (saknar kartdata)
+Öppen
+TC du Signal · Gondol
+, öppnar pistkartan
+☀ Sol kl. 9:30–15:15, i ansiktet 11–13:15 och 14–15:15
+i dag
+Öppen
+TSD de Montjoie · Stollift
+, öppnar pistkartan
+☀ Sol kl. 9:45–15:15, i ansiktet 11–13:15 och 14–15:15
+i dag
+Öppen
+TSD Olympique · Stollift
+, öppnar pistkartan
+☀ Sol i ansiktet kl. 9:45–14:45
+i dag
+Öppen
+TSD Bûche Croisée · Stollift
+, öppnar pistkartan
+☀ Sol kl. 11:30–12:15 och 14–14:45, i ansiktet 14–14:45
+i dag
+Öppen
+TK de Roselette · Släplift
+, öppnar pistkartan
+☀ Sol kl. 11–13:15 och 14–14:45, i ansiktet 12:15–13:15 och 14–14:45
+i dag
+Öppen
+TK du Signal · Släplift
+, öppnar pistkartan
+☀ Sol kl. 9–15:15, i ansiktet 11:15–13:15 och 14–15:15
+i dag
+Öppen
+TK Pierre Blanche · Släplift
+, öppnar pistkartan
+Ingen solprognos (saknar kartdata)
+Öppen
+TSD de Nant Rouge · Stollift
+, öppnar pistkartan
+☀ Sol kl. 9–15:15
+i dag
+Öppen
+TS de Jonction · Stollift
+, öppnar pistkartan
+☀ Sol kl. 12:15–13:15 och 14–15:15, i ansiktet 12:15–13:15 och 14–14:45
+i dag
+Öppen
+TC de la Ruelle · Gondol
+, öppnar pistkartan
+☀ Sol kl. 11–13:15 och 14–15:15
+i dag
+Öppen
+TSD du Col · Stollift
+, öppnar pistkartan
+☀ Sol kl. 9:30–15:15
+i dag
+Öppen
+TK de la Ruelle · Släplift
+, öppnar pistkartan
+☀ Sol kl. 9:45–15:15, i ansiktet 9:45–10:15 och 11–12
+i dag
+Öppen
+Visa 11 stängda liftar
+Nedfarter (26 av 50 öppna)
 Bara öppna
 ☀ Soligast först
-▸
-Liftar (14 av 25 öppna)
-▸
-Nedfarter (26 av 50 öppna)
 Alla (50)
 Mycket lätt (9)
 Lätt (12)
 Medel (19)
 Svår (9)
 Park/övrigt (1)
+Écureuils
+, Mycket lätt, öppnar pistkartan
+Ingen solprognos (saknar kartdata)
+Öppen
+Jonction
+, Lätt, öppnar pistkartan
+☀ Sol ca 1 h, kl. 12:30–13:15 och 14–15
+i dag
+Öppen
+La Montjoie
+, Lätt, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:30–15:15
+i dag
+Öppen
+La Variante
+, Lätt, öppnar pistkartan
+☀ Sol ca 2 h 45 min, kl. 9:45–14:45
+i dag
+Öppen
+Village
+, Lätt, öppnar pistkartan
+☀ Sol ca 3 h, kl. 11–13:15 och 14–15:15
+i dag
+Öppen
+Signal
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 4 h, kl. 9–15:15
+i dag
+Öppen
+Boulevard
+, Lätt, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:15–15:15
+i dag
+Öppen
+Col
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 45 min, kl. 9:15–15:15
+i dag
+Öppen
+Frédzé
+, Medel, öppnar pistkartan
+☀ Sol ca 2 h, kl. 11–13:15 och 14–15
+i dag
+Öppen
+Gentianes
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 45 min, kl. 9:15–15:15
+i dag
+Öppen
+La Bretelle
+, Medel, öppnar pistkartan
+☀ Sol ca 2 h 30 min, kl. 11–13:15 och 14–14:45
+i dag
+Öppen
+La Bûche
+, Medel, öppnar pistkartan
+☀ Sol ca 1 h 15 min, kl. 11:45–12:30 och 14–14:45
+i dag
+Öppen
+Les Chamois
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:30–15
+i dag
+Öppen
+Olympique
+, Svår, öppnar pistkartan
+☀ Sol ca 1 h 45 min, kl. 11–13:15 och 14–15
+i dag
+Öppen
+Tobogan
+, Svår, öppnar pistkartan
+☀ Sol ca 1 h 30 min, kl. 11:45–13:15 och 14–15
+i dag
+Öppen
+Col Signal
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:45–15:15
+i dag
+Öppen
+Les Coins Bas
+, Lätt, öppnar pistkartan
+☀ Sol ca 3 h, kl. 9:15–15:15
+i dag
+Öppen
+Les Coins Haut
+, Lätt, öppnar pistkartan
+☀ Sol ca 4 h, kl. 9–15:15
+i dag
+Öppen
+Bartavelle
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 45 min, kl. 9–15:15
+i dag
+Öppen
+Les Besoens
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 45 min, kl. 9–15:15
+i dag
+Öppen
+Nant Rouge
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 45 min, kl. 9–15:15
+i dag
+Öppen
+La Ruelle
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:45–15:15
+i dag
+Öppen
+Route Col Ruelle
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:30–15:15
+i dag
+Öppen
+La Croix
+, Lätt, öppnar pistkartan
+☀ Sol ca 3 h 30 min, kl. 9:30–15:15
+i dag
+Öppen
+Les Choucas
+, Lätt, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:45–15:15
+i dag
+Öppen
+Les Plans
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9:30–15:15
+i dag
+Öppen
+Visa 24 stängda nedfarter
+Så räknar vi
 Status enligt Les Contamines, hämtad lör 12 dec kl. 15:41. Sol räknas för de 48 av 50 nedfarter som finns i kartdatan från OpenStreetMap. För 5 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn

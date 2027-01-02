@@ -19,12 +19,13 @@ MIN
 SEK
 Öppnar tis 15 dec kl. 09:00 japansk tid
 Liftarna öppnar om 5 timmar och 30 minuter.
+Tis 15 dec: −14 till +1° på toppen, hård vind, regn
 Installera som app
 Säsong till 5 maj
 Kiroro: 145–240 cm snö
 Toppen: 240 cm · Dalen: 145 cm
 Backen är stängd. Öppnar tis 15 dec 09:00 japansk tid.
-Tis 15 dec 09:00–15:30, kvällsåkning 15:30–19:00 (japansk tid)
+Tis 15 dec 09:00–15:30, kvällsåkning till 19:00 (japansk tid)
 ⚠
 Kan vara inaktuellt. Senaste kontroll mot Kiroro var lör 12 dec kl. 15:41, före stängningen mån 14 dec kl. 19:00 japansk tid. Se Kiroro
 1 / 9
@@ -67,16 +68,36 @@ Pistkarta ↗
 Backen är stängd nu. Listorna visar läget hos Kiroro lör 12 dec kl. 15:41.
 ☀ Sol i backarna tis 15 dec (kl. 09:00–15:30 japansk tid): mest sol av de öppna i 18 Center A (kl. 11–13:15), 19 Center B (kl. 11–13:15). Molnighet i snitt 71 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
+Liftar (1 av 9 öppna)
+Bara öppna
+Center Express · Stollift
+, öppnar pistkartan
+☀ Sol kl. 11–13:15
+tis 15 dec
+Går 09:00–19:00
+Öppen
+Visa 8 stängda liftar
+Nedfarter (2 av 24 öppna)
 Bara öppna
 ☀ Soligast först
-▸
-Liftar (1 av 9 öppna)
-▸
-Nedfarter (2 av 24 öppna)
 Alla (24)
 Nybörjare (6)
 Medel (8)
 Svår (10)
+18 Center A
+, Medel, öppnar pistkartan
+☀ Sol ca 1 h 30 min, kl. 11–13:15
+tis 15 dec
+Upplyst för kvällsåkning
+Öppen
+19 Center B
+, Medel, öppnar pistkartan
+☀ Sol ca 1 h 30 min, kl. 11–13:15
+tis 15 dec
+Upplyst för kvällsåkning
+Öppen
+Visa 22 stängda nedfarter
+Så räknar vi
 Status enligt Kiroro, hämtad lör 12 dec kl. 15:41. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid. Sol räknas för de 24 av 24 nedfarter som finns i kartdatan från OpenStreetMap. För 1 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på Kiroros pistkarta.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn

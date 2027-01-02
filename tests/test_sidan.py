@@ -152,6 +152,9 @@ def shoot(browser, ort, when, width, fixture, fetched, seen=None):
     page.goto(f"http://127.0.0.1:{PORT}/index.html?ort={ort}")
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(300)
+    # Listorna och ”Så räknar vi” är infällda från början (2 jan 2027): öppna dem så att bilden täcker texten där
+    for x in ("#li-tog", "#sl-tog", "#how summary"):
+        page.click(x)
     text = page.evaluate("document.body.innerText")
     wide = page.evaluate("document.documentElement.scrollWidth")
     ctx.close()

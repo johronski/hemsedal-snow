@@ -19,12 +19,13 @@ MIN
 SEK
 Öppnar i morgon kl. 09:00
 Liftarna öppnar om 13 timmar och 30 minuter.
+I morgon: −14 till +2° på toppen, hård vind, regn
 Installera som app
 Säsong till 4 apr
 Kläppen: 50 cm i pisterna
 Utanför pisterna: 15 cm – tunt snötäcke
 Backen är stängd. Öppnar i morgon 09:00.
-I dag 09:00–15:30, förlängt i vissa liftar 15:30–18:00
+I dag 09:00–15:30, vissa liftar till 18:00
 ⚠
 Kan vara inaktuellt. Senaste kontroll mot Kläppen var lör 12 dec kl. 15:41, före stängningen i dag kl. 18:00. Se Kläppen
 13 / 22
@@ -66,17 +67,187 @@ Pistkarta ↗
 Backen är stängd nu. Listorna visar läget hos Kläppen lör 12 dec kl. 15:41.
 ☀ Sol i backarna i morgon (kl. 09:00–15:30): mest sol av de öppna i 26 Renfållan (kl. 10:45–14:30), 12 Lämmeltåget (kl. 11:15–15), 20 Humlan (kl. 10:45–14:30). Molnighet i snitt 27 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
+Liftar (13 av 22 öppna)
+Bara öppna
+Gladan · Stollift
+, öppnar pistkartan
+☀ Sol kl. 10:45–14:45
+i morgon
+Öppen
+Lommen · Knapplift
+, öppnar pistkartan
+☀ Sol kl. 10:45–14:30
+i morgon
+Öppen
+Beckasin Norr · Ankarlift
+, öppnar pistkartan
+Ingen solprognos (saknar kartdata)
+Öppen
+Ripan Syd · Knapplift
+, öppnar pistkartan
+☀ Sol kl. 11:30–14:30
+i morgon
+Öppen
+Sparven · Knapplift
+, öppnar pistkartan
+☀ Sol kl. 11:15–14:30
+i morgon
+Öppen
+Duvan · Knapplift
+, öppnar pistkartan
+☀ Sol kl. 11:15–14:30
+i morgon
+Öppen
+Höken · Knapplift
+, öppnar pistkartan
+Ingen sol: skugga från fjällen
+i morgon
+Öppen
+Falken Norr · Ankarlift
+, öppnar pistkartan
+Ingen solprognos (saknar kartdata)
+Öppen
+Falken Syd · Ankarlift
+, öppnar pistkartan
+Ingen solprognos (saknar kartdata)
+Öppen
+Blåmesen · Rullband
+, öppnar pistkartan
+☀ Sol kl. 11–14:30
+i morgon
+Öppen
+Tjädern · Knapplift
+, öppnar pistkartan
+Ingen sol: skugga från fjällen
+i morgon
+Öppen
+Gondol Sälen · Gondol
+, öppnar pistkartan
+☀ Sol kl. 11:30–14:45, i ansiktet 11:30–12:30
+i morgon
+Öppen
+Ärlan · Ankarlift
+, öppnar pistkartan
+☀ Sol kl. 10:45–14:30
+i morgon
+Öppen
+Visa 9 stängda liftar
+Nedfarter (19 av 41 öppna)
 Bara öppna
 ☀ Soligast först
-▸
-Liftar (13 av 22 öppna)
-▸
-Nedfarter (19 av 41 öppna)
 Alla (41)
 Mycket lätt (18)
 Lätt (11)
 Medel (5)
 Svår (7)
+1 Skidskolebacken
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 2 h, kl. 11–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+2 Barnbacken
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 2 h, kl. 11:15–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+4 Björnidet
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 2 h, kl. 11:15–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+9 Skogsmusslingan
+, Mycket lätt, öppnar pistkartan
+Ingen sol: skugga från fjällen
+i morgon
+Upplyst för kvällsåkning
+Öppen
+11 Rådjursstigen
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 30 min, kl. 11:30–12:30
+i morgon
+Öppen
+12 Lämmeltåget
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 2 h 15 min, kl. 11:15–15
+i morgon
+Upplyst för kvällsåkning
+Öppen
+16 Myrstigen
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 2 h 15 min, kl. 9:45–14:15
+i morgon
+Öppen
+19 Utterleken
+, Lätt, öppnar pistkartan
+☀ Sol ca 1 h, kl. 12:15–14:45
+i morgon
+Öppen
+20 Humlan
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 2 h 15 min, kl. 10:45–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+21 Bäverdalen
+, Lätt, öppnar pistkartan
+Ingen sol: skugga från fjällen
+i morgon
+Upplyst för kvällsåkning
+Öppen
+23 Illern
+, Lätt, öppnar pistkartan
+Ingen sol: skugga från fjällen
+i morgon
+Öppen
+24 Skogsmården
+, Lätt, öppnar pistkartan
+Ingen sol: skugga från fjällen
+i morgon
+Öppen
+25 Ekorrsvansen
+, Lätt, öppnar pistkartan
+☀ Sol ca 1 h, kl. 10:30–13:30
+i morgon
+Öppen
+26 Renfållan
+, Mycket lätt, öppnar pistkartan
+☀ Sol ca 2 h 15 min, kl. 10:45–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+27 Familjebacken
+, Medel, öppnar pistkartan
+☀ Sol ca 1 h, kl. 12:15–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+28 Älgstråket
+, Medel, öppnar pistkartan
+☀ Sol ca 1 h 15 min, kl. 11:30–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+30 Minkspåret
+, Medel, öppnar pistkartan
+☀ Sol ca 45 min, kl. 10:45–12:45
+i morgon
+Öppen
+40 Blåvingen
+, Lätt, öppnar pistkartan
+☀ Sol ca 2 h 15 min, kl. 10:45–14:30
+i morgon
+Upplyst för kvällsåkning
+Öppen
+41 Kläppen Blue Line
+, Lätt, öppnar pistkartan
+☀ Sol ca 2 h 15 min, kl. 10:45–14:30
+i morgon
+Öppen
+Visa 22 stängda nedfarter
+Så räknar vi
 Status enligt Kläppen, hämtad lör 12 dec kl. 15:41. Sol räknas för de 40 av 41 nedfarter som finns i kartdatan från OpenStreetMap. För 5 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på OpenStreetMap.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn

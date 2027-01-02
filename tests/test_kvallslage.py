@@ -5,11 +5,13 @@
 
 Kontrollerar med påhittad status i fixturen: ”0 / 25” ersätts av liftar som väntas öppna (Les Contamines) eller dagens
 högsta antal (Niseko), liftar stängda för vind och lavinrisk nämns, noterna är på svenska, den hopfällda föreraden
-säger omdömet, och svårighetsfiltret och ”Bara öppna” fäller ut listorna utan att valet sparas.
+säger omdömet, dagens råd (2 jan 2027), öppettiderna på en rad, och svårighetsfiltret och ”Bara öppna” fäller ut listorna utan att valet sparas.
 Kör vid ändring av faktarutorna, noterna, föreraden eller filtren.
 """
 import datetime as dt
 import json
+import os
+import re
 
 from playwright.sync_api import sync_playwright
 
@@ -87,22 +89,53 @@ def main():
         check("gondolen stängd för vind", t(p, "#shuthint") == "Stängt för vind: H23 Gondolen.", t(p, "#shuthint"))
         rader = lambda s: p.locator(f"{s} li:not(.grp):not(.sep):not(.empty)").count()
         check("infällt från början", rader("#slopes") == 0 and rader("#lifts") == 0)
+        check("sök och filter syns först när listan öppnas", not p.is_visible("#chips") and not p.is_visible("#sl-q") and not p.is_visible("#sunnote"))
+        p.click("#sl-tog")
+        check("öppen lista visar områden och filter", p.is_visible("#chips") and p.locator("#slopes .grpbtn").count() == 5 and not p.is_visible("#li-q"))
         p.click("#chips [data-f=b]")
         n = rader("#slopes")
         check("svårighetsfiltret fäller ut", n > 0 and rader("#lifts") == 0, n)
-        check("utfällningen sparas inte", p.evaluate("localStorage.getItem('hs-grpopen')") in (None, "[]"))
+        check("utfällningen sparas inte", p.evaluate("localStorage.getItem('hs-grpopen')") == '["are|sl|*"]')
         p.locator("#slopes .grpbtn[aria-expanded=true]").first.click()
         check("området går att fälla in igen", 0 <= rader("#slopes") < n, rader("#slopes"))
         p.click("#chips [data-f=all]")
         check("”Alla” fäller in", rader("#slopes") == 0, rader("#slopes"))
         check("länk till pistkartan", "skistar" in (p.get_attribute("#maplink", "href") or ""))
-        p.click("#only")
-        check("”Bara öppna” fäller ut", rader("#slopes") > 0 and rader("#lifts") > 0)
+        p.click("#sl-only")
+        check("”Bara öppna” fäller ut i sin lista", rader("#slopes") > 0 and rader("#lifts") == 0)
+        p.fill("#sl-q", "VM")
+        n = rader("#slopes")
+        p.click("#li-tog")
+        check("sökningen gäller bara sin lista", 0 < n < 20 and p.locator("#lifts .grpbtn").count() == 5, n)
+        h = t(page_for(b, "are", dt.datetime(2027, 1, 2, 11, 0, tzinfo=ts.SE), data), "#hours")
+        check("öppettiderna på en rad", h == "I dag 09:30–15:00. Vissa liftar 08:00–20:00", h)
+        check("öppettider med uppehåll skrivs ut", "förlängt i vissa liftar" in t(p, "#hours"), t(p, "#hours"))
+        # Raden under nedräkningen: vädret på toppen och solen
+        rad0 = lambda o, n, m, mo=12, d=14: t(page_for(b, o, dt.datetime(2026 if mo == 12 else 2027, mo, d, n, 0, tzinfo=ts.SE), data, moln=m), "#cd-tip")
+        x = rad0("are", 11, 0).replace("\u00a0", " ")
+        check("raden: bara toppens temperatur och vind", re.fullmatch(r"[−+\d]+( till [−+\d]+)?° på toppen, [a-zåäö ]*vind(, regn( längre ner)?)?", x), x)
+        x = rad0("klappen", 21, 0)
+        check("raden: kvällen före gäller i morgon", x.startswith("I morgon: "), x)
+        check("raden: även sista timmen", "på\u00a0toppen" in rad0("klappen", 15, 0))
+        check("raden: inte när backen är stängd nästa dag", rad0("tanndalen", 16, 0) == "", rad0("tanndalen", 16, 0))
+        src = open(os.path.join(ts.ROOT, "index.html"), encoding="utf-8").read()  # sidans skript är inkapslat: hämta funktionen ur filen
+        js = "".join(re.search(rf"^const {f}=.*$", src, re.M).group(0) + "\n" for f in ("NB", "num", "deg", "windWord"))
+        js += re.search(r"^const topTip=.*?join\(', '\)\};", src, re.M | re.S).group(0)
+        tip = lambda a, b=[]: p.evaluate("([a,b])=>{" + js + "\nreturn topTip(a,b)}", [a, b]).replace("\u00a0", " ")
+        h0 = lambda t, w=3, s=0, r=0, c=90: dict(t=t, f=t - 9, w=w, s=s, r=r, c=c)
+        for got, want in [(tip([h0(-8), h0(-5.2)]), "−8 till −5° på toppen, svag vind"),
+                          (tip([h0(-4, 5, 3), h0(-4, 9, 3)]), "−4° på toppen, frisk vind"),
+                          (tip([h0(-0.3, 15, 0, 1), h0(2)], [h0(3, 3, 0, 1)]), "0 till +2° på toppen, hård vind, regn"),
+                          (tip([h0(-2), h0(0)], [h0(3, 3, 0, 1)]), "−2 till 0° på toppen, svag vind, regn längre ner")]:
+            check("raden: " + want, got == want, got)
         # Sol per område: ingen sol alls sägs en gång under rubriken, annars säger varje område sitt
         rad = lambda: p.locator("#slopes .grpbtn").all_inner_texts()
         p = page_for(b, "are", dag, data, moln=100)
+        p.click("#li-tog")
+        p.click("#sl-tog")
         check("mulet: ingen sol sägs en gång", t(p, "#sl-nosun") == "Ingen sol väntas resten av dagen." and p.is_visible("#li-nosun") and not any("sol" in x for x in rad()), rad())
         p = page_for(b, "are", dag, data, moln=0)
+        p.click("#sl-tog")
         check("klart: varje område säger sitt", not p.is_visible("#sl-nosun") and any("☀ sol i" in x for x in rad()) and all("sol" in x for x in rad()), rad())
         b.close()
     srv.shutdown()
