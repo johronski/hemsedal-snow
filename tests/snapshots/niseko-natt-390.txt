@@ -19,12 +19,13 @@ MIN
 SEK
 Stänger kl. 16:30 japansk tid
 Liftarna stänger om 6 timmar och 0 minuter.
+Regn på toppen: ta vattentäta kläder. Sol väntas i backarna, som mest ca 2 h 30 min.
 Installera som app
 Säsong till 5 maj
 Niseko: 50–140 cm snö
 Toppen: 140 cm · Dalen: 50 cm
 Backen är öppen till 16:30 japansk tid.
-I dag 08:30–16:30, kvällsåkning 16:30–19:00 (japansk tid)
+I dag 08:30–16:30, kvällsåkning till 19:00 (japansk tid)
 ⚠
 Kan vara inaktuellt. Senaste kontroll mot Grand Hirafu var lör 12 dec kl. 15:41. Se Grand Hirafu
 0 / 27
@@ -52,7 +53,7 @@ Tor
 Fre
 18
 💨 Hård vind på toppen resten av dagen (byar upp till 26 m/s). Toppliftarna kan vara stängda.
-Väder på toppen resten av dagen (till kl. 16:30 japansk tid)
+Väder på toppen resten av dagen
 −13° till 1°, hård vind från norr (byar 26 m/s), växlande moln, ca 4 cm snö, ca 2 mm regn. Känns som −20° i vinden.
 Timme för timme
 Föret i dag (vår uppskattning)
@@ -64,10 +65,9 @@ Prognos för kommande dagar
 ⚠️ Åker du utanför pisterna: kolla lavinfaran hos Niseko Avalanche Information.
 Liftar och nedfarter
 Pistkarta ↗
-☀ Sol i backarna resten av dagen (till kl. 16:30 japansk tid): mest sol i 3 Alpen Course (kl. 11–15:15), 13 Kogen Course (kl. 11–15:15), 14 Boyo Course (kl. 11–15:15). Molnighet i snitt 36 %.
-✓ Bara öppna
-☀ Soligast först
+☀ Sol i backarna resten av dagen: mest sol i 3 Alpen Course (kl. 11–15:15), 13 Kogen Course (kl. 11–15:15), 14 Boyo Course (kl. 11–15:15). Molnighet i snitt 36 %.
 Liftar (0 av 27 öppna)
+✓ Bara öppna
 Inga öppna liftar just nu. Visa alla
 ▸
 Grand Hirafu · 0 av 9 öppna · ☀ sol i 9 av 9, mest ca 4 h 30 min
@@ -78,6 +78,8 @@ Niseko Village · 0 av 8 öppna · ☀ sol i 8 av 8, mest ca 5 h 15 min
 ▸
 Annupuri · 0 av 6 öppna · ☀ sol i 6 av 6, mest ca 5 h 15 min
 Nedfarter (0 av 21 öppna)
+✓ Bara öppna
+☀ Soligast först
 Alla (0)
 Inga öppna nedfarter just nu. Visa alla
 ▸
@@ -88,6 +90,7 @@ Niseko Village
 Ingen uppgift om nedfarterna – källan visar bara Grand Hirafu. Se pistkartan
 Annupuri
 Ingen uppgift om nedfarterna – källan visar bara Grand Hirafu. Se pistkartan
+Så räknar vi
 Status enligt Grand Hirafu, hämtad lör 12 dec kl. 15:41. Bara Grand Hirafu redovisar status per nedfart, så nedfartslistan gäller Grand Hirafu. Liftlistan gäller alla fyra områdena. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid. Sol räknas för de 21 av 21 nedfarter som finns i kartdatan från OpenStreetMap. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på Niseko Uniteds pistkarta 2026/27.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn

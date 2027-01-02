@@ -77,7 +77,7 @@ def main():
         switch(page, "niseko")
         check("byter till Niseko", page, ["/alla", "/trysil", "/niseko"])
         switch(page, "trysil")
-        page.locator(".grpbtn:visible").first.click()
+        page.locator(".row:visible").first.click()
         check("tillbaka och ett klick i listan", page, ["/alla", "/trysil", "/niseko"])
         reopen(page, 1)
         check("öppnar appen igen efter 1 h", page, ["/alla", "/trysil", "/niseko"])

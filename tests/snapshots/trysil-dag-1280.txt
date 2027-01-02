@@ -19,6 +19,7 @@ MIN
 SEK
 Stänger kl. 15:30
 Liftarna stänger om 4 timmar och 30 minuter.
+Regn på toppen: ta vattentäta kläder. Soligast i Turistsenteret, kl. 11–13:45.
 Dela
 Installera som app
 Säsong till 18 apr
@@ -53,7 +54,7 @@ Ons
 Tor
 17
 💨 Blåsigt på toppen resten av dagen (byar upp till 22 m/s). De övre liftarna kan stänga.
-Väder på toppen resten av dagen (till kl. 15:30)
+Väder på toppen resten av dagen
 −10° till 2°, hård vind från norr (byar 22 m/s), mest sol, ca 2 cm snö, under 1 mm regn. Känns som −20° i vinden.
 Timme för timme
 	Natt	Fre 11 dec	Natt	Lör 12 dec	Natt	I går	Natt	I dag	I natt	I morgon	Natt	Ons 16 dec	Natt	Tor 17 dec
@@ -105,11 +106,10 @@ Rikligt
 Upp 9 cm sedan 5 dec.
 Liftar och nedfarter
 Pistkarta ↗
-☀ Sol i backarna resten av dagen (till kl. 15:30): soligast bland de öppna är Turistsenteret, med sol i 10 av 10 öppna nedfarter (mest ca 2 h 15 min). Molnighet i snitt 13 %.
+☀ Sol i backarna resten av dagen: soligast bland de öppna är Turistsenteret, med sol i 10 av 10 öppna nedfarter (mest ca 2 h 15 min). Molnighet i snitt 13 %.
 Visa för alla nedfarter
-✓ Bara öppna
-☀ Soligast först
 Liftar (4 av 40 öppna)
+✓ Bara öppna
 ▸
 Turistsenteret · 4 av 14 öppna · ☀ sol i 11 av 11, mest ca 3 h 15 min
 ▸
@@ -119,6 +119,8 @@ Skihytta · 0 av 8 öppna · ☀ sol i 6 av 6, mest ca 4 h
 ▸
 Høgegga · 0 av 2 öppna · ☀ sol i 1 av 2, mest ca 2 h
 Nedfarter (11 av 81 öppna)
+✓ Bara öppna
+☀ Soligast först
 Alla (11)
 Mycket lätt (5)
 Lätt (3)
@@ -132,6 +134,7 @@ Fageråsen · 0 av 26 öppna · ☀ sol i 3 av 26, mest ca 45 min
 Skihytta · 0 av 16 öppna · ☀ sol i 16 av 16, mest ca 3 h 15 min
 ▸
 Høgegga · 1 av 15 öppna · ☀ sol i 9 av 14, mest ca 2 h
+Så räknar vi
 Status enligt SkiStar, hämtad lör 12 dec kl. 15:41. Nedfarter som bara har nummer hos SkiStar heter efter sitt område i SkiStars lista (”17 Høgegga”). Sol räknas för de 79 av 81 nedfarter som finns i kartdatan från OpenStreetMap. För 3 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
