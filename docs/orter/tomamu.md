@@ -9,6 +9,8 @@ Fakta, källor och beslut för orten (30 dec 2026). Gemensamma delar: CLAUDE.md.
   - Källan skriver ”hotaru street”, pistkartan ”Hotalu Street” (`TO_NAMES`).
   - **Snön**: snödjup på toppen och vid basen, nysnö 24 h (en siffra, sidan säger inte var den mäts) och snökvalitet. Tre tider: väder och snö (`snow.updated`, flera gånger per dag), liftarna (`updated`) och nedfarterna (ca kl. 04, sparas inte).
   - TOMAMU Slopestyle Park, Adventure Mountain och pudderområdet (kräver anmälan) är inte med.
+  - Datumen skrivs ibland utan nollor (”2027.1.2”, tidigare ”2026.12.30”). Tolken krävde två siffror och läste ingen snö från nyår; rättat 2 jan 2027.
+  - Nysnö 20–29 dec 2026 och 1–2 jan 2027 är hämtad från powder.zone, se `rapporter/nysno-historik.json`.
 - `sourcesOk`: `tomamu`, `tomamu-snow`, `open-meteo`. Dalen saknar egen nysnö, så föret i dalen använder ortens enda siffra.
 - **Färgerna**: grön, röd, svart som de andra japanska orterna. Tomamus karta ritar medel i blått, vilket noten under listorna säger; på sidan betyder blått ”lätt”.
 - **Öppettider 2026/27** (`/winter/en/ski/ski-slope/`, läst 30 dec 2026): 1 dec–5 apr. Sidan visar 09:00–15:30 och kvällsåkning till 18:00 26 dec–31 mar (`x: true`).

@@ -147,11 +147,11 @@ def main():
             return t(p, "#nysum").replace("\u00a0", " ") if p.is_visible("#nysum") else ""
         alla = {f"2026-12-{i:02d}": 2 for i in range(1, 15)}
         for namn2, got, want in [
-                ("alla dagar", nysum("niseko", alla), "Nysnö 7 dagar: 14 cm\nNysnö 14 dagar: 28 cm"),
+                ("alla dagar", nysum("niseko", alla), "Nysnö 7 dagar: 14 cm\n14 dagar: 28 cm"),
                 ("en dag saknas", nysum("niseko", {k: v for k, v in alla.items() if k != "2026-12-03"}),
-                 "Nysnö 7 dagar: 14 cm\nNysnö 14 dagar: minst 26 cm (1 dag saknas)"),
+                 "Nysnö 7 dagar: 14 cm\n14 dagar: minst 26 cm (1 dag saknas)"),
                 ("bara åtta dagar, senast i går", nysum("niseko", {k: v for k, v in alla.items() if "2026-12-06" <= k <= "2026-12-13"}, "2026-12-13 07:00"),
-                 "Nysnö 7 dagar: 14 cm\nNysnö 14 dagar: minst 16 cm (6 dagar saknas)"),
+                 "Nysnö 7 dagar: 14 cm\n14 dagar: minst 16 cm (6 dagar saknas)"),
                 ("för få dagar", nysum("niseko", {"2026-12-14": 5}), ""),
                 ("inte Tänndalen", nysum("tanndalen", alla), "")]:
             check("nysnö, " + namn2, got == want, got)
