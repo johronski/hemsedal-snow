@@ -209,6 +209,11 @@ def log_new_snow(data):
             hist = json.load(f)["orter"]
     except (OSError, ValueError, KeyError):
         hist = {}
+    try:  # Tomamu, sparad på main innan orten publicerades (scripts/samla_tomamu.py)
+        with open(TOMAMU_LOG, encoding="utf-8") as f:
+            hist["tomamu"] = {**hist.get("tomamu", {}), **{d: v["new24"] for d, v in json.load(f)["dagar"].items()}}
+    except (OSError, ValueError, KeyError):
+        pass
     for o in CFG:
         n, upd = snow_of(data, o)
         d = data if o == "hemsedal" else data.get(o)
@@ -228,6 +233,7 @@ def log_new_snow(data):
 
 NEW_SNOW_DAYS = 14  # sidan visar summan för 7 och 14 dagar (2 jan 2027); föret räknar de sju senaste
 NEW_SNOW_HIST = os.path.join(ROOT, "rapporter", "nysno-historik.json")  # källorna står i filen
+TOMAMU_LOG = os.path.join(ROOT, "rapporter", "tomamu-logg.json")
 
 
 def log_day_open(d, day):
