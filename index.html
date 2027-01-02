@@ -512,7 +512,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2027-01-02 10:05';
+const VERSION='2027-01-02 10:50';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1172,24 +1172,28 @@ const sunTip=(all,anyOpen)=>{
   if(as.length>1){place=as.map(a=>[a,avg(c.filter(([n])=>area(n)===a))]).sort((p,q)=>q[1]-p[1])[0][0];
     const near=c.filter(([n])=>area(n)===place);if(near.some(x=>sunTime(x[1])))c=near}
   const top=c.reduce((a,x)=>!a||x[1].v>a[1].v?x:a,null),t=sunTime(top[1]),k=sunSpan(top[1]);
-  if(!t)return 'Ingen sol att räkna med.';
+  // Varför ingen sol, i samma ordning som raderna (noSunWhy). Visas inte när raden redan säger ”mest mulet” (renderTip).
+  if(!t){SUN.noSun=true;const g=c.reduce((m,x)=>x[1].geo>m.geo?x[1]:m,c[0][1]);
+    return !SUN.anyUp?'Solen är under horisonten.':g.geo<5?'Backarna ligger i skugga.':g.v>=g.geo/2?'Bara korta stunder med sol.':'Ingen sol att räkna med.'}
   if(!k&&top[1].v/100*SUN.ms/6e4<37.5)return 'Bara korta stunder med sol.'; // avrundas till högst en halvtimme
   return anyOpen?`Soligast i ${place||slopeName(top[0])}, ${k||t}.`:`Sol väntas i backarna, som mest ${t}.`};
-// Vädret på toppen: lufttemperaturen som spann (inte ”känns som”, den står i väderrutan), vinden från 8 m/s med väderrutans ord,
-// snö och regn från 0,5. Inga klädråd (användaren 2 jan 2027): läsaren väljer själv. a och b = timmarna på toppen och i dalen.
-const topTip=(a,b)=>{
+// Vädret på toppen: lufttemperaturen som spann (inte ”känns som”, den står i väderrutan), vinden och molnen med väderrutans ord,
+// snö och regn från 0,5 (inget sägs när uppehåll väntas). Inga klädråd (användaren 2 jan 2027): läsaren väljer själv. a och b = timmarna på toppen och i dalen.
+const skyWord=(c,evn)=>c==null?'':c<30?(evn?'mest klart':'mest sol'):c>70?'mest mulet':'växlande moln'; // evn: kvällsåkning, ingen sol
+const topTip=(a,b,evn)=>{
   const T=a.map(h=>h.t),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T)),sum=(x,k)=>x.reduce((n,h)=>n+num(h[k]),0);
-  const pl=v=>(v>0?'+':'')+deg(v),wind=Math.round(Math.max(...a.map(h=>num(h.w)))),sn=sum(a,'s');
-  return 'På toppen '+[lo===hi?pl(lo):`${pl(lo).slice(0,-1)} till ${pl(hi)}`,wind>=8?windWord(wind):'',
+  const pl=v=>(v>0?'+':'')+deg(v),wind=Math.round(Math.max(...a.map(h=>num(h.w)))),sn=sum(a,'s'),C=a.map(h=>h.c).filter(v=>v!=null);
+  return 'På toppen '+[lo===hi?pl(lo):`${pl(lo).slice(0,-1)} till ${pl(hi)}`,windWord(wind),
+    skyWord(C.length?C.reduce((n,v)=>n+v,0)/C.length:null,evn),
     sn>=1?`ca ${Math.round(sn)}${NB}cm snö`:sn>=0.5?`under 1${NB}cm snö`:'',
-    sum(a,'r')>=0.5?'regn':sum(b,'r')>=0.5?'regn längre ner':''].filter(Boolean).join(', ')+'.'};
+    sum(a,'r')>=0.5?'regn':sum(b,'r')>=0.5?'regn längre ner':''].filter(Boolean).map((x,i)=>i?x.replace(/ /g,NB):x).join(', ')+'.'}; // ”mest mulet” ska inte delas över två rader
 const renderTip=(S,now,td)=>{
   const el=$('cd-tip'),evn=S.cur&&(S.cur.k==='ev'||S.cur.k==='ext'),w=evn?[now,S.end]:SUN.win,out=[];
   if(w&&(evn||!SUN.closed)&&!(S.cur&&S.end-now<H)){
     const hs=M=>{const a=[];if(M)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(M[t]&&M[t].t!=null)a.push(M[t]);return a};
     const a=hs(HRS[ORT]),b=hs(HRSD[ORT]);
-    if(a.length)out.push(topTip(a,b));
-    if(!evn&&SUN.tip)out.push(SUN.tip)}
+    if(a.length)out.push(topTip(a,b,evn));
+    if(!evn&&SUN.tip&&!(SUN.noSun&&/mest\smulet/.test(out[0])))out.push(SUN.tip)}
   el.hidden=!out.length;
   const pre=S.cur?'':SUN.label||'';
   el.innerHTML=out.length?(pre?`<b>${esc(pre[0].toUpperCase()+pre.slice(1))}:</b> `:'')+esc(out.join(' ')):''};
@@ -1878,7 +1882,7 @@ const renderDay=(td,op,cl)=>{
     const sn=xs('s').reduce((a,b)=>a+b,0),rn=xs('r').reduce((a,b)=>a+b,0);
     const md=mainDir(hs),wd=md==null?'':md<0?' i växlande riktning':` från ${DIRW[md]}`;
     const parts=[(tmin===tmax?deg(tmin):`${deg(tmin)} till ${deg(tmax)}`)+', '+windWord(wmax)+wd+(gmax>=10?` (byar ${gmax}${NB}m/s)`:'')];
-    parts.push(cm==null?'':cm<30?'mest sol':cm>70?'mest mulet':'växlande moln');
+    parts.push(skyWord(cm,evn));
     // Mängder: snö i cm och regn i mm under åkfönstret ('ca 6 cm snö', 'under 1 cm snö', 'ca 3 mm regn')
     if(sn>=0.5)parts.push(`${amt(sn,'cm')} snö`);if(rn>=0.5)parts.push(`${amt(rn,'mm')} regn`);
     return parts.filter(Boolean).join(', ').replace(/^./,c=>c.toUpperCase())+'.'+(fmin<=tmin-4?` Känns som ${deg(fmin)} i vinden.`:'')};

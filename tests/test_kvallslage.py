@@ -115,21 +115,22 @@ def main():
         x = rad0("are", 11, 0)
         check("raden: toppen och soligaste området", x.startswith("På toppen ") and "Soligast i " in x and "kl." in x, x)
         x = rad0("are", 11, 100)
-        check("raden: ingen sol sägs", x.endswith("Ingen sol att räkna med."), x)
+        check("raden: mulet sägs en gång", "mest mulet" in x.replace("\u00a0", " ") and "sol" not in x.lower(), x)
         x = rad0("klappen", 21, 0)
         check("raden: kvällen före gäller i morgon", x.startswith("I morgon: "), x)
         check("raden: inte sista timmen", rad0("klappen", 15, 0) == "")
         check("raden: inte när backen är stängd nästa dag", rad0("tanndalen", 16, 0) == "", rad0("tanndalen", 16, 0))
         src = open(os.path.join(ts.ROOT, "index.html"), encoding="utf-8").read()  # sidans skript är inkapslat: hämta funktionen ur filen
-        js = "".join(re.search(rf"^const {f}=.*$", src, re.M).group(0) + "\n" for f in ("NB", "num", "deg", "windWord"))
-        js += re.search(r"^const topTip=.*?join\(', '\)\+'\.'\};$", src, re.M | re.S).group(0)
-        tip = lambda a, b=[]: p.evaluate("([a,b])=>{" + js + "\nreturn topTip(a,b)}", [a, b]).replace("\u00a0", " ")
-        h0 = lambda t, w=3, s=0, r=0: dict(t=t, f=t - 9, w=w, s=s, r=r)
-        for got, want in [(tip([h0(-8), h0(-5.2)]), "På toppen −8 till −5°."),
-                          (tip([h0(-11), h0(-8, 9)]), "På toppen −11 till −8°, frisk vind."),
-                          (tip([h0(-4, 3, 3), h0(-4, 3, 3)]), "På toppen −4°, ca 6 cm snö."),
-                          (tip([h0(-0.3, 15, 0, 1), h0(2)], [h0(3, 3, 0, 1)]), "På toppen 0 till +2°, hård vind, regn."),
-                          (tip([h0(-2, 3, 0.6), h0(0)], [h0(3, 3, 0, 1)]), "På toppen −2 till 0°, under 1 cm snö, regn längre ner.")]:
+        js = "".join(re.search(rf"^const {f}=.*$", src, re.M).group(0) + "\n" for f in ("NB", "num", "deg", "windWord", "skyWord"))
+        js += re.search(r"^const topTip=.*?join\(', '\)\+'\.'\};", src, re.M | re.S).group(0)
+        tip = lambda a, b=[], evn=False: p.evaluate("([a,b,e])=>{" + js + "\nreturn topTip(a,b,e)}", [a, b, evn]).replace("\u00a0", " ")
+        h0 = lambda t, w=3, s=0, r=0, c=90: dict(t=t, f=t - 9, w=w, s=s, r=r, c=c)
+        for got, want in [(tip([h0(-8, c=10), h0(-5.2, c=20)]), "På toppen −8 till −5°, svag vind, mest sol."),
+                          (tip([h0(-8, c=10)], [], True), "På toppen −8°, svag vind, mest klart."),
+                          (tip([h0(-11, c=50), h0(-8, 9, c=50)]), "På toppen −11 till −8°, frisk vind, växlande moln."),
+                          (tip([h0(-4, 5, 3), h0(-4, 5, 3)]), "På toppen −4°, måttlig vind, mest mulet, ca 6 cm snö."),
+                          (tip([h0(-0.3, 15, 0, 1), h0(2)], [h0(3, 3, 0, 1)]), "På toppen 0 till +2°, hård vind, mest mulet, regn."),
+                          (tip([h0(-2, 3, 0.6), h0(0)], [h0(3, 3, 0, 1)]), "På toppen −2 till 0°, svag vind, mest mulet, under 1 cm snö, regn längre ner.")]:
             check("raden: " + want, got == want, got)
         # Sol per område: ingen sol alls sägs en gång under rubriken, annars säger varje område sitt
         rad = lambda: p.locator("#slopes .grpbtn").all_inner_texts()
