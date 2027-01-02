@@ -45,7 +45,8 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
   - *Bortvalt*: att fylla luckor med vädermodellen (ger ca en fjärdedel i Japan), JMA:s stationer, SnowJapans mätning i byn eller OnTheSnows siffror för Niseko United (mäter annat än Grand Hirafu). snowstash.com svarade 429 och web.archive.org svarade inte.
   - *Fel rättat på grenen*: Tomamus snö lästes inte från 1 jan, eftersom sidan skriver ”2027.1.2” utan nollor.
   - *Testerna* kan på grenen köras samtidigt med varsin port (`TEST_PORT=18771 …`).
-  - *Vid sammanslagning*: som under Tomamu nedan, och beskriv raderna i avsnitt 4, Faktarutor.
+  - *Publiceringen väntar* (användaren 2 jan 2027: ”Vänta, men börja spara data för tomamu, om det går att göra separat?”). Tomamus snö sparas sedan samma dag på main, en rad per dag i `rapporter/tomamu-logg.json` (`scripts/samla_tomamu.py`, eget steg i `update-data.yml` som aldrig stoppar resten; test `tests/test_samla_tomamu.py`). Sidan läser den inte. Övriga orters nysnö sparas som förut.
+  - *Vid sammanslagning*: som under Tomamu nedan, och beskriv raderna i avsnitt 4, Faktarutor. `log_new_snow()` på grenen läser in loggen. Ta då bort `samla_tomamu.py`, dess test och steget i workflowen (behåll loggen i 14 dagar).
 - **Kiroro** (30 dec 2026): publicerad 30 dec 2026 (användarens godkännande). Föret är bara provat med påhittat väder före publiceringen.
 - **Tomamu** (användaren 30 dec 2026: ”jag skall själv till tomamu. bygg på testlänk”): färdigbyggd, sedan 2 jan 2027 på grenen `claude/project-thread-rh0sdt` (förut `claude/project-thread-q360pc`), väntar på användarens godkännande. Fakta i `docs/orter/tomamu.md` på grenen.
   - Källan har allt (6 liftar, 29 nedfarter, snö med tid); alla lägen finns i OSM. Liftstatusen är kontrollerad med riktig data både stängd (30 dec) och i drift (31 dec kl. 01:20 svensk tid: 6 av 6 liftar, 29 av 29 nedfarter, ny snömätning).

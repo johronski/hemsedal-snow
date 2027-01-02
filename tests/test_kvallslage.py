@@ -144,14 +144,14 @@ def main():
             if "snow" in d[ort] and "updated" in d[ort]["snow"]:
                 d[ort]["snow"].update(updated=updated, new24=cm.get(updated[:10]))
             p = page_for(b, ort, dag, d)
-            return t(p, "#nysum").replace("\u00a0", " ") if p.is_visible("#nysum") else ""
+            return " | ".join(x.replace("\u00a0", " ") for x in p.locator("#nysum span").all_inner_texts()) if p.is_visible("#nysum") else ""
         alla = {f"2026-12-{i:02d}": 2 for i in range(1, 15)}
         for namn2, got, want in [
-                ("alla dagar", nysum("niseko", alla), "Nysnö 7 dagar: 14 cm\n14 dagar: 28 cm"),
+                ("alla dagar", nysum("niseko", alla), "7 dagar 14 | 14 dagar 28"),
                 ("en dag saknas", nysum("niseko", {k: v for k, v in alla.items() if k != "2026-12-03"}),
-                 "Nysnö 7 dagar: 14 cm\n14 dagar: minst 26 cm (1 dag saknas)"),
+                 "7 dagar 14 | 14 dagar 26+"),
                 ("bara åtta dagar, senast i går", nysum("niseko", {k: v for k, v in alla.items() if "2026-12-06" <= k <= "2026-12-13"}, "2026-12-13 07:00"),
-                 "Nysnö 7 dagar: 14 cm\n14 dagar: minst 16 cm (6 dagar saknas)"),
+                 "7 dagar 14 | 14 dagar 16+"),
                 ("för få dagar", nysum("niseko", {"2026-12-14": 5}), ""),
                 ("inte Tänndalen", nysum("tanndalen", alla), "")]:
             check("nysnö, " + namn2, got == want, got)
