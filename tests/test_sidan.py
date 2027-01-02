@@ -34,7 +34,7 @@ from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SNAP = os.path.join(ROOT, "tests", "snapshots")
 FIXTURE = os.path.join(ROOT, "tests", "fixtures", "data.json")
-PORT = 18765
+PORT = int(os.environ.get("TEST_PORT", 18765))  # egen port per körning: testerna kan köras samtidigt
 SE = ZoneInfo("Europe/Stockholm")
 # Svensk tid. dag: Europa öppet, kvällsåkning i Niseko. kvall: Åre bys kvällsåkning (måndag), Japan natt.
 # natt: Japan förmiddag, Europa stängt.

@@ -114,7 +114,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 /* Raden under rubriken: var snön är mätt (10 dec 2026) */
 .snowsub{margin:-.2em 0 .6em;font-size:16px;line-height:1.35}
 .snowsub .nw{white-space:nowrap}
-.nysum{margin:.7em 0 0;line-height:1.4}
+.nysum{margin:.7em 0 0;line-height:1.5}
+.nysum span{display:block}
 .wxmore{margin:2px 0 0;font-size:15px}.wxmore a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
 .today{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .today p{margin:0}.today .fl{display:block}.today .fl+.fl{margin-top:4px}
@@ -1093,7 +1094,7 @@ const renderTop=()=>{
   setT($('f-new'),rep&&fresh?`${Math.round(rep.cm)}${NB}cm`:'–');$('f-new').classList.toggle('old',rd!=null&&rd<td);
   setT($('l-new'),rd==null?'Nysnö enligt orten':fresh?`Nysnö enligt orten ${dayW(rd,td)}`:`Nysnö: ingen ny rapport sedan ${dm(rd)}`);
   const ns2=nysnoSum(td),nye=$('nysum');nye.hidden=!ns2||td<op||td>cl;
-  if(ns2)setT(nye,ns2);
+  nye.innerHTML=ns2;
   setT($('f-fc'),fc.length?`${fsum>=0.5?'ca ':''}${Math.round(fsum)}${NB}cm`:'–');
   // Temperatur, vind och vindvarningen står i väderblocket (renderDay), för samma tid som solen
   // Kläppen anger ingen mättid: då står när vi hämtade. Trysil: först snödjupet per område (D.snowPre).
@@ -1638,10 +1639,8 @@ const nysnoSum=td=>{
   const rep=ortRep();if(O.nysnoEjForet||!rep||rep.day==null)return'';
   const end=rep.day>=td?td:td-DAY;
   const per=n=>{const v=[];for(let i=0;i<n;i++){const c=ortSnow(end-i*DAY);if(c!=null)v.push(c)}
-    return v.length*2<n?null:{n,miss:n-v.length,txt:`${v.length<n?'minst ':''}${Math.round(v.reduce((a,b)=>a+b,0))}${NB}cm på ${n}${NB}dagar`}};
-  const ps=[7,14].map(per).filter(Boolean);if(!ps.length)return'';
-  const m=ps[ps.length-1].miss;
-  return`Nysnö enligt orten: ${ps.map(x=>x.txt).join(', ')}${m?` (rapport saknas för ${m}${NB}${m===1?'dag':'dagar'})`:''}.`};
+    return v.length*2<n?null:{n,miss:n-v.length,cm:`${v.length<n?'minst ':''}${Math.round(v.reduce((a,b)=>a+b,0))}${NB}cm`}};
+  return[7,14].map(per).filter(Boolean).map(x=>`<span>Nysnö ${x.n}${NB}dagar: <b>${x.cm}</b>${x.miss?` (${x.miss}${NB}${x.miss===1?'dag':'dagar'} saknas)`:''}</span>`).join(' ')};
 // Föret räknar bara de sju senaste mätdagarna, som före 2 jan 2027 då newSnow började spara 14
 const foretSnow=(d,dal)=>{const k=Object.keys(RAW_O().newSnow||{}).sort().slice(-7);return k.length&&iso(d)<k[0]?null:ortSnow(d,dal)};
 // Föret även nere i backen (användarens önskemål 6 dec 2026): lägsta punkten på nedfarter och liftar i

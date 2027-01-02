@@ -1096,8 +1096,9 @@ def parse_tomamu(page):
         n = f"{int(nr)} {TO_NAMES.get(name.lower(), name)}"
         slopes.append({"n": n, "d": lv.get(int(nr)) or "o", "s": to_status(cls, n),
                        "notes": ["Ungroomed"] if re.search(r"ungroomed|partly", st, re.I) else []})
-    times = [f"{y}-{mo}-{d} {t.zfill(5)}" for y, mo, d, t in re.findall(
-        r'<div class="condition-update[^"]*">\s*(\d{4})\.(\d\d)\.(\d\d)\s+(\d{1,2}:\d\d)', page)]
+    # ”2026.12.31” men ”2027.1.2” (2 jan 2027): nollan är inte säker
+    times = [f"{y}-{mo.zfill(2)}-{d.zfill(2)} {t.zfill(5)}" for y, mo, d, t in re.findall(
+        r'<div class="condition-update[^"]*">\s*(\d{4})\.(\d\d?)\.(\d\d?)\s+(\d{1,2}:\d\d)', page)]
 
     def cells(label):  # värdena i rutan med rubriken, i sidans ordning
         m = re.search(r'<div class="condition-item-name">\s*' + label + r"(.*?)(?=<div class=\"condition-item-name\">|</section>)", page, re.S)

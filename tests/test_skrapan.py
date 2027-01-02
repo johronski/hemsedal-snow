@@ -144,6 +144,8 @@ class Tolkar(unittest.TestCase):
                                   {"n": "27 Hotalu Street", "d": "g", "s": "Closed", "notes": ["Ungroomed"]}])
         self.assertEqual(snow, {"slope": 90, "slope2": 55, "new24": 2, "quality": "Powder", "updated": "2026-12-30 09:07"})
         self.assertEqual(upd, "2026-12-30 09:10")
+        # utan inledande nollor, som sidan skrev från 1 jan 2027
+        self.assertEqual(ud.parse_tomamu(page.replace("2026.12.30", "2027.1.2"))[2]["updated"], "2027-01-02 09:07")
 
 
 class Riksgransen(unittest.TestCase):

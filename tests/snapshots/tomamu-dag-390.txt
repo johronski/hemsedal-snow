@@ -20,12 +20,13 @@ MIN
 SEK
 Öppnar i morgon kl. 09:00 japansk tid
 Liftarna öppnar om 14 timmar och 0 minuter.
+I morgon: −12 till +1° på toppen, frisk vind, regn
 Installera som app
 Säsong till 5 apr
 Tomamu: 55–90 cm snö
 Toppen: 90 cm · Dalen: 55 cm
 Backen är stängd. Öppnar i morgon 09:00 japansk tid.
-I dag 09:00–15:30 (japansk tid)
+I dag 09:00–15:30 (japansk tid)
 0 / 6
 Liftar, senaste rapport
 27 / 29
@@ -35,7 +36,7 @@ Nysnö enligt orten ons 30 dec
 ca 50 cm
 Väntad snö 5 dygn
 Snön: pudersnö. Mätt av Tomamu 30 dec kl. 09:07 japansk tid.
-Föret och vädret dag för dag
+Vädret och föret dag för dag
 Fre
 11
 Lör
@@ -51,35 +52,189 @@ Ons
 Tor
 17
 💨 Blåsigt på toppen i morgon (byar upp till 23 m/s). De övre liftarna kan stänga.
+Väder på toppen i morgon, kl. 09:00–15:30 japansk tid
+Före öppning väntas ca 7 cm snö. −12° till 1°, frisk vind från norr (byar 23 m/s), växlande moln, ca 7 cm snö, ca 3 mm regn. Känns som −20° i vinden.
+Timme för timme
 Föret i morgon (vår uppskattning)
 Toppen (1171 m): Blött och tungt. Regn eller blötsnö under dagen.
 Dalen (591 m): Hårt och isigt. Plusgrader i kväll, därefter frost. Kan bli kornigt och halt.
 Grov fingervisning från vädret och ortens nysnö. Pistning och konstsnö räknas inte in.
-Väder på toppen i morgon, kl. 09:00–15:30 japansk tid
-Före öppning väntas ca 7 cm snö. −12° till 1°, frisk vind från norr (byar 23 m/s), växlande moln, ca 7 cm snö, ca 3 mm regn. Känns som −20° i vinden.
-Timme för timme
 Prognos för kommande dagar
 ↓
 ⚠️ Det finns ingen lavinprognos för Tomamu: Japan Avalanche Networks närmaste område, Central Hokkaido, gäller Furano och bergen norr därom.
 Liftar och nedfarter
-Backen är stängd nu. Listorna visar Tomamus senaste rapport (30 dec kl. 09:07 japansk tid).
+Pistkarta ↗
+Backen är stängd nu. Listorna visar läget hos Tomamu 30 dec kl. 11:09.
 ☀ Sol i backarna i morgon (kl. 09:00–15:30 japansk tid): mest sol av de öppna i 6 Silky Way (kl. 9–15:15), 10 Silver Bell (kl. 9–15:15), 16 Beginners Choice (kl. 9–15:15). Molnighet i snitt 32 %. Räknat på nedfarter som var öppna i senaste rapporten.
 Visa för alla nedfarter
+Liftar (0 av 6 öppna)
+Bara öppna
+Inga öppna liftar just nu.
+Visa 6 stängda liftar
+Nedfarter (27 av 29 öppna)
 Bara öppna
 ☀ Soligast först
 Alla (29)
 Nybörjare (11)
 Medel (14)
 Svår (4)
-▸
-Liftar (0 av 6 öppna)
-▸
-Nedfarter (27 av 29 öppna)
-Nybörjare
-Medel
-Svår
-Lift
-Status enligt Tomamu 30 dec kl. 09:07 japansk tid. Senast kontrollerat 30 dec kl. 11:09. Färgerna är desamma som för de andra japanska orterna: grön för nybörjare, röd medel och svart svår. Tomamus egen karta ritar medel i blått. Nedfarternas status sätts på morgonen; på kvällen är det de upplysta nedfarterna som gäller. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid. Sol räknas för de 29 av 29 nedfarter som finns i kartdatan från OpenStreetMap.
+1 Dragon Ridge
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 15 min, kl. 9–15:15
+i morgon
+Öppen
+2 The Glory
+, Svår, öppnar pistkartan
+☀ Sol ca 3 h 15 min, kl. 9–14:15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+3 Short Story
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h, kl. 9–15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+4 No Gravity
+, Svår, öppnar pistkartan
+☀ Sol ca 4 h, kl. 9–15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+5 North Star
+, Svår, öppnar pistkartan
+☀ Sol ca 4 h 15 min, kl. 9–15:15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+6 Silky Way
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+7 Natural Terrain
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 15 min, kl. 9–15:15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+8 Panorama Ridge
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 15 min, kl. 9–15:15
+i morgon
+Öppen
+9 Platinum Bell
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 15 min, kl. 9–15:15
+i morgon
+Öppen
+10 Silver Bell
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+11 Aspen Bahn
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 30 min, kl. 9–14:30
+i morgon
+Öppen
+12 Knaster
+, Medel, öppnar pistkartan
+☀ Sol ca 3 h 30 min, kl. 9–14:15
+i morgon
+Öppen
+13 Twisting Forest
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 3 h 30 min, kl. 9–14:15
+i morgon
+Öppen
+14 Exhibition
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h, kl. 9–15
+i morgon
+Öppen
+15 Highway Coaster
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 15 min, kl. 9–15:15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+16 Beginners Choice
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+17 Forest Maze
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+18 Grand Prix Z
+, Svår, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+21 Road to Gondola
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+22 Moonshine
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+23 Sunshine
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+24 Hello Nipo
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+25 Freeway
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Opistad (helt eller delvis)
+Öppen
+26 Bird Watcher
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+27 Hotalu Street
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+28 Fairy Woods
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+29 Pine Road
+, Nybörjare, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Öppen
+Stängda
+19 Gemini
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Stängd
+20 Venus
+, Medel, öppnar pistkartan
+☀ Sol ca 4 h 30 min, kl. 9–15:15
+i morgon
+Opistad (helt eller delvis)
+Stängd
+Så räknar vi
+Status enligt Tomamu, hämtad 30 dec kl. 11:09. Färgerna är desamma som för de andra japanska orterna: grön för nybörjare, röd medel och svart svår. Tomamus egen karta ritar medel i blått. Nedfarternas status sätts på morgonen; på kvällen är det de upplysta nedfarterna som gäller. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Senast hämtat och kontrollerat visas i telefonens tid. Sol räknas för de 29 av 29 nedfarter som finns i kartdatan från OpenStreetMap.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s
