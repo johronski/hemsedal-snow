@@ -214,6 +214,23 @@ class Huvudflodet(unittest.TestCase):
 
 
 class NysnoPerDag(unittest.TestCase):
+    def setUp(self):  # utan historikfilen; den provas för sig nedan
+        p = mock.patch.object(ud, "NEW_SNOW_HIST", "/finns/inte.json")
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_historiken_fyller_luckor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fil = os.path.join(tmp, "h.json")
+            with open(fil, "w", encoding="utf-8") as f:
+                json.dump({"orter": {"kiroro": {"2026-12-28": 40, "2026-12-30": 99}, "trysil": {"2026-12-31": 11}}}, f)
+            data = {"kiroro": {"newSnow": {"2026-12-30": 20}, "snow": {"new24": 40, "updated": "2027-01-02 07:00"}},
+                    "trysil": {"snow": {}, "updated": None}}
+            with mock.patch.object(ud, "NEW_SNOW_HIST", fil):
+                ud.log_new_snow(data)
+        self.assertEqual(data["kiroro"]["newSnow"], {"2026-12-28": 40, "2026-12-30": 20, "2027-01-02": 40})
+        self.assertEqual(data["trysil"]["newSnow"], {"2026-12-31": 11})  # också när orten saknar rapport i dag
+
     def test_sparas_per_matdag(self):
         data = {"skistar": {"new24": 2, "updated": "2026-12-14 09:59"}, "klappen": {"snow": {"new24": 5}},
                 "niseko": {"snow": {"new24": 10, "updated": "2026-12-15T07:00"}}, "trysil": {"snow": {}, "updated": None}}
@@ -230,10 +247,10 @@ class NysnoPerDag(unittest.TestCase):
             data["skistar"]["new24"] = n
             ud.log_new_snow(data)
         self.assertEqual(data["newSnow"], {"2026-12-14": 4})
-        for i in range(1, 10):
+        for i in range(1, 17):
             data["skistar"]["updated"] = f"2027-01-{i:02d} 09:00"
             ud.log_new_snow(data)
-        self.assertEqual(list(data["newSnow"]), [f"2027-01-{i:02d}" for i in range(3, 10)])
+        self.assertEqual(list(data["newSnow"]), [f"2027-01-{i:02d}" for i in range(3, 17)])
 
 
 class OppnaUnderDagen(unittest.TestCase):

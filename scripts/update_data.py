@@ -203,20 +203,31 @@ def log_new_snow(data):
     Sidan behöver den för föret bakåt i dagväljaren: utan den blir gårdagens ”Nysnö …” ”Vanligt vinterföre” i efterhand
     när modellen såg mindre snö än orten mätte. Dagens högsta värde gäller: SkiStar nollar sitt vid midnatt medan
     mättiden står kvar på gårdagen (16 dec 2026). Dalens egen siffra (Furano, Kiroro; new24b) sparas
-    likadant i newSnowB (26 dec 2026). Orter utan mättid (Kläppen) hoppas över, som på sidan."""
+    likadant i newSnowB (26 dec 2026, sju dagar). Orter utan mättid (Kläppen) hoppas över, som på sidan."""
+    try:
+        with open(NEW_SNOW_HIST, encoding="utf-8") as f:
+            hist = json.load(f)["orter"]
+    except (OSError, ValueError, KeyError):
+        hist = {}
     for o in CFG:
         n, upd = snow_of(data, o)
         d = data if o == "hemsedal" else data.get(o)
-        if d is None or not isinstance(n, (int, float)) or not upd:
+        if d is None:
+            continue
+        if hist.get(o):  # dagar före första hämtningen, eller äldre än de sju som sparades förut
+            log = {**hist[o], **d.get("newSnow", {})}
+            d["newSnow"] = {k: log[k] for k in sorted(log)[-NEW_SNOW_DAYS:]}
+        if not isinstance(n, (int, float)) or not upd:
             continue
         for falt, cm in (("newSnow", n), ("newSnowB", (d.get("snow") or {}).get("new24b"))):
             if isinstance(cm, (int, float)):
                 log = dict(d.get(falt, {}))
                 log[upd[:10]] = max(cm, log.get(upd[:10], 0))
-                d[falt] = {k: log[k] for k in sorted(log)[-NEW_SNOW_DAYS:]}
+                d[falt] = {k: log[k] for k in sorted(log)[-(NEW_SNOW_DAYS if falt == "newSnow" else 7):]}
 
 
-NEW_SNOW_DAYS = 7
+NEW_SNOW_DAYS = 14  # sidan visar summan för 7 och 14 dagar (2 jan 2027); föret räknar de sju senaste
+NEW_SNOW_HIST = os.path.join(ROOT, "rapporter", "nysno-historik.json")  # källorna står i filen
 
 
 def log_day_open(d, day):
