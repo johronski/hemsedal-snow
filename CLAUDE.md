@@ -32,6 +32,8 @@ Uppdateras i slutet av varje session (användarens beslut 19 dec 2026), så att 
   2. Metodtexten bakom ”Så räknar vi”.
   3. Vädret, timme för timme och föret i en ruta med tunna linjer i stället för tre rutor.
   - I skissen börjar prognosen 1 681 px ner i Åre i stället för 2 879, i Hemsedal 1 556 i stället för 2 126.
+  - **”fler förslag?”** (användaren samma dag), sidans överdel, skissat för Åre, **inget byggt, väntar på svar**: (4) öppettiderna på en rad när det finns flera pass (”I dag 09:30–15:00. Vissa liftar 08:00–20:00.”; i dag tre rader i Åre); (5) stryk ”(till kl. 15:00)” i rubrikerna för väder och sol, eftersom nedräkningen säger det; (6) ”Installera som app” som textlänk på samma plats. Med förslag 3 blir överdelen ca 90 px kortare i Åre, 45 i Hemsedal.
+  - *Avråds*: väljaren som rullista (sparar ca 80 px men döljer orterna och kräver ett tryck till), ”Mätt av …” till sidfoten (mättiden behövs för att lita på siffran), och färre faktarutor.
 - **Kiroro** (30 dec 2026): publicerad 30 dec 2026 (användarens godkännande). Föret är bara provat med påhittat väder före publiceringen.
 - **Tomamu** (användaren 30 dec 2026: ”jag skall själv till tomamu. bygg på testlänk”): färdigbyggd på grenen `claude/project-thread-q360pc`, väntar på användarens godkännande. Fakta i `docs/orter/tomamu.md` på grenen.
   - Källan har allt (6 liftar, 29 nedfarter, snö med tid); alla lägen finns i OSM. Liftstatusen är kontrollerad med riktig data både stängd (30 dec) och i drift (31 dec kl. 01:20 svensk tid: 6 av 6 liftar, 29 av 29 nedfarter, ny snömätning).
