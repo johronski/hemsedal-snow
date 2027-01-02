@@ -512,7 +512,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2027-01-02 10:50';
+const VERSION='2027-01-02 11:10';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1159,44 +1159,20 @@ const renderTop=()=>{
   seasonChart(hs,sl,td);
 };
 
-// Raden under nedräkningen (2 jan 2027, användarens ja): vädret på toppen och var solen är, för dagen som nedräkningen
-// gäller. Prognos, inga råd, och aldrig föret (en grov uppskattning ska inte stå överst).
-// Visas inte när backen är stängd den dagen och inte den sista timmen.
-// Solen: platsen nämns bara när källan säger vad som är öppet (inte Tänndalen, och inte Niseko på natten).
-const sunTip=(all,anyOpen)=>{
-  const area=n=>D.slopes.find(x=>x.n===n)?.a,avg=a=>a.reduce((n,x)=>n+x[1].v,0)/a.length;
-  let c=all.filter(([n])=>!anyOpen||isOpen(n)),place='';
-  const as=O.areas?[...new Set(c.map(([n])=>area(n)).filter(Boolean))]:[];
-  if(!c.length)return '';
-  // Samma soligaste område som i solrutan (högst snitt), och dess soligaste nedfart ger tiden
-  if(as.length>1){place=as.map(a=>[a,avg(c.filter(([n])=>area(n)===a))]).sort((p,q)=>q[1]-p[1])[0][0];
-    const near=c.filter(([n])=>area(n)===place);if(near.some(x=>sunTime(x[1])))c=near}
-  const top=c.reduce((a,x)=>!a||x[1].v>a[1].v?x:a,null),t=sunTime(top[1]),k=sunSpan(top[1]);
-  // Varför ingen sol, i samma ordning som raderna (noSunWhy). Visas inte när raden redan säger ”mest mulet” (renderTip).
-  if(!t){SUN.noSun=true;const g=c.reduce((m,x)=>x[1].geo>m.geo?x[1]:m,c[0][1]);
-    return !SUN.anyUp?'Solen är under horisonten.':g.geo<5?'Backarna ligger i skugga.':g.v>=g.geo/2?'Bara korta stunder med sol.':'Ingen sol att räkna med.'}
-  if(!k&&top[1].v/100*SUN.ms/6e4<37.5)return 'Bara korta stunder med sol.'; // avrundas till högst en halvtimme
-  return anyOpen?`Soligast i ${place||slopeName(top[0])}, ${k||t}.`:`Sol väntas i backarna, som mest ${t}.`};
-// Vädret på toppen: lufttemperaturen som spann (inte ”känns som”, den står i väderrutan), vinden och molnen med väderrutans ord,
-// snö och regn från 0,5 (inget sägs när uppehåll väntas). Inga klädråd (användaren 2 jan 2027): läsaren väljer själv. a och b = timmarna på toppen och i dalen.
-const skyWord=(c,evn)=>c==null?'':c<30?(evn?'mest klart':'mest sol'):c>70?'mest mulet':'växlande moln'; // evn: kvällsåkning, ingen sol
-const topTip=(a,b,evn)=>{
-  const T=a.map(h=>h.t),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T)),sum=(x,k)=>x.reduce((n,h)=>n+num(h[k]),0);
-  const pl=v=>(v>0?'+':'')+deg(v),wind=Math.round(Math.max(...a.map(h=>num(h.w)))),sn=sum(a,'s'),C=a.map(h=>h.c).filter(v=>v!=null);
-  return 'På toppen '+[lo===hi?pl(lo):`${pl(lo).slice(0,-1)} till ${pl(hi)}`,windWord(wind),
-    skyWord(C.length?C.reduce((n,v)=>n+v,0)/C.length:null,evn),
-    sn>=1?`ca ${Math.round(sn)}${NB}cm snö`:sn>=0.5?`under 1${NB}cm snö`:'',
-    sum(a,'r')>=0.5?'regn':sum(b,'r')>=0.5?'regn längre ner':''].filter(Boolean).map((x,i)=>i?x.replace(/ /g,NB):x).join(', ')+'.'}; // ”mest mulet” ska inte delas över två rader
+// Raden under nedräkningen (2 jan 2027, användarens ja): temperaturen och vinden på toppen för dagen som nedräkningen gäller,
+// alltså det som är svårt att bedöma från dalen. Regn när det väntas. Inga klädråd; moln, snö, sol och ”känns som” står längre ner.
+// Visas inte när backen är stängd den dagen och inte den sista timmen. a och b = timmarna på toppen och i dalen.
+const topTip=(a,b)=>{
+  const T=a.map(h=>h.t),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T)),rain=x=>x.reduce((n,h)=>n+num(h.r),0)>=0.5;
+  const pl=v=>(v>0?'+':'')+deg(v);
+  return [(lo===hi?pl(lo):`${pl(lo).slice(0,-1)} till ${pl(hi)}`)+' på toppen',windWord(Math.round(Math.max(...a.map(h=>num(h.w))))),
+    rain(a)?'regn':rain(b)?'regn längre ner':''].filter(Boolean).map(x=>x.replace(/ /g,NB)).join(', ')}; // varje del hålls ihop på en rad
 const renderTip=(S,now,td)=>{
-  const el=$('cd-tip'),evn=S.cur&&(S.cur.k==='ev'||S.cur.k==='ext'),w=evn?[now,S.end]:SUN.win,out=[];
-  if(w&&(evn||!SUN.closed)&&!(S.cur&&S.end-now<H)){
-    const hs=M=>{const a=[];if(M)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(M[t]&&M[t].t!=null)a.push(M[t]);return a};
-    const a=hs(HRS[ORT]),b=hs(HRSD[ORT]);
-    if(a.length)out.push(topTip(a,b,evn));
-    if(!evn&&SUN.tip&&!(SUN.noSun&&/mest\smulet/.test(out[0])))out.push(SUN.tip)}
-  el.hidden=!out.length;
-  const pre=S.cur?'':SUN.label||'';
-  el.innerHTML=out.length?(pre?`<b>${esc(pre[0].toUpperCase()+pre.slice(1))}:</b> `:'')+esc(out.join(' ')):''};
+  const el=$('cd-tip'),evn=S.cur&&(S.cur.k==='ev'||S.cur.k==='ext'),w=evn?[now,S.end]:SUN.win;
+  const hs=M=>{const a=[];if(M)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(M[t]&&M[t].t!=null)a.push(M[t]);return a};
+  const a=w&&(evn||!SUN.closed)&&!(S.cur&&S.end-now<H)?hs(HRS[ORT]):[],pre=S.cur?'':SUN.label||'';
+  el.hidden=!a.length;
+  el.innerHTML=a.length?(pre?`<b>${esc(pre[0].toUpperCase()+pre.slice(1))}:</b> `:'')+esc(topTip(a,hs(HRSD[ORT]))):''};
 
 // Räknar ut solen för fönstret: resten av dagen när backen är öppen, annars nästa dags
 // ordinarie öppettid. Kvällsåkning räknas inte. Skriver sammanfattningen ovanför listorna.
@@ -1233,7 +1209,6 @@ const updateSun=(S,now,td)=>{
   // De tre soligaste bland öppna nedfarter (enligt senaste rapport), eller bland alla om besökaren valt det.
   // Finns ingen öppen nedfart räknas alla och knappen döljs.
   const all=Object.entries(SUN.slopes),anyOpen=all.some(([n])=>isOpen(n)),useAll=sunAll||!anyOpen;
-  SUN.tip=sunTip(all,anyOpen);
   // Ingen nedfart med kartdata (Furano 10 dec 2026: OSM har nedfarterna under äldre namn): säg det, i stället för
   // att förklara solfriheten med fjällen
   if(!all.length){$('sunnote').hidden=$('sunsort').hidden=true;
@@ -1673,6 +1648,7 @@ const AVAL={},AVAL_NO={};
 for(const o of CFG.ordning){const v=CFG.orter[o].lavin;if(v.saknas)AVAL_NO[o]=v.saknas;else AVAL[o]=v.not?[v.namn,v.url,v.not]:[v.namn,v.url]}
 // Vind i ord enligt SMHI:s skala (medelvind, m/s)
 const windWord=v=>v<4?'svag vind':v<8?'måttlig vind':v<14?'frisk vind':v<20?'hård vind':v<25?'mycket hård vind':'storm';
+const skyWord=(c,evn)=>c==null?'':c<30?(evn?'mest klart':'mest sol'):c>70?'mest mulet':'växlande moln'; // evn: kvällsåkning, ingen sol
 // Vindriktning: varifrån det blåser (meteorologisk konvention, 0 = från norr), åtta väderstreck
 const DIRS=['N','NO','O','SO','S','SV','V','NV'],DIRW=['norr','nordost','öster','sydost','söder','sydväst','väster','nordväst'];
 const dirIdx=a=>Math.round((((a%360)+360)%360)/45)%8;
