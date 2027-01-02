@@ -114,6 +114,40 @@ class Tolkar(unittest.TestCase):
         self.assertEqual(upd, "2026-12-30 15:14")
 
 
+    def test_parse_tomamu(self):
+        cell = '<div class="condition-item-name">{}</div><div class="flex">{}</div>'
+        val = '<div class="condition-item-detail en{}">{}<div class="condition-item-unit">cm</div></div>'
+        no = '<div class="course-no c{:02d} lv{} en tomamu {}">{}</div>'
+        row = ('<div class="course-condition-item flex {c}" data-course="course{nr:02d}"><div class="course-condition-item-no en">{nr}</div>'
+               '<div class="course-condition-item-name">{n}</div><div class="course-condition-item-status">\n{g} </div></div>')
+        lift = '<div class="lift-name {} {}">{}</div>'
+        page = ('<section><div class="condition-update">2026.12.30 9:07 update</div>'
+                + cell.format('Snow depth <br class="sp">(Summit / Base)', val.format("", 90) + "/" + val.format(" pl0", 55))
+                + cell.format('24-hour <br class="sp">snowfall', val.format("", "2㎝"))
+                + '<div class="condition-item-name">Snow Quality</div><div class="quality-items flex"><div class="quality-item">Powder</div>'
+                + '<div class="quality-item -line"> / </div><div class="quality-item">Packed</div></div></section>'
+                + '<section><div class="condition-update">2026.12.30 09:10 update</div>'
+                + lift.format("unkai", "is-running", "UNKAI Gondola") + lift.format("tower", "is-schedule", "Tower Express")
+                + lift.format("romance", "is-stopped", "Romance Chair") + lift.format("powder", "is-tempstop", "Powder Express")
+                + lift.format("nipo", "is-nytt", "Nipo Chair") + "</section>"
+                + no.format(2, "03", "is-running", 2) + no.format(24, "00", "is-running", 24) + no.format(27, "01", "is-stopped", 27)
+                + row.format(c="is-running", nr=2, n="The Glory", g="Ungroomed [Daytime]")
+                + row.format(c="is-running", nr=24, n="Hello Nipo", g="Groomed [Early Morning]")
+                + row.format(c="is-stopped", nr=27, n="hotaru street", g="Partly Groomed [Night]"))
+        with mock.patch("sys.stderr"):
+            lifts, slopes, snow, upd = ud.parse_tomamu(page)
+        self.assertEqual([(x["n"], x["s"]) for x in lifts],
+                         [("UNKAI Gondola", "Open"), ("Tower Express", "Opening soon"), ("Romance Chair", "Closed"),
+                          ("Powder Express", "On hold"), ("Nipo Chair", "Closed")])
+        self.assertEqual(slopes, [{"n": "2 The Glory", "d": "k", "s": "Open", "notes": ["Ungroomed"]},
+                                  {"n": "24 Hello Nipo", "d": "g", "s": "Open", "notes": []},
+                                  {"n": "27 Hotalu Street", "d": "g", "s": "Closed", "notes": ["Ungroomed"]}])
+        self.assertEqual(snow, {"slope": 90, "slope2": 55, "new24": 2, "quality": "Powder", "updated": "2026-12-30 09:07"})
+        self.assertEqual(upd, "2026-12-30 09:10")
+        # utan inledande nollor, som sidan skrev från 1 jan 2027
+        self.assertEqual(ud.parse_tomamu(page.replace("2026.12.30", "2027.1.2"))[2]["updated"], "2027-01-02 09:07")
+
+
 class Riksgransen(unittest.TestCase):
     def test_rapport(self):
         page = ("<nav>Meny</nav><h2>SNÖRAPPORT 16 MARS</h2><p>God morgon!</p><p>Hårt i pisterna på morgonen.</p>"
@@ -182,6 +216,34 @@ class Huvudflodet(unittest.TestCase):
 
 
 class NysnoPerDag(unittest.TestCase):
+    def setUp(self):  # utan historikfilen; den provas för sig nedan
+        for n in ("NEW_SNOW_HIST", "TOMAMU_LOG"):
+            p = mock.patch.object(ud, n, "/finns/inte.json")
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_historiken_fyller_luckor(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fil = os.path.join(tmp, "h.json")
+            with open(fil, "w", encoding="utf-8") as f:
+                json.dump({"orter": {"kiroro": {"2026-12-28": 40, "2026-12-30": 99}, "trysil": {"2026-12-31": 11}}}, f)
+            data = {"kiroro": {"newSnow": {"2026-12-30": 20}, "snow": {"new24": 40, "updated": "2027-01-02 07:00"}},
+                    "trysil": {"snow": {}, "updated": None}}
+            with mock.patch.object(ud, "NEW_SNOW_HIST", fil):
+                ud.log_new_snow(data)
+        self.assertEqual(data["kiroro"]["newSnow"], {"2026-12-28": 40, "2026-12-30": 20, "2027-01-02": 40})
+        self.assertEqual(data["trysil"]["newSnow"], {"2026-12-31": 11})  # också när orten saknar rapport i dag
+
+    def test_tomamus_logg_laggs_in(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fil = os.path.join(tmp, "t.json")
+            with open(fil, "w", encoding="utf-8") as f:
+                json.dump({"dagar": {"2027-01-03": {"new24": 9}, "2027-01-04": {"new24": 4}}}, f)
+            data = {"tomamu": {"newSnow": {"2027-01-04": 5}, "snow": {}}}
+            with mock.patch.object(ud, "TOMAMU_LOG", fil):
+                ud.log_new_snow(data)
+        self.assertEqual(data["tomamu"]["newSnow"], {"2027-01-03": 9, "2027-01-04": 5})
+
     def test_sparas_per_matdag(self):
         data = {"skistar": {"new24": 2, "updated": "2026-12-14 09:59"}, "klappen": {"snow": {"new24": 5}},
                 "niseko": {"snow": {"new24": 10, "updated": "2026-12-15T07:00"}}, "trysil": {"snow": {}, "updated": None}}
@@ -198,10 +260,10 @@ class NysnoPerDag(unittest.TestCase):
             data["skistar"]["new24"] = n
             ud.log_new_snow(data)
         self.assertEqual(data["newSnow"], {"2026-12-14": 4})
-        for i in range(1, 10):
+        for i in range(1, 17):
             data["skistar"]["updated"] = f"2027-01-{i:02d} 09:00"
             ud.log_new_snow(data)
-        self.assertEqual(list(data["newSnow"]), [f"2027-01-{i:02d}" for i in range(3, 10)])
+        self.assertEqual(list(data["newSnow"]), [f"2027-01-{i:02d}" for i in range(3, 17)])
 
 
 class OppnaUnderDagen(unittest.TestCase):

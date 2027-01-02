@@ -137,6 +137,24 @@ def main():
         p = page_for(b, "are", dag, data, moln=0)
         p.click("#sl-tog")
         check("klart: varje område säger sitt", not p.is_visible("#sl-nosun") and any("☀ sol i" in x for x in rad()) and all("sol" in x for x in rad()), rad())
+        # Nysnö på 7 och 14 dagar (2 jan 2027)
+        def nysum(ort, cm, updated="2026-12-14 07:00"):
+            d = json.loads(json.dumps(data))
+            d[ort]["newSnow"] = cm
+            if "snow" in d[ort] and "updated" in d[ort]["snow"]:
+                d[ort]["snow"].update(updated=updated, new24=cm.get(updated[:10]))
+            p = page_for(b, ort, dag, d)
+            return " | ".join(x.replace("\u00a0", " ") for x in p.locator("#nysum span").all_inner_texts()) if p.is_visible("#nysum") else ""
+        alla = {f"2026-12-{i:02d}": 2 for i in range(1, 15)}
+        for namn2, got, want in [
+                ("alla dagar", nysum("niseko", alla), "(7d: 14, | 14d: 28 cm)"),
+                ("en dag saknas", nysum("niseko", {k: v for k, v in alla.items() if k != "2026-12-03"}),
+                 "(7d: 14, | 14d: 26+ cm)"),
+                ("bara åtta dagar, senast i går", nysum("niseko", {k: v for k, v in alla.items() if "2026-12-06" <= k <= "2026-12-13"}, "2026-12-13 07:00"),
+                 "(7d: 14, | 14d: 16+ cm)"),
+                ("för få dagar", nysum("niseko", {"2026-12-14": 5}), ""),
+                ("inte Tänndalen", nysum("tanndalen", alla), "")]:
+            check("nysnö, " + namn2, got == want, got)
         b.close()
     srv.shutdown()
     print("Allt stämmer." if not fails else f"{fails} fel")

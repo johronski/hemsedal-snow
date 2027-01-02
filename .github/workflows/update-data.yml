@@ -24,15 +24,11 @@ jobs:
           python-version: "3.12"
       - name: Hämta data för alla orter
         run: python scripts/update_data.py || { echo "SKISTAR_FAIL=1" >> "$GITHUB_ENV"; echo "::warning::SkiStar kunde inte läsas"; }
-      - name: Spara Tomamus snö i en egen fil (syns inte på sidan)
-        continue-on-error: true   # får aldrig stoppa uppdateringen
-        run: python scripts/samla_tomamu.py
       - name: Committa om något ändrats
         run: |
           git add data.json
           if [ -f wxlog.json ]; then git add wxlog.json; fi   # väderloggen, ny fil första gången
           if [ -f rapporter/riksgransen-logg.json ]; then git add rapporter/riksgransen-logg.json; fi   # Riksgränsens snörapport
-          if [ -f rapporter/tomamu-logg.json ]; then git add rapporter/tomamu-logg.json; fi   # Tomamu, innan orten är publicerad
           if git diff --cached --quiet; then
             echo "Ingen ändring."
             exit 0
