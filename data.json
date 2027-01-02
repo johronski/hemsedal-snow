@@ -678,13 +678,13 @@
    "terrain": 38
   }
  ],
- "fetched": "2027-01-02T16:02+01:00",
+ "fetched": "2027-01-02T16:34+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2027-01-02T16:01+01:00",
+ "forecastFetched": "2027-01-02T16:33+01:00",
  "hourly": {
   "time": [
    "2027-01-02T00:00",
@@ -1475,14 +1475,14 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T16:01+01:00",
+  "forecastFetched": "2027-01-02T16:33+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00",
+  "fetched": "2027-01-02T16:34+01:00",
   "newSnow": {
    "2026-12-20": 3,
    "2026-12-21": 0,
@@ -2759,7 +2759,7 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T16:01+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2767,7 +2767,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00",
+  "fetched": "2027-01-02T16:34+01:00",
   "newSnow": {
    "2026-12-20": 6,
    "2026-12-21": 0,
@@ -3546,13 +3546,13 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T16:01+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00"
+  "fetched": "2027-01-02T16:34+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3584,12 +3584,12 @@
    {
     "n": "TSD de Montjoie",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK des Foyères",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD Olympique",
@@ -3624,12 +3624,12 @@
    {
     "n": "TSD de Nant Rouge",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TS de Jonction",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TS Aiguille Croche",
@@ -3644,7 +3644,7 @@
    {
     "n": "TK de la Grevettaz",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Véleray",
@@ -3659,7 +3659,7 @@
    {
     "n": "TC de la Ruelle",
     "t": "Gondol",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TSD du Col",
@@ -3669,17 +3669,17 @@
    {
     "n": "TK de la Ruelle",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Choton",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "TK du Plan",
     "t": "Släplift",
-    "s": "Open"
+    "s": "Closed"
    }
   ],
   "slopes": [
@@ -3988,23 +3988,30 @@
   },
   "notes": {
    "TC du Signal": "Prévision d'ouverture",
+   "TSD de Montjoie": "Prévision d'ouverture",
+   "TK des Foyères": "Prévision d'ouverture",
    "TSD Olympique": "Prévision d'ouverture",
    "TSD Bûche Croisée": "Prévision d'ouverture",
    "TK du Signal": "Prévision d'ouverture",
    "TK de Roselette": "Prévision d'ouverture",
    "TK Pierre Blanche": "Prévision d'ouverture",
    "TSD des Tierces": "RISQUE D'AVALANCHE",
+   "TSD de Nant Rouge": "Prévision d'ouverture",
+   "TS de Jonction": "Prévision d'ouverture",
    "TS Aiguille Croche": "RISQUE D'AVALANCHE",
    "TK du Monument": "RISQUE D'AVALANCHE",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
+   "TC de la Ruelle": "Prévision d'ouverture",
    "TSD du Col": "Prévision d'ouverture",
+   "TK de la Ruelle": "Prévision d'ouverture",
+   "TK du Choton": "Prévision d'ouverture",
    "TK du Plan": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "La Combe": "RISQUE AVALANCHE",
    "Olympique": "PARTIE SUPÉRIEURE FERMÉE",
    "Les Rhodos": "Prévision d'ouverture",
    "Les Prés": "Prévision d'ouverture"
   },
-  "liftsOpen": 11,
+  "liftsOpen": 2,
   "liftsTotal": 25,
   "slopesOpen": 34,
   "slopesTotal": 50,
@@ -4296,14 +4303,14 @@
     89
    ]
   },
-  "forecastFetched": "2027-01-02T16:01+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00",
+  "fetched": "2027-01-02T16:34+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4582,12 +4589,21 @@
   },
   "expected": [
    "TC du Signal",
+   "TSD de Montjoie",
+   "TK des Foyères",
    "TSD Olympique",
    "TSD Bûche Croisée",
    "TK du Signal",
    "TK de Roselette",
    "TK Pierre Blanche",
-   "TSD du Col"
+   "TSD de Nant Rouge",
+   "TS de Jonction",
+   "TK de la Grevettaz",
+   "TC de la Ruelle",
+   "TSD du Col",
+   "TK de la Ruelle",
+   "TK du Choton",
+   "TK du Plan"
   ],
   "dayOpen": {
    "date": "2027-01-02",
@@ -5374,14 +5390,14 @@
     97
    ]
   },
-  "forecastFetched": "2027-01-02T16:01+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00",
+  "fetched": "2027-01-02T16:34+01:00",
   "newSnow": {
    "2026-12-18": 15,
    "2026-12-19": 20,
@@ -6086,7 +6102,7 @@
     49
    ]
   },
-  "forecastFetched": "2027-01-02T16:02+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -6095,7 +6111,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00",
+  "fetched": "2027-01-02T16:34+01:00",
   "newSnow": {
    "2026-12-21": 0,
    "2026-12-22": 0,
@@ -7449,7 +7465,7 @@
     93
    ]
   },
-  "forecastFetched": "2027-01-02T16:02+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7457,7 +7473,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00",
+  "fetched": "2027-01-02T16:34+01:00",
   "newSnow": {
    "2026-12-20": 0,
    "2026-12-21": 0,
@@ -8023,7 +8039,7 @@
     91
    ]
   },
-  "forecastFetched": "2027-01-02T16:02+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-26": 60,
@@ -8046,7 +8062,7 @@
    "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00",
+  "fetched": "2027-01-02T16:34+01:00",
   "dayOpen": {
    "date": "2027-01-02",
    "lifts": 6,
@@ -8581,7 +8597,7 @@
     77
    ]
   },
-  "forecastFetched": "2027-01-02T16:02+01:00",
+  "forecastFetched": "2027-01-02T16:34+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-20": 10,
@@ -8601,6 +8617,6 @@
    "tomamu-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T16:02+01:00"
+  "fetched": "2027-01-02T16:34+01:00"
  }
 }
