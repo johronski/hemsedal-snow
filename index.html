@@ -512,7 +512,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2027-01-02 09:45';
+const VERSION='2027-01-02 10:05';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1159,9 +1159,9 @@ const renderTop=()=>{
   seasonChart(hs,sl,td);
 };
 
-// Dagens råd under nedräkningen (2 jan 2027, användarens ja): hur man klär sig och var solen är, för dagen som nedräkningen
-// gäller. Bygger på väder, sol och öppet, aldrig på föret (en grov uppskattning ska inte stå överst). Siffrorna står i rutorna
-// under, så råden upprepar dem inte. Visas inte när backen är stängd den dagen och inte den sista timmen.
+// Raden under nedräkningen (2 jan 2027, användarens ja): vädret på toppen och var solen är, för dagen som nedräkningen
+// gäller. Prognos, inga råd, och aldrig föret (en grov uppskattning ska inte stå överst).
+// Visas inte när backen är stängd den dagen och inte den sista timmen.
 // Solen: platsen nämns bara när källan säger vad som är öppet (inte Tänndalen, och inte Niseko på natten).
 const sunTip=(all,anyOpen)=>{
   const area=n=>D.slopes.find(x=>x.n===n)?.a,avg=a=>a.reduce((n,x)=>n+x[1].v,0)/a.length;
@@ -1175,19 +1175,20 @@ const sunTip=(all,anyOpen)=>{
   if(!t)return 'Ingen sol att räkna med.';
   if(!k&&top[1].v/100*SUN.ms/6e4<37.5)return 'Bara korta stunder med sol.'; // avrundas till högst en halvtimme
   return anyOpen?`Soligast i ${place||slopeName(top[0])}, ${k||t}.`:`Sol väntas i backarna, som mest ${t}.`};
-// Kläderna: lägsta ”känns som” på toppen under åkfönstret (samma siffra som i väderrutan). Gränserna är egna tumregler.
-const dressTip=(f,wind,rain,rainLow)=>{
-  const cold=f<=-25?`Mycket kallt på toppen: skydda ansiktet och händerna och ta pauser inne.`
-    :f<=-15?`Kallt ${wind>=8?'och blåsigt ':''}på toppen: ta ett extra lager och skydda ansiktet.`
-    :f<=-5?(wind>=8?'Blåsigt på toppen: ta vindtäta kläder.':'Vanliga vinterkläder räcker.')
-    :f<=3?(wind>=8?'Milt men blåsigt på toppen: ta vindtäta kläder.':'Milt: klä dig lite tunnare.'):'Varmt: klä dig lätt.';
-  return rain>=0.5?'Regn på toppen: ta vattentäta kläder.':rainLow>=0.5?(f<=-15||wind>=8?cold+' ':'')+'Regn längre ner: ta vattentätt ytterst.':cold};
+// Vädret på toppen: lufttemperaturen som spann (inte ”känns som”, den står i väderrutan), vinden från 8 m/s med väderrutans ord,
+// snö och regn från 0,5. Inga klädråd (användaren 2 jan 2027): läsaren väljer själv. a och b = timmarna på toppen och i dalen.
+const topTip=(a,b)=>{
+  const T=a.map(h=>h.t),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T)),sum=(x,k)=>x.reduce((n,h)=>n+num(h[k]),0);
+  const pl=v=>(v>0?'+':'')+deg(v),wind=Math.round(Math.max(...a.map(h=>num(h.w)))),sn=sum(a,'s');
+  return 'På toppen '+[lo===hi?pl(lo):`${pl(lo).slice(0,-1)} till ${pl(hi)}`,wind>=8?windWord(wind):'',
+    sn>=1?`ca ${Math.round(sn)}${NB}cm snö`:sn>=0.5?`under 1${NB}cm snö`:'',
+    sum(a,'r')>=0.5?'regn':sum(b,'r')>=0.5?'regn längre ner':''].filter(Boolean).join(', ')+'.'};
 const renderTip=(S,now,td)=>{
   const el=$('cd-tip'),evn=S.cur&&(S.cur.k==='ev'||S.cur.k==='ext'),w=evn?[now,S.end]:SUN.win,out=[];
   if(w&&(evn||!SUN.closed)&&!(S.cur&&S.end-now<H)){
     const hs=M=>{const a=[];if(M)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(M[t]&&M[t].t!=null)a.push(M[t]);return a};
-    const a=hs(HRS[ORT]),b=hs(HRSD[ORT]),sum=x=>x.reduce((n,h)=>n+num(h.r),0);
-    if(a.length)out.push(dressTip(Math.round(Math.min(...a.map(h=>h.f??h.t))),Math.max(...a.map(h=>num(h.w))),sum(a),sum(b)));
+    const a=hs(HRS[ORT]),b=hs(HRSD[ORT]);
+    if(a.length)out.push(topTip(a,b));
     if(!evn&&SUN.tip)out.push(SUN.tip)}
   el.hidden=!out.length;
   const pre=S.cur?'':SUN.label||'';

@@ -10,6 +10,8 @@ Kör vid ändring av faktarutorna, noterna, föreraden eller filtren.
 """
 import datetime as dt
 import json
+import os
+import re
 
 from playwright.sync_api import sync_playwright
 
@@ -108,16 +110,27 @@ def main():
         h = t(page_for(b, "are", dt.datetime(2027, 1, 2, 11, 0, tzinfo=ts.SE), data), "#hours")
         check("öppettiderna på en rad", h == "I dag 09:30–15:00. Vissa liftar 08:00–20:00", h)
         check("öppettider med uppehåll skrivs ut", "förlängt i vissa liftar" in t(p, "#hours"), t(p, "#hours"))
-        # Dagens råd under nedräkningen
+        # Raden under nedräkningen: vädret på toppen och solen
         rad0 = lambda o, n, m, mo=12, d=14: t(page_for(b, o, dt.datetime(2026 if mo == 12 else 2027, mo, d, n, 0, tzinfo=ts.SE), data, moln=m), "#cd-tip")
         x = rad0("are", 11, 0)
-        check("råd: kläder och soligaste området", "Soligast i " in x and "kl." in x and not x.startswith("I "), x)
+        check("raden: toppen och soligaste området", x.startswith("På toppen ") and "Soligast i " in x and "kl." in x, x)
         x = rad0("are", 11, 100)
-        check("råd: ingen sol sägs", x.endswith("Ingen sol att räkna med."), x)
+        check("raden: ingen sol sägs", x.endswith("Ingen sol att räkna med."), x)
         x = rad0("klappen", 21, 0)
-        check("råd: kvällen före gäller i morgon", x.startswith("I morgon: "), x)
-        check("råd: inte sista timmen", rad0("klappen", 15, 0) == "")
-        check("råd: inte när backen är stängd nästa dag", rad0("tanndalen", 16, 0) == "", rad0("tanndalen", 16, 0))
+        check("raden: kvällen före gäller i morgon", x.startswith("I morgon: "), x)
+        check("raden: inte sista timmen", rad0("klappen", 15, 0) == "")
+        check("raden: inte när backen är stängd nästa dag", rad0("tanndalen", 16, 0) == "", rad0("tanndalen", 16, 0))
+        src = open(os.path.join(ts.ROOT, "index.html"), encoding="utf-8").read()  # sidans skript är inkapslat: hämta funktionen ur filen
+        js = "".join(re.search(rf"^const {f}=.*$", src, re.M).group(0) + "\n" for f in ("NB", "num", "deg", "windWord"))
+        js += re.search(r"^const topTip=.*?join\(', '\)\+'\.'\};$", src, re.M | re.S).group(0)
+        tip = lambda a, b=[]: p.evaluate("([a,b])=>{" + js + "\nreturn topTip(a,b)}", [a, b]).replace("\u00a0", " ")
+        h0 = lambda t, w=3, s=0, r=0: dict(t=t, f=t - 9, w=w, s=s, r=r)
+        for got, want in [(tip([h0(-8), h0(-5.2)]), "På toppen −8 till −5°."),
+                          (tip([h0(-11), h0(-8, 9)]), "På toppen −11 till −8°, frisk vind."),
+                          (tip([h0(-4, 3, 3), h0(-4, 3, 3)]), "På toppen −4°, ca 6 cm snö."),
+                          (tip([h0(-0.3, 15, 0, 1), h0(2)], [h0(3, 3, 0, 1)]), "På toppen 0 till +2°, hård vind, regn."),
+                          (tip([h0(-2, 3, 0.6), h0(0)], [h0(3, 3, 0, 1)]), "På toppen −2 till 0°, under 1 cm snö, regn längre ner.")]:
+            check("raden: " + want, got == want, got)
         # Sol per område: ingen sol alls sägs en gång under rubriken, annars säger varje område sitt
         rad = lambda: p.locator("#slopes .grpbtn").all_inner_texts()
         p = page_for(b, "are", dag, data, moln=100)
