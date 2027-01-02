@@ -34,7 +34,7 @@ Liftar, senaste rapport
 0 / 21
 Nedfarter, senaste rapport
 –
-Nysnö: ingen ny rapport sedan 12 dec
+Nysnö: ingen ny rapport sedan 12 dec (7d, 14d: uppgift saknas)
 ca 59 cm
 Väntad snö 5 dygn
 Snön: pudersnö. Mätt av Grand Hirafu lör 12 dec kl. 07:24 japansk tid.
@@ -98,7 +98,7 @@ Annupuri
 Ingen uppgift om nedfarterna – källan visar bara Grand Hirafu. Se pistkartan
 Visa 21 stängda nedfarter
 Så räknar vi
-Status enligt Grand Hirafu, hämtad lör 12 dec kl. 15:41. Bara Grand Hirafu redovisar status per nedfart, så nedfartslistan gäller Grand Hirafu. Liftlistan gäller alla fyra områdena. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid. Sol räknas för de 21 av 21 nedfarter som finns i kartdatan från OpenStreetMap. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på Niseko Uniteds pistkarta 2026/27. Nysnön är ortens egen siffra för det senaste dygnet.
+Status enligt Grand Hirafu, hämtad lör 12 dec kl. 15:41. Bara Grand Hirafu redovisar status per nedfart, så nedfartslistan gäller Grand Hirafu. Liftlistan gäller alla fyra områdena. Färgerna följer japansk standard: grön för nybörjare, röd medel och svart svår. Klockslag för öppettider, mätningar, sol och väder är japansk tid, 8 timmar före svensk vintertid. Tiden för hämtningen visas i telefonens tid. Sol räknas för de 21 av 21 nedfarter som finns i kartdatan från OpenStreetMap. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på Niseko Uniteds pistkarta 2026/27. Nysnön är ortens egen siffra för det senaste dygnet. ”Uppgift saknas” betyder att orten rapporterat färre än hälften av dagarna.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

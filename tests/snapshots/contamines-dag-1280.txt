@@ -35,7 +35,7 @@ Kan vara inaktuellt. Senaste kontroll mot Les Contamines var lör 12 dec kl. 15:
 26 / 50
 Öppna nedfarter
 –
-Nysnö: ingen ny rapport sedan 12 dec
+Nysnö: ingen ny rapport sedan 12 dec (7d, 14d: uppgift saknas)
 ca 63 cm
 Väntad snö 5 dygn
 Även Signal 82 cm, Ruelle 76 cm. Nysnö vid Signal. Mätt av Les Contamines lör 12 dec kl. 15:29.
@@ -276,7 +276,7 @@ Les Plans
 ☀ Sol ca 3 h, kl. 11–14:15
 fram till stängning
 Så räknar vi
-Status enligt Les Contamines, hämtad lör 12 dec kl. 15:41. Sol räknas för de 48 av 50 nedfarter som finns i kartdatan från OpenStreetMap. För 5 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos. Nysnön är ortens egen siffra för det senaste dygnet.
+Status enligt Les Contamines, hämtad lör 12 dec kl. 15:41. Sol räknas för de 48 av 50 nedfarter som finns i kartdatan från OpenStreetMap. För 5 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos. Nysnön är ortens egen siffra för det senaste dygnet. ”Uppgift saknas” betyder att orten rapporterat färre än hälften av dagarna.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

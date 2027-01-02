@@ -512,7 +512,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2027-01-02 12:50';
+const VERSION='2027-01-02 13:25';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1092,7 +1092,10 @@ const renderTop=()=>{
   setT($('f-new'),rep&&fresh?`${Math.round(rep.cm)}${NB}cm`:'–');$('f-new').classList.toggle('old',rd!=null&&rd<td);
   setT($('l-new'),rd==null?'Nysnö enligt orten':fresh?`Nysnö ${dayW(rd,td)} enligt orten`:`Nysnö: ingen ny rapport sedan ${dm(rd)}`);
   const per=td<op||td>cl?[]:nysnoSum(td),nye=$('nysum');nye.hidden=!per.length;
-  nye.innerHTML=per.length?' '+per.map((x,i)=>`<span>${i?'':'('}${x.n}d: ${x.cm}${x.miss?'+':''}${i<per.length-1?',':NB+'cm)'}</span>`).join(' '):'';
+  // ”cm” vid båda och ”uppgift saknas” i stället för en tom plats (användaren 2 jan 2027)
+  const pc=per.filter(x=>x.cm!=null),pn=per.filter(x=>x.cm==null).map(x=>x.n+'d').join(', ');
+  const pt=[...pc.map(x=>`${x.n}d: ${x.cm}${x.miss?'+':''}${NB}cm`),...(pn?[pn+': uppgift saknas']:[])];
+  nye.innerHTML=pt.length?' '+pt.map((x,i)=>`<span>${i?'':'('}${x}${i<pt.length-1?',':')'}</span>`).join(' '):'';
   setT($('f-fc'),fc.length?`${fsum>=0.5?'ca ':''}${Math.round(fsum)}${NB}cm`:'–');
   // Temperatur, vind och vindvarningen står i väderblocket (renderDay), för samma tid som solen
   // Kläppen anger ingen mättid: då står när vi hämtade. Trysil: först snödjupet per område (D.snowPre).
@@ -1130,9 +1133,12 @@ const renderTop=()=>{
   // källa; O.litOnly: bara ortens källa (Tänndalen, där OpenStreetMap saknar belysning).
   if(T&&T.lit&&T.lit.length&&litToday())note+=` ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på ${O.litOnly||'OpenStreetMap'+(O.litSrc?' och '+O.litSrc:'')}.`;
   // Nysnörutan säger bara ”Nysnö i dag” och ”7 dagar 125+” (2 jan 2027): källan och plustecknet förklaras här
-  if(rep)note+=' Nysnön är ortens egen siffra för det senaste dygnet'+(per.length?', och för 7 och 14 dagar summan av ortens dagsrapporter i cm.':'.');
-  const pm=per.filter(x=>x.miss);
+  if(rep)note+=' Nysnön är ortens egen siffra för det senaste dygnet'+(pc.length?', och för 7 och 14 dagar summan av ortens dagsrapporter i cm.':'.');
+  const pm=pc.filter(x=>x.miss);
   if(pm.length)note+=` Plustecknet betyder minst: rapport saknas för ${pm.map(x=>`${x.miss} av de senaste ${x.n}${NB}dagarna`).join(' och ')}.`;
+  if(pn&&rep&&rep.day==null)note+=' Siffran saknar datum hos orten, så den går inte att summera för 7 och 14 dagar.';
+  else if(pn)note+=' ”Uppgift saknas” betyder att orten rapporterat färre än hälften av dagarna.';
+  if(O.nysnoEjForet&&pc.length)note+=' Är siffran densamma som dagen före räknas den inte igen, eftersom den ibland står kvar i flera dagar.';
   setT($('statusnote'),note);
 
   updateSun(S,now,td);
@@ -1636,14 +1642,16 @@ const ortRep=()=>{const k=(D&&D.skistar)||{},u=wallLocal(k.updated),ds=Object.ke
 // Nysnö på 7 och 14 dagar (2 jan 2027, användaren inför Japanresan: ”hur mycket nysnö har det kommit senaste 1–2 veckorna”):
 // summan av ortens dagliga rapporter till och med den senaste (i dag eller i går). Saknas dagar får summan ett plus,
 // ”125+”, som förklaras med antalet dagar under ”Så räknar vi” (användarens ja till den korta formen samma dag).
-// En period där färre än hälften av dagarna har rapport visas inte. Inte Tänndalen (siffran kan stå kvar i dagar) eller
-// Kläppen (ingen mättid).
+// Har färre än hälften av dagarna rapport är cm null: ”uppgift saknas”, aldrig 0 (användaren 2 jan 2027: ”behöver synas
+// även om noll”). Kläppen saknar mättid och går inte att summera. Tänndalen (nysnoEjForet): bara skrapans värden per
+// mätdag, och en siffra som är oförändrad från dagen före räknas som saknad, eftersom den kan stå kvar i dagar.
 const nysnoSum=td=>{
-  const rep=ortRep();if(O.nysnoEjForet||!rep||rep.day==null)return[];
-  const end=rep.day>=td?td:td-DAY;
-  const per=n=>{const v=[];for(let i=0;i<n;i++){const c=ortSnow(end-i*DAY);if(c!=null)v.push(c)}
-    return v.length*2<n?null:{n,miss:n-v.length,cm:Math.round(v.reduce((a,b)=>a+b,0))}};
-  return[7,14].map(per).filter(Boolean)};
+  const rep=ortRep();if(!rep)return[];
+  const end=rep.day>=td?td:td-DAY,log=RAW_O().newSnow||{};
+  const day=d=>{if(!O.nysnoEjForet)return ortSnow(d);const c=log[iso(d)];return c==null||(c>0&&c===log[iso(d-DAY)])?null:c};
+  const per=n=>{const v=[];if(rep.day!=null)for(let i=0;i<n;i++){const c=day(end-i*DAY);if(c!=null)v.push(c)}
+    return{n,miss:n-v.length,cm:v.length*2<n?null:Math.round(v.reduce((a,b)=>a+b,0))}};
+  return[7,14].map(per)};
 // Föret räknar bara de sju senaste mätdagarna, som före 2 jan 2027 då newSnow började spara 14
 const foretSnow=(d,dal)=>{const k=Object.keys(RAW_O().newSnow||{}).sort().slice(-7);return k.length&&iso(d)<k[0]?null:ortSnow(d,dal)};
 // Föret även nere i backen (användarens önskemål 6 dec 2026): lägsta punkten på nedfarter och liftar i

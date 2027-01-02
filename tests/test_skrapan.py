@@ -244,6 +244,20 @@ class NysnoPerDag(unittest.TestCase):
                 ud.log_new_snow(data)
         self.assertEqual(data["tomamu"]["newSnow"], {"2027-01-03": 9, "2027-01-04": 5})
 
+    def test_tanndalen_bara_stamplat_samma_dag(self):
+        d = {"tanndalen": {"newSnow": {"2026-12-30": 5}, "snow": {"new24": 4, "updated": "2027-01-04 13:00"}}}
+        with tempfile.TemporaryDirectory() as tmp:
+            fil = os.path.join(tmp, "h.json")
+            with open(fil, "w", encoding="utf-8") as f:
+                json.dump({"orter": {"tanndalen": {"2026-12-30": 0}}}, f)
+            with mock.patch.object(ud, "NEW_SNOW_HIST", fil):
+                with mock.patch.object(ud, "today", return_value="2027-01-05"):
+                    ud.log_new_snow(d)  # morgonens siffra med gårdagens datum sparas inte, dubbelräknad dag rättas
+                self.assertEqual(d["tanndalen"]["newSnow"], {"2026-12-30": 0})
+                with mock.patch.object(ud, "today", return_value="2027-01-04"):
+                    ud.log_new_snow(d)
+        self.assertEqual(d["tanndalen"]["newSnow"], {"2026-12-30": 0, "2027-01-04": 4})
+
     def test_sparas_per_matdag(self):
         data = {"skistar": {"new24": 2, "updated": "2026-12-14 09:59"}, "klappen": {"snow": {"new24": 5}},
                 "niseko": {"snow": {"new24": 10, "updated": "2026-12-15T07:00"}}, "trysil": {"snow": {}, "updated": None}}

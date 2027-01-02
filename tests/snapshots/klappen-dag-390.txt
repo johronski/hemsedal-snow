@@ -34,7 +34,7 @@ Kan vara inaktuellt. Senaste kontroll mot Kläppen var lör 12 dec kl. 15:41. Se
 19 / 41
 Öppna nedfarter
 0 cm
-Nysnö enligt orten
+Nysnö enligt orten (7d, 14d: uppgift saknas)
 ca 57 cm
 Väntad snö 5 dygn
 Enligt Kläppen, hämtat lör 12 dec kl. 15:41.
@@ -214,7 +214,7 @@ Upplyst för kvällsåkning
 ☀ Sol ca 1 h 45 min, kl. 11–13:15 och 14–14:30
 fram till stängning
 Så räknar vi
-Status enligt Kläppen, hämtad lör 12 dec kl. 15:41. Sol räknas för de 40 av 41 nedfarter som finns i kartdatan från OpenStreetMap. För 5 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på OpenStreetMap. Nysnön är ortens egen siffra för det senaste dygnet.
+Status enligt Kläppen, hämtad lör 12 dec kl. 15:41. Sol räknas för de 40 av 41 nedfarter som finns i kartdatan från OpenStreetMap. För 5 av dem är läget bedömt med ortens pistkarta, så solen är ungefärlig, särskilt mitt i vintern. Övriga visar varför de saknar solprognos. ”Upplyst för kvällsåkning” visas de dagar backen har öppet efter kl. 17 och bygger på OpenStreetMap. Nysnön är ortens egen siffra för det senaste dygnet. Siffran saknar datum hos orten, så den går inte att summera för 7 och 14 dagar.
 Sol: ungefär hur länge nedfarten ligger i solsken fram till stängning (när backen är stängd: under nästa dags öppettid). Beräkningen tar hänsyn till solens läge, skugga från omgivande fjäll (höjdmodell), nedfartens lutning och väderstreck samt molnighet enligt Open-Meteo. Klockslaget visar när minst halva nedfarten har sol och det inte är mulet (under 70 % moln). För liftarna räknas skugga från fjällen och moln, och ”i ansiktet” betyder att solen står framför dig på väg upp. Det är en uppskattning: tunna moln och dis syns inte, och nedfartens läge är förenklat till några punkter.
 Prognos vid toppen per dygn
 Dag	Väder	Snö	Max / min	Vind (byar), m/s

@@ -221,8 +221,14 @@ def log_new_snow(data):
             continue
         if hist.get(o):  # dagar före första hämtningen, eller äldre än de sju som sparades förut
             log = {**hist[o], **d.get("newSnow", {})}
+            if o == "tanndalen":  # tidigare sparade dagar var dubbelräknade (2 jan 2027, se nedan)
+                log.update(hist[o])
             d["newSnow"] = {k: log[k] for k in sorted(log)[-NEW_SNOW_DAYS:]}
         if not isinstance(n, (int, float)) or not upd:
+            continue
+        # Tänndalen: morgonens nya siffra har gårdagens datum tills SLAO stämplar om kl. 13. Spara den först då, annars
+        # räknas samma snö både i går och i dag (2 jan 2027).
+        if o == "tanndalen" and upd[:10] != today():
             continue
         for falt, cm in (("newSnow", n), ("newSnowB", (d.get("snow") or {}).get("new24b"))):
             if isinstance(cm, (int, float)):

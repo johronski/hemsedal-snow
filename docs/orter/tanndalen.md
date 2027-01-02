@@ -16,4 +16,4 @@ Fakta, källor och beslut för orten (flyttat ur CLAUDE.md 12 dec 2026). Gemensa
 - **Lavin**: Lavinprognoser (västra Härjedalsfjällen).
 - Undersökta men inte använda: skiresort.info (samma SLAO-värde), freeride.com (403 till skript).
 - **data.json** `tanndalen{lifts[{n,t,s}], liftsUpdated, liftsOpen, liftsTotal, slopesTotal, snow{slope,terrain,new24,slopesOpen,updated}, history, forecast, hourly, forecastFetched, fetched, failing, sourcesOk}`.
-- **Nysnön räknas inte i föret** (16 dec 2026, `nysnoEjForet` i ortfilen): SLAO-siffran stod kvar i flera dagar med nytt datum (12 cm 7–11 dec medan djupet ökade 2 cm). Den visas i faktarutan; föret använder bara vädermodellen.
+- **Nysnön räknas inte i föret** (16 dec 2026, `nysnoEjForet` i ortfilen): SLAO-siffran stod kvar i flera dagar med nytt datum (12 cm 7–11 dec medan djupet ökade 2 cm). Den visas i faktarutan; föret använder bara vädermodellen. Summan för 7 och 14 dagar: nya siffran kommer på morgonen med gårdagens datum och stämplas om kl. 13, så den sparas först då (2 jan 2027; CLAUDE.md avsnitt 0).
