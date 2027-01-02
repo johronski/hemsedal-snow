@@ -678,13 +678,13 @@
    "terrain": 38
   }
  ],
- "fetched": "2027-01-02T08:57+01:00",
+ "fetched": "2027-01-02T09:03+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2027-01-02T08:54+01:00",
+ "forecastFetched": "2027-01-02T09:01+01:00",
  "hourly": {
   "time": [
    "2027-01-02T00:00",
@@ -1470,14 +1470,14 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T08:54+01:00",
+  "forecastFetched": "2027-01-02T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:57+01:00",
+  "fetched": "2027-01-02T09:03+01:00",
   "newSnow": {
    "2026-12-26": 2,
    "2026-12-27": 0,
@@ -2747,7 +2747,7 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T08:55+01:00",
+  "forecastFetched": "2027-01-02T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2755,7 +2755,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:57+01:00",
+  "fetched": "2027-01-02T09:03+01:00",
   "newSnow": {
    "2026-12-27": 0,
    "2026-12-28": 0,
@@ -3527,13 +3527,13 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T08:55+01:00",
+  "forecastFetched": "2027-01-02T09:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:57+01:00"
+  "fetched": "2027-01-02T09:03+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3550,12 +3550,12 @@
    {
     "n": "TC de Montjoie Lay",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TC de la Gorge",
     "t": "Gondol",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TC du Signal",
@@ -3968,10 +3968,6 @@
    "Les Prés": "Closed"
   },
   "notes": {
-   "TK des Loyers": "ENNEIGEMENT INSUFFISANT",
-   "Télébaby": "ENNEIGEMENT INSUFFISANT",
-   "TC de Montjoie Lay": "Prévision d'ouverture",
-   "TC de la Gorge": "Prévision d'ouverture",
    "TC du Signal": "Prévision d'ouverture",
    "TSD de Montjoie": "Prévision d'ouverture",
    "TK des Foyères": "Prévision d'ouverture",
@@ -3987,7 +3983,7 @@
    "TK du Monument": "RISQUE D'AVALANCHE",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "TC de la Ruelle": "Prévision d'ouverture",
-   "TSD du Col": "Prévision d'ouverture",
+   "TSD du Col": "OUVERTURE RETARDEE : PREPARATION",
    "TK de la Ruelle": "Prévision d'ouverture",
    "TK du Choton": "Prévision d'ouverture",
    "TK du Plan": "DECONSEILLE AUX DEBUTANTS ET -125CM",
@@ -3995,7 +3991,7 @@
    "Olympique": "PARTIE SUPÉRIEURE FERMÉE",
    "Les Rhodos": "Prévision d'ouverture"
   },
-  "liftsOpen": 0,
+  "liftsOpen": 2,
   "liftsTotal": 25,
   "slopesOpen": 34,
   "slopesTotal": 50,
@@ -4287,13 +4283,14 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T08:56+01:00",
-  "failing": true,
+  "forecastFetched": "2027-01-02T09:02+01:00",
+  "failing": false,
   "sourcesOk": [
+   "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:01+01:00",
+  "fetched": "2027-01-02T09:03+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4317,8 +4314,8 @@
      "depth": 15
     }
    },
-   "new24": null,
-   "updated": null
+   "new24": 49,
+   "updated": "2027-01-02 09:00"
   },
   "history": [
    {
@@ -4561,11 +4558,9 @@
    "2026-12-30": 0,
    "2026-12-31": 37,
    "2027-01-01": 28,
-   "2027-01-02": 45
+   "2027-01-02": 49
   },
   "expected": [
-   "TC de Montjoie Lay",
-   "TC de la Gorge",
    "TC du Signal",
    "TSD de Montjoie",
    "TK des Foyères",
@@ -4583,7 +4578,11 @@
    "TK du Choton",
    "TK du Plan"
   ],
-  "failSince": "2027-01-02T08:57+01:00"
+  "dayOpen": {
+   "date": "2027-01-02",
+   "lifts": 2,
+   "slopes": 34
+  }
  },
  "slopeNr": {
   "Trolløypa": "1",
@@ -5364,14 +5363,14 @@
     91
    ]
   },
-  "forecastFetched": "2027-01-02T08:56+01:00",
+  "forecastFetched": "2027-01-02T09:02+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:57+01:00",
+  "fetched": "2027-01-02T09:03+01:00",
   "newSnow": {
    "2026-12-25": 18,
    "2026-12-27": 10,
@@ -6064,7 +6063,7 @@
     31
    ]
   },
-  "forecastFetched": "2027-01-02T08:56+01:00",
+  "forecastFetched": "2027-01-02T09:02+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -6072,7 +6071,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:57+01:00",
+  "fetched": "2027-01-02T09:03+01:00",
   "newSnow": {
    "2026-12-27": 5,
    "2026-12-28": 2,
@@ -7419,7 +7418,7 @@
     83
    ]
   },
-  "forecastFetched": "2027-01-02T08:57+01:00",
+  "forecastFetched": "2027-01-02T09:03+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7427,7 +7426,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:57+01:00",
+  "fetched": "2027-01-02T09:03+01:00",
   "newSnow": {
    "2026-12-27": 3,
    "2026-12-28": 2,
@@ -7980,7 +7979,7 @@
     98
    ]
   },
-  "forecastFetched": "2027-01-02T08:57+01:00",
+  "forecastFetched": "2027-01-02T09:03+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-30": 20,
@@ -7999,7 +7998,7 @@
    "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T08:57+01:00",
+  "fetched": "2027-01-02T09:03+01:00",
   "dayOpen": {
    "date": "2027-01-02",
    "lifts": 6,
