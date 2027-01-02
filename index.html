@@ -512,7 +512,7 @@ const METEO_MIN=30;   // hämta prognosen från Open-Meteo högst så här ofta 
 
 // Senaste lyckade körning av workflowen som hämtar data. Används för att veta när vi senast kontrollerade SkiStar.
 // Sidans version (8 dec 2026, användarens önskemål): ändra VERSION vid varje ändring av sidan. Grenen läses ur adressen på raw.githack (testlänkar), annars main.
-const VERSION='2027-01-02 11:10';
+const VERSION='2027-01-02 11:16';
 const BRANCH=(/(^|\.)githack\.com$/.test(location.hostname)&&location.pathname.split('/')[3])||'';
 const RUNS='https://api.github.com/repos/johronski/hemsedal-snow/actions/workflows/update-data.yml/runs?status=success&per_page=1';
 // Prognos och molnighet per timme från Open-Meteo, samma som skriptet hämtar men direkt från sidan (CORS tillåts).
@@ -1161,7 +1161,7 @@ const renderTop=()=>{
 
 // Raden under nedräkningen (2 jan 2027, användarens ja): temperaturen och vinden på toppen för dagen som nedräkningen gäller,
 // alltså det som är svårt att bedöma från dalen. Regn när det väntas. Inga klädråd; moln, snö, sol och ”känns som” står längre ner.
-// Visas inte när backen är stängd den dagen och inte den sista timmen. a och b = timmarna på toppen och i dalen.
+// Visas inte när backen är stängd den dagen, annars ända till stängning. a och b = timmarna på toppen och i dalen.
 const topTip=(a,b)=>{
   const T=a.map(h=>h.t),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T)),rain=x=>x.reduce((n,h)=>n+num(h.r),0)>=0.5;
   const pl=v=>(v>0?'+':'')+deg(v);
@@ -1170,7 +1170,7 @@ const topTip=(a,b)=>{
 const renderTip=(S,now,td)=>{
   const el=$('cd-tip'),evn=S.cur&&(S.cur.k==='ev'||S.cur.k==='ext'),w=evn?[now,S.end]:SUN.win;
   const hs=M=>{const a=[];if(M)for(let t=w[0]-w[0]%H;t<w[1];t+=H)if(M[t]&&M[t].t!=null)a.push(M[t]);return a};
-  const a=w&&(evn||!SUN.closed)&&!(S.cur&&S.end-now<H)?hs(HRS[ORT]):[],pre=S.cur?'':SUN.label||'';
+  const a=w&&(evn||!SUN.closed)?hs(HRS[ORT]):[],pre=S.cur?'':SUN.label||'';
   el.hidden=!a.length;
   el.innerHTML=a.length?(pre?`<b>${esc(pre[0].toUpperCase()+pre.slice(1))}:</b> `:'')+esc(topTip(a,hs(HRSD[ORT]))):''};
 

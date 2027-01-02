@@ -116,7 +116,7 @@ def main():
         check("raden: bara toppens temperatur och vind", re.fullmatch(r"[−+\d]+( till [−+\d]+)?° på toppen, [a-zåäö ]*vind(, regn( längre ner)?)?", x), x)
         x = rad0("klappen", 21, 0)
         check("raden: kvällen före gäller i morgon", x.startswith("I morgon: "), x)
-        check("raden: inte sista timmen", rad0("klappen", 15, 0) == "")
+        check("raden: även sista timmen", "på\u00a0toppen" in rad0("klappen", 15, 0))
         check("raden: inte när backen är stängd nästa dag", rad0("tanndalen", 16, 0) == "", rad0("tanndalen", 16, 0))
         src = open(os.path.join(ts.ROOT, "index.html"), encoding="utf-8").read()  # sidans skript är inkapslat: hämta funktionen ur filen
         js = "".join(re.search(rf"^const {f}=.*$", src, re.M).group(0) + "\n" for f in ("NB", "num", "deg", "windWord"))
