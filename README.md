@@ -1,6 +1,6 @@
 # Snö- och solläget
 
-En enkel webbsida som visar vad som är öppet just nu i Hemsedal, Tänndalen, Åre, Kläppen, Trysil, Les Contamines, Niseko, Furano och Kiroro: liftar och nedfarter, snödjup, nedräkning till öppning eller stängning, prognos vid toppen och ungefär hur mycket sol varje nedfart får.
+En enkel webbsida som visar vad som är öppet just nu i Hemsedal, Tänndalen, Åre, Kläppen, Trysil, Les Contamines, Niseko, Furano, Kiroro och Tomamu: liftar och nedfarter, snödjup, nedräkning till öppning eller stängning, prognos vid toppen och ungefär hur mycket sol varje nedfart får.
 
 **Öppna sidan:** https://johronski.github.io/hemsedal-snow/
 

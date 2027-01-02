@@ -192,7 +192,7 @@ def snow_of(d, ort):
     sa = (CFG[ort].get("sida") or {}).get("sa")
     if sa:  # Trysil, Åre: nysnö i huvudområdet, mättid för orten
         return (sn.get(sa["main"]) or {}).get("new24"), t.get("updated")
-    if ort in ("tanndalen", "contamines", "niseko", "furano", "kiroro"):
+    if ort in ("tanndalen", "contamines", "niseko", "furano", "kiroro", "tomamu"):
         return sn.get("new24"), sn.get("updated")
     return sn.get("new24"), t.get("updated")  # Kläppen anger ingen mättid
 
@@ -1050,6 +1050,88 @@ def update_kiroro(data):
     return ok
 
 
+# ===== Tomamu (Hokkaido, Japan; 30 dec 2026) =====
+# Ortens egen sida (engelska, ren HTML; robots.txt stänger bara /wp-admin/) har allt: 29 nedfarter med nummer,
+# svårighetsgrad, preparering och öppen/stängd, 6 liftar, snödjup på toppen och vid basen och nysnö 24 h (en siffra).
+# Liftarnas status står bara som klass (”lift-name tower is-stopped”); klasserna finns i sidans condition.css.
+TO_URL = "https://www.snowtomamu.jp/winter/en/ski/ski-slope/condition/"
+TO_METEO_URL = meteo_for("tomamu")
+TO_STATUS = {"is-running": "Open", "is-schedule": "Opening soon", "is-survey": "On hold", "is-tempstop": "On hold",
+             "is-stopped": "Closed"}
+TO_NAMES = {"hotaru street": "Hotalu Street", "hotalu street": "Hotalu Street"}  # pistkartans stavning
+TO_DIFF = {"00": "g", "01": "g", "02": "r", "03": "k"}  # First Timer, Beginner, Intermediate, Advanced
+
+
+def to_status(cls, n):
+    s = next((TO_STATUS[c] for c in cls.split() if c in TO_STATUS), None)
+    if not s:  # okänd klass: hellre stängd än öppen
+        print(f"Tomamu: okänd status {cls!r} för {n}, räknas som stängd", file=sys.stderr)
+    return s or "Closed"
+
+
+def parse_tomamu(page):
+    """(liftar, nedfarter, snö, statusens tid) från Tomamus sida."""
+    clean = lambda s: " ".join(html.unescape(re.sub(r"<[^>]+>", " ", s)).split())
+    page = re.sub(r"<!--.*?-->", "", page, flags=re.S)
+    lifts = [{"n": clean(n), "s": to_status(cls, clean(n))}
+             for cls, n in re.findall(r'<div class="lift-name ([^"]*)"[^>]*>(.*?)</div>', page, re.S)]
+    lv = {int(n): TO_DIFF.get(d) for n, d in re.findall(r'<div class="course-no c(\d+) lv(\d+)', page)}
+    slopes = []
+    for cls, nr, name, st in re.findall(
+            r'<div class="course-condition-item ([^"]*)"[^>]*>\s*<div class="course-condition-item-no[^"]*">\s*(\d+)\s*</div>'
+            r'\s*<div class="course-condition-item-name">(.*?)</div>\s*<div class="course-condition-item-status">(.*?)</div>',
+            page, re.S):
+        name = clean(name)
+        n = f"{int(nr)} {TO_NAMES.get(name.lower(), name)}"
+        slopes.append({"n": n, "d": lv.get(int(nr)) or "o", "s": to_status(cls, n),
+                       "notes": ["Ungroomed"] if re.search(r"ungroomed|partly", st, re.I) else []})
+    times = [f"{y}-{mo}-{d} {t.zfill(5)}" for y, mo, d, t in re.findall(
+        r'<div class="condition-update[^"]*">\s*(\d{4})\.(\d\d)\.(\d\d)\s+(\d{1,2}:\d\d)', page)]
+
+    def cells(label):  # värdena i rutan med rubriken, i sidans ordning
+        m = re.search(r'<div class="condition-item-name">\s*' + label + r"(.*?)(?=<div class=\"condition-item-name\">|</section>)", page, re.S)
+        return re.findall(r'<div class="(?:condition-item-detail|quality-item)(?: en[^"]*)?">(.*?)<', m.group(1), re.S) if m else []
+    cm = lambda v: int(m.group(1)) if (m := re.match(r"\s*(\d+)", v or "")) else None
+    depth, q = cells("Snow depth"), [clean(x) for x in cells("Snow Quality")]
+    snow = {"slope": cm(depth[0]) if depth else None, "slope2": cm(depth[1]) if len(depth) > 1 else None,
+            "new24": cm(next(iter(cells("24-hour")), None)), "quality": q[0] if q else None,
+            "updated": times[0] if times else None}
+    return lifts, slopes, snow, times[1] if len(times) > 1 else None
+
+
+def update_tomamu(data):
+    to = data.setdefault("tomamu", {})
+    ok = []
+    try:
+        lifts, slopes, snow, upd = parse_tomamu(get(TO_URL))
+        for x in lifts + slopes:
+            print(f"  Tomamu: {x['n']} | {x['s']} | {x.get('d', '')} | {' / '.join(x.get('notes', []))}")
+        if len(lifts) < 4 or len(slopes) < 20:
+            raise ValueError(f"för få rader ({len(lifts)} liftar, {len(slopes)} nedfarter)")
+        to["lifts"] = [{"n": x["n"], "t": "Gondol" if "gondola" in x["n"].lower() else "Stollift", "s": x["s"]} for x in lifts]
+        to["slopes"] = [{"n": x["n"], "d": x["d"]} for x in slopes]
+        to["status"] = {x["n"]: x["s"] for x in slopes}
+        to["notes"] = {x["n"]: x["notes"] for x in slopes if x["notes"]}
+        to["liftsOpen"] = sum(1 for x in lifts if x["s"] == "Open")
+        to["liftsTotal"] = len(lifts)
+        to["slopesOpen"] = sum(1 for x in slopes if x["s"] == "Open")
+        to["slopesTotal"] = len(slopes)
+        if upd:
+            to["updated"] = upd
+        ok.append("tomamu")
+        print("  Tomamu snö:", snow, "status", upd)
+        if snow["slope"] is None or not snow["updated"]:
+            raise ValueError(f"snödjupet saknas, liftar och nedfarter är uppdaterade ({snow})")
+        to["snow"] = snow
+        add_history(to, snow["updated"][:10], {"slope": snow["slope"], "slope2": snow["slope2"]})
+        ok.append("tomamu-snow")
+    except Exception as e:  # noqa: BLE001
+        print("Tomamu misslyckades:", e, file=sys.stderr)
+    meteo_into(to, TO_METEO_URL, ok, "Tomamu")
+    to["failing"] = "tomamu" not in ok
+    return ok
+
+
 # ===== Furano (Hokkaido, Japan; 10 dec 2026) =====
 # Två källor, båda Prince Hotels:
 # 1. Furapuri (furapuri.com/ski/data.json): JSON som Prince Hotels ”Snow Report” läser var 15:e sekund. Liftarna
@@ -1559,7 +1641,8 @@ def main():
     oks = {"tanndalen": (update_tanndalen(data), "tanndalen"), "trysil": (update_trysil(data), "skistar-lists"),
            "klappen": (update_klappen(data), "klappen"), "contamines": (update_contamines(data), "contamines"),
            "niseko": (update_niseko(data), "niseko"), "furano": (update_furano(data), "furano"),
-           "are": (update_are(data), "skistar-lists"), "kiroro": (update_kiroro(data), "kiroro")}
+           "are": (update_are(data), "skistar-lists"), "kiroro": (update_kiroro(data), "kiroro"),
+           "tomamu": (update_tomamu(data), "tomamu")}
 
     log_new_snow(data)
     for o in ("contamines", "niseko", "kiroro"):  # källorna som nollar när liftarna stannat
