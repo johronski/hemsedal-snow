@@ -1,0 +1,12 @@
+{
+ "om": "Tomamus snö per dag ur ortens sida (snowtomamu.jp), sparad av scripts/samla_tomamu.py",
+ "dagar": {
+  "2027-01-02": {
+   "new24": 26,
+   "slope": 107,
+   "slope2": 76,
+   "quality": "Powder",
+   "updated": "2027-01-02 16:35"
+  }
+ }
+}
