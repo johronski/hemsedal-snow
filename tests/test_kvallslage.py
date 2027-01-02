@@ -147,11 +147,11 @@ def main():
             return " | ".join(x.replace("\u00a0", " ") for x in p.locator("#nysum span").all_inner_texts()) if p.is_visible("#nysum") else ""
         alla = {f"2026-12-{i:02d}": 2 for i in range(1, 15)}
         for namn2, got, want in [
-                ("alla dagar", nysum("niseko", alla), "7 dagar 14 | 14 dagar 28"),
+                ("alla dagar", nysum("niseko", alla), "(7d: 14, | 14d: 28 cm)"),
                 ("en dag saknas", nysum("niseko", {k: v for k, v in alla.items() if k != "2026-12-03"}),
-                 "7 dagar 14 | 14 dagar 26+"),
+                 "(7d: 14, | 14d: 26+ cm)"),
                 ("bara åtta dagar, senast i går", nysum("niseko", {k: v for k, v in alla.items() if "2026-12-06" <= k <= "2026-12-13"}, "2026-12-13 07:00"),
-                 "7 dagar 14 | 14 dagar 16+"),
+                 "(7d: 14, | 14d: 16+ cm)"),
                 ("för få dagar", nysum("niseko", {"2026-12-14": 5}), ""),
                 ("inte Tänndalen", nysum("tanndalen", alla), "")]:
             check("nysnö, " + namn2, got == want, got)
