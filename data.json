@@ -360,7 +360,7 @@
   "slope": 82,
   "new24": 0,
   "new72": 12,
-  "liftsOpen": 19,
+  "liftsOpen": 20,
   "liftsTotal": 22,
   "slopesOpen": 27,
   "slopesTotal": 47,
@@ -412,7 +412,7 @@
    "SkiStar Fun Ride": "Open",
    "SkiStar Snow Park Blue": "Open",
    "Ski Cross Arena": "Closed",
-   "Hollvin Express": "Closed",
+   "Hollvin Express": "Open",
    "Lodge Express": "Open",
    "Roniheisen": "Open",
    "Tindenheisen": "Open",
@@ -678,13 +678,13 @@
    "terrain": 38
   }
  ],
- "fetched": "2027-01-02T11:01+01:00",
+ "fetched": "2027-01-02T12:01+01:00",
  "sourcesOk": [
   "skistar",
   "skistar-numbers",
   "open-meteo"
  ],
- "forecastFetched": "2027-01-02T11:01+01:00",
+ "forecastFetched": "2027-01-02T12:01+01:00",
  "hourly": {
   "time": [
    "2027-01-02T00:00",
@@ -822,8 +822,8 @@
    100,
    100,
    100,
-   98,
-   93,
+   100,
+   95,
    87,
    69,
    60,
@@ -1187,7 +1187,7 @@
     "date": "2027-01-02",
     "snow": 0.3,
     "tmax": -7,
-    "tmin": -15,
+    "tmin": -14,
     "wind": 2,
     "gust": 4
    },
@@ -1202,7 +1202,7 @@
    {
     "date": "2027-01-04",
     "snow": 0,
-    "tmax": -9,
+    "tmax": -8,
     "tmin": -16,
     "wind": 6,
     "gust": 10
@@ -1362,7 +1362,7 @@
     97,
     98,
     99,
-    97,
+    98,
     88,
     86,
     72,
@@ -1470,14 +1470,14 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "tanndalen",
    "slao",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00",
+  "fetched": "2027-01-02T12:01+01:00",
   "newSnow": {
    "2026-12-26": 2,
    "2026-12-27": 0,
@@ -2464,7 +2464,7 @@
     "date": "2027-01-02",
     "snow": 0.1,
     "tmax": -7,
-    "tmin": -15,
+    "tmin": -14,
     "wind": 2,
     "gust": 4
    },
@@ -2638,8 +2638,8 @@
     100,
     100,
     100,
-    82,
-    91,
+    84,
+    95,
     67,
     47,
     56,
@@ -2747,7 +2747,7 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -2755,7 +2755,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00",
+  "fetched": "2027-01-02T12:01+01:00",
   "newSnow": {
    "2026-12-27": 0,
    "2026-12-28": 0,
@@ -3252,7 +3252,7 @@
     "date": "2027-01-03",
     "snow": 0,
     "tmax": -8,
-    "tmin": -11,
+    "tmin": -12,
     "wind": 3,
     "gust": 6
    },
@@ -3527,13 +3527,13 @@
     100
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "klappen",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00"
+  "fetched": "2027-01-02T12:01+01:00"
  },
  "contamines": {
   "lifts": [
@@ -3625,7 +3625,7 @@
    {
     "n": "TK de la Grevettaz",
     "t": "Släplift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK du Véleray",
@@ -3645,7 +3645,7 @@
    {
     "n": "TSD du Col",
     "t": "Stollift",
-    "s": "Closed"
+    "s": "Open"
    },
    {
     "n": "TK de la Ruelle",
@@ -3948,7 +3948,7 @@
    "Nant Rouge": "Open",
    "Les Besoens": "Open",
    "Bartavelle": "Open",
-   "Les Rhodos": "Closed",
+   "Les Rhodos": "Open",
    "Aiguille": "Closed",
    "La Grevettaz": "Closed",
    "La Croche": "Closed",
@@ -3972,20 +3972,18 @@
    "TS Aiguille Croche": "RISQUE D'AVALANCHE",
    "TK du Monument": "RISQUE D'AVALANCHE",
    "TK de la Grevettaz": "DECONSEILLE AUX DEBUTANTS ET -125CM",
-   "TSD du Col": "OUVERTURE RETARDEE : PREPARATION",
    "TK du Plan": "DECONSEILLE AUX DEBUTANTS ET -125CM",
    "La Combe": "RISQUE AVALANCHE",
-   "Olympique": "PARTIE SUPÉRIEURE FERMÉE",
-   "Les Rhodos": "Prévision d'ouverture"
+   "Olympique": "PARTIE SUPÉRIEURE FERMÉE"
   },
-  "liftsOpen": 16,
+  "liftsOpen": 18,
   "liftsTotal": 25,
-  "slopesOpen": 34,
+  "slopesOpen": 35,
   "slopesTotal": 50,
   "forecast": [
    {
     "date": "2027-01-02",
-    "snow": 23.7,
+    "snow": 22.8,
     "tmax": -4,
     "tmin": -10,
     "wind": 8,
@@ -3993,11 +3991,11 @@
    },
    {
     "date": "2027-01-03",
-    "snow": 7.4,
+    "snow": 5.7,
     "tmax": -10,
     "tmin": -11,
     "wind": 4,
-    "gust": 10
+    "gust": 9
    },
    {
     "date": "2027-01-04",
@@ -4010,16 +4008,16 @@
    {
     "date": "2027-01-05",
     "snow": 0,
-    "tmax": -7,
-    "tmin": -14,
-    "wind": 2,
+    "tmax": -8,
+    "tmin": -15,
+    "wind": 3,
     "gust": 11
    },
    {
     "date": "2027-01-06",
-    "snow": 2.5,
+    "snow": 6.3,
     "tmax": -1,
-    "tmin": -7,
+    "tmin": -8,
     "wind": 2,
     "gust": 8
    }
@@ -4168,18 +4166,22 @@
     100,
     100,
     100,
-    100,
-    96,
-    100,
-    100,
-    92,
-    88,
+    94,
     100,
     100,
     100,
     100,
     100,
     100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    86,
     100,
     100,
     100,
@@ -4188,96 +4190,92 @@
     100,
     100,
     100,
-    100,
-    100,
-    100,
-    100,
-    72,
-    88,
-    61,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    97,
-    99,
-    100,
-    33,
-    100,
-    100,
-    100,
-    100,
-    100,
-    89,
-    79,
-    73,
-    82,
-    87,
-    83,
-    77,
-    36,
-    64,
-    88,
-    79,
-    80,
-    36,
-    35,
-    15,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    2,
-    3,
-    5,
-    33,
+    69,
     62,
-    90,
-    90,
-    90,
-    90,
+    61,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    85,
+    100,
+    87,
+    72,
+    27,
+    100,
+    100,
+    100,
+    100,
+    93,
+    89,
+    82,
+    29,
+    69,
+    84,
+    76,
+    70,
+    69,
+    31,
+    13,
+    35,
+    43,
+    40,
+    8,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    19,
+    29,
+    50,
+    71,
     92,
     95,
     97,
-    98,
-    99,
     100,
     100,
     100,
     100,
-    98,
+    100,
+    100,
+    100,
     95,
-    93,
-    92,
-    90,
     89,
-    80,
-    70,
-    61,
-    57,
-    52,
-    48,
-    65,
-    83,
+    84,
+    89,
+    95,
     100,
-    100
+    87,
+    73,
+    60,
+    62,
+    65,
+    67,
+    73,
+    78,
+    84,
+    89
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "contamines",
    "contamines-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00",
+  "fetched": "2027-01-02T12:01+01:00",
   "snow": {
    "sites": {
     "Aiguille": {
@@ -4547,14 +4545,11 @@
    "2027-01-01": 28,
    "2027-01-02": 49
   },
-  "expected": [
-   "TK de la Grevettaz",
-   "TSD du Col"
-  ],
+  "expected": [],
   "dayOpen": {
    "date": "2027-01-02",
-   "lifts": 16,
-   "slopes": 34
+   "lifts": 18,
+   "slopes": 35
   }
  },
  "slopeNr": {
@@ -4611,19 +4606,19 @@
    {
     "n": "Ace Gondola",
     "t": "Gondol",
-    "s": "Open",
+    "s": "Closed",
     "a": "Grand Hirafu"
    },
    {
     "n": "King Gondola",
     "t": "Gondol",
-    "s": "Open",
+    "s": "Closed",
     "a": "Grand Hirafu"
    },
    {
     "n": "Ace Family Quad Lift",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Grand Hirafu"
    },
    {
@@ -4653,7 +4648,7 @@
    {
     "n": "King Holiday Pair Lift",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Grand Hirafu"
    },
    {
@@ -4695,19 +4690,19 @@
    {
     "n": "Upper Village Gondola",
     "t": "Gondol",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
     "n": "Village Express",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
     "n": "Community Chair",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Niseko Village"
    },
    {
@@ -4743,7 +4738,7 @@
    {
     "n": "Dream Quad Lift #1",
     "t": "Stollift",
-    "s": "Open",
+    "s": "Closed",
     "a": "Annupuri"
    },
    {
@@ -4862,22 +4857,22 @@
    }
   ],
   "status": {
-   "1 Family Course": "Open",
-   "2 Sennoki Course": "Open",
-   "3 Alpen Course": "Open",
+   "1 Family Course": "Closed",
+   "2 Sennoki Course": "Closed",
+   "3 Alpen Course": "Closed",
    "4 King/Ace Access Pass": "Closed",
    "5 Onsenzawa Course": "Closed",
    "6 Super Course": "Closed",
-   "7 Beginners Access": "Open",
+   "7 Beginners Access": "Closed",
    "8 Green Course": "Closed",
    "9 Furiko Course": "Closed",
    "10 Shirakaba Course": "Closed",
    "11 Center Course": "Closed",
    "12 Large Course": "Closed",
-   "13 Kogen Course": "Open",
-   "14 Boyo Course": "Open",
-   "15 Dai 2 no Kabe Course": "Open",
-   "16 Kokutai Course": "Open",
+   "13 Kogen Course": "Closed",
+   "14 Boyo Course": "Closed",
+   "15 Dai 2 no Kabe Course": "Closed",
+   "16 Kokutai Course": "Closed",
    "17 Konayuki Course": "Closed",
    "18 Holiday Course": "Closed",
    "19 Miharashi Course": "Closed",
@@ -4920,9 +4915,9 @@
    "Jumbo Pair Lift #2": "08:40–15:15",
    "Jumbo Pair Lift #3": "08:45–15:15"
   },
-  "liftsOpen": 9,
+  "liftsOpen": 1,
   "liftsTotal": 27,
-  "slopesOpen": 8,
+  "slopesOpen": 0,
   "slopesTotal": 22,
   "snow": {
    "updated": "2027-01-02 07:27",
@@ -5336,14 +5331,14 @@
     98
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "niseko",
    "niseko-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00",
+  "fetched": "2027-01-02T12:01+01:00",
   "newSnow": {
    "2026-12-25": 18,
    "2026-12-27": 10,
@@ -6036,7 +6031,7 @@
     65
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "furano",
@@ -6044,7 +6039,7 @@
    "furano-slopes",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00",
+  "fetched": "2027-01-02T12:01+01:00",
   "newSnow": {
    "2026-12-27": 5,
    "2026-12-28": 2,
@@ -6093,7 +6088,7 @@
    {
     "n": "Å34 Fjällgårdsexpressen",
     "t": "Stollift",
-    "s": "Closed",
+    "s": "Open",
     "a": "Åre by"
    },
    {
@@ -6918,10 +6913,9 @@
    "5 Skistar Snow Park": "Closed"
   },
   "notes": {
-   "Å34 Fjällgårdsexpressen": "Closed due to technical issues",
    "H23 Gondolen": "Closed due to icing"
   },
-  "liftsOpen": 39,
+  "liftsOpen": 40,
   "liftsTotal": 48,
   "slopesOpen": 54,
   "slopesTotal": 93,
@@ -7392,7 +7386,7 @@
     92
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "sourcesOk": [
    "skistar-lists",
@@ -7400,7 +7394,7 @@
    "skistar-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00",
+  "fetched": "2027-01-02T12:01+01:00",
   "newSnow": {
    "2026-12-27": 3,
    "2026-12-28": 2,
@@ -7445,7 +7439,7 @@
    {
     "n": "Center Express",
     "t": "Stollift",
-    "s": "Open"
+    "s": "Closed"
    },
    {
     "n": "Nagamine No.1 Express",
@@ -7630,7 +7624,7 @@
    "Family Lift": "09:00–16:00",
    "Gateway Express": "08:30–16:15"
   },
-  "liftsOpen": 1,
+  "liftsOpen": 0,
   "liftsTotal": 9,
   "slopesOpen": 0,
   "slopesTotal": 24,
@@ -7953,7 +7947,7 @@
     99
    ]
   },
-  "forecastFetched": "2027-01-02T11:01+01:00",
+  "forecastFetched": "2027-01-02T12:01+01:00",
   "failing": false,
   "newSnow": {
    "2026-12-30": 20,
@@ -7972,7 +7966,7 @@
    "kiroro-snow",
    "open-meteo"
   ],
-  "fetched": "2027-01-02T11:01+01:00",
+  "fetched": "2027-01-02T12:01+01:00",
   "dayOpen": {
    "date": "2027-01-02",
    "lifts": 6,
